@@ -319,7 +319,9 @@ const tracedRoads = (straces.roads || []).map(r => ({
 }));
 const tracedTracks = (straces.tracks || []).map(t => ({ id: t.id, line: ring1(t.line), kind: t.kind || 'track', surface: t.surface || 'gravel', prov: 'trace' }));
 const tracedPaths = (straces.paths || []).map(t => ({ id: t.id, line: ring1(t.line), kind: t.kind || 'path', surface: t.surface || 'gravel', prov: 'trace' }));
-const tracedStreams = (straces.streams || []).map(s => ({ id: s.id, line: ring1(s.line), kind: s.kind || 'ditch', w: s.kind === 'stream' ? 1.6 : 1.0, prov: 'trace' }));
+/* a trace that measured its channel's water states its width (`w`, metres); else the kind's width */
+const tracedStreams = (straces.streams || []).map(s => ({ id: s.id, line: ring1(s.line), kind: s.kind || 'ditch',
+  w: Number.isFinite(s.w) && s.w > 0 ? s.w : s.kind === 'stream' ? 1.6 : 1.0, prov: 'trace' }));
 const tracedVeg = straces.vegetation || {};
 const tracedSurround = straces.surround ? {
   clearfells: (straces.surround.clearfells || []).map(ring1),

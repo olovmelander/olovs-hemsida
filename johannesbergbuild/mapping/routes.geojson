@@ -1,0 +1,743 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "EPSG:3006"
+  }
+ },
+ "status": "exported-from-model",
+ "provenance": {
+  "exportedFrom": "johannesbergbuild/course-model.json",
+  "migration": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json",
+  "note": "The published outlines of a ground built with its own builder, in EPSG:3006 for the looks of pipeline v2. Not a trace: fix an outline in the builder's own records, rebuild the model, migrate it and export again."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-01",
+   "properties": {
+    "kind": "hole",
+    "hole": 1,
+    "par": 4,
+    "card": {
+     "Vit": 273,
+     "Gul": 262,
+     "Blå": 262,
+     "Röd": 220,
+     "Orange": 220
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679330.18,
+      6626114.21
+     ],
+     [
+      679318.97,
+      6626018.64
+     ],
+     [
+      679319.01,
+      6625934.47
+     ],
+     [
+      679330.72,
+      6625878.93
+     ],
+     [
+      679347.87,
+      6625847.93
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-02",
+   "properties": {
+    "kind": "hole",
+    "hole": 2,
+    "par": 4,
+    "card": {
+     "Vit": 344,
+     "Gul": 323,
+     "Blå": 323,
+     "Röd": 292,
+     "Orange": 217
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679383.71,
+      6625866.21
+     ],
+     [
+      679408.58,
+      6625762.45
+     ],
+     [
+      679416.96,
+      6625692.71
+     ],
+     [
+      679410.22,
+      6625624.26
+     ],
+     [
+      679388.45,
+      6625576.12
+     ],
+     [
+      679355.01,
+      6625538.09
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-03",
+   "properties": {
+    "kind": "hole",
+    "hole": 3,
+    "par": 5,
+    "card": {
+     "Vit": 492,
+     "Gul": 452,
+     "Blå": 391,
+     "Röd": 391,
+     "Orange": 291
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679390.07,
+      6625493.18
+     ],
+     [
+      679423.81,
+      6625508.69
+     ],
+     [
+      679547.72,
+      6625540.71
+     ],
+     [
+      679661.81,
+      6625568.25
+     ],
+     [
+      679766.27,
+      6625587.31
+     ],
+     [
+      679849.91,
+      6625550.49
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-04",
+   "properties": {
+    "kind": "hole",
+    "hole": 4,
+    "par": 4,
+    "card": {
+     "Vit": 431,
+     "Gul": 399,
+     "Blå": 373,
+     "Röd": 325,
+     "Orange": 220
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679787.77,
+      6625479.04
+     ],
+     [
+      679998.8,
+      6625448.25
+     ],
+     [
+      680120.79,
+      6625416.07
+     ],
+     [
+      680209.22,
+      6625385.09
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-05",
+   "properties": {
+    "kind": "hole",
+    "hole": 5,
+    "par": 4,
+    "card": {
+     "Vit": 393,
+     "Gul": 362,
+     "Blå": 326,
+     "Röd": 326,
+     "Orange": 246
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      680210.26,
+      6625340.86
+     ],
+     [
+      680074.49,
+      6625335.68
+     ],
+     [
+      679986.16,
+      6625294.34
+     ],
+     [
+      679928.25,
+      6625246.45
+     ],
+     [
+      679889.89,
+      6625209.53
+     ],
+     [
+      679872.43,
+      6625167.68
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-06",
+   "properties": {
+    "kind": "hole",
+    "hole": 6,
+    "par": 3,
+    "card": {
+     "Vit": 190,
+     "Gul": 169,
+     "Blå": 143,
+     "Röd": 143,
+     "Orange": 73
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679857.44,
+      6625101.24
+     ],
+     [
+      679782.24,
+      6625152.24
+     ],
+     [
+      679713.66,
+      6625195.36
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-07",
+   "properties": {
+    "kind": "hole",
+    "hole": 7,
+    "par": 5,
+    "card": {
+     "Vit": 469,
+     "Gul": 436,
+     "Blå": 400,
+     "Röd": 400,
+     "Orange": 326
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679697.44,
+      6625151.59
+     ],
+     [
+      679785.38,
+      6625087.26
+     ],
+     [
+      679832.85,
+      6625039.46
+     ],
+     [
+      679872.61,
+      6624985.26
+     ],
+     [
+      679899.54,
+      6624926.45
+     ],
+     [
+      679909.54,
+      6624864.81
+     ],
+     [
+      679895.02,
+      6624812.01
+     ],
+     [
+      679886.02,
+      6624771.86
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-08",
+   "properties": {
+    "kind": "hole",
+    "hole": 8,
+    "par": 4,
+    "card": {
+     "Vit": 355,
+     "Gul": 321,
+     "Blå": 299,
+     "Röd": 299,
+     "Orange": 224
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679734.91,
+      6624668.42
+     ],
+     [
+      679666.57,
+      6624636.67
+     ],
+     [
+      679617.65,
+      6624610.26
+     ],
+     [
+      679584.05,
+      6624578.59
+     ],
+     [
+      679568.94,
+      6624537.78
+     ],
+     [
+      679563.1,
+      6624492.41
+     ],
+     [
+      679560.26,
+      6624447.19
+     ],
+     [
+      679560.59,
+      6624397.09
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-09",
+   "properties": {
+    "kind": "hole",
+    "hole": 9,
+    "par": 3,
+    "card": {
+     "Vit": 172,
+     "Gul": 161,
+     "Blå": 122,
+     "Röd": 122,
+     "Orange": 82
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679518.8,
+      6624409.22
+     ],
+     [
+      679514.3,
+      6624505.09
+     ],
+     [
+      679516.07,
+      6624580.16
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-10",
+   "properties": {
+    "kind": "hole",
+    "hole": 10,
+    "par": 4,
+    "card": {
+     "Vit": 411,
+     "Gul": 360,
+     "Blå": 299,
+     "Röd": 299,
+     "Orange": 189
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679437.66,
+      6624560.43
+     ],
+     [
+      679396.74,
+      6624611.65
+     ],
+     [
+      679354.61,
+      6624652.7
+     ],
+     [
+      679277.09,
+      6624699.07
+     ],
+     [
+      679199.33,
+      6624750.44
+     ],
+     [
+      679109.52,
+      6624802.54
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-11",
+   "properties": {
+    "kind": "hole",
+    "hole": 11,
+    "par": 4,
+    "card": {
+     "Vit": 344,
+     "Gul": 312,
+     "Blå": 312,
+     "Röd": 288,
+     "Orange": 288
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679184.45,
+      6624842.67
+     ],
+     [
+      679278.11,
+      6624886.48
+     ],
+     [
+      679361.74,
+      6624921.57
+     ],
+     [
+      679441.23,
+      6624938.42
+     ],
+     [
+      679513.01,
+      6624929.66
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-12",
+   "properties": {
+    "kind": "hole",
+    "hole": 12,
+    "par": 4,
+    "card": {
+     "Vit": 374,
+     "Gul": 335,
+     "Blå": 312,
+     "Röd": 312,
+     "Orange": 312
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679493.67,
+      6624873.28
+     ],
+     [
+      679635.03,
+      6624874.61
+     ],
+     [
+      679700.17,
+      6624876.75
+     ],
+     [
+      679769.26,
+      6624901.12
+     ],
+     [
+      679829.44,
+      6624944.34
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-13",
+   "properties": {
+    "kind": "hole",
+    "hole": 13,
+    "par": 3,
+    "card": {
+     "Vit": 154,
+     "Gul": 154,
+     "Blå": 103,
+     "Röd": 103,
+     "Orange": 103
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679744.68,
+      6624961.22
+     ],
+     [
+      679716.31,
+      6625020.81
+     ],
+     [
+      679681.06,
+      6625084.91
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-14",
+   "properties": {
+    "kind": "hole",
+    "hole": 14,
+    "par": 4,
+    "card": {
+     "Vit": 355,
+     "Gul": 316,
+     "Blå": 316,
+     "Röd": 257,
+     "Orange": 196
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679670.92,
+      6625127.97
+     ],
+     [
+      679575.13,
+      6625076.12
+     ],
+     [
+      679477.15,
+      6625026.32
+     ],
+     [
+      679341.8,
+      6625009.46
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-15",
+   "properties": {
+    "kind": "hole",
+    "hole": 15,
+    "par": 4,
+    "card": {
+     "Vit": 381,
+     "Gul": 350,
+     "Blå": 324,
+     "Röd": 273,
+     "Orange": 273
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679303.85,
+      6625031.2
+     ],
+     [
+      679658.55,
+      6625177.43
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-16",
+   "properties": {
+    "kind": "hole",
+    "hole": 16,
+    "par": 5,
+    "card": {
+     "Vit": 441,
+     "Gul": 441,
+     "Blå": 396,
+     "Röd": 363,
+     "Orange": 363
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679657.29,
+      6625218.54
+     ],
+     [
+      679527.8,
+      6625225.13
+     ],
+     [
+      679449.1,
+      6625254.41
+     ],
+     [
+      679387.18,
+      6625310.54
+     ],
+     [
+      679340.42,
+      6625385.44
+     ],
+     [
+      679289.3,
+      6625416.1
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-17",
+   "properties": {
+    "kind": "hole",
+    "hole": 17,
+    "par": 3,
+    "card": {
+     "Vit": 168,
+     "Gul": 131,
+     "Blå": 131,
+     "Röd": 102,
+     "Orange": 102
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679262.53,
+      6625520.84
+     ],
+     [
+      679350.86,
+      6625650.47
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "johannesberg-route-18",
+   "properties": {
+    "kind": "hole",
+    "hole": 18,
+    "par": 5,
+    "card": {
+     "Vit": 475,
+     "Gul": 475,
+     "Blå": 447,
+     "Röd": 399,
+     "Orange": 399
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      679279.48,
+      6625653.73
+     ],
+     [
+      679248.09,
+      6625781.77
+     ],
+     [
+      679233.97,
+      6625908.34
+     ],
+     [
+      679240.96,
+      6626054.96
+     ],
+     [
+      679244.96,
+      6626125.03
+     ]
+    ]
+   }
+  }
+ ]
+}

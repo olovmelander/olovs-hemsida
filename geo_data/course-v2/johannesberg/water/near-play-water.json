@@ -1,0 +1,1258 @@
+{
+  "schemaVersion": 1,
+  "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+  "rules": {
+    "corridorMetres": 80,
+    "metresPerPixel": 1,
+    "probability": 0.8,
+    "shareOfObservedYears": 0.6666666666666666,
+    "minimumAreaM2": 28,
+    "minimumInteriorRadiusM": 2,
+    "shoreAllowanceM": 5,
+    "roofOverlap": 0.9
+  },
+  "years": [
+    2021,
+    2023,
+    2025
+  ],
+  "corridorM2": 1181278,
+  "measuredM2": 1181278,
+  "components": [
+    {
+      "easting": 679201.5,
+      "northing": 6626168.5,
+      "route": "johannesberg-9-h01",
+      "distanceToPlayM": 49.8,
+      "areaM2": 235,
+      "interiorDiameterM": 8.2,
+      "roofFraction": 0.894,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-3-2021"
+          ],
+          "centreProbability": 0.021
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-3-2023"
+          ],
+          "centreProbability": 0.651
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-3-2025"
+          ],
+          "centreProbability": 0.99
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 1.95
+    },
+    {
+      "easting": 679210.5,
+      "northing": 6626156.5,
+      "route": "johannesberg-h18",
+      "distanceToPlayM": 46.6,
+      "areaM2": 29,
+      "interiorDiameterM": 4.5,
+      "roofFraction": 0.276,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-3-2021"
+          ],
+          "centreProbability": 0.258
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-3-2023"
+          ],
+          "centreProbability": 0.805
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-3-2025"
+          ],
+          "centreProbability": 0.997
+        }
+      ],
+      "groundHeightSamples": 29,
+      "groundP90MinusP10M": 0.08
+    },
+    {
+      "easting": 679269.5,
+      "northing": 6625694.5,
+      "route": "johannesberg-h18",
+      "distanceToPlayM": 0,
+      "areaM2": 49,
+      "interiorDiameterM": 4.5,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-2-2021"
+          ],
+          "centreProbability": 0.414
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-2-2023"
+          ],
+          "centreProbability": 0.993
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-2-2025"
+          ],
+          "centreProbability": 0.904
+        }
+      ],
+      "groundHeightSamples": 49,
+      "groundP90MinusP10M": 0.34
+    },
+    {
+      "easting": 679307.5,
+      "northing": 6624620.5,
+      "route": "johannesberg-h10",
+      "distanceToPlayM": 51.8,
+      "areaM2": 28,
+      "interiorDiameterM": 4.5,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-1-2021"
+          ],
+          "centreProbability": 0.661
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-1-2023"
+          ],
+          "centreProbability": 0.275
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-1-2025"
+          ],
+          "centreProbability": 0.97
+        }
+      ],
+      "groundHeightSamples": 28,
+      "groundP90MinusP10M": 0.17
+    },
+    {
+      "easting": 679312.5,
+      "northing": 6626170.5,
+      "route": "johannesberg-h01",
+      "distanceToPlayM": 59,
+      "areaM2": 214,
+      "interiorDiameterM": 7.2,
+      "roofFraction": 0.949,
+      "status": "mapped-roof",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-3-2021"
+          ],
+          "centreProbability": 0.757
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-3-2023"
+          ],
+          "centreProbability": 0.475
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-3-2025"
+          ],
+          "centreProbability": 1
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 1.2
+    },
+    {
+      "easting": 679356.5,
+      "northing": 6626165.5,
+      "route": "johannesberg-h01",
+      "distanceToPlayM": 57.7,
+      "areaM2": 255,
+      "interiorDiameterM": 7.2,
+      "roofFraction": 0.58,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-3-2021"
+          ],
+          "centreProbability": 0.999
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-3-2023"
+          ],
+          "centreProbability": 0.999
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-3-2025"
+          ],
+          "centreProbability": 0.995
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 0.41
+    },
+    {
+      "easting": 679392.5,
+      "northing": 6625984.5,
+      "route": "johannesberg-h01",
+      "distanceToPlayM": 73.5,
+      "areaM2": 33,
+      "interiorDiameterM": 4,
+      "roofFraction": 0.97,
+      "status": "mapped-roof",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-3-2021"
+          ],
+          "centreProbability": 0.98
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-3-2023"
+          ],
+          "centreProbability": 0.039
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-3-2025"
+          ],
+          "centreProbability": 0.982
+        }
+      ],
+      "groundHeightSamples": 33,
+      "groundP90MinusP10M": 0.27
+    },
+    {
+      "easting": 679524.5,
+      "northing": 6625454.5,
+      "route": "johannesberg-h03",
+      "distanceToPlayM": 77.7,
+      "areaM2": 32,
+      "interiorDiameterM": 4.5,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-2-2021"
+          ],
+          "centreProbability": 0.85
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-2-2023"
+          ],
+          "centreProbability": 0.097
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-2-2025"
+          ],
+          "centreProbability": 0.995
+        }
+      ],
+      "groundHeightSamples": 32,
+      "groundP90MinusP10M": 0.28
+    },
+    {
+      "easting": 679668.5,
+      "northing": 6625640.5,
+      "route": "johannesberg-h03",
+      "distanceToPlayM": 69.9,
+      "areaM2": 51,
+      "interiorDiameterM": 4,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-2-2021"
+          ],
+          "centreProbability": 0.996
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-2-2023"
+          ],
+          "centreProbability": 0.985
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-2-2025"
+          ],
+          "centreProbability": 0.752
+        }
+      ],
+      "groundHeightSamples": 51,
+      "groundP90MinusP10M": 0
+    },
+    {
+      "easting": 679680.5,
+      "northing": 6625501.5,
+      "route": "johannesberg-h03",
+      "distanceToPlayM": 69,
+      "areaM2": 39,
+      "interiorDiameterM": 4,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-2-2021"
+          ],
+          "centreProbability": 0.772
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-2-2023"
+          ],
+          "centreProbability": 0.992
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-2-2025"
+          ],
+          "centreProbability": 0.98
+        }
+      ],
+      "groundHeightSamples": 39,
+      "groundP90MinusP10M": 0.22
+    },
+    {
+      "easting": 679687.5,
+      "northing": 6624600.5,
+      "route": "johannesberg-h08",
+      "distanceToPlayM": 41.6,
+      "areaM2": 102,
+      "interiorDiameterM": 4.5,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-1-2021"
+          ],
+          "centreProbability": 0.7
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-1-2023"
+          ],
+          "centreProbability": 0.674
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-1-2025"
+          ],
+          "centreProbability": 0.947
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 0.54
+    },
+    {
+      "easting": 679950.5,
+      "northing": 6624868.5,
+      "route": "johannesberg-h07",
+      "distanceToPlayM": 41.2,
+      "areaM2": 38,
+      "interiorDiameterM": 4,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-1-2021"
+          ],
+          "centreProbability": 0.92
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-1-2023"
+          ],
+          "centreProbability": 0.007
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-1-2025"
+          ],
+          "centreProbability": 0.975
+        }
+      ],
+      "groundHeightSamples": 38,
+      "groundP90MinusP10M": 0.07
+    },
+    {
+      "easting": 679953.5,
+      "northing": 6624833.5,
+      "route": "johannesberg-h07",
+      "distanceToPlayM": 50.7,
+      "areaM2": 58,
+      "interiorDiameterM": 4.5,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-1-2021"
+          ],
+          "centreProbability": 0.706
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-1-2023"
+          ],
+          "centreProbability": 0.986
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-1-2025"
+          ],
+          "centreProbability": 0.9
+        }
+      ],
+      "groundHeightSamples": 58,
+      "groundP90MinusP10M": 0.2
+    },
+    {
+      "easting": 679956.5,
+      "northing": 6624842.5,
+      "route": "johannesberg-h07",
+      "distanceToPlayM": 51.2,
+      "areaM2": 125,
+      "interiorDiameterM": 5.7,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-1-2021"
+          ],
+          "centreProbability": 0.512
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-1-2023"
+          ],
+          "centreProbability": 0.97
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-1-2025"
+          ],
+          "centreProbability": 0.94
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 0.2
+    },
+    {
+      "easting": 680158.5,
+      "northing": 6625456.5,
+      "route": "johannesberg-h04",
+      "distanceToPlayM": 50.7,
+      "areaM2": 370,
+      "interiorDiameterM": 12.6,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-2-2021"
+          ],
+          "centreProbability": 0.025
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-2-2023"
+          ],
+          "centreProbability": 0.994
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-2-2025"
+          ],
+          "centreProbability": 0.993
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 0.71
+    },
+    {
+      "easting": 680225.5,
+      "northing": 6625307.5,
+      "route": "johannesberg-h05",
+      "distanceToPlayM": 36.6,
+      "areaM2": 30,
+      "interiorDiameterM": 4,
+      "roofFraction": 0,
+      "status": "needs-source-review",
+      "flights": [
+        {
+          "year": 2021,
+          "sourceIds": [
+            "water-2-2021"
+          ],
+          "centreProbability": 0.65
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "water-2-2023"
+          ],
+          "centreProbability": 0.906
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "water-2-2025"
+          ],
+          "centreProbability": 0.92
+        }
+      ],
+      "groundHeightSamples": 30,
+      "groundP90MinusP10M": 0.23
+    }
+  ],
+  "answers": [
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679201.5,
+      "northing": 6626168.5,
+      "interpretation": "mapped-land",
+      "reason": "The hotel's own roof: 89% of the patch lies on its mapped footprint and the rest is the strip of shade along its north wall. The dark is the north-facing roof slope between the dormers, the same on 18 April 2021, 10 May 2023 and 14 June 2025: roof tiles and the paved terrace, no water on any date.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679210.5,
+      "northing": 6626156.5,
+      "interpretation": "shadow",
+      "reason": "The shade of the small pavilion south of the hotel: its north hip slope and the shadow it casts on the paved terrace between the two buildings, in the same place on 18 April 2021, 10 May 2023 and 14 June 2025. Paving and tiles, no water; the laser reads it flat (0.08 m) as paving.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679269.5,
+      "northing": 6625694.5,
+      "interpretation": "shadow",
+      "reason": "A gravel path junction under the crowns of the pines just east of it: their shadow lies across the junction on 18 April 2021 and 14 June 2025, and a single crown's round shadow lies on the gravel on 10 May 2023. The paths run straight through on every date; no standing water and no basin in the laser (0.34 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679307.5,
+      "northing": 6624620.5,
+      "interpretation": "shadow",
+      "reason": "Inside the long shadows that the wood south of it casts across the open heath, on all three dates (18 April 2021, 10 May 2023, 14 June 2025). The ground under the shade is grass in June and dry grass in spring, with no water, and the laser reads it level within 0.17 m with no basin.",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679356.5,
+      "northing": 6626165.5,
+      "interpretation": "shadow",
+      "reason": "The barn by the maintenance yard: its shaded north roof slope (58% of the patch on the mapped roof) and the shade it throws on the yard to its north, the same on 18 April 2021, 10 May 2023 and 14 June 2025, deepened by the trees beside it in June. Roof tiles, gravel and grass, no water.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679524.5,
+      "northing": 6625454.5,
+      "interpretation": "shadow",
+      "reason": "In the shade of the copse south of the path on hole 3 on 18 April 2021 and 14 June 2025, and at the shade's edge on 10 May 2023, with a brush pile under it in June 2025. Dry grass and cut brush, no water on any date, and no basin in the laser (0.28 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679668.5,
+      "northing": 6625640.5,
+      "interpretation": "mapped-land",
+      "reason": "The reed and willow island inside w05, which the traced ring cuts out through a notch at the island's north end: brown reed tussocks on 18 April 2021 and 10 May 2023, green scrub on 14 June 2025, with the channel's open water all round it inside w05. The signature is spring water between the tussocks on the island itself, not open water.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679680.5,
+      "northing": 6625501.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the tree beside the path south of hole 3, lying across the path and the grass on 18 April 2021, 10 May 2023 and 14 June 2025. A paved path and grass under it, no water, and no basin in the laser (0.22 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679687.5,
+      "northing": 6624600.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows falling out of the forest edge across the rough on hole 8, on 18 April 2021, 10 May 2023 and 14 June 2025: dry grass in spring and green grass in June between the shadow fingers, no water, and no basin in the laser (0.54 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679950.5,
+      "northing": 6624868.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the forest edge on the rough on hole 7 on 18 April 2021 and 14 June 2025; on 10 May 2023 the same ground lies in sun and is plain dry grass, which is why that year reads it dry. No water and no basin (0.07 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679953.5,
+      "northing": 6624833.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June between them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 679956.5,
+      "northing": 6624842.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough and the edge's own floor, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass and needle litter under them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 680158.5,
+      "northing": 6625456.5,
+      "interpretation": "shadow",
+      "reason": "The spruce stand's long shadows thrown onto the field beside hole 4: on 18 April 2021, 10 May 2023 and 14 June 2025 they lie on the field, tilled in spring and mown in June. Soil and grass, no water, and the field's slope (0.71 m) holds no basin.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "98766a504d7bfe655219d0a2b813088096194e10d3c1d8bc714fbed3f83d8f08",
+      "easting": 680225.5,
+      "northing": 6625307.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the spruces at the wood's edge by hole 5 lying on the grass, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June, no water, and no basin in the laser (0.23 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679201.5,
+      "northing": 6626168.5,
+      "interpretation": "mapped-land",
+      "reason": "The hotel's own roof: 89% of the patch lies on its mapped footprint and the rest is the strip of shade along its north wall. The dark is the north-facing roof slope between the dormers, the same on 18 April 2021, 10 May 2023 and 14 June 2025: roof tiles and the paved terrace, no water on any date.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679210.5,
+      "northing": 6626156.5,
+      "interpretation": "shadow",
+      "reason": "The shade of the small pavilion south of the hotel: its north hip slope and the shadow it casts on the paved terrace between the two buildings, in the same place on 18 April 2021, 10 May 2023 and 14 June 2025. Paving and tiles, no water; the laser reads it flat (0.08 m) as paving.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679269.5,
+      "northing": 6625694.5,
+      "interpretation": "shadow",
+      "reason": "A gravel path junction under the crowns of the pines just east of it: their shadow lies across the junction on 18 April 2021 and 14 June 2025, and a single crown's round shadow lies on the gravel on 10 May 2023. The paths run straight through on every date; no standing water and no basin in the laser (0.34 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679307.5,
+      "northing": 6624620.5,
+      "interpretation": "shadow",
+      "reason": "Inside the long shadows that the wood south of it casts across the open heath, on all three dates (18 April 2021, 10 May 2023, 14 June 2025). The ground under the shade is grass in June and dry grass in spring, with no water, and the laser reads it level within 0.17 m with no basin.",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679356.5,
+      "northing": 6626165.5,
+      "interpretation": "shadow",
+      "reason": "The barn by the maintenance yard: its shaded north roof slope (58% of the patch on the mapped roof) and the shade it throws on the yard to its north, the same on 18 April 2021, 10 May 2023 and 14 June 2025, deepened by the trees beside it in June. Roof tiles, gravel and grass, no water.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679524.5,
+      "northing": 6625454.5,
+      "interpretation": "shadow",
+      "reason": "In the shade of the copse south of the path on hole 3 on 18 April 2021 and 14 June 2025, and at the shade's edge on 10 May 2023, with a brush pile under it in June 2025. Dry grass and cut brush, no water on any date, and no basin in the laser (0.28 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679668.5,
+      "northing": 6625640.5,
+      "interpretation": "mapped-land",
+      "reason": "The reed and willow island inside w05, which the traced ring cuts out through a notch at the island's north end: brown reed tussocks on 18 April 2021 and 10 May 2023, green scrub on 14 June 2025, with the channel's open water all round it inside w05. The signature is spring water between the tussocks on the island itself, not open water.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679680.5,
+      "northing": 6625501.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the tree beside the path south of hole 3, lying across the path and the grass on 18 April 2021, 10 May 2023 and 14 June 2025. A paved path and grass under it, no water, and no basin in the laser (0.22 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679687.5,
+      "northing": 6624600.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows falling out of the forest edge across the rough on hole 8, on 18 April 2021, 10 May 2023 and 14 June 2025: dry grass in spring and green grass in June between the shadow fingers, no water, and no basin in the laser (0.54 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679950.5,
+      "northing": 6624868.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the forest edge on the rough on hole 7 on 18 April 2021 and 14 June 2025; on 10 May 2023 the same ground lies in sun and is plain dry grass, which is why that year reads it dry. No water and no basin (0.07 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679953.5,
+      "northing": 6624833.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June between them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 679956.5,
+      "northing": 6624842.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough and the edge's own floor, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass and needle litter under them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 680158.5,
+      "northing": 6625456.5,
+      "interpretation": "shadow",
+      "reason": "The spruce stand's long shadows thrown onto the field beside hole 4: on 18 April 2021, 10 May 2023 and 14 June 2025 they lie on the field, tilled in spring and mown in June. Soil and grass, no water, and the field's slope (0.71 m) holds no basin.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "f0cc216ccf506709180b91b35312f65c2015d815f133326839b97dc399b5ae6d",
+      "easting": 680225.5,
+      "northing": 6625307.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the spruces at the wood's edge by hole 5 lying on the grass, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June, no water, and no basin in the laser (0.23 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679201.5,
+      "northing": 6626168.5,
+      "interpretation": "mapped-land",
+      "reason": "The hotel's own roof: 89% of the patch lies on its mapped footprint and the rest is the strip of shade along its north wall. The dark is the north-facing roof slope between the dormers, the same on 18 April 2021, 10 May 2023 and 14 June 2025: roof tiles and the paved terrace, no water on any date.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679210.5,
+      "northing": 6626156.5,
+      "interpretation": "shadow",
+      "reason": "The shade of the small pavilion south of the hotel: its north hip slope and the shadow it casts on the paved terrace between the two buildings, in the same place on 18 April 2021, 10 May 2023 and 14 June 2025. Paving and tiles, no water; the laser reads it flat (0.08 m) as paving.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679269.5,
+      "northing": 6625694.5,
+      "interpretation": "shadow",
+      "reason": "A gravel path junction under the crowns of the pines just east of it: their shadow lies across the junction on 18 April 2021 and 14 June 2025, and a single crown's round shadow lies on the gravel on 10 May 2023. The paths run straight through on every date; no standing water and no basin in the laser (0.34 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679307.5,
+      "northing": 6624620.5,
+      "interpretation": "shadow",
+      "reason": "Inside the long shadows that the wood south of it casts across the open heath, on all three dates (18 April 2021, 10 May 2023, 14 June 2025). The ground under the shade is grass in June and dry grass in spring, with no water, and the laser reads it level within 0.17 m with no basin.",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679356.5,
+      "northing": 6626165.5,
+      "interpretation": "shadow",
+      "reason": "The barn by the maintenance yard: its shaded north roof slope (58% of the patch on the mapped roof) and the shade it throws on the yard to its north, the same on 18 April 2021, 10 May 2023 and 14 June 2025, deepened by the trees beside it in June. Roof tiles, gravel and grass, no water.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679524.5,
+      "northing": 6625454.5,
+      "interpretation": "shadow",
+      "reason": "In the shade of the copse south of the path on hole 3 on 18 April 2021 and 14 June 2025, and at the shade's edge on 10 May 2023, with a brush pile under it in June 2025. Dry grass and cut brush, no water on any date, and no basin in the laser (0.28 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679668.5,
+      "northing": 6625640.5,
+      "interpretation": "mapped-land",
+      "reason": "The reed and willow island inside w05, which the traced ring cuts out through a notch at the island's north end: brown reed tussocks on 18 April 2021 and 10 May 2023, green scrub on 14 June 2025, with the channel's open water all round it inside w05. The signature is spring water between the tussocks on the island itself, not open water.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679680.5,
+      "northing": 6625501.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the tree beside the path south of hole 3, lying across the path and the grass on 18 April 2021, 10 May 2023 and 14 June 2025. A paved path and grass under it, no water, and no basin in the laser (0.22 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679687.5,
+      "northing": 6624600.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows falling out of the forest edge across the rough on hole 8, on 18 April 2021, 10 May 2023 and 14 June 2025: dry grass in spring and green grass in June between the shadow fingers, no water, and no basin in the laser (0.54 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679950.5,
+      "northing": 6624868.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the forest edge on the rough on hole 7 on 18 April 2021 and 14 June 2025; on 10 May 2023 the same ground lies in sun and is plain dry grass, which is why that year reads it dry. No water and no basin (0.07 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679953.5,
+      "northing": 6624833.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June between them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 679956.5,
+      "northing": 6624842.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough and the edge's own floor, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass and needle litter under them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 680158.5,
+      "northing": 6625456.5,
+      "interpretation": "shadow",
+      "reason": "The spruce stand's long shadows thrown onto the field beside hole 4: on 18 April 2021, 10 May 2023 and 14 June 2025 they lie on the field, tilled in spring and mown in June. Soil and grass, no water, and the field's slope (0.71 m) holds no basin.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "bf8b732249b831ef82d5a84d35f8cd2c84be2250f1fcc04255ce1d475729d575",
+      "easting": 680225.5,
+      "northing": 6625307.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the spruces at the wood's edge by hole 5 lying on the grass, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June, no water, and no basin in the laser (0.23 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679201.5,
+      "northing": 6626168.5,
+      "interpretation": "mapped-land",
+      "reason": "The hotel's own roof: 89% of the patch lies on its mapped footprint and the rest is the strip of shade along its north wall. The dark is the north-facing roof slope between the dormers, the same on 18 April 2021, 10 May 2023 and 14 June 2025: roof tiles and the paved terrace, no water on any date.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679210.5,
+      "northing": 6626156.5,
+      "interpretation": "shadow",
+      "reason": "The shade of the small pavilion south of the hotel: its north hip slope and the shadow it casts on the paved terrace between the two buildings, in the same place on 18 April 2021, 10 May 2023 and 14 June 2025. Paving and tiles, no water; the laser reads it flat (0.08 m) as paving.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679269.5,
+      "northing": 6625694.5,
+      "interpretation": "shadow",
+      "reason": "A gravel path junction under the crowns of the pines just east of it: their shadow lies across the junction on 18 April 2021 and 14 June 2025, and a single crown's round shadow lies on the gravel on 10 May 2023. The paths run straight through on every date; no standing water and no basin in the laser (0.34 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679307.5,
+      "northing": 6624620.5,
+      "interpretation": "shadow",
+      "reason": "Inside the long shadows that the wood south of it casts across the open heath, on all three dates (18 April 2021, 10 May 2023, 14 June 2025). The ground under the shade is grass in June and dry grass in spring, with no water, and the laser reads it level within 0.17 m with no basin.",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679356.5,
+      "northing": 6626165.5,
+      "interpretation": "shadow",
+      "reason": "The barn by the maintenance yard: its shaded north roof slope (58% of the patch on the mapped roof) and the shade it throws on the yard to its north, the same on 18 April 2021, 10 May 2023 and 14 June 2025, deepened by the trees beside it in June. Roof tiles, gravel and grass, no water.",
+      "photos": [
+        "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+        "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+        "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679524.5,
+      "northing": 6625454.5,
+      "interpretation": "shadow",
+      "reason": "In the shade of the copse south of the path on hole 3 on 18 April 2021 and 14 June 2025, and at the shade's edge on 10 May 2023, with a brush pile under it in June 2025. Dry grass and cut brush, no water on any date, and no basin in the laser (0.28 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679668.5,
+      "northing": 6625640.5,
+      "interpretation": "mapped-land",
+      "reason": "The reed and willow island inside w05, which the traced ring cuts out through a notch at the island's north end: brown reed tussocks on 18 April 2021 and 10 May 2023, green scrub on 14 June 2025, with the channel's open water all round it inside w05. The signature is spring water between the tussocks on the island itself, not open water.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679680.5,
+      "northing": 6625501.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the tree beside the path south of hole 3, lying across the path and the grass on 18 April 2021, 10 May 2023 and 14 June 2025. A paved path and grass under it, no water, and no basin in the laser (0.22 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679687.5,
+      "northing": 6624600.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows falling out of the forest edge across the rough on hole 8, on 18 April 2021, 10 May 2023 and 14 June 2025: dry grass in spring and green grass in June between the shadow fingers, no water, and no basin in the laser (0.54 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679950.5,
+      "northing": 6624868.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the forest edge on the rough on hole 7 on 18 April 2021 and 14 June 2025; on 10 May 2023 the same ground lies in sun and is plain dry grass, which is why that year reads it dry. No water and no basin (0.07 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679953.5,
+      "northing": 6624833.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June between them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 679956.5,
+      "northing": 6624842.5,
+      "interpretation": "shadow",
+      "reason": "The spruces' shadows from the forest edge on hole 7 lying on the rough and the edge's own floor, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass and needle litter under them, no water, and no basin in the laser (0.20 m).",
+      "photos": [
+        "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+        "5aba40b15c89dd181d244d6e89c09f05dcca485ebf335f6f879434e0cb05377b",
+        "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 680158.5,
+      "northing": 6625456.5,
+      "interpretation": "shadow",
+      "reason": "The spruce stand's long shadows thrown onto the field beside hole 4: on 18 April 2021, 10 May 2023 and 14 June 2025 they lie on the field, tilled in spring and mown in June. Soil and grass, no water, and the field's slope (0.71 m) holds no basin.",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    },
+    {
+      "inputsSha256": "1c4d78ea6539a6b19bb013a19e42c9d897c532d914bf2f0c06daf1fc5c8c973a",
+      "easting": 680225.5,
+      "northing": 6625307.5,
+      "interpretation": "shadow",
+      "reason": "The shadow of the spruces at the wood's edge by hole 5 lying on the grass, on 18 April 2021, 10 May 2023 and 14 June 2025; dry grass in spring and grass in June, no water, and no basin in the laser (0.23 m).",
+      "photos": [
+        "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+        "e0ff3863db4742e4fa9f4998e2d14a1a876d213256f97d2df0f28c533d40624a",
+        "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      ]
+    }
+  ],
+  "calibrationModelsSha256": "8627d15f4958f9baae07fc88bac7db3ba49e8a057494f2f9587f549735f83987"
+}

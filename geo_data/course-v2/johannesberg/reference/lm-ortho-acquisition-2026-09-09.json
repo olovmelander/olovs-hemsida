@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "groundId": "johannesberg",
   "state": "acquired-for-review",
-  "observedAt": "2026-09-09T17:03:38.533862+00:00",
+  "observedAt": "2026-12-13T20:19:57.033192+00:00",
   "horizontalCrs": "EPSG:3006",
   "collection": "orto-o2-2025",
   "nativeResolutionMetres": 0.16,
@@ -41,10 +41,10 @@
       "id": "ground-overview",
       "rasterFile": "ground-overview.tif",
       "rgbFile": "ground-overview.png",
-      "sha256": "6fd8af073d20a390ce0857dd8deeac0a1534a7267880137b763e0a5a97f18258",
+      "sha256": "2ccffa652a383f63b1cd9241db9c3c8ca1d59db48e906c8e6f391601d7a245ad",
       "rgbSha256": "f77df5c552cf6b6c126ce67fee71af9029dfc389798a71c743c7f3328ea8746a",
       "requestSha256": "98f013bd97040ec2fce5151a1f284c0d6fcc3a0a97ea3f3bb32f9991d389b59a",
-      "bytes": 17704805,
+      "bytes": 17704889,
       "boundsEpsg3006": [
         678538.4,
         6624287.199999999,
@@ -71,7 +71,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:03:52.947918+00:00",
+      "acquiredAt": "2026-12-13T20:20:02.530902+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -103,10 +103,10 @@
       "id": "eighteen-01-surfaces",
       "rasterFile": "eighteen-01-surfaces.tif",
       "rgbFile": "eighteen-01-surfaces.png",
-      "sha256": "a4f52a5decb0d8e8f5750463f057cf4fa29b1dab41b691808114e7912f0d0d62",
+      "sha256": "2dba3ec5bea17fc5393e19838f15f60a2825b6cb04d7da16cf87acbe372716a7",
       "rgbSha256": "452d9d3495739ccdc5f4f1f241f0310f5c547dcc361a6d955491026820ad0357",
       "requestSha256": "2081e7d4f1905052a7be8329a29679e628ba1a34088bebe1e693eaa7315f5cad",
-      "bytes": 980649,
+      "bytes": 980733,
       "boundsEpsg3006": [
         679306.24,
         6625803.68,
@@ -133,7 +133,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:03:54.037202+00:00",
+      "acquiredAt": "2026-12-13T20:20:02.889389+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -147,10 +147,10 @@
       "id": "eighteen-02-surfaces",
       "rasterFile": "eighteen-02-surfaces.tif",
       "rgbFile": "eighteen-02-surfaces.png",
-      "sha256": "bc922c61235ccb65506e92bb4d2c8002e8621143d9a4f0a720fbf1bd012ab114",
+      "sha256": "2825b651680bdc79434d962ce828ca908522814433bb49ac31cec5a23147e20a",
       "rgbSha256": "c2d6701cf1a4d7916e95c8ef31e0a66d4b14d1ce39fe9522cdda44ccb5a30d76",
       "requestSha256": "30abd697060fe6144cb3928cdb7cc22a180c08e527c0b8a9cb7c12a43d80e2f1",
-      "bytes": 840687,
+      "bytes": 840771,
       "boundsEpsg3006": [
         679312.32,
         6625498.239999999,
@@ -177,7 +177,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:03:55.447804+00:00",
+      "acquiredAt": "2026-12-13T20:20:03.137953+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -191,10 +191,10 @@
       "id": "eighteen-03-surfaces",
       "rasterFile": "eighteen-03-surfaces.tif",
       "rgbFile": "eighteen-03-surfaces.png",
-      "sha256": "f666e82c9279d0c8b85933f9e24b0a7d9cbbdec1c356e69be7410d93a2b93929",
+      "sha256": "c5aa9cbd42a1d52c52aaea9555e1d9810a1bb19eb2562a2a65d35ba7b906c6f8",
       "rgbSha256": "929bc29959910f4065ebbd8a815ba9d3b1a023316758bdf11f22db10f5a7dc4e",
       "requestSha256": "aff2a8989e92f24ef333e1c4040e4c6cf758d9c5a272565b85c8310e49162efc",
-      "bytes": 1011743,
+      "bytes": 1011827,
       "boundsEpsg3006": [
         679799.04,
         6625501.76,
@@ -221,7 +221,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:03:56.475685+00:00",
+      "acquiredAt": "2026-12-13T20:20:03.468400+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -235,10 +235,10 @@
       "id": "eighteen-04-surfaces",
       "rasterFile": "eighteen-04-surfaces.tif",
       "rgbFile": "eighteen-04-surfaces.png",
-      "sha256": "4d8a380c5e60072bbb861d9ddac6ec57bd0a02634831757761fe73d385f46737",
+      "sha256": "cbb3769618e6c2102ae864a969af3f25386946c60d71dabda2daee29c4f943a4",
       "rgbSha256": "5981acaa9a67caae5d5ea90cd74c0432b73fca609533fdcdab21913fc5f7f27b",
       "requestSha256": "98a74c5f4d902347d08799f7de20245cda5bbb253ed5bcd087451e21db8c35d0",
-      "bytes": 3035089,
+      "bytes": 3035173,
       "boundsEpsg3006": [
         680036.32,
         6625338.399999999,
@@ -265,7 +265,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:03:59.450717+00:00",
+      "acquiredAt": "2026-12-13T20:20:04.230568+00:00",
       "sources": [
         {
           "id": "o66250_6800_25_mr25",
@@ -279,10 +279,10 @@
       "id": "eighteen-05-surfaces",
       "rasterFile": "eighteen-05-surfaces.tif",
       "rgbFile": "eighteen-05-surfaces.png",
-      "sha256": "93a0ee5650e219164f628b472ba8b1c5c219b8faf1f966371702d3ea98622536",
+      "sha256": "5d3e24198f31b6d1ce5f3a4bf6a13710ee8ada1b6d7bda18cb9337df6f29321b",
       "rgbSha256": "af072913c1879ab100c16c48c63e81edd7d27f0e0bfe3daf6ea397808a6f775b",
       "requestSha256": "2aaaf3fa787fc82d973cc3919442c287adb31f329a4a5179c7cb4eefec2bf932",
-      "bytes": 782805,
+      "bytes": 782889,
       "boundsEpsg3006": [
         679833.76,
         6625127.52,
@@ -309,7 +309,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:00.515091+00:00",
+      "acquiredAt": "2026-12-13T20:20:04.516640+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -323,10 +323,10 @@
       "id": "eighteen-06-surfaces",
       "rasterFile": "eighteen-06-surfaces.tif",
       "rgbFile": "eighteen-06-surfaces.png",
-      "sha256": "5b2839858b8285ad08c728fdeae256e67669f26675e12c0ba5bc26b7ff23fdf7",
+      "sha256": "73de88cd93b385e71e01638398e5b8d8094d7b65b9f078bc8c1261ac4f351466",
       "rgbSha256": "01564e52fe6d934a8f4c4d4420ffaebd6cb899d6511d0875afd0396bc5dcc4ab",
       "requestSha256": "50031acd0edd01deba90c5edccf73b330c0ff4c55595382855bb661b48e35626",
-      "bytes": 837691,
+      "bytes": 837775,
       "boundsEpsg3006": [
         679668.64,
         6625151.04,
@@ -353,7 +353,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:01.421738+00:00",
+      "acquiredAt": "2026-12-13T20:20:04.856653+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -367,10 +367,10 @@
       "id": "eighteen-07-surfaces",
       "rasterFile": "eighteen-07-surfaces.tif",
       "rgbFile": "eighteen-07-surfaces.png",
-      "sha256": "92a30cd6e01c50f28a188d1cecb4ce4f2d976c4545b1261b782c80bcd37de62c",
+      "sha256": "eec7c479342945a8d71fdc6d3f82859d0143c0afa405ed060c5d205de8cb31d3",
       "rgbSha256": "de2289e88da34669e56a860a7722fe173d3445f509d1f767aa4086dc60e3ba74",
       "requestSha256": "95c4fff37dd8b31cd60035c4d4793bc28f41429968e77670aca8dc7056cd7b4d",
-      "bytes": 859647,
+      "bytes": 859731,
       "boundsEpsg3006": [
         679842.72,
         6624733.600000001,
@@ -397,7 +397,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:02.312007+00:00",
+      "acquiredAt": "2026-12-13T20:20:05.207853+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -411,10 +411,10 @@
       "id": "eighteen-08-surfaces",
       "rasterFile": "eighteen-08-surfaces.tif",
       "rgbFile": "eighteen-08-surfaces.png",
-      "sha256": "8258ba52efd03d47ed41fdd6b8fc00a2dd69c7db20f372c59d611b29ccb6d2f3",
+      "sha256": "10addd266fd625e015eb0bc5ac84e08e3c3395c9f429ac72141877a583705d75",
       "rgbSha256": "4247a1b1c8282c6527cb45e6617063f88f2bec751cb911b88fa32cb4456d58ad",
       "requestSha256": "fbd4c6af29c958f1a9bf68f61c00ae3a24cd69e8a57396f47fe06cb3a118fb5d",
-      "bytes": 2016423,
+      "bytes": 2016507,
       "boundsEpsg3006": [
         679509.76,
         6624357.28,
@@ -441,7 +441,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:04.133507+00:00",
+      "acquiredAt": "2026-12-13T20:20:05.704510+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -455,10 +455,10 @@
       "id": "eighteen-09-surfaces",
       "rasterFile": "eighteen-09-surfaces.tif",
       "rgbFile": "eighteen-09-surfaces.png",
-      "sha256": "51417529a5d928936efae2cbea25f81f8bb44b45e93ea905ef4306babe7e217a",
+      "sha256": "95eaf76e47acd175300c37524fd2b85f8c91de223fdcac906b002a94700291cf",
       "rgbSha256": "4b46555cbad1a337b24fdd60daf7508b291a464e68437a785d613350945c3b7b",
       "requestSha256": "ecdbf669395457ec5a37e58c3dcda4909c8e77c39d49e634a4b95ef4adae639d",
-      "bytes": 820513,
+      "bytes": 820597,
       "boundsEpsg3006": [
         679468.64,
         6624542.24,
@@ -485,7 +485,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:04.811474+00:00",
+      "acquiredAt": "2026-12-13T20:20:05.945093+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -499,10 +499,10 @@
       "id": "eighteen-10-surfaces",
       "rasterFile": "eighteen-10-surfaces.tif",
       "rgbFile": "eighteen-10-surfaces.png",
-      "sha256": "be9f357927af4bbfb1132960b1b6ef437d0d52ebb03addb258767469a66f5cb8",
+      "sha256": "de083272840df0230b91ab5e1443b20dab65a6a12f239346e5ff45addb4db7ba",
       "rgbSha256": "816ac94f451fae8cd4295150d1c27ae122a2d6c763bafe8458ff3af3d5b64034",
       "requestSha256": "daca2fb41181f826d323e0a5d34a6fc9b7036e3ea42811bc6b3b88264a3e9d30",
-      "bytes": 1039625,
+      "bytes": 1039709,
       "boundsEpsg3006": [
         679068.48,
         6624736.48,
@@ -529,7 +529,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:05.895050+00:00",
+      "acquiredAt": "2026-12-13T20:20:06.288810+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -543,10 +543,10 @@
       "id": "eighteen-11-surfaces",
       "rasterFile": "eighteen-11-surfaces.tif",
       "rgbFile": "eighteen-11-surfaces.png",
-      "sha256": "fd279858d6641ef86a0a123f9869b1edfeade0f7a44b2fb84f126b59c9528ccd",
+      "sha256": "efa688f7f7fc2b040a1006ba4c7a7f29014eba8fcb696ee2d57919db21a5eb31",
       "rgbSha256": "6140ca579b7c7561acac0226888fedd864166177871b59e76e028cd04f9b0e08",
       "requestSha256": "b1e052f513e8c9c3427348e793ec0f223fda3c76ae4fa4afbd48b791d737da68",
-      "bytes": 953855,
+      "bytes": 953939,
       "boundsEpsg3006": [
         679463.68,
         6624884.16,
@@ -573,7 +573,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:06.864663+00:00",
+      "acquiredAt": "2026-12-13T20:20:06.700673+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -587,10 +587,10 @@
       "id": "eighteen-12-surfaces",
       "rasterFile": "eighteen-12-surfaces.tif",
       "rgbFile": "eighteen-12-surfaces.png",
-      "sha256": "c68c9f22ed5ffe8f54636412cdb3beac9605ad651a407b2ec5a5b71192edaa34",
+      "sha256": "64d597d32678f2a28653f3880dea17227af40722b4fecd8ddbeb0e6a7463998f",
       "rgbSha256": "c18ea1f6a5135ff62a94e5e1b0e67c2ef42db7ee3236205cb3fc4d6efc27cf87",
       "requestSha256": "cae5f4cc053149ec97d0153ccbcea379ef009cfd193ff60ae8096960ec38c4c5",
-      "bytes": 832145,
+      "bytes": 832229,
       "boundsEpsg3006": [
         679773.76,
         6624908.96,
@@ -617,7 +617,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:07.875224+00:00",
+      "acquiredAt": "2026-12-13T20:20:06.975344+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -631,10 +631,10 @@
       "id": "eighteen-13-surfaces",
       "rasterFile": "eighteen-13-surfaces.tif",
       "rgbFile": "eighteen-13-surfaces.png",
-      "sha256": "ed8963b05f2f954b9e25589adbc9bdb222cb8cfd921157c72f08bb6575d02645",
+      "sha256": "4ae39146222e5420b5d9aee752c072b7ba3201c2c0360484db1b63232c3c422b",
       "rgbSha256": "67311a4cc61a8e85721cc49059daaa8027dda1fd05b81c4e499593023cd3ab56",
       "requestSha256": "64571d95934c7012ec52f2840e2ee63a2a2d9ffbf5ab96411c460f252d30226a",
-      "bytes": 882713,
+      "bytes": 882797,
       "boundsEpsg3006": [
         679629.76,
         6625030.56,
@@ -661,7 +661,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:09.002309+00:00",
+      "acquiredAt": "2026-12-13T20:20:07.270521+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -675,10 +675,10 @@
       "id": "eighteen-14-surfaces",
       "rasterFile": "eighteen-14-surfaces.tif",
       "rgbFile": "eighteen-14-surfaces.png",
-      "sha256": "dbf5dad03c5b6efb63dbe0be651a2fdb1530a53aaccf8fa6cbdf79cec724c87f",
+      "sha256": "142f5948c56511268598bbedf8c015ec0332828fffe3ef1b58e731a3e523cd72",
       "rgbSha256": "f5603097537f00f4662f74ca1dc30caa6157280e3c4faa252c37cd62cc0d8ec5",
       "requestSha256": "8dedecc5d37b65ee9ea8bf4b503a0735552a63ad9e0018fcffcd998ae7a548cb",
-      "bytes": 746169,
+      "bytes": 746253,
       "boundsEpsg3006": [
         679297.6,
         6624970.08,
@@ -705,7 +705,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:10.557160+00:00",
+      "acquiredAt": "2026-12-13T20:20:07.703442+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -725,10 +725,10 @@
       "id": "eighteen-15-surfaces",
       "rasterFile": "eighteen-15-surfaces.tif",
       "rgbFile": "eighteen-15-surfaces.png",
-      "sha256": "720733a46811bc4040e5203a2b27028557c2cd3c68324709fbb61ad069039b62",
+      "sha256": "1c4342d9084a9d4c66ee4b043dfc5b96c442032ead46c75af516963a6ba81b7d",
       "rgbSha256": "718e9fdef0e548efc067916537ac1b1922ee4e4e46e2c888b2cbb042ad388d89",
       "requestSha256": "d94bedfac9e02fb36d6fc0bd6aa45dd9b4beadaf9172a806cf931bdd49b89c7b",
-      "bytes": 950073,
+      "bytes": 950157,
       "boundsEpsg3006": [
         679600.16,
         6625131.840000001,
@@ -755,7 +755,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:12.114988+00:00",
+      "acquiredAt": "2026-12-13T20:20:07.929492+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -769,10 +769,10 @@
       "id": "eighteen-16-surfaces",
       "rasterFile": "eighteen-16-surfaces.tif",
       "rgbFile": "eighteen-16-surfaces.png",
-      "sha256": "50c43ee42a32caadbdd1648eeb5bdaf6650cc5afc0c2b3995f70c3cdf9d6f1fd",
+      "sha256": "c00414f856d893b4d7366252bf59a2ad28dc074d0bab3358810404591f59dd3c",
       "rgbSha256": "85c4cca0f7edce49a5bc1e21fb68e2e1162aa25095dd10f883e928e77cee3f87",
       "requestSha256": "8cc128fae4da0c4f56b36e3d04051882bdb5f972293b7d9b4fb4225b659637ee",
-      "bytes": 942489,
+      "bytes": 942573,
       "boundsEpsg3006": [
         679236.16,
         6625366.08,
@@ -799,7 +799,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:13.457257+00:00",
+      "acquiredAt": "2026-12-13T20:20:08.227673+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -813,10 +813,10 @@
       "id": "eighteen-17-surfaces",
       "rasterFile": "eighteen-17-surfaces.tif",
       "rgbFile": "eighteen-17-surfaces.png",
-      "sha256": "be6f3d042992bb164c06862b40030d7a6476fbdf7f8cedd53961f66fcee67d03",
+      "sha256": "0631b356eddf727940e3a92d4bb6c5d3112fd06fe5b95f1934300d441f2c91d4",
       "rgbSha256": "8bae8c5e1a65e83e0b5980aa6027c316d953ec547c88b200d24a5050d40ea780",
       "requestSha256": "5b9483839331f59f91968cfeabc1a8ff7d5095a76cd5609ffa4cccdd8c78fffa",
-      "bytes": 812127,
+      "bytes": 812211,
       "boundsEpsg3006": [
         679303.84,
         6625610.4,
@@ -843,7 +843,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:14.393441+00:00",
+      "acquiredAt": "2026-12-13T20:20:08.487734+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -857,10 +857,10 @@
       "id": "eighteen-18-surfaces",
       "rasterFile": "eighteen-18-surfaces.tif",
       "rgbFile": "eighteen-18-surfaces.png",
-      "sha256": "baf745ea77723fc0cc9a0583c73e423da84864cf9f5dcb05e21c53a053c96da3",
+      "sha256": "13ce850044a02da969f4bc256ffab7688e8002af418e952e97b4c5aa08b92128",
       "rgbSha256": "72c5f4244ed93840ba53e44e81bd1646ac34234fddcb8157410e2c4fb08655d7",
       "requestSha256": "910759f60451b0cf6500e652f75b685161dbd587af70457d012d35905de7f223",
-      "bytes": 764907,
+      "bytes": 764991,
       "boundsEpsg3006": [
         679206.88,
         6626079.68,
@@ -887,7 +887,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:16.713293+00:00",
+      "acquiredAt": "2026-12-13T20:20:08.749360+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -901,10 +901,10 @@
       "id": "nine-01-surfaces",
       "rasterFile": "nine-01-surfaces.tif",
       "rgbFile": "nine-01-surfaces.png",
-      "sha256": "3c2cf0614d79068112946c9b0064343e06608ecdad055b8a0f2b27526f44c58b",
+      "sha256": "c4e0e51869efe8dfc57e43d0fefe126f95d75b3db4fdd2ef75e55cbb4f9a47b6",
       "rgbSha256": "57f5c7c4ea1b11eba1069f61624597f201e21e43f9006c5d1e6d4e1a764a8e8d",
       "requestSha256": "e5ebfcc179c2c28bfea379c82214e24d007a41628fc92bd657d5dd9f24889907",
-      "bytes": 806239,
+      "bytes": 806323,
       "boundsEpsg3006": [
         678808.96,
         6626128.64,
@@ -931,7 +931,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:18.177501+00:00",
+      "acquiredAt": "2026-12-13T20:20:09.044168+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -945,10 +945,10 @@
       "id": "nine-02-surfaces",
       "rasterFile": "nine-02-surfaces.tif",
       "rgbFile": "nine-02-surfaces.png",
-      "sha256": "414ea32ed3394ce493b17474846464c6e348c26abd87dc580746d8f2d464ae40",
+      "sha256": "df6a87736e5fe50649f54b7bdc05ce6419824d06941d55bed0fa665c31de783f",
       "rgbSha256": "bd6f51515c59fe4508c19382e27b1bc1f5248c258b2d837d50d445cbb658a43d",
       "requestSha256": "c2412eaf9008e6c7ab814226b22fe629f84f19f94428744b51ff11eb811405e3",
-      "bytes": 745355,
+      "bytes": 745439,
       "boundsEpsg3006": [
         678629.6,
         6625896.96,
@@ -975,7 +975,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:19.657254+00:00",
+      "acquiredAt": "2026-12-13T20:20:09.356110+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -989,10 +989,10 @@
       "id": "nine-03-surfaces",
       "rasterFile": "nine-03-surfaces.tif",
       "rgbFile": "nine-03-surfaces.png",
-      "sha256": "0653092c3a9308e4579b0f5ce9748a924390098d43ed335f91fcc234c27950c4",
+      "sha256": "4b71f5c28128aeef008169e55e82771f3e4a6db2aceae9570fc514bba3bb05c9",
       "rgbSha256": "548d5da5c8555f814cb64022e7b507eaaded11bd20187c4947a2bd8e7b1ac0fd",
       "requestSha256": "7b74b06aedfe9a95acde7911c12178f7a1de8080850a093b39acc97d1955431d",
-      "bytes": 749441,
+      "bytes": 749525,
       "boundsEpsg3006": [
         678631.52,
         6626171.5200000005,
@@ -1019,7 +1019,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:20.774898+00:00",
+      "acquiredAt": "2026-12-13T20:20:09.644455+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1033,10 +1033,10 @@
       "id": "nine-04-surfaces",
       "rasterFile": "nine-04-surfaces.tif",
       "rgbFile": "nine-04-surfaces.png",
-      "sha256": "4e699c6edf3e09f43d75d95832bd71658556897c2743164c510fecb8ae323903",
+      "sha256": "5fcb79ba298e18352d420a25397b0563cb6027990429b626634e3b2d9f7ff41d",
       "rgbSha256": "e94678db258356cb12553fcbb30cd994da54ee2f72c45e1a18421ca1ab8a7e22",
       "requestSha256": "93d49b49f8ad6e3300451e290ecc9f35662cf6a47d7c0da7911b35698db6db20",
-      "bytes": 803725,
+      "bytes": 803809,
       "boundsEpsg3006": [
         678741.28,
         6626133.44,
@@ -1063,7 +1063,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:21.392111+00:00",
+      "acquiredAt": "2026-12-13T20:20:09.742772+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1077,10 +1077,10 @@
       "id": "nine-05-surfaces",
       "rasterFile": "nine-05-surfaces.tif",
       "rgbFile": "nine-05-surfaces.png",
-      "sha256": "1bf68976b28e58ecb25a6e1c6935a3b5f999acc5c43fda51fccb13526b71516c",
+      "sha256": "59ef2fdb9f81b87b114a7cb30c41205e69cd3ee8f8574c699db4422f3977849f",
       "rgbSha256": "bc2651aacb8a58e0a31c8b421860ec9edf65a37bdd42816fa061d78eafe9a295",
       "requestSha256": "23bb7b5fd692cbf6eb509212e652d1f2f8145c1b95731a07e20b602dd1d69e39",
-      "bytes": 671417,
+      "bytes": 671501,
       "boundsEpsg3006": [
         679094.72,
         6626097.92,
@@ -1107,7 +1107,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:22.212033+00:00",
+      "acquiredAt": "2026-12-13T20:20:09.992495+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1121,10 +1121,10 @@
       "id": "nine-06-surfaces",
       "rasterFile": "nine-06-surfaces.tif",
       "rgbFile": "nine-06-surfaces.png",
-      "sha256": "2c54074481eb7765d814d79e210b1b6268e6ced456c98d96475c33be23695aac",
+      "sha256": "76e11c6bb99bf3a2a72f1f41a32bad55c8002f8f3ade206e1eed1450a82c9fe7",
       "rgbSha256": "83ca710dbf3399ebedc28f0d140cfacd3dc210c975265d2598cd637687a26821",
       "requestSha256": "2fcfb8a37ec9d6e21e0c3c5ccca60e996bda468343afea90837c36dfde84b0b0",
-      "bytes": 920755,
+      "bytes": 920839,
       "boundsEpsg3006": [
         678826.24,
         6625950.24,
@@ -1151,7 +1151,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:23.018601+00:00",
+      "acquiredAt": "2026-12-13T20:20:10.312611+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1165,10 +1165,10 @@
       "id": "nine-07-surfaces",
       "rasterFile": "nine-07-surfaces.tif",
       "rgbFile": "nine-07-surfaces.png",
-      "sha256": "dbaeb6c4b9efaf6c40a387724bdd08b0e16ff53dc99d624488aeb2bc44f21c1b",
+      "sha256": "3e6358fe4577debc17cef8c9df07f860e5af79c8f101856148715d96d51a632b",
       "rgbSha256": "0800b052ad07f5d0cd0c97b167ee95866e393533ef08b8d5493ab9140d4f3381",
       "requestSha256": "fabe87f0f0f60e97eec8453ec43b91f0faa7662cde4cbe113f85696ebabc7fb1",
-      "bytes": 666607,
+      "bytes": 666691,
       "boundsEpsg3006": [
         678690.72,
         6625896.64,
@@ -1195,7 +1195,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:23.739288+00:00",
+      "acquiredAt": "2026-12-13T20:20:10.492395+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1209,10 +1209,10 @@
       "id": "nine-08-surfaces",
       "rasterFile": "nine-08-surfaces.tif",
       "rgbFile": "nine-08-surfaces.png",
-      "sha256": "0f4810505ff856b0574ce65516d4a8f662d1aaf7e57bedc30c8fa358df20c5ac",
+      "sha256": "40764dd4f9083767a2c415c221a96163cd89bb2bdd6b62cb6e0ceaf6392013a0",
       "rgbSha256": "c3c43d74dd7f7d52351743d842ead32bdf72b9ce272ed64b4826fe2c931ac074",
       "requestSha256": "242bc1b09f266dbbd61fa38e96116a67a4627607bc3404ca979e4a0ff6205e93",
-      "bytes": 614363,
+      "bytes": 614447,
       "boundsEpsg3006": [
         679134.24,
         6625837.600000001,
@@ -1239,7 +1239,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:24.587844+00:00",
+      "acquiredAt": "2026-12-13T20:20:10.763278+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1253,10 +1253,10 @@
       "id": "nine-09-surfaces",
       "rasterFile": "nine-09-surfaces.tif",
       "rgbFile": "nine-09-surfaces.png",
-      "sha256": "294dbd814bc7baadc55020cd92eb79c1fa9cf8758df9319a2dbce82b4cf832f2",
+      "sha256": "b0c355f23a895ec1aceb71c395ab343c0a9afc4cee038ee029f6e0bb6203a807",
       "rgbSha256": "283148161b6e7ef755678e02bb73f5d95ef8a2ff48ca9005e2733c95d47a703d",
       "requestSha256": "39391d74758f212d4d1352447210344711f4dce43c4df0ba06fc8a2244fa2834",
-      "bytes": 982523,
+      "bytes": 982607,
       "boundsEpsg3006": [
         679118.72,
         6626079.199999999,
@@ -1283,7 +1283,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:25.278464+00:00",
+      "acquiredAt": "2026-12-13T20:20:10.900390+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1297,10 +1297,10 @@
       "id": "eighteen-01-hole",
       "rasterFile": "eighteen-01-hole.tif",
       "rgbFile": "eighteen-01-hole.png",
-      "sha256": "d491a75a41d505a9372a5a13ffe3e771d998b5b6a2eca3e167997146cfbb7736",
-      "rgbSha256": "49f1964d4f4046bc2fe43e7f67bceee2e9188640c77d83999a962567e2508389",
+      "sha256": "923db8351c1b9195a4f547ccc2e3b578858d080944d4f4fc2a40a59ea89de0bc",
+      "rgbSha256": "e3e818f049eca409a6facf993cbded8f144030635d6d242d707b0f0269294738",
       "requestSha256": "14ce78a037fcc2ab15d7ee9ff66bc7453f2b990b2dab98f2dc342cea123b5fe5",
-      "bytes": 1626233,
+      "bytes": 1626303,
       "boundsEpsg3006": [
         679248.64,
         6625793.600000001,
@@ -1327,7 +1327,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:26.699377+00:00",
+      "acquiredAt": "2026-12-13T20:20:11.312889+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1341,10 +1341,10 @@
       "id": "eighteen-02-hole",
       "rasterFile": "eighteen-02-hole.tif",
       "rgbFile": "eighteen-02-hole.png",
-      "sha256": "5dc0f5bcb4addafada2b4552feda8b6fbffff3cb35c2b0777e5b20808f548b3c",
-      "rgbSha256": "2de0af5aa486289400cbda0276ce38d99cd9b4f448b30c0004398f6cf052da0f",
+      "sha256": "288042b11b8c9c60cb1d0a8fd37ab994925048322f579aed3ec2b6e5ab8275a0",
+      "rgbSha256": "ea83dd3c80ae7fdc394170d9f804cf18a1511c1a44cb0034a63611c3b84e8159",
       "requestSha256": "bca1d03b4f3b671f3dc8b9ae5797bfd41dd5289fb914bab3d88dbe1551949de4",
-      "bytes": 2059563,
+      "bytes": 2059605,
       "boundsEpsg3006": [
         679302.08,
         6625488.319999999,
@@ -1371,7 +1371,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:28.746667+00:00",
+      "acquiredAt": "2026-12-13T20:20:12.081859+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1385,10 +1385,10 @@
       "id": "eighteen-03-hole",
       "rasterFile": "eighteen-03-hole.tif",
       "rgbFile": "eighteen-03-hole.png",
-      "sha256": "eacac5b3d42ae6b5e97e110c6f9a4eaa691fb78863158e3c68c3c5a40d577d0e",
-      "rgbSha256": "3ff5550f12f5f71810cee5354bec854683153e79362b753d0b741002281275ef",
+      "sha256": "022dce20841e2de879460c9b647e4dc8d4aa640eaa7745e8112e429ee3a1af29",
+      "rgbSha256": "3821a250f369b6ed41c1df3731c1908779f1088c29767d2da1de16b027c18894",
       "requestSha256": "09c7906b4673e475e28b8e7fa6ee6d4cb8c4f8a6e4e5383c95f69cff2c808c86",
-      "bytes": 2813487,
+      "bytes": 2813565,
       "boundsEpsg3006": [
         679329.28,
         6625468.4799999995,
@@ -1415,7 +1415,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:31.805510+00:00",
+      "acquiredAt": "2026-12-13T20:20:12.603794+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1429,10 +1429,10 @@
       "id": "eighteen-04-hole",
       "rasterFile": "eighteen-04-hole.tif",
       "rgbFile": "eighteen-04-hole.png",
-      "sha256": "8c1e4710cc0dece98ebb80fbb5f33bea7dd390649e6235edcc6ddc6a6c15eb5d",
-      "rgbSha256": "23655feb6f7166649684e54bbcffa01f02f1707b60392f2722fbac9dadad96a6",
+      "sha256": "4f636457fcf4688ace3167f3eaa6cec2af60804ead084dc2aa46fd9bfa41f024",
+      "rgbSha256": "13456a71f0badfd90af038b02d80c87498d1bedd61c79d76eac18a99691976da",
       "requestSha256": "61c198cf8353d5602f8d3f9244d1cb8bb58e05a73778b5eb7ea1abb849101951",
-      "bytes": 2803423,
+      "bytes": 2803505,
       "boundsEpsg3006": [
         679739.52,
         6625328.32,
@@ -1459,7 +1459,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:34.470578+00:00",
+      "acquiredAt": "2026-12-13T20:20:13.397156+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1479,10 +1479,10 @@
       "id": "eighteen-05-hole",
       "rasterFile": "eighteen-05-hole.tif",
       "rgbFile": "eighteen-05-hole.png",
-      "sha256": "adeb6f02bc066907ac45e21822a0fe54bf49c2b640d0f902fd4fc5f678729148",
-      "rgbSha256": "cd30615bcfd6d6c5d18a349a65b4698c389f29085d81a684335914ee456b86f4",
+      "sha256": "a70d0b46706f5ba4c18d1a75c04646a91a5d307cf4ffc5c338e5bd8c43acef70",
+      "rgbSha256": "cc15c5a4911783ff6f01838a6bc1527066c0a7f6ae522b81f6515e2d3d7d3ddd",
       "requestSha256": "68cdad811b6721547315e903ccbbdce1e7266551fcdd752238dda67502e5ee60",
-      "bytes": 3429311,
+      "bytes": 3429339,
       "boundsEpsg3006": [
         679823.04,
         6625117.44,
@@ -1509,7 +1509,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:36.792488+00:00",
+      "acquiredAt": "2026-12-13T20:20:14.024616+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1529,10 +1529,10 @@
       "id": "eighteen-06-hole",
       "rasterFile": "eighteen-06-hole.tif",
       "rgbFile": "eighteen-06-hole.png",
-      "sha256": "7292c151fe86dfed426e9644081359a16c8c152fa4f7ecd5f93b383c39b39200",
+      "sha256": "6092aad1151f8591a10ec19ae32a8178f0af7c9c1a41fd18a751b10da514a161",
       "rgbSha256": "b5a29892c36d00f3013facb73c9a22af22cc2759816b0c3119edffd0cdf6ccf8",
       "requestSha256": "487b32ee77082eeeb9bb37728fc99252010b3148e2ffd2db55092a1ae5f5e1db",
-      "bytes": 1447951,
+      "bytes": 1448035,
       "boundsEpsg3006": [
         679658.56,
         6625053.44,
@@ -1559,7 +1559,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:37.919606+00:00",
+      "acquiredAt": "2026-12-13T20:20:14.286529+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -1573,10 +1573,10 @@
       "id": "eighteen-07-hole",
       "rasterFile": "eighteen-07-hole.tif",
       "rgbFile": "eighteen-07-hole.png",
-      "sha256": "ee481428f94588b6b5ab4282238f31392d8eb347f9a586fc9a27b71a570ab0c2",
-      "rgbSha256": "a666b4c8b3b454026a5d6b8a6cc33b4d13aeaa01dba3accf8bd380408d8eaad5",
+      "sha256": "907fc3c8b1a360677dd4f7d3a29a5a529222ba6c0dbff9540bf103d866029284",
+      "rgbSha256": "1311797baa43bc29b6665c3e90a67288dffb44227f38d2cdaf384475bd142817",
       "requestSha256": "4ff6e7e83e0125eeb21acf4138fc1f6519d9829f764bbad75aa83a1ccff1187d",
-      "bytes": 4138783,
+      "bytes": 4138865,
       "boundsEpsg3006": [
         679656.64,
         6624723.5200000005,
@@ -1603,7 +1603,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:42.008477+00:00",
+      "acquiredAt": "2026-12-13T20:20:14.978136+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1623,10 +1623,10 @@
       "id": "eighteen-08-hole",
       "rasterFile": "eighteen-08-hole.tif",
       "rgbFile": "eighteen-08-hole.png",
-      "sha256": "cb0b31a0d0d835be04cbd2c1af10e3fcf96315be145572d4ef371e9fe7d6026f",
-      "rgbSha256": "7299fc1abaa1985b0ef8c91b2f58d82c9683c6f03fcde54da183719d3aaa5cbc",
+      "sha256": "8a1df6eae924371e63db5958a66caa0e7cea898b147d8818e0bc265a507d7089",
+      "rgbSha256": "0ba5f3e08dfd0ad4221d61b4dbb8e60657f0a6db3eed7c383ed9df54e0712a5b",
       "requestSha256": "77a7d61344390123482edb4e652c4efd839ac286d1d46a7cd10ad3ec532be3f2",
-      "bytes": 2905497,
+      "bytes": 2905547,
       "boundsEpsg3006": [
         679499.84,
         6624347.2,
@@ -1653,7 +1653,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:44.090804+00:00",
+      "acquiredAt": "2026-12-13T20:20:15.553205+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1667,10 +1667,10 @@
       "id": "eighteen-09-hole",
       "rasterFile": "eighteen-09-hole.tif",
       "rgbFile": "eighteen-09-hole.png",
-      "sha256": "db23d1d524d5a6acb3c43dad0a71cec5ce55b54f29d4d9f7486fc14a1829b4ba",
-      "rgbSha256": "8e7acabbe33f8a675145a5f3e0f95bb7effd7fd5ebcc282c847c26d2c668b805",
+      "sha256": "0efa5287dc509d2c2f30c69866c9515fd7c35cf222bdba8c3507e870c218d4b0",
+      "rgbSha256": "017c8fbd3a291eab29819d3d561dcbeeac7ff6fb01e844e39fc4f783b66f3198",
       "requestSha256": "4cca108a84b60fba91833ce5aa68c9f88ee0338bc13b285f3a3bb9585d80a515",
-      "bytes": 861843,
+      "bytes": 861925,
       "boundsEpsg3006": [
         679458.56,
         6624372.48,
@@ -1697,7 +1697,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:45.028451+00:00",
+      "acquiredAt": "2026-12-13T20:20:15.767039+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1711,10 +1711,10 @@
       "id": "eighteen-10-hole",
       "rasterFile": "eighteen-10-hole.tif",
       "rgbFile": "eighteen-10-hole.png",
-      "sha256": "ead158c5eea0679a5d24f0d02ae92d8aa7424843436f12d2747a94843b54d3c1",
+      "sha256": "4ed5d853c847b92dc49c6b12bcba080859cd54dd990cd3d99bb52312d434bba2",
       "rgbSha256": "4c83386205405f098d87e41cf1c7f605da1a13bf379f88f36e68c81ee6a8f285",
       "requestSha256": "ad50ce0d7bb6e0f932142706466b139000f385654cc160f2bbd3f63cee239b9f",
-      "bytes": 4709873,
+      "bytes": 4709957,
       "boundsEpsg3006": [
         679058.56,
         6624491.2,
@@ -1741,7 +1741,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:48.510231+00:00",
+      "acquiredAt": "2026-12-13T20:20:16.597313+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1755,10 +1755,10 @@
       "id": "eighteen-11-hole",
       "rasterFile": "eighteen-11-hole.tif",
       "rgbFile": "eighteen-11-hole.png",
-      "sha256": "2065ed09c38ec849664696050e4797a671d120ecb7f5fc47dcd0650f0a6d7cf3",
-      "rgbSha256": "03d365cef8d912928745ebf51bd01ac9b38bcc8abfc7e4f2804c081c3d501386",
+      "sha256": "e8f36b700b5898723fdc6f30a1e3168bcb5ab86f4fb2973fbe181caab90ca178",
+      "rgbSha256": "35fafc7b7e9a93f4079b2e06d6a701479a7e06f861b8a755c4356fc14369c9ab",
       "requestSha256": "a239e4b7888d2dcc6b532ac0e38c6789bd08ce230e9a22ff4c73ab0615d93d36",
-      "bytes": 2387379,
+      "bytes": 2387411,
       "boundsEpsg3006": [
         679135.36,
         6624792.0,
@@ -1785,7 +1785,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:50.026762+00:00",
+      "acquiredAt": "2026-12-13T20:20:16.872238+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1799,10 +1799,10 @@
       "id": "eighteen-12-hole",
       "rasterFile": "eighteen-12-hole.tif",
       "rgbFile": "eighteen-12-hole.png",
-      "sha256": "207eee081896841856442e3b4370780b3b7c5f4d585cc6430787802f3f854fd0",
-      "rgbSha256": "94b57cda3e3b44e05a6e58471e9adcc199f480c9828ca70d101c9df0d71d8125",
+      "sha256": "8d51b95db58ae5196d24e8c3e75635dc26acdd9aeeb92366f34844a970ea9631",
+      "rgbSha256": "d88c5e719bd45fb675698613be3a6a527806cff57143e085259dde577ec6168f",
       "requestSha256": "0b8ab7c8ad8b88dd971154d1b5af7ec4119511e4e53d237f141a0084bfabcbcb",
-      "bytes": 2337617,
+      "bytes": 2337679,
       "boundsEpsg3006": [
         679435.84,
         6624815.04,
@@ -1829,7 +1829,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:51.432284+00:00",
+      "acquiredAt": "2026-12-13T20:20:17.114127+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1843,10 +1843,10 @@
       "id": "eighteen-13-hole",
       "rasterFile": "eighteen-13-hole.tif",
       "rgbFile": "eighteen-13-hole.png",
-      "sha256": "431cb03bf22fdffb4e28ff17f1cc19b43adc01e065c46c74affab7d2b257a9c9",
-      "rgbSha256": "6a00eba85cf27c4eaafda792dc56de4b1fa60df218daace599084a7701f6ef4e",
+      "sha256": "40b5b3ed6196bf70b651e906e23e5aba091a984c4b3746cdd6ca005209b65e1e",
+      "rgbSha256": "875fe3e0a4be2db972e5ae9d8c08124bf20956353623b27f29f0a5254184d622",
       "requestSha256": "45c289622189e9a2fbbe01305645bc8d967e559a02b83bbb30f99efcacb9056b",
-      "bytes": 1227191,
+      "bytes": 1227269,
       "boundsEpsg3006": [
         679619.52,
         6624903.36,
@@ -1873,7 +1873,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:52.310219+00:00",
+      "acquiredAt": "2026-12-13T20:20:17.311728+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1893,10 +1893,10 @@
       "id": "eighteen-14-hole",
       "rasterFile": "eighteen-14-hole.tif",
       "rgbFile": "eighteen-14-hole.png",
-      "sha256": "35b49c02b5da77ccd5287e1629d80e4462fceb82afa8bfaf0acb09b6d8f030e8",
-      "rgbSha256": "147cf988bf9b31b8527896ee006cf24dd264cf5fd8c2a03a87f3bf4e98bf8444",
+      "sha256": "79f6ff79e42fc0daed14be1e4dc74ffaece3d80df8f51b6ed6e0dce9f12a17bf",
+      "rgbSha256": "532d7cf53272cc394c8db8fb0cf3cf74f9e666709c3a25b203463a469cd0c9ad",
       "requestSha256": "92801ba5fd645a59b9372ba86bc249e364cbea2fb6e4d8b3ae4f4571f22f9e4e",
-      "bytes": 2607979,
+      "bytes": 2608061,
       "boundsEpsg3006": [
         679287.68,
         6624953.28,
@@ -1923,7 +1923,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:53.978115+00:00",
+      "acquiredAt": "2026-12-13T20:20:17.836249+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1943,10 +1943,10 @@
       "id": "eighteen-15-hole",
       "rasterFile": "eighteen-15-hole.tif",
       "rgbFile": "eighteen-15-hole.png",
-      "sha256": "97d58a6ba2dea905533d6989060e328c9902b1cbdb2b91ee07d5e33029eebc40",
-      "rgbSha256": "e2952c9a8a39c9ed600b7b2f9efa1d01677d3bfdbe42f01871e791f85d710d5f",
+      "sha256": "ca57a96e9b4677aeb6d5187a445bd7a0cd36837777943b87ae3b48fdd04587f4",
+      "rgbSha256": "a324cd9738ca8881c0e0593481b17bf40327a17c32d46af33032aaac325e40cd",
       "requestSha256": "d2a250203538496227173b282467db30b2e3ec25378502ec495d3be87968acba",
-      "bytes": 3087097,
+      "bytes": 3087061,
       "boundsEpsg3006": [
         679249.6,
         6624987.5200000005,
@@ -1973,7 +1973,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:56.539137+00:00",
+      "acquiredAt": "2026-12-13T20:20:18.421215+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -1993,10 +1993,10 @@
       "id": "eighteen-16-hole",
       "rasterFile": "eighteen-16-hole.tif",
       "rgbFile": "eighteen-16-hole.png",
-      "sha256": "b8fc838ab16a0b033e7a47761acd8f9dd993a47ec3667ca500bf8aa77da3cc96",
-      "rgbSha256": "43b6fe1130a295985edcbe179ebb30493a29f2d83fad6450c2908a64dad9f5ab",
+      "sha256": "0cf36b6cfc9684ab6e3c58e47c17fced10045a21f13092be38e2c717da99979e",
+      "rgbSha256": "26b290630453e1b507c3dc46fb53a0647f66a78fbfc34ffec3de19bd5a58157d",
       "requestSha256": "6fa5969cd095cd306106a19a888b57749c72f5fc7f022a56486da0d9b6282f21",
-      "bytes": 4209813,
+      "bytes": 4209663,
       "boundsEpsg3006": [
         679226.24,
         6625156.8,
@@ -2023,7 +2023,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:04:59.243729+00:00",
+      "acquiredAt": "2026-12-13T20:20:18.880964+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2037,10 +2037,10 @@
       "id": "eighteen-17-hole",
       "rasterFile": "eighteen-17-hole.tif",
       "rgbFile": "eighteen-17-hole.png",
-      "sha256": "e76922f6a580d1bde433cabe3a19f4723f1bb9c082f8e5be4ab81ea120399044",
-      "rgbSha256": "71373f11e35a5c7229b568a1f1dbcf9b9f67db764516a173994174458fd9fb90",
+      "sha256": "52fc0b8cd18a42bcf1670f7d4e2b06eda166cfca28f192d2766552e415257ef0",
+      "rgbSha256": "8749eab233f88c46f737c78dd07ecde62657f890d24fea9431ae7ce924175724",
       "requestSha256": "18416fb7ca32a66c7cb0312489603e4cca464ff342eb8430247c371956f36bc0",
-      "bytes": 1292987,
+      "bytes": 1293085,
       "boundsEpsg3006": [
         679214.4,
         6625472.640000001,
@@ -2067,7 +2067,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:00.140636+00:00",
+      "acquiredAt": "2026-12-13T20:20:19.027815+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2081,10 +2081,10 @@
       "id": "eighteen-18-hole",
       "rasterFile": "eighteen-18-hole.tif",
       "rgbFile": "eighteen-18-hole.png",
-      "sha256": "2b7bd0c6fd8a94b8bad6b41886a954ece95229926929113d674e9663a505c1c4",
+      "sha256": "c6a727d7936fefdc3cafbd6a927505d8d8dfc4cbfabcdf17f553980fd27596cc",
       "rgbSha256": "3ebef0d48391d432379fcae48caa3f9194cfa9c8ec7ce24d471e12fa56e7b9f5",
       "requestSha256": "95a71cdf0fa542909e74f4d08a7dd2139f93e97f5cca197f19a6c519ab043a08",
-      "bytes": 2469461,
+      "bytes": 2469545,
       "boundsEpsg3006": [
         679171.52,
         6625609.279999999,
@@ -2111,7 +2111,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:01.660350+00:00",
+      "acquiredAt": "2026-12-13T20:20:19.334932+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2125,10 +2125,10 @@
       "id": "nine-01-hole",
       "rasterFile": "nine-01-hole.tif",
       "rgbFile": "nine-01-hole.png",
-      "sha256": "afb672136719b26c5efe1550ed7872c4e634295588604ea51001e8d1780c17c5",
-      "rgbSha256": "bbcb8b801ad30b46d6c20049b94bab06223ee44c46b7c63940860fa228eb46eb",
+      "sha256": "a072e3f54780af17dfda0520913486a70c1d252bc842f122188046a7064177ee",
+      "rgbSha256": "a5db9c2676d5a52fd2412a2ff61dab6fd7db08aaf1229b9af42af3a8144f8f21",
       "requestSha256": "38b9410ef70422cadf37e888b728623082f683a4cb8bbe39b0f49177b2f49f7e",
-      "bytes": 1281789,
+      "bytes": 1281875,
       "boundsEpsg3006": [
         678799.04,
         6626106.88,
@@ -2155,7 +2155,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:02.917750+00:00",
+      "acquiredAt": "2026-12-13T20:20:19.869754+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2169,10 +2169,10 @@
       "id": "nine-02-hole",
       "rasterFile": "nine-02-hole.tif",
       "rgbFile": "nine-02-hole.png",
-      "sha256": "dcd3cfb15ef4291cc631dd70d80ff505005fff9a8067bb81180cab89c149db77",
-      "rgbSha256": "def259881e852da20da3233d420d069e8860c5339265a0913a9f34e62892ffec",
+      "sha256": "09cb81445df9ce9a948cd39dc2bd6ca0a9e15a3b67abbce26a06245b906f0122",
+      "rgbSha256": "14fc156a96858a5dd7141f12952bf49b6d11f0d601332bfcc0d0ce3558672d55",
       "requestSha256": "288050fc91cb6dcbe3adc5b59e41ed02e4b045c5751fcd14bf28bc63d913b183",
-      "bytes": 2290549,
+      "bytes": 2290581,
       "boundsEpsg3006": [
         678619.52,
         6625886.720000001,
@@ -2199,7 +2199,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:04.269331+00:00",
+      "acquiredAt": "2026-12-13T20:20:20.401393+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2213,10 +2213,10 @@
       "id": "nine-03-hole",
       "rasterFile": "nine-03-hole.tif",
       "rgbFile": "nine-03-hole.png",
-      "sha256": "327230396e291064aa336825d722c04db3cba335ff1adff86e2ee5d4111fd18a",
-      "rgbSha256": "8f9dda012b6de5779075dfc2039566d83526c5004480c6b0ec9a7cb2647de48e",
+      "sha256": "98b86b7fdcd4db6500dc5faa0fce5db36db73a14ba009250ead70d9d31df530f",
+      "rgbSha256": "678bcc462821c5d68bd79e5b037044b3f4adaee65a9cb91085da4dda239e308f",
       "requestSha256": "26e7aeab24a016454ad774917745fa670fc86d9cf8a4f3d54f5af9c26db25096",
-      "bytes": 1238975,
+      "bytes": 1238959,
       "boundsEpsg3006": [
         678598.72,
         6625919.04,
@@ -2243,7 +2243,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:04.885627+00:00",
+      "acquiredAt": "2026-12-13T20:20:20.542856+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2257,10 +2257,10 @@
       "id": "nine-04-hole",
       "rasterFile": "nine-04-hole.tif",
       "rgbFile": "nine-04-hole.png",
-      "sha256": "cdcd20f5a72e1b3fe8eff8f9a3c439ad0b01470ab9365b31c62621ba7d0a92b0",
-      "rgbSha256": "c3ed53d6e17b34274a905050c1e641c9d93096e165c1091540f4e6273a9700d6",
+      "sha256": "261822b0ad6e69995d70c549edd9ba2a56d25760a47ac98463ae16f160b7e388",
+      "rgbSha256": "6f0640cc55c03ebbe175c62fc41ae5d66510f628ead86148cdded3fe0eda84d7",
       "requestSha256": "2e8b13f24d79d24bcebb0baff0742dd984057f82716b75c142fec9778c029935",
-      "bytes": 866519,
+      "bytes": 866627,
       "boundsEpsg3006": [
         678616.96,
         6626123.199999999,
@@ -2287,7 +2287,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:05.401991+00:00",
+      "acquiredAt": "2026-12-13T20:20:20.648892+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2301,10 +2301,10 @@
       "id": "nine-05-hole",
       "rasterFile": "nine-05-hole.tif",
       "rgbFile": "nine-05-hole.png",
-      "sha256": "8b0d6d519dd7474ca498fadd6babc42fc2eed12b58e0032e6a48d7b752f9ad77",
-      "rgbSha256": "6bebdad15256277698a258e5cd507cd62f89efd0873f02b0f0ac20ed65fd9115",
+      "sha256": "232d0bb65ed3188e3c4aa677a3772313604c7179895a56b0366cdab18747a161",
+      "rgbSha256": "4e4420278b2a963cd9c0b6a35bcf702995761c98a854fd685bac6c176a483245",
       "requestSha256": "dba8165a520d7b753908b56c897e6edc281d3be36b50be97ee0a4b273ed3f9fc",
-      "bytes": 1546107,
+      "bytes": 1546127,
       "boundsEpsg3006": [
         678820.16,
         6626031.680000001,
@@ -2331,7 +2331,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:06.352684+00:00",
+      "acquiredAt": "2026-12-13T20:20:20.842956+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2345,10 +2345,10 @@
       "id": "nine-06-hole",
       "rasterFile": "nine-06-hole.tif",
       "rgbFile": "nine-06-hole.png",
-      "sha256": "080c864a5fa940653668ac239e065a17dfc46a801addc3526bee172acf177413",
-      "rgbSha256": "8b430ea775a39cabcaf5a96fcd2be8b51bfd5edbbc58fc81d83c41288cc6d534",
+      "sha256": "9d5868857d86ec0aa2bc9473bccb0c5b29e7cbdf77b2bdee3f71022feddce3b2",
+      "rgbSha256": "51e79b2a5be341fc54526bbfb1c5af8ee61b9630e753e24965ec09349d4d5701",
       "requestSha256": "b5337d95e69906014c34575e82fc8f599689c508a202dd3f604548044b877ae0",
-      "bytes": 2546565,
+      "bytes": 2546521,
       "boundsEpsg3006": [
         678810.24,
         6625931.5200000005,
@@ -2375,7 +2375,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:07.941817+00:00",
+      "acquiredAt": "2026-12-13T20:20:21.207379+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2389,10 +2389,10 @@
       "id": "nine-07-hole",
       "rasterFile": "nine-07-hole.tif",
       "rgbFile": "nine-07-hole.png",
-      "sha256": "4e168d19baa19aeec2151e3caa7aa056451dae5d9f016ee51f50a3bc5ab0324d",
-      "rgbSha256": "85f02ef9fcc7d7a55c39ff52d4389819a998d96415c73713e5010481afbbe8c7",
+      "sha256": "963f381dbb8b10cfdbf99d1295de57378eb4b79d6ab54b75d18e49f3c79ddf41",
+      "rgbSha256": "891ace5bad0face15b7b8a4a2102eb76c6e016eb00668570c80ec0de4ed99e97",
       "requestSha256": "f407afae3e56bc78bac6ca9a921140e8236aa6749f049ad25adeb4458a86beb4",
-      "bytes": 1226161,
+      "bytes": 1226243,
       "boundsEpsg3006": [
         678680.64,
         6625886.399999999,
@@ -2419,7 +2419,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:08.683758+00:00",
+      "acquiredAt": "2026-12-13T20:20:21.362872+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2433,10 +2433,10 @@
       "id": "nine-08-hole",
       "rasterFile": "nine-08-hole.tif",
       "rgbFile": "nine-08-hole.png",
-      "sha256": "bfa8302094a89850bc2dfb5818fb04fbe54f8e8d013c60fd445795fca9f24d63",
-      "rgbSha256": "afa751325ee638247ceeeee223c9aefb08bfb9715f6580478a32f33f79773f5e",
+      "sha256": "09d06dd062221a0ea14f8a82f7c74e513fbec4be5470daadf98c569e82547139",
+      "rgbSha256": "379f4efd8521a58e5772844dd09bd428b1b0ade14a152ed7806bbce190a753be",
       "requestSha256": "e2bcd6adea9f5b8858ca1307cd442742415f97ecec128b52a4ed363d17c34f1f",
-      "bytes": 1901319,
+      "bytes": 1901369,
       "boundsEpsg3006": [
         678731.84,
         6625824.319999999,
@@ -2463,7 +2463,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:10.140835+00:00",
+      "acquiredAt": "2026-12-13T20:20:21.870925+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2477,10 +2477,10 @@
       "id": "nine-09-hole",
       "rasterFile": "nine-09-hole.tif",
       "rgbFile": "nine-09-hole.png",
-      "sha256": "ec03a9af61585f31cc322d4c298cc02df9d0e760b9c3bad5750e374934b9af59",
-      "rgbSha256": "00d5d9cd3398dbc73ddafc8e0dbef9b23ac6964a666b7283f92ab45e100b4fb1",
+      "sha256": "59e623f31e6fe03330f5e7f1301111b957871f34a90c9fa589b3458b89b5bdee",
+      "rgbSha256": "7bf6c7bd6268722bfe31446fe0838983e418c6dfc9419d594306b61531034881",
       "requestSha256": "818b06d4bb0ea52e0b3c68e074433d6c5e4c172a8a41c805300c98f9f6689629",
-      "bytes": 819823,
+      "bytes": 819909,
       "boundsEpsg3006": [
         679108.8,
         6625931.52,
@@ -2507,7 +2507,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:05:10.553850+00:00",
+      "acquiredAt": "2026-12-13T20:20:21.972789+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2521,10 +2521,10 @@
       "id": "nine-03-actual-green",
       "rasterFile": "nine-03-actual-green.tif",
       "rgbFile": "nine-03-actual-green.png",
-      "sha256": "7c4b9d591f10c23407bb0adcb39a7ef3273c8b30568bbe9e96505a1fabd2e1fe",
+      "sha256": "e27c4bb1cd7949f9d7affa2272cce73430065e3c33ef4bb492b4fe48a3aed09c",
       "rgbSha256": "96fc4d7f97eb2c688a30b2c53294f33bbd2c8c5043bf21024dbc2c1063afaeed",
-      "requestSha256": "d3dd5787d86686a232f2b759291f21d9fc77ac89b336f9de6e6584723df43007",
-      "bytes": 935451,
+      "requestSha256": "7e3ebf1e8b9d9486e1dae2267e80a7d6bdec6ef5112295020876a8dd567b00e9",
+      "bytes": 935535,
       "boundsEpsg3006": [
         678620.8,
         6626136.96,
@@ -2551,7 +2551,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:06:17.701466+00:00",
+      "acquiredAt": "2026-12-13T20:20:22.095136+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2565,10 +2565,10 @@
       "id": "nine-05-actual-green",
       "rasterFile": "nine-05-actual-green.tif",
       "rgbFile": "nine-05-actual-green.png",
-      "sha256": "d8bd133ccc84f57580a59d876687f869327adc0009bf53dc7bf1d0c2e5688d6f",
+      "sha256": "bd9874665559efd8dcf4769d210152a20ebcbbe68cd3720f426b059be21a6ba5",
       "rgbSha256": "cdb1c17f6877d999c5c608eb190a59da51903d336ba91d9a50aa590e4b3b37a8",
-      "requestSha256": "97d9e2f260c55bc03338730cb0207be562787672d2262d49f8336e22f26cdb3a",
-      "bytes": 795877,
+      "requestSha256": "914ec3dafce9f20c4065eaf159e8bc43977a7ae0413e4ab34e786bddcb0f7c0b",
+      "bytes": 795961,
       "boundsEpsg3006": [
         679039.04,
         6626071.359999999,
@@ -2595,7 +2595,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:06:18.438300+00:00",
+      "acquiredAt": "2026-12-13T20:20:22.289941+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2609,10 +2609,10 @@
       "id": "eighteen-03-actual-tees",
       "rasterFile": "eighteen-03-actual-tees.tif",
       "rgbFile": "eighteen-03-actual-tees.png",
-      "sha256": "d3d00594c00b2c3ac53f9ccbdd2c1063f010ecf6a2e348f14812522469cd814a",
+      "sha256": "dae18130b03fed537e48ec2a1c55fcf17cdc1dedfb4e37d211ee82b1895c0a11",
       "rgbSha256": "8fb876320f61ded858e3d261c6f94cd7e5b9c37de457dc4fdb5c90f41d56de26",
-      "requestSha256": "9abd546124569e5b7793d432641b40150778eff0105bd61657034fc0de0c6ff8",
-      "bytes": 3827985,
+      "requestSha256": "67b2903c1fbaf5feeebc11b79b86c1f576632b5841f024bd2f86b2aaeea2c7c2",
+      "bytes": 3828069,
       "boundsEpsg3006": [
         679343.84,
         6625386.88,
@@ -2639,7 +2639,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:08:40.606043+00:00",
+      "acquiredAt": "2026-12-13T20:20:23.010182+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2653,10 +2653,10 @@
       "id": "eighteen-08-actual-tees",
       "rasterFile": "eighteen-08-actual-tees.tif",
       "rgbFile": "eighteen-08-actual-tees.png",
-      "sha256": "63676cd397c6b7d7a6711a2ef1565b970c06fee4c47054650cdb2cfd712e7cda",
+      "sha256": "98b840776f8ebea9e7dd1e4dab8152c540c0761fa7f92697e8b9ff5f167d0b9e",
       "rgbSha256": "7a59d3fdbc5f80f0be8ba165954c7133ab98ef76e382ddf90bae2d6fe5cad05f",
-      "requestSha256": "03ee0cbfaf86179b4c62b684d7c176129e570a28890f79a48e5c826882bfbca3",
-      "bytes": 1191999,
+      "requestSha256": "adc4edb8d1201eb96cf1f0edd8d8163de4746fb870ba847b53513f018d2361a3",
+      "bytes": 1192083,
       "boundsEpsg3006": [
         679655.2,
         6624603.2,
@@ -2683,7 +2683,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:08:41.056201+00:00",
+      "acquiredAt": "2026-12-13T20:20:23.338293+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -2697,10 +2697,10 @@
       "id": "nine-03-actual-tees",
       "rasterFile": "nine-03-actual-tees.tif",
       "rgbFile": "nine-03-actual-tees.png",
-      "sha256": "6c6ee59feb7694b9a6e187eedac4fc1876eaa2c63aead2a654ac51b841ff7aa1",
+      "sha256": "98c901110b8dc9bd649092ea9142eec01056dbdc2b880d32f205a3fecd055583",
       "rgbSha256": "7bc225ea4dadea4fd16dbc419a58f7d1a94600d32c4fc2f16de3c765b880fc78",
-      "requestSha256": "299d71ce7e1da2578623c06a8b89a6c60b186229df612407ab8004d5f508a66a",
-      "bytes": 2333993,
+      "requestSha256": "e8f9d95a08f89eb19df46ce13622d5a57a11edda98842d0be9100a0c0355c412",
+      "bytes": 2334077,
       "boundsEpsg3006": [
         678576.96,
         6625909.12,
@@ -2727,7 +2727,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:15:43.001138+00:00",
+      "acquiredAt": "2026-12-13T20:20:23.797677+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2741,10 +2741,10 @@
       "id": "nine-04-actual-tees",
       "rasterFile": "nine-04-actual-tees.tif",
       "rgbFile": "nine-04-actual-tees.png",
-      "sha256": "d9dc0862a920573d1273282b9419da6e644bed28a6f784edf65937246359fe16",
+      "sha256": "05b425f4d8feaf1972191fcb8026809c471d4faad2718fee6c11b4d79d49fe01",
       "rgbSha256": "c2ce0d391621b093f6f7ab1a63d0802fea7be5213a5df09655a0459ffa8353d4",
-      "requestSha256": "aa8b44f5f8e0ec1bb5df26dda808ba8b4e32a37dfca137a28a1637f20e3c9e18",
-      "bytes": 2186241,
+      "requestSha256": "148b66bb070ade792f53c533a134cdb9071167950cbc460c2ec7c7ffb1d21c21",
+      "bytes": 2186325,
       "boundsEpsg3006": [
         678607.04,
         6626137.76,
@@ -2771,7 +2771,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:15:43.649668+00:00",
+      "acquiredAt": "2026-12-13T20:20:24.187868+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2785,10 +2785,10 @@
       "id": "nine-06-actual-tees",
       "rasterFile": "nine-06-actual-tees.tif",
       "rgbFile": "nine-06-actual-tees.png",
-      "sha256": "861103b236763a57e30f1554c9e4b73d31909dc3188741dedbc9757e4adb26bb",
+      "sha256": "4980c66b8525ef8f16933df13b3122775135592a6be94aabf643ee4595c2bf7f",
       "rgbSha256": "bc0c5f0ab4f82f1e69cc2302aa2fdcb6904b53439d7a635c498084200596334e",
-      "requestSha256": "092589b66fbc4318185e7041ccc5220e130b6f68ab1bd208a8faa201e583860d",
-      "bytes": 2104569,
+      "requestSha256": "6235520d2da2fa5296b396679b1b8016e540cb894f7704793eb402c1beb9b346",
+      "bytes": 2104653,
       "boundsEpsg3006": [
         679078.24,
         6626040.4799999995,
@@ -2815,7 +2815,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:15:44.213820+00:00",
+      "acquiredAt": "2026-12-13T20:20:24.465938+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2829,10 +2829,10 @@
       "id": "nine-07-actual-tees",
       "rasterFile": "nine-07-actual-tees.tif",
       "rgbFile": "nine-07-actual-tees.png",
-      "sha256": "8bac6a10634d2035a513ae653f462489dedd8593affe00457ec5e40aee7154fa",
+      "sha256": "e602f2696bac67875a04f533a1f0fa77ae3ef9d6288405d8bd376ca0d471f61d",
       "rgbSha256": "e9a4c85c4417c70f0bb1ce565c687158172393a3149b2879fa74439b2e5db6c4",
-      "requestSha256": "ad687037aead72d495358e95bf43105ae494aae8eeb3a8d0568edbd5228c5e0a",
-      "bytes": 1870129,
+      "requestSha256": "20dc4729215c313f0d91efc0a56234f1bcc62047a86c23ca5b071ffe52f09caf",
+      "bytes": 1870213,
       "boundsEpsg3006": [
         678752.8,
         6625988.319999999,
@@ -2859,7 +2859,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:15:44.758643+00:00",
+      "acquiredAt": "2026-12-13T20:20:24.814683+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2873,10 +2873,10 @@
       "id": "nine-08-actual-tees",
       "rasterFile": "nine-08-actual-tees.tif",
       "rgbFile": "nine-08-actual-tees.png",
-      "sha256": "edc72b6d503c5abafd7e6278008e97c0381d9e8d5766f92187be196a9196dcc2",
+      "sha256": "1f516ef616a15a5f55ba65a4bd54b7fc9831b438e500ee826fdbff2aa24410b4",
       "rgbSha256": "e87af07078b6cbe98a8f8242adfd565d1fa9fce81df9344989d157476bb06a9b",
-      "requestSha256": "8d5ac51ea80343bb68f5efd50f28e24d4dadf1b3acdf3b981ab0a7087b6dd645",
-      "bytes": 2709091,
+      "requestSha256": "b370e5934b58f2bf091631137852b20ea49427f91a6d07a52148d25df9617d25",
+      "bytes": 2709175,
       "boundsEpsg3006": [
         678721.92,
         6625838.88,
@@ -2903,7 +2903,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:15:45.432554+00:00",
+      "acquiredAt": "2026-12-13T20:20:25.368257+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2917,10 +2917,10 @@
       "id": "nine-09-actual-tees",
       "rasterFile": "nine-09-actual-tees.tif",
       "rgbFile": "nine-09-actual-tees.png",
-      "sha256": "d7a670f05a25fc465e1ea61e97893bf4a6f102bf07881edb4e13a707fb7590cb",
+      "sha256": "83f0ae043fbf2904d393ffb2f66aee841bb36d28d45ff20bd74a39443ad9fab9",
       "rgbSha256": "9341e693ac034122df0654f58ab65e57a3b027c73c41f3bca6f43c0d7f637bb2",
-      "requestSha256": "ac1518e5968435d54cc84ed236673dfc798a2c3b72915aafba11478446a2cc6a",
-      "bytes": 2841765,
+      "requestSha256": "2e255df5b05847289679a3125d73e872039fcda847b401c31adca6eccaf8c3b5",
+      "bytes": 2841849,
       "boundsEpsg3006": [
         679085.44,
         6625921.76,
@@ -2947,7 +2947,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:15:46.463771+00:00",
+      "acquiredAt": "2026-12-13T20:20:25.973345+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -2961,10 +2961,10 @@
       "id": "estate-club-practice",
       "rasterFile": "estate-club-practice.tif",
       "rgbFile": "estate-club-practice.png",
-      "sha256": "a5278024e90cfb80024f5febbc711f744885fde633b9d74ad64753cd24dffd89",
+      "sha256": "7cb487c6cad6d41ecbd2f234bd8e9c253dd659cd4dd268f6318f9434c0713d7b",
       "rgbSha256": "78783bf6c27672b71bbc0557f0d56be571b9cf0a480e89156709c5dfc6aa6074",
-      "requestSha256": "dd669d4ef59d26cee35252358def7e2d70608d3bace28ad7c8adcdd830fe54a3",
-      "bytes": 7590035,
+      "requestSha256": "9f9f38515f58d1a32a7556fcb945c794902110e8c5404fe794dd658c96f08a1f",
+      "bytes": 7590119,
       "boundsEpsg3006": [
         679104.48,
         6626075.04,
@@ -2991,7 +2991,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:16:43.261348+00:00",
+      "acquiredAt": "2026-12-13T20:20:27.300415+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3005,10 +3005,10 @@
       "id": "estate-range",
       "rasterFile": "estate-range.tif",
       "rgbFile": "estate-range.png",
-      "sha256": "1989364bb57f4c17445746341236b3db96c36ded3f3fd58dc3efcfa729206f41",
+      "sha256": "170e7e8d081340cbcacb78c22c6c72eea1eb31342af9a63be2c7e6112ef0b1de",
       "rgbSha256": "7e2f410edb233af7c626f02073a15f9a4872c8e38d6d55afe512c3d8618cf9b9",
-      "requestSha256": "dd6dea94d14a4f0f113d26249eb781bf9ce44f3014a69700711ae248b0765a96",
-      "bytes": 10851893,
+      "requestSha256": "4f9aea88879d429ba96d7b879b52c0dd38f860e318e0584626400c97585eb0c6",
+      "bytes": 10851977,
       "boundsEpsg3006": [
         678915.84,
         6626107.68,
@@ -3035,7 +3035,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:16:45.707982+00:00",
+      "acquiredAt": "2026-12-13T20:20:29.120798+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3049,10 +3049,10 @@
       "id": "estate-ponds-north",
       "rasterFile": "estate-ponds-north.tif",
       "rgbFile": "estate-ponds-north.png",
-      "sha256": "ea9c7fd04d53aa590745266089c951436e8f323ea23af181ac950fc0a9a955b0",
+      "sha256": "1c6eb6a122ab958df5ef763936604fd3e27c2b49bc728eea20985c483da3931e",
       "rgbSha256": "04a55167ff98459e0589095de27794286161ea6d7b7012ea75b8de388482771c",
-      "requestSha256": "6fab94f94f6546292e43cfd47f337943ec2750c8addc8dbf15b324feb69bdc0f",
-      "bytes": 7682505,
+      "requestSha256": "0a43c767ccf5f12597a3ea753f9bdf35c2b7e9c979e4ae278597c88ce56332c3",
+      "bytes": 7682589,
       "boundsEpsg3006": [
         679061.44,
         6625817.76,
@@ -3079,7 +3079,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:16:47.441228+00:00",
+      "acquiredAt": "2026-12-13T20:20:30.409833+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3093,10 +3093,10 @@
       "id": "estate-ponds-h2",
       "rasterFile": "estate-ponds-h2.tif",
       "rgbFile": "estate-ponds-h2.png",
-      "sha256": "b04a9282b47ba806e53cfd1d2f9fb9ebc4e04ac57ab552f8b172286e90479e8d",
+      "sha256": "9f54e8382d65d9b254efdd33723da9c059b46420d44ba806445d177222821f21",
       "rgbSha256": "17c1019324b1eecbf9ec79250492004ba175515b5ce2eea1669f28211422aaf7",
-      "requestSha256": "26df76262f7552535c5614fd640e67f7203d5f30ba423726cfdb4c3949b2e2c9",
-      "bytes": 5355173,
+      "requestSha256": "460742eac64fae79b3a6721547ba46fccb007649296f91f6a6424b921b4771bf",
+      "bytes": 5355257,
       "boundsEpsg3006": [
         679294.24,
         6625487.04,
@@ -3123,7 +3123,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:16:48.801733+00:00",
+      "acquiredAt": "2026-12-13T20:20:31.424651+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3137,10 +3137,10 @@
       "id": "estate-ponds-h3",
       "rasterFile": "estate-ponds-h3.tif",
       "rgbFile": "estate-ponds-h3.png",
-      "sha256": "ef43ebeb7225ce6abfecbb2a0d59904b5be5619f9fcff0ae679f2d329f113c0a",
+      "sha256": "a282262c081c74bf20954a56bce5e20dcc875aed75619f892b68b559f8ac28f2",
       "rgbSha256": "e5fc61fbb53e4639fbf79f43c20e0eb773a596556073a081c916f96246c9aea8",
-      "requestSha256": "319f9009f3528e385234b448d71d58fcb04b512924cca0fa0b7619b6bab8f14e",
-      "bytes": 20292469,
+      "requestSha256": "c3cc73d5bb25a4fe79c4fd6136918f53d8bb4ed7cdd0b4ba9d7a634ec2fb0f6c",
+      "bytes": 20292553,
       "boundsEpsg3006": [
         679440.8,
         6625359.68,
@@ -3167,7 +3167,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:16:55.047473+00:00",
+      "acquiredAt": "2026-12-13T20:20:36.131013+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3181,10 +3181,10 @@
       "id": "estate-pond-h11",
       "rasterFile": "estate-pond-h11.tif",
       "rgbFile": "estate-pond-h11.png",
-      "sha256": "43c9c5d9d42a726feb9ea3cfffb8625a6ecea29059b9e694d05779d15512e30c",
+      "sha256": "d6d23ff9f0044bdad53161c5e62cfabbb3c997ba8ce7198bed55f789d3f1e193",
       "rgbSha256": "8598facadd528511e77dcabc552f4431a55c8ac598e7b3360d641f91b020905d",
-      "requestSha256": "d540992b00181ca71064d162cc1f203142a86412ea742c2a180c161ed032a4ed",
-      "bytes": 1479645,
+      "requestSha256": "f1809ba9eaeb175a1f21ca05ae2443a9ec0905e285f2d60836ea320bfce9d7aa",
+      "bytes": 1479729,
       "boundsEpsg3006": [
         679208.48,
         6624866.72,
@@ -3211,7 +3211,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:16:55.608631+00:00",
+      "acquiredAt": "2026-12-13T20:20:36.540579+00:00",
       "sources": [
         {
           "id": "o66225_6775_25_mr25",
@@ -3225,10 +3225,10 @@
       "id": "nine-01-actual-tees",
       "rasterFile": "nine-01-actual-tees.tif",
       "rgbFile": "nine-01-actual-tees.png",
-      "sha256": "9c12329ae6654381d2bf5c89681ac720127d1ccd5aef9d3732427e9619080b24",
+      "sha256": "c7fd09328b7d042a42ad85469693f2a4fb2ac33ed589e62db3f2ace044d9b88f",
       "rgbSha256": "74b59eab1999f5b6e8a19a28af86d4b2f058630a935f43ce3d5ac48484d3ee6b",
-      "requestSha256": "2380e9061bf5fde7b29f22d9695b92005af097b36c5ed54bccae15165735d570",
-      "bytes": 2200317,
+      "requestSha256": "519d883bf94d970fad01a532d9cb9f33030bc5fb30f120260a54da84330f1ffb",
+      "bytes": 2200401,
       "boundsEpsg3006": [
         679056.64,
         6626086.239999999,
@@ -3255,7 +3255,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:26:48.734480+00:00",
+      "acquiredAt": "2026-12-13T20:20:36.843870+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3269,10 +3269,10 @@
       "id": "nine-02-actual-tees",
       "rasterFile": "nine-02-actual-tees.tif",
       "rgbFile": "nine-02-actual-tees.png",
-      "sha256": "b551d933e54a3a4fae9e781c3cad0831d3a9e99fc1a44cd11568d8eb1e410e1c",
+      "sha256": "7e0b180d5a3eebb5fea814047a433b7af1d7c31c7c492c408e9b88898e7a6428",
       "rgbSha256": "b4d960037ae494d65615701939494796826712031a32a391f54b129a43120a7f",
-      "requestSha256": "f16e1712523f42f69558038fc5fe3a84cc54b92c27bfcffe802a76f637914ad0",
-      "bytes": 2184333,
+      "requestSha256": "d2e495bb975b67f8236c733a4451fe9aa127ce051b492ef449e401a74ece0863",
+      "bytes": 2184417,
       "boundsEpsg3006": [
         678744.96,
         6626076.640000001,
@@ -3299,7 +3299,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:26:49.205304+00:00",
+      "acquiredAt": "2026-12-13T20:20:37.085202+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",
@@ -3313,10 +3313,10 @@
       "id": "nine-05-actual-tees",
       "rasterFile": "nine-05-actual-tees.tif",
       "rgbFile": "nine-05-actual-tees.png",
-      "sha256": "95c88b42f175a035767cf9d2ae7eb5ac2ad210eb0c6e43edaa328ec866e04bd9",
+      "sha256": "1413e1e62ad40cf3d75780dc0670e44434c8b4663cee881a1dbb1f203b570f1a",
       "rgbSha256": "259abbd1893e1d653dab8dbcf4b0fb14f70511a6113688bec2f05c1b91ef09e1",
-      "requestSha256": "03ad4d1b8b55d7c92f282ec8e6fc5179415203efabe0d6775fdd2fd02a27d199",
-      "bytes": 2023969,
+      "requestSha256": "b6eb4bd9a39cca1ba55e2a6ab0dcb1f1adf2d9f7e049dd5d5b7c55b9475bb53f",
+      "bytes": 2024053,
       "boundsEpsg3006": [
         678810.24,
         6626038.399999999,
@@ -3343,7 +3343,7 @@
         "near infrared"
       ],
       "mask": "explicit dataset validity; NIR is not alpha",
-      "acquiredAt": "2026-09-09T17:26:49.623326+00:00",
+      "acquiredAt": "2026-12-13T20:20:37.348444+00:00",
       "sources": [
         {
           "id": "o66250_6775_25_mr25",

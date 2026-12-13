@@ -320,7 +320,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "johannesbergbuild/course-model.json",
-      "sha256": "d8b2b931791709105a6863b4b03b29acb182d5feced01b4cdc2fd984eaa35eed",
+      "sha256": "57c71e646de6ca0ef736e4f6467ce641f432e8df76e1f3f2f4c145ae4a6cf083",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -329,7 +329,7 @@
         "imagery-lm-ortho"
       ],
       "use": "migration-only",
-      "notes": "Compatibility model with reviewed 2025 Lantmateriet surfaces and explicit tee references. Accepted mark.c values follow placement ledgers; inherited coordinates remain in orthophotoReference.originalReference.c. Across both courses there are 50+15 physical/inherited platforms, 98 accepted references (88 tee, eight fairway, two bounded mown areas), 196 illustrative marker balls and ten unresolved references without physical markers. Official card values are preserved. Five reviewed main-course OB display corridors carry 101 illustrative posts; hole 3, the northern continuation of hole 18 beyond the dry bank and nine-hole-specific OB remain unresolved."
+      "notes": "Compatibility model with reviewed 2025 Lantmateriet surfaces and explicit tee references. Accepted mark.c values follow placement ledgers; inherited coordinates remain in orthophotoReference.originalReference.c. Across both courses there are 50+15 physical/inherited platforms, 99 accepted references (89 tee, eight fairway, two bounded mown areas), 198 illustrative marker balls and nine unresolved references without physical markers. Official card values are preserved. Five reviewed main-course OB display corridors carry 101 illustrative posts; hole 3, the northern continuation of hole 18 beyond the dry bank and nine-hole-specific OB remain unresolved."
     },
     {
       "id": "legacy-heightfields",
@@ -395,7 +395,7 @@
       "id": "legacy-nine-course-model",
       "kind": "composite",
       "path": "johannesberg9build/course-model.json",
-      "sha256": "6d8af299e4a3a2f69b8304dcc0c123d2b26f3f77bd1ea44c29603a784d6b0cc3",
+      "sha256": "cb48a6b1c9ea0bb1543b18a67210e81e19797e889da1c6e4b5a440608018b902",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -422,7 +422,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json",
-      "sha256": "1fbfc8dac4b330ef5181a2ab72e786ba9a32e8bd7b3683b5d7a42ca1eb7eea7b",
+      "sha256": "a859c9802ae63fce8883d5f5b37f24a05af9a83d36bfec77b0636089f9750d38",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -436,7 +436,7 @@
       "id": "migration-nine-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/johannesberg/migration/nine-course-model.epsg3006.json",
-      "sha256": "4b1253f96523618a6ac8b0e873f5b5b3445e797213bb6bacffb6e0944f64df6e",
+      "sha256": "21951592165da6d76a769dd22ca19f9b485b245b8a25f6fa3c9b228d529d3597",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -450,7 +450,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/johannesberg/migration/residual-report.json",
-      "sha256": "00be9c86908db465b90f887a82ffebad0d09f09b307e0b14582ef3b834cd06b7",
+      "sha256": "eb2eee55b7e55cadc4e4340d68a7b3308fafd38571a61e7fe2b7eba77b4c98f6",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -580,12 +580,12 @@
       "id": "lm-orthophoto-acquisition",
       "kind": "acquisition",
       "path": "geo_data/course-v2/johannesberg/reference/lm-ortho-acquisition-2026-09-09.json",
-      "sha256": "0c4d03442123221aa62c4caf195543ae26296f63a67b0673374f37c8e9301d21",
+      "sha256": "420925586abae39c54f8ece89af990bafe5e5794b613beeb19e163bc54032a3e",
       "derivedFrom": [
         "imagery-lm-ortho"
       ],
       "use": "discovery-evidence",
-      "notes": "Authenticated bounded acquisition; all RGBI window hashes, transforms and coverage."
+      "notes": "Authenticated bounded acquisition; all RGBI window hashes, transforms and coverage. Re-fetched on 2026-12-13 by lm-ortho-acquire.py from the same four June 2025 photo items (same addresses and sizes) after the September pixels were on no computer: the 46 full-resolution windows and the overview are pixel-identical (their previews hash alike), 24 of the 27 0.32 m windows differ by resampling, and every file by under 100 bytes of encoding. Re-pinned to that copy on the owner's decision of 2026-12-13; the plan is unchanged."
     },
     {
       "id": "lm-orthophoto-capture",
@@ -613,7 +613,7 @@
       "id": "lm-orthophoto-review-front9",
       "kind": "surface",
       "path": "johannesbergbuild/mapping/lm-review-front9.json",
-      "sha256": "c294717df62ca25f8bbf576496b73bccfb06030815c67ecbe95b156e32a80c56",
+      "sha256": "34da92ae918936dd29125921000e56a3753b4e7f938dd943168027761cae7d40",
       "derivedFrom": [
         "imagery-lm-ortho"
       ],
@@ -712,7 +712,7 @@
       "id": "lm-orthophoto-review-tee-platforms",
       "kind": "surface",
       "path": "johannesbergbuild/mapping/lm-review-tee-platforms.json",
-      "sha256": "f12af8ec7bfdc5a7d43fd700ac73a050114561730062f6b55371ef47d191cdc9",
+      "sha256": "b47299f5b7644b006ce5579f20895992edbacfff3523d124e8e086f1f7e1b691",
       "derivedFrom": [
         "imagery-lm-ortho"
       ],
@@ -723,13 +723,13 @@
       "id": "lm-tee-placement-review",
       "kind": "routing",
       "path": "johannesbergbuild/mapping/tee-placement-review.json",
-      "sha256": "127fc3a44da9e9d74621aab1f26ce0c86b984b97cac4edd15446e7a2b195af5e",
+      "sha256": "e012ee10ef78a12090a4034bef0733b62c2cde4893800dd6a5251ba1b579a38c",
       "derivedFrom": [
         "imagery-lm-ortho",
         "club-guide-legacy"
       ],
       "use": "migration-only",
-      "notes": "Explicit main-course tee references: 73 on nominated physical platforms, eight on fairway, two inside bounded mown-ground review areas, and seven unresolved references that cannot render physical markers. Club-guide topology supports colour associations; daily marker positions remain illustrative."
+      "notes": "Explicit main-course tee references: 74 on nominated physical platforms, eight on fairway, two inside bounded mown-ground review areas, and six unresolved references that cannot render physical markers. Club-guide topology supports colour associations; daily marker positions remain illustrative."
     },
     {
       "id": "lm-nine-tee-placement-review",
@@ -788,7 +788,7 @@
     {
       "id": "authoritative-assets",
       "severity": "release-blocking",
-      "description": "Shared 1 m RH 2000 terrain and 2021 Laserdata Skog are acquired. Authenticated 2025 orthophoto windows support reviewed playing surfaces, explicit tee references, five OB display corridors and estate corrections. Ten tee references, the hole-3 OB corridor and the northern hole-18 continuation beyond the dry bank remain unresolved; daily markers and individual posts are not surveyed. Topografi 10 remains unacquired; the independent canonical-origin gate is unchanged.",
+      "description": "Shared 1 m RH 2000 terrain and 2021 Laserdata Skog are acquired. Authenticated 2025 orthophoto windows support reviewed playing surfaces, explicit tee references, five OB display corridors and estate corrections. Nine tee references, the hole-3 OB corridor and the northern hole-18 continuation beyond the dry bank remain unresolved; daily markers and individual posts are not surveyed. Topografi 10 remains unacquired; the independent canonical-origin gate is unchanged.",
       "exitGate": "Acquire any remaining required source windows and complete independent controls before claiming a surveyed canonical model. Retain source-specific redistribution terms."
     },
     {

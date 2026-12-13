@@ -1,0 +1,1329 @@
+{
+ "schemaVersion": 3,
+ "slug": "johannesberg-9",
+ "reviewedOn": "2026-12-13",
+ "reviewer": "Claude Opus 5.5, first look as the builder",
+ "photo": null,
+ "seen": {
+  "johannesberg-9-bunker-09-1": [679155.35, 6626110.66, 46.57, 28.44, 679151.04, 6626105.28, 679159.68, 6626115.36],
+  "johannesberg-9-fairway-01-1": [678978.25, 6626157.65, 12102.12, 601.38, 678841.6, 6626125.76, 679120.32, 6626189.44],
+  "johannesberg-9-fairway-02-1": [678720.72, 6626008.31, 4294.34, 492.19, 678656.64, 6625921.92, 678798.4, 6626109.44],
+  "johannesberg-9-fairway-03-1": [678667.69, 6626098.23, 5286.31, 421.92, 678646.72, 6626004.8, 678689.92, 6626198.72],
+  "johannesberg-9-fairway-04-1": [678751.85, 6626174.81, 2663.57, 219.02, 678706.24, 6626151.68, 678795.84, 6626197.76],
+  "johannesberg-9-fairway-05-1": [678997.19, 6626096.42, 8681.25, 455.85, 678906.56, 6626058.24, 679098.56, 6626144.32],
+  "johannesberg-9-fairway-06-1": [678977.82, 6626012.11, 8932.66, 663.03, 678848.64, 6625965.13, 679125.44, 6626088],
+  "johannesberg-9-fairway-07-1": [678764.1, 6625983.95, 6083.89, 399.95, 678707.52, 6625915.2, 678828.16, 6626064.96],
+  "johannesberg-9-fairway-08-1": [679018.35, 6625909.72, 10233.66, 721.27, 678862.08, 6625857.28, 679188.8, 6625941.75],
+  "johannesberg-9-fairway-09-1": [679164.86, 6626080.67, 3488.65, 253.36, 679145.6, 6626027.2, 679184.32, 6626137.92],
+  "johannesberg-9-green-01": [678862.06, 6626172.99, 217.82, 59.42, 678850.88, 6626165.92, 678874.4, 6626180.8],
+  "johannesberg-9-green-02": [678672.45, 6625938.17, 358.47, 67.98, 678661.12, 6625928.32, 678684.64, 6625948.48],
+  "johannesberg-9-green-03": [678667.08, 6626182.7, 236.26, 58.08, 678660.16, 6626171.36, 678673.92, 6626194.08],
+  "johannesberg-9-green-04": [678779.92, 6626172, 313.79, 63.76, 678769.12, 6626162.56, 678791.04, 6626181.6],
+  "johannesberg-9-green-05": [679088.15, 6626117.2, 219.74, 56.05, 679078.24, 6626109.76, 679099.36, 6626124.48],
+  "johannesberg-9-green-06": [678877.08, 6626005.79, 265.77, 58.4, 678867.36, 6625996.8, 678886.88, 6626014.72],
+  "johannesberg-9-green-07": [678729.5, 6625936.74, 264.96, 58.1, 678720.64, 6625927.2, 678738.72, 6625946.24],
+  "johannesberg-9-green-08": [679175.11, 6625876.33, 351.62, 66.87, 679164.8, 6625865.28, 679185.59, 6625887.36],
+  "johannesberg-9-green-09": [679167.95, 6626123.3, 248.09, 61.13, 679161.6, 6626110.56, 679174.72, 6626135.36],
+  "johannesberg-9-mark-01-1": [679152.49, 6626160.62, 0, 0, 679152.49, 6626160.62, 679152.49, 6626160.62],
+  "johannesberg-9-mark-01-2": [679122.72, 6626160.96, 0, 0, 679122.72, 6626160.96, 679122.72, 6626160.96],
+  "johannesberg-9-mark-02-1": [678825.31, 6626161.93, 0, 0, 678825.31, 6626161.93, 678825.31, 6626161.93],
+  "johannesberg-9-mark-02-2": [678815.52, 6626121.92, 0, 0, 678815.52, 6626121.92, 678815.52, 6626121.92],
+  "johannesberg-9-mark-03-1": [678648.16, 6625939.36, 0, 0, 678648.16, 6625939.36, 678648.16, 6625939.36],
+  "johannesberg-9-mark-03-2": [678652.96, 6625979.84, 0, 0, 678652.96, 6625979.84, 678652.96, 6625979.84],
+  "johannesberg-9-mark-04-1": [678663.84, 6626221.28, 0, 0, 678663.84, 6626221.28, 678663.84, 6626221.28],
+  "johannesberg-9-mark-04-2": [678689.44, 6626195.36, 0, 0, 678689.44, 6626195.36, 678689.44, 6626195.36],
+  "johannesberg-9-mark-05-1": [678835.84, 6626119.2, 0, 0, 678835.84, 6626119.2, 678835.84, 6626119.2],
+  "johannesberg-9-mark-05-2": [678865.12, 6626111.04, 0, 0, 678865.12, 6626111.04, 678865.12, 6626111.04],
+  "johannesberg-9-mark-06-1": [679165.36, 6626118.45, 0, 0, 679165.36, 6626118.45, 679165.36, 6626118.45],
+  "johannesberg-9-mark-06-2": [679119.84, 6626082.08, 0, 0, 679119.84, 6626082.08, 679119.84, 6626082.08],
+  "johannesberg-9-mark-07-1": [678825.44, 6626066.72, 0, 0, 678825.44, 6626066.72, 678825.44, 6626066.72],
+  "johannesberg-9-mark-07-2": [678817.92, 6626038.08, 0, 0, 678817.92, 6626038.08, 678817.92, 6626038.08],
+  "johannesberg-9-mark-08-1": [678780.8, 6625915.84, 0, 0, 678780.8, 6625915.84, 678780.8, 6625915.84],
+  "johannesberg-9-mark-08-2": [678830.56, 6625913.76, 0, 0, 678830.56, 6625913.76, 678830.56, 6625913.76],
+  "johannesberg-9-mark-09-1": [679169.44, 6625960.96, 0, 0, 679169.44, 6625960.96, 679169.44, 6625960.96],
+  "johannesberg-9-mark-09-2": [679176.64, 6626018.4, 0, 0, 679176.64, 6626018.4, 679176.64, 6626018.4],
+  "johannesberg-9-tee-01-1": [679122.4, 6626160.88, 9.22, 12.17, 679120.8, 6626159.36, 679124, 6626162.4],
+  "johannesberg-9-tee-02-1": [678815.66, 6626121.73, 7.05, 10.68, 678813.92, 6626119.68, 678817.44, 6626123.68],
+  "johannesberg-9-tee-03-1": [678652.55, 6625979.9, 45.24, 24.22, 678648.64, 6625976.16, 678656.47, 6625983.84],
+  "johannesberg-9-tee-03-2": [678648.28, 6625939.43, 4.47, 8.53, 678647.2, 6625938.24, 678649.44, 6625940.64],
+  "johannesberg-9-tee-04-1": [678663.7, 6626221.32, 34.56, 21.75, 678660, 6626218.08, 678667.52, 6626224.48],
+  "johannesberg-9-tee-04-2": [678689.36, 6626194.84, 31.08, 20.2, 678686.08, 6626191.68, 678692.8, 6626197.92],
+  "johannesberg-9-tee-05-1": [678835.12, 6626118.65, 143.18, 43.28, 678828.81, 6626111.53, 678841.44, 6626125.44],
+  "johannesberg-9-tee-05-2": [678864.88, 6626110.88, 8.86, 11.91, 678863.2, 6626109.28, 678866.56, 6626112.48],
+  "johannesberg-9-tee-06-1": [679119.61, 6626081.83, 40.9, 23.12, 679115.68, 6626078.4, 679123.53, 6626085.28],
+  "johannesberg-9-tee-07-1": [678825.29, 6626066.88, 41.5, 23.18, 678821.44, 6626063.21, 678829.12, 6626070.56],
+  "johannesberg-9-tee-07-2": [678818.02, 6626037.99, 36.7, 21.78, 678814.56, 6626034.56, 678821.76, 6626041.44],
+  "johannesberg-9-tee-08-1": [678780.76, 6625915.75, 9.5, 12.33, 678779.19, 6625914.24, 678782.4, 6625917.28],
+  "johannesberg-9-tee-08-2": [678830.51, 6625914.02, 8.99, 12, 678828.8, 6625912.32, 678832.32, 6625915.68],
+  "johannesberg-9-tee-09-1": [679169.44, 6625960.93, 11.85, 13.78, 679167.68, 6625959.2, 679171.36, 6625962.72],
+  "johannesberg-9-tee-09-2": [679176.67, 6626018.51, 10.76, 13.13, 679175.04, 6626016.8, 679178.4, 6626020.16]
+ },
+ "evidence": [
+  {
+   "manifestSha256": "f2300fb41ed07730484649e5b2bbdab99b77ee5154171e393f48ba47527c86de",
+   "blind": false,
+   "reviewer": "Claude Opus 5.5, first look as the builder",
+   "reviewedOn": "2026-12-13",
+   "photos": [
+    {
+     "captured": "2025-06-14",
+     "files": [
+      {
+       "file": "water-1-2025.tif",
+       "sha256": "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+      },
+      {
+       "file": "water-2-2025.tif",
+       "sha256": "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+      },
+      {
+       "file": "water-3-2025.tif",
+       "sha256": "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+      }
+     ]
+    },
+    {
+     "captured": "2021-04-18",
+     "files": [
+      {
+       "file": "water-1-2021.tif",
+       "sha256": "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499"
+      },
+      {
+       "file": "water-2-2021.tif",
+       "sha256": "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986"
+      },
+      {
+       "file": "water-3-2021.tif",
+       "sha256": "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f"
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "johannesberg-9-bunker-91aa5302fb6c4fc2.jpg",
+     "sha256": "91aa5302fb6c4fc272fd3b01e9421077c094dc4cc7310fb000fa433f2ecdbf04",
+     "panels": [
+      {
+       "id": "johannesberg-9-bunker-09-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 151],
+       "bounds": [679140.9600000001, 6626098.24, 679169.7600000001, 6626122.4],
+       "seen": [679155.35, 6626110.66, 46.57, 28.44, 679151.04, 6626105.28, 679159.68, 6626115.36],
+       "shape": "ZZDBDQQxCAMbWllAAoRaovTfxj02gZz2O7LGmDmnebDKYybG3NHX86IGt00VzQ5WZPjGBuvpkF44jkTQ5GAvN1VjYJtpXNmAjY0dlOGBcbDC7WsmhYy6o0nikBpDPd3K3+kU4EwLuK7WrOSU/G28cINGSq5Pr/UD"
+      }
+     ]
+    },
+    {
+     "file": "johannesberg-9-fairway-8ecbe15224822a40.jpg",
+     "sha256": "8ecbe15224822a40dd929f1388c812a59c04cd1fc818dc2f25261e99b6fbf2a2",
+     "panels": [
+      {
+       "id": "johannesberg-9-fairway-01-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [732, 195],
+       "bounds": [678834.5599999999, 6626118.6, 679127.36, 6626196.6],
+       "seen": [678978.25, 6626157.65, 12102.12, 601.38, 678841.6, 6626125.76, 679120.32, 6626189.44],
+       "shape": "ZVTbjWwxCGtoZfEO1DKa/tu4mr0Bzmp+LcsxOOb1esXJtAOynwgJPgV5//yirmD5jybjRMOFtIG52RHwuBqJzAsfQ+aFA9rs1BE5DrILl8CabTiXXcTj5Dg0Gi6YjXZckeJC5DjxZiuNwSTYNVjGI5KC1nAejbSxXSGQJjuq4bO2M2b2+uhd9OP0ovWQrt5fERFipeOiTLO+tB6xSB6mx16RMqq+YXu4lt5qkT9cT75FofMZksANH0XHe3ryorQNzBF54fKNYOItJh+NSbeYBdWwjg/mBLUGdYzFQtD7FyJA+c0OmkUxj2sPNJcOroIbZMx9hr2wQmYUWVg2gccHdp4J6Tj8aluMNkVMjNoFK/KcXHQHJ8v5CbqDkx6ca2TMyZZOaj3zrv+pQBuW5PalZN6T2WhWbunEp/4VZ7TlIE4XRlHyx12W7qWQ3BL9qg1cLfz4Bmv6T/dV0GeltswaUO2zsiUyGvLpRLpXmaEzhdPMnP6VdKYVvr5Fpj3yt3GbxkM+ezJNJv6QvY1maHTXk+Z71fYGft3o9/sf"
+      },
+      {
+       "id": "johannesberg-9-fairway-02-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [390, 504],
+       "bounds": [678649.52, 6625914.88, 678805.52, 6626116.4799999995],
+       "seen": [678720.72, 6626008.31, 4294.34, 492.19, 678656.64, 6625921.92, 678798.4, 6626109.44],
+       "shape": "bZTbjSUxCEQTGpXAmFcsVzf/NFbTDdga7e8RKooC+/P5mIeHYsWP2TImR8j358HJECuc2LuxInZhg1rjQFNCNHT4K0G5QYM31ltMYWjhCHAVe0JaOGiwXTZ8Yb+mSRPR2HQ6KmE11gBV9SZkayvB14tlFdvSY9MSmBeWPaWsx91yWAmTX5grUs28ZuEeXPNJt/CT44t7EMsY5jGDWHKlr/kkUDgCWdVm8HWwrMIEGZzjTgXW0p2o5jZES6dUopqbTsfLiJzV3h1XwNp2CJruvg5zQ/Vb60zoVKvSXIxsz7aPsEAba46wg1pDDdbmFtgO7pQkoN7SdAbX/3bUdUYxx0TaKCci+72HnmSfFbaFOIcxq77WMc3T7wNqSSdF3eY8JpZGbOPSn+jqin+fd+McLPs8D/HW2Cdb3/MvkJ5bc5XBxujJ3Bgr6/let21RqzCK6+W5wqo6Gd0xGMzzi/B8AX8/qO/3Hw=="
+      },
+      {
+       "id": "johannesberg-9-fairway-03-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [180, 520],
+       "bounds": [678632.3200000001, 6625997.76, 678704.3200000001, 6626205.76],
+       "seen": [678667.69, 6626098.23, 5286.31, 421.92, 678646.72, 6626004.8, 678689.92, 6626198.72],
+       "shape": "bZRbbkNBCEM3VFnA8Jq1RNn/Nqr2wjBq+ntEPDbm5vV6eaS7QL/cxXkn1n5/PdQhg0MKByGkcEC1scK8sEIODnBN576ms19MwScMw/KhlA/2DcnBbcM2vHHKMW2C1abTW1oVu6UzscvzeS43dumKg/JzlBWZo9suaIE6SSr08Uybruljjn5TNaaH+ZocE4/sUohAPDZo/Wz2Y8skV74wFGW9CmR4maOcFXnAappsmnI+0qRoH1U10bUiY2Slo432oD+dlQmDR+PA8nbc7CyTlkwKjeNXF2R06/cm0MtDKThDV1M5dfxe7z94z8FdOK+DswWteDvnwM3aHVMgD05kYb6qdjnHLDFPzge4rqKcwHVzytOIBZom2D99mMFORp2vZ134hOHgf6djX2Gsy+L0OUaLrpb3mkX9/Td5v78B"
+      },
+      {
+       "id": "johannesberg-9-fairway-04-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [259, 151],
+       "bounds": [678699.24, 6626144.52, 678802.8400000001, 6626204.92],
+       "seen": [678751.85, 6626174.81, 2663.57, 219.02, 678706.24, 6626151.68, 678795.84, 6626197.76],
+       "shape": "bZJRDsMwCEMvNFkJAQNnqXr/a0zdQlKt+31yDDY5joMe3gIaL1LYUzDkfH1wVxgnJmJSaaBO6nAWjqXUkg4DCytEJ9Z63sGS2jX3iyPRawW2yQirSSS8pIos7II5KxxWBh6IwrEyhEH+iLOjzd1C4Atfu3+xO6RM0hCFO/6IqXtgolJb7tQx1kCz29JcFZvshEzkDG636iiQ8VSbbnzz1h3dAm2diqt/Xgf+uSrHdpCGnN+CjsH9W6pp74hyaAnns7zGfRfZazSu9sJXp4//eZ5v"
+      }
+     ]
+    },
+    {
+     "file": "johannesberg-9-fairway-af6b70d1d09a7d13.jpg",
+     "sha256": "af6b70d1d09a7d13188da7052d9481ca894a1c9d8d8af2333bb6e5c1ed3a0dc2",
+     "panels": [
+      {
+       "id": "johannesberg-9-fairway-05-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [515, 251],
+       "bounds": [678899.56, 6626051.08, 679105.56, 6626151.48],
+       "seen": [678997.19, 6626096.42, 8681.25, 455.85, 678906.56, 6626058.24, 679098.56, 6626144.32],
+       "shape": "ZZRrjsMwCIQvVI14GcNZqt7/Gqs0YLK7fz9NYMBD3u+370h2sL/cxVno8/oyUSwpJhArrPKQIr2wCShuzAlq9VJIY0cUdYM1NayusasuC1yLxUZYYYa2NBPqB/tdOIkJ0YUVXlQe3hbCCuv14bGsrTaCV0fRUVsge+7ouZPWPgOqYUth1+PPCNb+PFBiM2iL9yzJdIbZfrakiSO+tnsaUotDzuQSUzpihlnY7ToNM2JrM7B6pzGjPLF1Dr4ldsWD6eEjzyzko37YI0HTvfpxry5xtrQHr85S0soOJCWNejGKhp/KpggtKmNDvfZPe8OaSsKq336ESaSWRO7TjqVLuI43IuQqTGCf9Ja3FY+cW+fxwueynHt1v2pYgPfp6H1D6p3He199tT2fzG3yOZY7PY0V2ZtbYClMiTpESsY62DsG11sd04OZFiT+FZlD/Pub+Xx+AA=="
+      },
+      {
+       "id": "johannesberg-9-fairway-06-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [727, 343],
+       "bounds": [678841.64, 6625957.965, 679132.4400000001, 6626095.164999999],
+       "seen": [678977.82, 6626012.11, 8932.66, 663.03, 678848.64, 6625965.13, 679125.44, 6626088],
+       "shape": "ZZXRrewwCEQbukKADQy1rLb/Np6SAI7e/h4RGGBMPp+PR4oYmf65qzOM9v7+3ViZVmM02yRezGkir6+KCqU2XmTrwREkjQVUwbFOsAityhzNeA1z0C4RnHawUkczghwPNm/GD9ggL7UcMnFbSDurn2JrUSewTVFDUBu6nbhSSAxdPsNhUDZWJ1Qw85EhQXlntkyl1V0wauqWsFaHTJQOywChMa6xFF4UXjhObk9q6lEdWvrVQGHzyeFGsgpvOzmCeBdeNkmCSRurkeivEOmRWA7joI6M3j+QQdqdJDWFn7YPjSi/3cNoDXCcYi9sWfa2BLeLgNmsJXbPHzCZ6GTqHDtHXUY/EeC2Va3W2uF3tGXZQ18VhVDRcpqxsowu8o50rpU460ubxzxU1dEWRjpZbSan4zrxdh2QTF1Q1lGcOB49hmEcQ/drRwrG/LymYCrmXDCP5lyogvfkumDus6u0nkVajIte1I3ipDgmX4Wdea4OEnLwZfjGOTdK1mzw0fT/9PLZZk3a20r5fFk3Ql8vXGlLXRTuY3Du2fZzpDaPY2zmn2xMWqfSXjKcZwF+rk/wLCCkO0yOnLsW17PrE9jWdUaLy+t5/B5sPv7CIvR5//k/fL//AA=="
+      },
+      {
+       "id": "johannesberg-9-fairway-07-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [337, 410],
+       "bounds": [678700.4400000001, 6625908.08, 678835.2400000001, 6626072.08],
+       "seen": [678764.1, 6625983.95, 6083.89, 399.95, 678707.52, 6625915.2, 678828.16, 6626064.96],
+       "shape": "ZZRbjuVACEM31LKA4rmWq7v/bYwmDVSk/ouOHMpxmXw+H49MPgj/cRcnF4R8fx4sBM3GivLBirLBwwKpzQi80gT3YFOs2JE9VwOer7ktVnodx2vuHNSYY4f3ic+8wQRpzIWcI0nXCAu01VEFajUZVAcr7FFbVYBlMCHkF2ddnN5HWiW/8KRnFQqaI0N3iN+PDy9Iq50wuYYf5PnFJptJ2Pi2UoPUYEOPPoHVNpJapHNbVnIwhlXWGee2IM4EbcW+VxtyDbPtDJFN7i1+nv+OZsZp/LzYmF728rL5kLNNCiro5PCKns9608SM4OgiWZnfDoh0G61cX/j/5fT1CTQmjQOeDtBVn5rk8x6otxjvGtm4cyJdsROObEM3OR8bTpxb86dF3O3XW5fkzsPp0O1c3jU8Bts+691Dgp/ZFbp76PdvQA5qtZ3dlffCWe3sv7+U7/cf"
+      }
+     ]
+    },
+    {
+     "file": "johannesberg-9-fairway-092382139764ad2f.jpg",
+     "sha256": "092382139764ad2f4969c5f30063b54351ae586707443b46d27d4d9268fe4b77",
+     "panels": [
+      {
+       "id": "johannesberg-9-fairway-08-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [852, 247],
+       "bounds": [678855.0399999999, 6625850.115, 679195.84, 6625948.915000001],
+       "seen": [679018.35, 6625909.72, 10233.66, 721.27, 678862.08, 6625857.28, 679188.8, 6625941.75],
+       "shape": "ZZTZbQRBCEQTshDQnLGsNv80rPZyjLy/T0xNUdC8Xi/zCAuIHzPWPAFq758/GgwsHywI1DgNDn/hpGUSxdjhWGEC4sJyAOUba4CvSGu4QNWehJCikTA/JJAPTsQDuti1MBmk/beceHCkb0FRYYhOg7dYD3hpsAFGYTvTIiWcrnaeP9KBprH2MDqmxJwWsRohVMiunECTyLvtzxgKs4NFYd7qY2BSGIFbWxS4qiMhW0S55xpJnXSS5mpvSmQ2njd/8htYYYahE39kAlPhuB8WvuE2Vqji8AmU4uZVGMFkcVE/20o4VCdmEB1HnOnEnp6j1zzUV8N5fqgOHNs3Nk7Qrjac8P42osOT3qXrRG0nYENnLkd7lcJ8B8AyLSJ4/5BkXLusMm6PHlONeWZvgicRDAbdrHv50GmMJG614SSSstqS3Uz6bPoJkJl4t4Jsc1EeW4M07hJP24jM2bwcFo93If0AIv0u7DdWnzc7CiJzvnAmFXkIllofH4qe9tW11sCe36U5h3GfsQFrX1Hp1BIdylm4ruHs3X8eYuIVthnqNeStYTzmWB8ae5HOHIPvG/9+/wI="
+      },
+      {
+       "id": "johannesberg-9-fairway-09-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [180, 312],
+       "bounds": [679128.96, 6626020.16, 679200.96, 6626144.960000001],
+       "seen": [679164.86, 6626080.67, 3488.65, 253.36, 679145.6, 6626027.2, 679184.32, 6626137.92],
+       "shape": "bZJrbgQxCIMvtLKA8MpZRnv/a1TbASbV9u8nxzGG67o8NtsG6ctdnJe/X7/MF6RQYEvTwPLBtgsHw1ptIG1s8CxMsLaOj+GNRcGDE1lqDuiYbGSFYwJl4WREJSFCdJJcPQptQo66WGz4w7DuGOQJPTDxjS0g+W2scZgQ7sy0Duv4PCws2DOhgO/MJPlkdgeVWgJTNY1yspnVUmgxZlXGXTMtf/rUDS61ytO+Ru+KjOc3dVhFcwYPtl4VhWAduMS5YP+ItyK+rZn08Mgug/noyHhuUfip33RMZEO6ur+X+37/AA=="
+      }
+     ]
+    },
+    {
+     "file": "johannesberg-9-green-e2274553a74a2401.jpg",
+     "sha256": "e2274553a74a240159af5979c26dcb96fe9fa835a57bb56fec82a73e09964b3a",
+     "panels": [
+      {
+       "id": "johannesberg-9-green-01",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.18760000000009314,
+       "pixels": [200, 154],
+       "bounds": [678843.88, 6626158.914799999, 678881.4, 6626187.805199999],
+       "seen": [678862.06, 6626172.99, 217.82, 59.42, 678850.88, 6626165.92, 678874.4, 6626180.8],
+       "shape": "XdFRCgQhDAPQCw1Ba5vGswxz/2ssy1hd9k8eIS32vm+mFA3SRRp7Jtyf6+UOFk/EKB5wf1kN3OmADqtUp3pCFaYhuFiwzYStjiQmiydiLg60SqfBq/v7LHZUR0PbOpBrIoVe1dkRtpiIPVFYzQxMKw2YdnhX09CK86wXqj2os10Eat48zTHQF2c/3/R7AYf34v97Pc8H"
+      },
+      {
+       "id": "johannesberg-9-green-02",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.18760000000009314,
+       "pixels": [200, 183],
+       "bounds": [678654.12, 6625921.2346, 678691.64, 6625955.565400001],
+       "seen": [678672.45, 6625938.17, 358.47, 67.98, 678661.12, 6625928.32, 678684.64, 6625948.48],
+       "shape": "ZdHLDcQwCATQhqKR+XiMa4nSfxt7WAORcn0ikwHf980VpGH4Rerc7jB9rj9PiB4mPDUOLUTaEsycDHgkO1Zx2sL+hsbAZjZIsw4dyO/DwdPVFt7DWcwcWiw4sSZgdYjqpRuLybPOoAG+ljMW93WiEsTSHFliYGYutX5n2rkUaE5PqDTn1S16E0rfTXrvz9M9zw8="
+      },
+      {
+       "id": "johannesberg-9-green-03",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.18359999999869614,
+       "pixels": [180, 200],
+       "bounds": [678650.5160000002, 6626164.360000001, 678683.5639999999, 6626201.08],
+       "seen": [678667.08, 6626182.7, 236.26, 58.08, 678660.16, 6626171.36, 678673.92, 6626194.08],
+       "shape": "bZHBDcQgDAQbilbYhrWpJUr/bZyigB3d3Xc0GhY4z5MepML1IJUyFezX8eCOyYU7WmzskPkHT/T+G3GB7Ugr2xW2jgxHS9syEoYhheeyfSJetq+2E/3V5oq4gZs2jC1LNRgQT2zb5qgT76kbG2KnOzQjUrZD0m45JFrtY4MwL1lLbiWfJF5tjXzAkQO//+y6Pg=="
+      },
+      {
+       "id": "johannesberg-9-green-04",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.17960000000020954,
+       "pixels": [200, 184],
+       "bounds": [678762.1200000001, 6626155.5568, 678798.04, 6626188.6032],
+       "seen": [678779.92, 6626172, 313.79, 63.76, 678769.12, 6626162.56, 678791.04, 6626181.6],
+       "shape": "ZZFBjgQxCAM/NLICIQbe0ur/f2MOC0SruZacip08z0MPd8Hmh1SKByLezx/e8MKxMJSwKCpg0wQv1Q7HhrahEWFzl0nThNZ5PwgrnAteAldk35aCVRImnFdSfUmc09Rv2CATNiwprHd0rJlHxZl9Dqki3Ni8T5Q67unn0rPpOFqUU8/XXc4cs2+Y/YaJrVf8/6fe9ws="
+      },
+      {
+       "id": "johannesberg-9-green-05",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.17559999999997672,
+       "pixels": [200, 164],
+       "bounds": [679071.24, 6626102.7208, 679106.3600000001, 6626131.5192],
+       "seen": [679088.15, 6626117.2, 219.74, 56.05, 679078.24, 6626109.76, 679099.36, 6626124.48],
+       "shape": "ZZFbDgQhCAQvNOkIIsJZjPe/xmZ2xEf8rXSaAlprWj1VR9ZHlZXIYNafPzZGsg8zgScuGGHOKBzU4IEFEmFnaJmYNHCBySxJEtgg90Df9PwI80iTQmVV67AmgSwPCcpLz2zhtG1eQPzh5KhhbYSqN37PV+6SuvnltU09tDNvJccPev8B"
+      },
+      {
+       "id": "johannesberg-9-green-06",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16760000000009312,
+       "pixels": [201, 191],
+       "bounds": [678860.2762, 6625989.754199999, 678893.9638, 6626021.7658],
+       "seen": [678877.08, 6626005.79, 265.77, 58.4, 678867.36, 6625996.8, 678886.88, 6626014.72],
+       "shape": "XdHrDcMwCATghaITxvYBs0TZf41KKWC1fz+deN73TXNnIPQilTIUwed62RSDyQu6ijdkNZsW2ymyUGEX+EidUC+emFV6gM0b6l+WwOoixM60EO6HvdILUw9rzicDtYwv8NUdEZjNilKD9eYBLyaqnxHeeK40wVSHdHbkkd52vSAdwZ4tamRa9vvdhNZXEkPrudAp8P/B5/kA"
+      },
+      {
+       "id": "johannesberg-9-green-07",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16520000000018625,
+       "pixels": [195, 200],
+       "bounds": [678713.5729999999, 6625920.200000001, 678745.787, 6625953.24],
+       "seen": [678729.5, 6625936.74, 264.96, 58.1, 678720.64, 6625927.2, 678738.72, 6625946.24],
+       "shape": "bdHrDcMgDATghaIT+M0sUfZfo0pr41Tt30/oOI7zPM3DiaF0mJEuYYRcx4cVq1ghmwPLkg1UzLNDDCOKBZIq2GiQSCU4FQeoDg/wgz2T2UHRPDKE5dGjs3mC7afHu3+XtjxMDqV+oulm6j3cKqOMkdVooVJpQmRX6D0HTHZh1T/sj5k75B6D+8Lvv7quFw=="
+      },
+      {
+       "id": "johannesberg-9-green-08",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.18040000000037254,
+       "pixels": [193, 200],
+       "bounds": [679157.7864, 6625858.28, 679192.6036000001, 6625894.36],
+       "seen": [679175.11, 6625876.33, 351.62, 66.87, 679164.8, 6625865.28, 679185.59, 6625887.36],
+       "shape": "ZZHbDcQgEAMbiqywT1NLlP7bOOUEGyJ+R9asDdd1RfYWCdcjQpw0tLiPP84TYgMHbFJFk0ETWmEHrbBMSpCbgg0ZdU9nmPoqGqaYXveSEHux94EdZ2FDH+qUdwoVOnB02FKktYE/pUeNcCz7yuAQTixQKdynInotXMTPO8veIrzCT+ec2MB94EKJk7vi2bQe/Hzsff8A"
+      },
+      {
+       "id": "johannesberg-9-green-09",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.1940000000037253,
+       "pixels": [180, 200],
+       "bounds": [679150.6999999996, 6626103.56, 679185.6200000002, 6626142.36],
+       "seen": [679167.95, 6626123.3, 248.09, 61.13, 679161.6, 6626110.56, 679174.72, 6626135.36],
+       "shape": "ZdHLDcQwCATQhqKRATM4tUTpv409xECivT4NP/u6LsYpdPAglWITa93Ho2ubw7gtBmYl3VMVmVVkeUxoZgd0Noc+rOxhbza4JltupgPCnmc7LAGpsMCTDWcyT8RuItKnMDo94MUOXZWuHvZuXROpdaMQViy99T/NPoSKKZvXq95Qj6+91+eP7vsH"
+      }
+     ]
+    },
+    {
+     "file": "johannesberg-9-tee-4fb240c32d15b878.jpg",
+     "sha256": "4fb240c32d15b878d10b615426667a681ada3e2670a3480a757276b0484ff46c",
+     "panels": [
+      {
+       "id": "johannesberg-9-tee-01-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679108, 6626151.280000001, 679136.8, 6626170.48],
+       "seen": [679122.4, 6626160.88, 9.22, 12.17, 679120.8, 6626159.36, 679124, 6626162.4],
+       "shape": "i46ONjO3NDQy0LPQMTMzMjM0M9IzidWBCJrAhYzQxUwt9YzNYGJwzaaWeqZGGKJgI2NjAQ=="
+      },
+      {
+       "id": "johannesberg-9-tee-02-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678801.2799999999, 6626112.08, 678830.08, 6626131.279999999],
+       "seen": [678815.66, 6626121.73, 7.05, 10.68, 678813.92, 6626119.68, 678817.44, 6626123.68],
+       "shape": "XczBCQAhDETRhmQgUSdJLSH9t+FBdBevj8/PTJq7dIQ2UikqMFbbPDEPd9APG8a4dehX0zdL/Or3XbUA"
+      },
+      {
+       "id": "johannesberg-9-tee-03-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 136],
+       "bounds": [678638.1549999999, 6625969.12, 678666.955, 6625990.88],
+       "seen": [678652.55, 6625979.9, 45.24, 24.22, 678648.64, 6625976.16, 678656.47, 6625983.84],
+       "shape": "Zc/bCQMxDETRhpbBelga1WLcfxuBxNpdyO/hMkhrrUiGF5RXhM6ioHRfX54DqYcNFs0Kys30Zgd7REE2BzwPD1Q8bGc7+aonWhNirQb3wwG5NwTjYeuzX99komMnouNC5H/8e33vDw=="
+      },
+      {
+       "id": "johannesberg-9-tee-03-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678633.9199999999, 6625929.84, 678662.72, 6625949.039999999],
+       "seen": [678648.28, 6625939.43, 4.47, 8.53, 678647.2, 6625938.24, 678649.44, 6625940.64],
+       "shape": "ZczBCcAwDATBhswRpPNZrkWo/zbyECiPfIdlM1MnxANbku3LB2Kt1guLYbePyWYP2NTz8MDWT/tc9QI="
+      },
+      {
+       "id": "johannesberg-9-tee-04-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 128],
+       "bounds": [678649.36, 6626211.04, 678678.16, 6626231.5200000005],
+       "seen": [678663.7, 6626221.32, 34.56, 21.75, 678660, 6626218.08, 678667.52, 6626224.48],
+       "shape": "Vc/BCcAwDEPRhYpwbEdxZgnZf40emtj0+vgItNbiCFIw+ZBKVYfpfj42dE32uNwxLxsyHhU3aBQfbRPGmmiXA5KxojO5Zy2gn2lBKz6m8Cr/R/Z+AQ=="
+      },
+      {
+       "id": "johannesberg-9-tee-04-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 127],
+       "bounds": [678675.0399999999, 6626184.64, 678703.84, 6626204.96],
+       "seen": [678689.36, 6626194.84, 31.08, 20.2, 678686.08, 6626191.68, 678692.8, 6626197.92],
+       "shape": "bc9RCsAgDAPQC0nQqml7FvH+1xhjdgrb7yMkZIxBNZrCWiKFxRXKmR52uLzsstgLaIsJCxUENtihhYsFHs2e0YPvthi0Ix3GHa1obXOOvY7KnzT33ufgnBc="
+      },
+      {
+       "id": "johannesberg-9-tee-05-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 175],
+       "bounds": [678820.725, 6626104.485, 678849.525, 6626132.485],
+       "seen": [678835.12, 6626118.65, 143.18, 43.28, 678828.81, 6626111.53, 678841.44, 6626125.44],
+       "shape": "bdDBDUMxCAPQhb6sAA4hs0TZf40eCsmv1OsTMoa1lo8Iaxj6uKuLEuL7+bKhz+QOsnhA47BGMhtYbIiapoBMFgy/LLlSAsobYsUEpVbGKSj6KtgRmS2CbsUK55/phpYFxVCqgempDsblkOQJPzzvNYr+iv594N4f"
+      },
+      {
+       "id": "johannesberg-9-tee-05-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678850.48, 6626101.280000001, 678879.28, 6626120.48],
+       "seen": [678864.88, 6626110.88, 8.86, 11.91, 678863.2, 6626109.28, 678866.56, 6626112.48],
+       "shape": "VczBCQAhDETRhmQwo85mawnpvw0PQsTr4/MjQp+7BtgkyowwZTsqcBZPv7x0uP+oeGCxlH75OWdu"
+      },
+      {
+       "id": "johannesberg-9-tee-06-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 131],
+       "bounds": [679105.205, 6626071.359999999, 679134.005, 6626092.32],
+       "seen": [679119.61, 6626081.83, 40.9, 23.12, 679115.68, 6626078.4, 679123.53, 6626085.28],
+       "shape": "bc/LDcMwDAPQhQIiki2KnsXw/mv0EH9apNcHgaR678xmRrS4SOetCuO4HhakyQHXZL/B+ocd6StkWUGUaYbm79Ns4FfwrEuhnhHBtxJVO2H3WYDafcnDWosL/GT8fj3GBw=="
+      },
+      {
+       "id": "johannesberg-9-tee-07-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 134],
+       "bounds": [678810.88, 6626056.165, 678839.68, 6626077.6049999995],
+       "seen": [678825.29, 6626066.88, 41.5, 23.18, 678821.44, 6626063.21, 678829.12, 6626070.56],
+       "shape": "XdBBDgQhCETRC3UqilDgWYz3v8YsWmgz25fKD7rWokfIwOBDChsnnPt52SDxsjdYsUNKW6QGqKcRKJ3oZ0wirrGeMhWzyoTlHQMmyfqlB6Qny7dWjFp3pNr1lg7Nhl9pQYu6mpr8/yF7/wA="
+      },
+      {
+       "id": "johannesberg-9-tee-07-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 131],
+       "bounds": [678803.76, 6626027.52, 678832.56, 6626048.48],
+       "seen": [678818.02, 6626037.99, 36.7, 21.78, 678814.56, 6626034.56, 678821.76, 6626041.44],
+       "shape": "bdBhCkQhCATgCz2GLJvsLNH9r7HEU1uW/fsxDupai8NMiCIPWVm0wPbz6sCsrgLV4Alahiedq0A83U7i8qDz6Qs+k86E8Ha3YIV9baKa3DPdc5PW0ZJPJLvnPzaMekviyBL08469Pw=="
+      },
+      {
+       "id": "johannesberg-9-tee-08-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678766.3949999999, 6625906.16, 678795.195, 6625925.359999999],
+       "seen": [678780.76, 6625915.75, 9.5, 12.33, 678779.19, 6625914.24, 678782.4, 6625917.28],
+       "shape": "i46ONjO3MDe31DO01DEzMzK1NDTXM7KI1QELWxjpGZlgFYaJmugZmUBFzS31jLCKopocGwsA"
+      },
+      {
+       "id": "johannesberg-9-tee-08-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678816.16, 6625904.4, 678844.9600000001, 6625923.6],
+       "seen": [678830.51, 6625914.02, 8.99, 12, 678828.8, 6625912.32, 678832.32, 6625915.68],
+       "shape": "XczBCcAwDAPAhYIgMlGVWYz3X6NQ6hT6vcdlpi6bhofEtedCqMajMaGP5WYi+DLRyg36aLD5N1fd"
+      },
+      {
+       "id": "johannesberg-9-tee-09-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679155.12, 6625951.36, 679183.92, 6625970.56],
+       "seen": [679169.44, 6625960.93, 11.85, 13.78, 679167.68, 6625959.2, 679171.36, 6625962.72],
+       "shape": "ZczRCQAhDATRhmTRaDaXWkL6b+NA8U7w9zFMRNC80cCnkKJOgTLLZGuo42OTnzsXq6Pv+pioQ25d68wX"
+      },
+      {
+       "id": "johannesberg-9-tee-09-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679162.32, 6626008.880000001, 679191.12, 6626028.08],
+       "seen": [679176.67, 6626018.51, 10.76, 13.13, 679175.04, 6626016.8, 679178.4, 6626020.16],
+       "shape": "i46ONjO3NDQ31TMw0TEzMzIzMDLQMzSL1YEIW+gZYReGihqa6VnCRRFmGJrpWWCKQoyIjQUA"
+      }
+     ]
+    },
+    {
+     "file": "johannesberg-9-tee-mark-2ace31c86297e882.jpg",
+     "sha256": "2ace31c86297e88224d419c0dc71dae59470d3466509c180d075ad56f43872a4",
+     "panels": [
+      {
+       "id": "johannesberg-9-mark-01-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679138.09, 6626151.0200000005, 679166.89, 6626170.22],
+       "seen": [679152.49, 6626160.62, 0, 0, 679152.49, 6626160.62, 679152.49, 6626160.62],
+       "shape": "izYztzQ0NdIzsdQxMzMyMzQz0DMzigUA"
+      },
+      {
+       "id": "johannesberg-9-mark-01-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679108.32, 6626151.36, 679137.12, 6626170.56],
+       "seen": [679122.72, 6626160.96, 0, 0, 679122.72, 6626160.96, 679122.72, 6626160.96],
+       "shape": "izYztzQ0MtIzN9IxMzMyMzQz0LM0iwUA"
+      },
+      {
+       "id": "johannesberg-9-mark-02-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678810.91, 6626152.33, 678839.7100000001, 6626171.529999999],
+       "seen": [678825.31, 6626161.93, 0, 0, 678825.31, 6626161.93, 678825.31, 6626161.93],
+       "shape": "izYzt7AwMtUzNtQxMzMyMzQz1LM0jgUA"
+      },
+      {
+       "id": "johannesberg-9-mark-02-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678801.12, 6626112.32, 678829.92, 6626131.52],
+       "seen": [678815.52, 6626121.92, 0, 0, 678815.52, 6626121.92, 678815.52, 6626121.92],
+       "shape": "izYzt7AwNNUzNdIxMzMyMzQy1LM0igUA"
+      },
+      {
+       "id": "johannesberg-9-mark-03-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678633.76, 6625929.760000001, 678662.56, 6625948.96],
+       "seen": [678648.16, 6625939.36, 0, 0, 678648.16, 6625939.36, 678648.16, 6625939.36],
+       "shape": "izYztzAzsdAzNNMxMzMytTS21DM2iwUA"
+      },
+      {
+       "id": "johannesberg-9-mark-03-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678638.5599999999, 6625970.24, 678667.36, 6625989.4399999995],
+       "seen": [678652.96, 6625979.84, 0, 0, 678652.96, 6625979.84, 678652.96, 6625979.84],
+       "shape": "izYztzAzNdKzNNMxMzMytTS31LMwiQUA"
+      },
+      {
+       "id": "johannesberg-9-mark-04-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678649.44, 6626211.680000001, 678678.24, 6626230.88],
+       "seen": [678663.84, 6626221.28, 0, 0, 678663.84, 6626221.28, 678663.84, 6626221.28],
+       "shape": "izYztzAzM9azMNExMzMyMzIy1DOyiAUA"
+      },
+      {
+       "id": "johannesberg-9-mark-04-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678675.0399999999, 6626185.760000001, 678703.84, 6626204.96],
+       "seen": [678689.44, 6626195.36, 0, 0, 678689.44, 6626195.36, 678689.44, 6626195.36],
+       "shape": "izYztzCzsNQzMdExMzMyM7Q01TM2iwUA"
+      },
+      {
+       "id": "johannesberg-9-mark-05-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678821.44, 6626109.600000001, 678850.24, 6626128.8],
+       "seen": [678835.84, 6626119.2, 0, 0, 678835.84, 6626119.2, 678835.84, 6626119.2],
+       "shape": "izYzt7AwNtWzMNExMzMyMzS01DOKBQA="
+      },
+      {
+       "id": "johannesberg-9-mark-05-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678850.72, 6626101.44, 678879.52, 6626120.64],
+       "seen": [678865.12, 6626111.04, 0, 0, 678865.12, 6626111.04, 678865.12, 6626111.04],
+       "shape": "izYzt7AwM9UzNNIxMzMyMzQ01DMwiQUA"
+      },
+      {
+       "id": "johannesberg-9-mark-06-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679150.96, 6626108.850000001, 679179.76, 6626128.05],
+       "seen": [679165.36, 6626118.45, 0, 0, 679165.36, 6626118.45, 679165.36, 6626118.45],
+       "shape": "izYztzQ0M9UzNtMxMzMyMzS00DMxjQUA"
+      },
+      {
+       "id": "johannesberg-9-mark-06-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679105.44, 6626072.48, 679134.24, 6626091.68],
+       "seen": [679119.84, 6626082.08, 0, 0, 679119.84, 6626082.08, 679119.84, 6626082.08],
+       "shape": "izYztzQ0tNSzMNExMzMyM7Aw0jOwiAUA"
+      },
+      {
+       "id": "johannesberg-9-mark-07-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678811.0399999999, 6626057.12, 678839.84, 6626076.319999999],
+       "seen": [678825.44, 6626066.72, 0, 0, 678825.44, 6626066.72, 678825.44, 6626066.72],
+       "shape": "izYzt7AwMtUzMdExMzMyMzAz0zM3igUA"
+      },
+      {
+       "id": "johannesberg-9-mark-07-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678803.52, 6626028.48, 678832.3200000001, 6626047.68],
+       "seen": [678817.92, 6626038.08, 0, 0, 678817.92, 6626038.08, 678817.92, 6626038.08],
+       "shape": "izYzt7AwNNezNNIxMzMyMzC20DOwiAUA"
+      },
+      {
+       "id": "johannesberg-9-mark-08-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678766.4, 6625906.24, 678795.2000000001, 6625925.4399999995],
+       "seen": [678780.8, 6625915.84, 0, 0, 678780.8, 6625915.84, 678780.8, 6625915.84],
+       "shape": "izYztzC3MNCz0DEzMzK1NDTVszCJBQA="
+      },
+      {
+       "id": "johannesberg-9-mark-08-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [678816.16, 6625904.16, 678844.9600000001, 6625923.359999999],
+       "seen": [678830.56, 6625913.76, 0, 0, 678830.56, 6625913.76, 678830.56, 6625913.76],
+       "shape": "izYzt7AwNtAzNdMxMzMytTQ01jM3iwUA"
+      },
+      {
+       "id": "johannesberg-9-mark-09-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679155.0399999999, 6625951.36, 679183.84, 6625970.56],
+       "seen": [679169.44, 6625960.96, 0, 0, 679169.44, 6625960.96, 679169.44, 6625960.96],
+       "shape": "izYztzQ0s9QzMdExMzMytTQz0LM0iwUA"
+      },
+      {
+       "id": "johannesberg-9-mark-09-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [679162.24, 6626008.800000001, 679191.04, 6626028],
+       "seen": [679176.64, 6626018.4, 0, 0, 679176.64, 6626018.4, 679176.64, 6626018.4],
+       "shape": "izYztzQ0N9MzM9ExMzMyMzC00DOJBQA="
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "doubts": {
+  "johannesberg-9-tee-02-1": {
+   "reason": "No mat or deck shows under it on either photo: rough beside a rocky strip.",
+   "resolution": "A framed teal tee mat stands at the ring's centre on June 2025, May 2023 and April 2021 (bare crops of all three years); the first look missed it at the sheet's scale.",
+   "fault": null
+  },
+  "johannesberg-9-tee-03-2": {
+   "reason": "On the pond's edge among trees; no mat shows on either photo.",
+   "resolution": "A white-framed square tee mat stands at the ring's centre by the pond on June 2025, May 2023 and April 2021 (bare crops of all three years); the first look missed it in the shade.",
+   "fault": null
+  },
+  "johannesberg-9-mark-06-1": {
+   "reason": "The mark stands inside the ninth green's outline (measured: inside johannesberg-9-green-09), so the hole would be played from a putting green.",
+   "resolution": null,
+   "fault": "The nine's hole 6 tee reference (yellow, its colour inferred) stands about 3 m inside green 9, with no deck or mat on any photo year. It is an unresolved reference kept at its nominal point by the September policy, so Spela tees off from a putting green. Put right by the club's tee map for the nine."
+  }
+ },
+ "cannotTell": {},
+ "cannotTellAnswers": {},
+ "redrawn": [],
+ "accepted": {},
+ "second": {
+  "reviewer": "claude-opus-5-5 (agent), blind second look",
+  "reviewedOn": "2026-12-13",
+  "unseen": [],
+  "doubts": {
+   "johannesberg-9-fairway-09-1": {
+    "reason": "Years disagree: on 2021 the darker short-cut strip is several metres narrower than the outline on both sides, with paler, longer turf between it and the line, while on 2025 the line follows the outer edge of the pale mown oval, so either the fairway was widened or the line takes in a band of semi-rough.",
+    "resolution": "The line follows the outer edge of the mown corridor on May 2023 and June 2025; the narrower strip of April 2021 is the cut before the fairway was widened, so the ring is today's fairway.",
+    "fault": null
+   },
+   "johannesberg-9-mark-06-1": {
+    "reason": "The cross lies about 3 m inside the putting green labelled johannesberg-9-green-09 (beside its bunker and the tree shadow), on fine green turf, with no tee deck or mat visible on either photo.",
+    "resolution": null,
+    "fault": "The nine's hole 6 tee reference (yellow, its colour inferred) stands about 3 m inside green 9, with no deck or mat on any photo year. It is an unresolved reference kept at its nominal point by the September policy, so Spela tees off from a putting green. Put right by the club's tee map for the nine."
+   }
+  },
+  "cannotTell": {
+   "johannesberg-9-mark-01-1": "There is no ring, deck or mat at the cross on either photo: it stands on a long mown strip between rough and striped fairway, where only a marker could show the position.",
+   "johannesberg-9-mark-02-1": "There is no ring, deck or mat at the cross on either photo: it stands on open mown turf about 7 m from a small square tee pad, where only a marker could show the position."
+  },
+  "cannotTellAnswers": {
+   "johannesberg-9-mark-01-1": {
+    "resolution": null,
+    "fault": "The nine's hole 1 tee reference (yellow, its colour inferred) is unresolved: no ring, deck or mat at it on either photo. Kept at its nominal point by the September policy. Put right by the club's tee map for the nine."
+   },
+   "johannesberg-9-mark-02-1": {
+    "resolution": null,
+    "fault": "The nine's hole 2 tee reference (yellow, its colour inferred) is unresolved and stands on open turf about 7 m from tee 02-1's mat, which may be its tee. Kept at its nominal point by the September policy. Put right by the club's tee map for the nine."
+   }
+  },
+  "evidence": [
+   {
+    "manifestSha256": "d4c4465e27021a5ae249e32c6b10a4f254b1651bb06c23522156ac6aa0d44b1f",
+    "blind": true,
+    "reviewer": "claude-opus-5-5 (agent), blind second look",
+    "reviewedOn": "2026-12-13",
+    "photos": [
+     {
+      "captured": "2025-06-14",
+      "files": [
+       {
+        "file": "water-1-2025.tif",
+        "sha256": "c34288ee47062a55238c65773bbdaab4a23e2662028a4ea81284832a8f31109e"
+       },
+       {
+        "file": "water-2-2025.tif",
+        "sha256": "22873044a76bbe5e4b4ece212b7f9bc1cf6f26f1e61e7159be6ebdf61f2925ef"
+       },
+       {
+        "file": "water-3-2025.tif",
+        "sha256": "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+       }
+      ]
+     },
+     {
+      "captured": "2021-04-18",
+      "files": [
+       {
+        "file": "water-1-2021.tif",
+        "sha256": "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499"
+       },
+       {
+        "file": "water-2-2021.tif",
+        "sha256": "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986"
+       },
+       {
+        "file": "water-3-2021.tif",
+        "sha256": "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f"
+       }
+      ]
+     }
+    ],
+    "sheets": [
+     {
+      "file": "johannesberg-9-bunker-71683947e972d5e7.jpg",
+      "sha256": "71683947e972d5e7046e52444812cf5c17daa4a1cc6b09da39d88519f03d0b55",
+      "panels": [
+       {
+        "id": "johannesberg-9-bunker-09-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 151],
+        "bounds": [679140.9600000001, 6626098.24, 679169.7600000001, 6626122.4],
+        "seen": [679155.35, 6626110.66, 46.57, 28.44, 679151.04, 6626105.28, 679159.68, 6626115.36],
+        "shape": "ZZDBDQQxCAMbWllAAoRaovTfxj02gZz2O7LGmDmnebDKYybG3NHX86IGt00VzQ5WZPjGBuvpkF44jkTQ5GAvN1VjYJtpXNmAjY0dlOGBcbDC7WsmhYy6o0nikBpDPd3K3+kU4EwLuK7WrOSU/G28cINGSq5Pr/UD"
+       }
+      ]
+     },
+     {
+      "file": "johannesberg-9-fairway-ae9664618eb44187.jpg",
+      "sha256": "ae9664618eb4418753f5d19a7cd1c24c896f7ae6cca1e3a7dd9345ea4d0936e1",
+      "panels": [
+       {
+        "id": "johannesberg-9-fairway-01-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [732, 195],
+        "bounds": [678834.5599999999, 6626118.6, 679127.36, 6626196.6],
+        "seen": [678978.25, 6626157.65, 12102.12, 601.38, 678841.6, 6626125.76, 679120.32, 6626189.44],
+        "shape": "ZVTbjWwxCGtoZfEO1DKa/tu4mr0Bzmp+LcsxOOb1esXJtAOynwgJPgV5//yirmD5jybjRMOFtIG52RHwuBqJzAsfQ+aFA9rs1BE5DrILl8CabTiXXcTj5Dg0Gi6YjXZckeJC5DjxZiuNwSTYNVjGI5KC1nAejbSxXSGQJjuq4bO2M2b2+uhd9OP0ovWQrt5fERFipeOiTLO+tB6xSB6mx16RMqq+YXu4lt5qkT9cT75FofMZksANH0XHe3ryorQNzBF54fKNYOItJh+NSbeYBdWwjg/mBLUGdYzFQtD7FyJA+c0OmkUxj2sPNJcOroIbZMx9hr2wQmYUWVg2gccHdp4J6Tj8aluMNkVMjNoFK/KcXHQHJ8v5CbqDkx6ca2TMyZZOaj3zrv+pQBuW5PalZN6T2WhWbunEp/4VZ7TlIE4XRlHyx12W7qWQ3BL9qg1cLfz4Bmv6T/dV0GeltswaUO2zsiUyGvLpRLpXmaEzhdPMnP6VdKYVvr5Fpj3yt3GbxkM+ezJNJv6QvY1maHTXk+Z71fYGft3o9/sf"
+       },
+       {
+        "id": "johannesberg-9-fairway-02-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [390, 504],
+        "bounds": [678649.52, 6625914.88, 678805.52, 6626116.4799999995],
+        "seen": [678720.72, 6626008.31, 4294.34, 492.19, 678656.64, 6625921.92, 678798.4, 6626109.44],
+        "shape": "bZTbjSUxCEQTGpXAmFcsVzf/NFbTDdga7e8RKooC+/P5mIeHYsWP2TImR8j358HJECuc2LuxInZhg1rjQFNCNHT4K0G5QYM31ltMYWjhCHAVe0JaOGiwXTZ8Yb+mSRPR2HQ6KmE11gBV9SZkayvB14tlFdvSY9MSmBeWPaWsx91yWAmTX5grUs28ZuEeXPNJt/CT44t7EMsY5jGDWHKlr/kkUDgCWdVm8HWwrMIEGZzjTgXW0p2o5jZES6dUopqbTsfLiJzV3h1XwNp2CJruvg5zQ/Vb60zoVKvSXIxsz7aPsEAba46wg1pDDdbmFtgO7pQkoN7SdAbX/3bUdUYxx0TaKCci+72HnmSfFbaFOIcxq77WMc3T7wNqSSdF3eY8JpZGbOPSn+jqin+fd+McLPs8D/HW2Cdb3/MvkJ5bc5XBxujJ3Bgr6/let21RqzCK6+W5wqo6Gd0xGMzzi/B8AX8/qO/3Hw=="
+       },
+       {
+        "id": "johannesberg-9-fairway-03-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [180, 520],
+        "bounds": [678632.3200000001, 6625997.76, 678704.3200000001, 6626205.76],
+        "seen": [678667.69, 6626098.23, 5286.31, 421.92, 678646.72, 6626004.8, 678689.92, 6626198.72],
+        "shape": "bZRbbkNBCEM3VFnA8Jq1RNn/Nqr2wjBq+ntEPDbm5vV6eaS7QL/cxXkn1n5/PdQhg0MKByGkcEC1scK8sEIODnBN576ms19MwScMw/KhlA/2DcnBbcM2vHHKMW2C1abTW1oVu6UzscvzeS43dumKg/JzlBWZo9suaIE6SSr08Uybruljjn5TNaaH+ZocE4/sUohAPDZo/Wz2Y8skV74wFGW9CmR4maOcFXnAappsmnI+0qRoH1U10bUiY2Slo432oD+dlQmDR+PA8nbc7CyTlkwKjeNXF2R06/cm0MtDKThDV1M5dfxe7z94z8FdOK+DswWteDvnwM3aHVMgD05kYb6qdjnHLDFPzge4rqKcwHVzytOIBZom2D99mMFORp2vZ134hOHgf6djX2Gsy+L0OUaLrpb3mkX9/Td5v78B"
+       },
+       {
+        "id": "johannesberg-9-fairway-04-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [259, 151],
+        "bounds": [678699.24, 6626144.52, 678802.8400000001, 6626204.92],
+        "seen": [678751.85, 6626174.81, 2663.57, 219.02, 678706.24, 6626151.68, 678795.84, 6626197.76],
+        "shape": "bZJRDsMwCEMvNFkJAQNnqXr/a0zdQlKt+31yDDY5joMe3gIaL1LYUzDkfH1wVxgnJmJSaaBO6nAWjqXUkg4DCytEJ9Z63sGS2jX3iyPRawW2yQirSSS8pIos7II5KxxWBh6IwrEyhEH+iLOjzd1C4Atfu3+xO6RM0hCFO/6IqXtgolJb7tQx1kCz29JcFZvshEzkDG636iiQ8VSbbnzz1h3dAm2diqt/Xgf+uSrHdpCGnN+CjsH9W6pp74hyaAnns7zGfRfZazSu9sJXp4//eZ5v"
+       }
+      ]
+     },
+     {
+      "file": "johannesberg-9-fairway-f5dcfabf5b9458e3.jpg",
+      "sha256": "f5dcfabf5b9458e3c2890643587632d87e909d4b16c87111c215a8f52b521061",
+      "panels": [
+       {
+        "id": "johannesberg-9-fairway-05-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [515, 251],
+        "bounds": [678899.56, 6626051.08, 679105.56, 6626151.48],
+        "seen": [678997.19, 6626096.42, 8681.25, 455.85, 678906.56, 6626058.24, 679098.56, 6626144.32],
+        "shape": "ZZRrjsMwCIQvVI14GcNZqt7/Gqs0YLK7fz9NYMBD3u+370h2sL/cxVno8/oyUSwpJhArrPKQIr2wCShuzAlq9VJIY0cUdYM1NayusasuC1yLxUZYYYa2NBPqB/tdOIkJ0YUVXlQe3hbCCuv14bGsrTaCV0fRUVsge+7ouZPWPgOqYUth1+PPCNb+PFBiM2iL9yzJdIbZfrakiSO+tnsaUotDzuQSUzpihlnY7ToNM2JrM7B6pzGjPLF1Dr4ldsWD6eEjzyzko37YI0HTvfpxry5xtrQHr85S0soOJCWNejGKhp/KpggtKmNDvfZPe8OaSsKq336ESaSWRO7TjqVLuI43IuQqTGCf9Ja3FY+cW+fxwueynHt1v2pYgPfp6H1D6p3He199tT2fzG3yOZY7PY0V2ZtbYClMiTpESsY62DsG11sd04OZFiT+FZlD/Pub+Xx+AA=="
+       },
+       {
+        "id": "johannesberg-9-fairway-06-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [727, 343],
+        "bounds": [678841.64, 6625957.965, 679132.4400000001, 6626095.164999999],
+        "seen": [678977.82, 6626012.11, 8932.66, 663.03, 678848.64, 6625965.13, 679125.44, 6626088],
+        "shape": "ZZXRrewwCEQbukKADQy1rLb/Np6SAI7e/h4RGGBMPp+PR4oYmf65qzOM9v7+3ViZVmM02yRezGkir6+KCqU2XmTrwREkjQVUwbFOsAityhzNeA1z0C4RnHawUkczghwPNm/GD9ggL7UcMnFbSDurn2JrUSewTVFDUBu6nbhSSAxdPsNhUDZWJ1Qw85EhQXlntkyl1V0wauqWsFaHTJQOywChMa6xFF4UXjhObk9q6lEdWvrVQGHzyeFGsgpvOzmCeBdeNkmCSRurkeivEOmRWA7joI6M3j+QQdqdJDWFn7YPjSi/3cNoDXCcYi9sWfa2BLeLgNmsJXbPHzCZ6GTqHDtHXUY/EeC2Va3W2uF3tGXZQ18VhVDRcpqxsowu8o50rpU460ubxzxU1dEWRjpZbSan4zrxdh2QTF1Q1lGcOB49hmEcQ/drRwrG/LymYCrmXDCP5lyogvfkumDus6u0nkVajIte1I3ipDgmX4Wdea4OEnLwZfjGOTdK1mzw0fT/9PLZZk3a20r5fFk3Ql8vXGlLXRTuY3Du2fZzpDaPY2zmn2xMWqfSXjKcZwF+rk/wLCCkO0yOnLsW17PrE9jWdUaLy+t5/B5sPv7CIvR5//k/fL//AA=="
+       },
+       {
+        "id": "johannesberg-9-fairway-07-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [337, 410],
+        "bounds": [678700.4400000001, 6625908.08, 678835.2400000001, 6626072.08],
+        "seen": [678764.1, 6625983.95, 6083.89, 399.95, 678707.52, 6625915.2, 678828.16, 6626064.96],
+        "shape": "ZZRbjuVACEM31LKA4rmWq7v/bYwmDVSk/ouOHMpxmXw+H49MPgj/cRcnF4R8fx4sBM3GivLBirLBwwKpzQi80gT3YFOs2JE9VwOer7ktVnodx2vuHNSYY4f3ic+8wQRpzIWcI0nXCAu01VEFajUZVAcr7FFbVYBlMCHkF2ddnN5HWiW/8KRnFQqaI0N3iN+PDy9Iq50wuYYf5PnFJptJ2Pi2UoPUYEOPPoHVNpJapHNbVnIwhlXWGee2IM4EbcW+VxtyDbPtDJFN7i1+nv+OZsZp/LzYmF728rL5kLNNCiro5PCKns9608SM4OgiWZnfDoh0G61cX/j/5fT1CTQmjQOeDtBVn5rk8x6otxjvGtm4cyJdsROObEM3OR8bTpxb86dF3O3XW5fkzsPp0O1c3jU8Bts+691Dgp/ZFbp76PdvQA5qtZ3dlffCWe3sv7+U7/cf"
+       }
+      ]
+     },
+     {
+      "file": "johannesberg-9-fairway-ef507536b9a60ecb.jpg",
+      "sha256": "ef507536b9a60ecb067794faf1fb3c183f355c89057a090580f01ce30961183a",
+      "panels": [
+       {
+        "id": "johannesberg-9-fairway-08-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [852, 247],
+        "bounds": [678855.0399999999, 6625850.115, 679195.84, 6625948.915000001],
+        "seen": [679018.35, 6625909.72, 10233.66, 721.27, 678862.08, 6625857.28, 679188.8, 6625941.75],
+        "shape": "ZZTZbQRBCEQTshDQnLGsNv80rPZyjLy/T0xNUdC8Xi/zCAuIHzPWPAFq758/GgwsHywI1DgNDn/hpGUSxdjhWGEC4sJyAOUba4CvSGu4QNWehJCikTA/JJAPTsQDuti1MBmk/beceHCkb0FRYYhOg7dYD3hpsAFGYTvTIiWcrnaeP9KBprH2MDqmxJwWsRohVMiunECTyLvtzxgKs4NFYd7qY2BSGIFbWxS4qiMhW0S55xpJnXSS5mpvSmQ2njd/8htYYYahE39kAlPhuB8WvuE2Vqji8AmU4uZVGMFkcVE/20o4VCdmEB1HnOnEnp6j1zzUV8N5fqgOHNs3Nk7Qrjac8P42osOT3qXrRG0nYENnLkd7lcJ8B8AyLSJ4/5BkXLusMm6PHlONeWZvgicRDAbdrHv50GmMJG614SSSstqS3Uz6bPoJkJl4t4Jsc1EeW4M07hJP24jM2bwcFo93If0AIv0u7DdWnzc7CiJzvnAmFXkIllofH4qe9tW11sCe36U5h3GfsQFrX1Hp1BIdylm4ruHs3X8eYuIVthnqNeStYTzmWB8ae5HOHIPvG/9+/wI="
+       },
+       {
+        "id": "johannesberg-9-fairway-09-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [180, 312],
+        "bounds": [679128.96, 6626020.16, 679200.96, 6626144.960000001],
+        "seen": [679164.86, 6626080.67, 3488.65, 253.36, 679145.6, 6626027.2, 679184.32, 6626137.92],
+        "shape": "bZJrbgQxCIMvtLKA8MpZRnv/a1TbASbV9u8nxzGG67o8NtsG6ctdnJe/X7/MF6RQYEvTwPLBtgsHw1ptIG1s8CxMsLaOj+GNRcGDE1lqDuiYbGSFYwJl4WREJSFCdJJcPQptQo66WGz4w7DuGOQJPTDxjS0g+W2scZgQ7sy0Duv4PCws2DOhgO/MJPlkdgeVWgJTNY1yspnVUmgxZlXGXTMtf/rUDS61ytO+Ru+KjOc3dVhFcwYPtl4VhWAduMS5YP+ItyK+rZn08Mgug/noyHhuUfip33RMZEO6ur+X+37/AA=="
+       }
+      ]
+     },
+     {
+      "file": "johannesberg-9-green-ed7ce9137e91cbef.jpg",
+      "sha256": "ed7ce9137e91cbef9e74fef94d89ede982ef635dbaebe19359fde9f186aa5f58",
+      "panels": [
+       {
+        "id": "johannesberg-9-green-01",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.18760000000009314,
+        "pixels": [200, 154],
+        "bounds": [678843.88, 6626158.914799999, 678881.4, 6626187.805199999],
+        "seen": [678862.06, 6626172.99, 217.82, 59.42, 678850.88, 6626165.92, 678874.4, 6626180.8],
+        "shape": "XdFRCgQhDAPQCw1Ba5vGswxz/2ssy1hd9k8eIS32vm+mFA3SRRp7Jtyf6+UOFk/EKB5wf1kN3OmADqtUp3pCFaYhuFiwzYStjiQmiydiLg60SqfBq/v7LHZUR0PbOpBrIoVe1dkRtpiIPVFYzQxMKw2YdnhX09CK86wXqj2os10Eat48zTHQF2c/3/R7AYf34v97Pc8H"
+       },
+       {
+        "id": "johannesberg-9-green-02",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.18760000000009314,
+        "pixels": [200, 183],
+        "bounds": [678654.12, 6625921.2346, 678691.64, 6625955.565400001],
+        "seen": [678672.45, 6625938.17, 358.47, 67.98, 678661.12, 6625928.32, 678684.64, 6625948.48],
+        "shape": "ZdHLDcQwCATQhqKR+XiMa4nSfxt7WAORcn0ikwHf980VpGH4Rerc7jB9rj9PiB4mPDUOLUTaEsycDHgkO1Zx2sL+hsbAZjZIsw4dyO/DwdPVFt7DWcwcWiw4sSZgdYjqpRuLybPOoAG+ljMW93WiEsTSHFliYGYutX5n2rkUaE5PqDTn1S16E0rfTXrvz9M9zw8="
+       },
+       {
+        "id": "johannesberg-9-green-03",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.18359999999869614,
+        "pixels": [180, 200],
+        "bounds": [678650.5160000002, 6626164.360000001, 678683.5639999999, 6626201.08],
+        "seen": [678667.08, 6626182.7, 236.26, 58.08, 678660.16, 6626171.36, 678673.92, 6626194.08],
+        "shape": "bZHBDcQgDAQbilbYhrWpJUr/bZyigB3d3Xc0GhY4z5MepML1IJUyFezX8eCOyYU7WmzskPkHT/T+G3GB7Ugr2xW2jgxHS9syEoYhheeyfSJetq+2E/3V5oq4gZs2jC1LNRgQT2zb5qgT76kbG2KnOzQjUrZD0m45JFrtY4MwL1lLbiWfJF5tjXzAkQO//+y6Pg=="
+       },
+       {
+        "id": "johannesberg-9-green-04",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.17960000000020954,
+        "pixels": [200, 184],
+        "bounds": [678762.1200000001, 6626155.5568, 678798.04, 6626188.6032],
+        "seen": [678779.92, 6626172, 313.79, 63.76, 678769.12, 6626162.56, 678791.04, 6626181.6],
+        "shape": "ZZFBjgQxCAM/NLICIQbe0ur/f2MOC0SruZacip08z0MPd8Hmh1SKByLezx/e8MKxMJSwKCpg0wQv1Q7HhrahEWFzl0nThNZ5PwgrnAteAldk35aCVRImnFdSfUmc09Rv2CATNiwprHd0rJlHxZl9Dqki3Ni8T5Q67unn0rPpOFqUU8/XXc4cs2+Y/YaJrVf8/6fe9ws="
+       },
+       {
+        "id": "johannesberg-9-green-05",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.17559999999997672,
+        "pixels": [200, 164],
+        "bounds": [679071.24, 6626102.7208, 679106.3600000001, 6626131.5192],
+        "seen": [679088.15, 6626117.2, 219.74, 56.05, 679078.24, 6626109.76, 679099.36, 6626124.48],
+        "shape": "ZZFbDgQhCAQvNOkIIsJZjPe/xmZ2xEf8rXSaAlprWj1VR9ZHlZXIYNafPzZGsg8zgScuGGHOKBzU4IEFEmFnaJmYNHCBySxJEtgg90Df9PwI80iTQmVV67AmgSwPCcpLz2zhtG1eQPzh5KhhbYSqN37PV+6SuvnltU09tDNvJccPev8B"
+       },
+       {
+        "id": "johannesberg-9-green-06",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16760000000009312,
+        "pixels": [201, 191],
+        "bounds": [678860.2762, 6625989.754199999, 678893.9638, 6626021.7658],
+        "seen": [678877.08, 6626005.79, 265.77, 58.4, 678867.36, 6625996.8, 678886.88, 6626014.72],
+        "shape": "XdHrDcMwCATghaITxvYBs0TZf41KKWC1fz+deN73TXNnIPQilTIUwed62RSDyQu6ijdkNZsW2ymyUGEX+EidUC+emFV6gM0b6l+WwOoixM60EO6HvdILUw9rzicDtYwv8NUdEZjNilKD9eYBLyaqnxHeeK40wVSHdHbkkd52vSAdwZ4tamRa9vvdhNZXEkPrudAp8P/B5/kA"
+       },
+       {
+        "id": "johannesberg-9-green-07",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16520000000018625,
+        "pixels": [195, 200],
+        "bounds": [678713.5729999999, 6625920.200000001, 678745.787, 6625953.24],
+        "seen": [678729.5, 6625936.74, 264.96, 58.1, 678720.64, 6625927.2, 678738.72, 6625946.24],
+        "shape": "bdHrDcMgDATghaIT+M0sUfZfo0pr41Tt30/oOI7zPM3DiaF0mJEuYYRcx4cVq1ghmwPLkg1UzLNDDCOKBZIq2GiQSCU4FQeoDg/wgz2T2UHRPDKE5dGjs3mC7afHu3+XtjxMDqV+oulm6j3cKqOMkdVooVJpQmRX6D0HTHZh1T/sj5k75B6D+8Lvv7quFw=="
+       },
+       {
+        "id": "johannesberg-9-green-08",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.18040000000037254,
+        "pixels": [193, 200],
+        "bounds": [679157.7864, 6625858.28, 679192.6036000001, 6625894.36],
+        "seen": [679175.11, 6625876.33, 351.62, 66.87, 679164.8, 6625865.28, 679185.59, 6625887.36],
+        "shape": "ZZHbDcQgEAMbiqywT1NLlP7bOOUEGyJ+R9asDdd1RfYWCdcjQpw0tLiPP84TYgMHbFJFk0ETWmEHrbBMSpCbgg0ZdU9nmPoqGqaYXveSEHux94EdZ2FDH+qUdwoVOnB02FKktYE/pUeNcCz7yuAQTixQKdynInotXMTPO8veIrzCT+ec2MB94EKJk7vi2bQe/Hzsff8A"
+       },
+       {
+        "id": "johannesberg-9-green-09",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.1940000000037253,
+        "pixels": [180, 200],
+        "bounds": [679150.6999999996, 6626103.56, 679185.6200000002, 6626142.36],
+        "seen": [679167.95, 6626123.3, 248.09, 61.13, 679161.6, 6626110.56, 679174.72, 6626135.36],
+        "shape": "ZdHLDcQwCATQhqKRATM4tUTpv409xECivT4NP/u6LsYpdPAglWITa93Ho2ubw7gtBmYl3VMVmVVkeUxoZgd0Noc+rOxhbza4JltupgPCnmc7LAGpsMCTDWcyT8RuItKnMDo94MUOXZWuHvZuXROpdaMQViy99T/NPoSKKZvXq95Qj6+91+eP7vsH"
+       }
+      ]
+     },
+     {
+      "file": "johannesberg-9-tee-b98b5e4aff184376.jpg",
+      "sha256": "b98b5e4aff184376d03c09d12f4073a884eee793d5517e75ebaba3aecc289c06",
+      "panels": [
+       {
+        "id": "johannesberg-9-tee-01-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679108, 6626151.280000001, 679136.8, 6626170.48],
+        "seen": [679122.4, 6626160.88, 9.22, 12.17, 679120.8, 6626159.36, 679124, 6626162.4],
+        "shape": "i46ONjO3NDQy0LPQMTMzMjM0M9IzidWBCJrAhYzQxUwt9YzNYGJwzaaWeqZGGKJgI2NjAQ=="
+       },
+       {
+        "id": "johannesberg-9-tee-02-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678801.2799999999, 6626112.08, 678830.08, 6626131.279999999],
+        "seen": [678815.66, 6626121.73, 7.05, 10.68, 678813.92, 6626119.68, 678817.44, 6626123.68],
+        "shape": "XczBCQAhDETRhmQgUSdJLSH9t+FBdBevj8/PTJq7dIQ2UikqMFbbPDEPd9APG8a4dehX0zdL/Or3XbUA"
+       },
+       {
+        "id": "johannesberg-9-tee-03-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 136],
+        "bounds": [678638.1549999999, 6625969.12, 678666.955, 6625990.88],
+        "seen": [678652.55, 6625979.9, 45.24, 24.22, 678648.64, 6625976.16, 678656.47, 6625983.84],
+        "shape": "Zc/bCQMxDETRhpbBelga1WLcfxuBxNpdyO/hMkhrrUiGF5RXhM6ioHRfX54DqYcNFs0Kys30Zgd7REE2BzwPD1Q8bGc7+aonWhNirQb3wwG5NwTjYeuzX99komMnouNC5H/8e33vDw=="
+       },
+       {
+        "id": "johannesberg-9-tee-03-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678633.9199999999, 6625929.84, 678662.72, 6625949.039999999],
+        "seen": [678648.28, 6625939.43, 4.47, 8.53, 678647.2, 6625938.24, 678649.44, 6625940.64],
+        "shape": "ZczBCcAwDATBhswRpPNZrkWo/zbyECiPfIdlM1MnxANbku3LB2Kt1guLYbePyWYP2NTz8MDWT/tc9QI="
+       },
+       {
+        "id": "johannesberg-9-tee-04-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 128],
+        "bounds": [678649.36, 6626211.04, 678678.16, 6626231.5200000005],
+        "seen": [678663.7, 6626221.32, 34.56, 21.75, 678660, 6626218.08, 678667.52, 6626224.48],
+        "shape": "Vc/BCcAwDEPRhYpwbEdxZgnZf40emtj0+vgItNbiCFIw+ZBKVYfpfj42dE32uNwxLxsyHhU3aBQfbRPGmmiXA5KxojO5Zy2gn2lBKz6m8Cr/R/Z+AQ=="
+       },
+       {
+        "id": "johannesberg-9-tee-04-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 127],
+        "bounds": [678675.0399999999, 6626184.64, 678703.84, 6626204.96],
+        "seen": [678689.36, 6626194.84, 31.08, 20.2, 678686.08, 6626191.68, 678692.8, 6626197.92],
+        "shape": "bc9RCsAgDAPQC0nQqml7FvH+1xhjdgrb7yMkZIxBNZrCWiKFxRXKmR52uLzsstgLaIsJCxUENtihhYsFHs2e0YPvthi0Ix3GHa1obXOOvY7KnzT33ufgnBc="
+       },
+       {
+        "id": "johannesberg-9-tee-05-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 175],
+        "bounds": [678820.725, 6626104.485, 678849.525, 6626132.485],
+        "seen": [678835.12, 6626118.65, 143.18, 43.28, 678828.81, 6626111.53, 678841.44, 6626125.44],
+        "shape": "bdDBDUMxCAPQhb6sAA4hs0TZf40eCsmv1OsTMoa1lo8Iaxj6uKuLEuL7+bKhz+QOsnhA47BGMhtYbIiapoBMFgy/LLlSAsobYsUEpVbGKSj6KtgRmS2CbsUK55/phpYFxVCqgempDsblkOQJPzzvNYr+iv594N4f"
+       },
+       {
+        "id": "johannesberg-9-tee-05-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678850.48, 6626101.280000001, 678879.28, 6626120.48],
+        "seen": [678864.88, 6626110.88, 8.86, 11.91, 678863.2, 6626109.28, 678866.56, 6626112.48],
+        "shape": "VczBCQAhDETRhmQwo85mawnpvw0PQsTr4/MjQp+7BtgkyowwZTsqcBZPv7x0uP+oeGCxlH75OWdu"
+       },
+       {
+        "id": "johannesberg-9-tee-06-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 131],
+        "bounds": [679105.205, 6626071.359999999, 679134.005, 6626092.32],
+        "seen": [679119.61, 6626081.83, 40.9, 23.12, 679115.68, 6626078.4, 679123.53, 6626085.28],
+        "shape": "bc/LDcMwDAPQhQIiki2KnsXw/mv0EH9apNcHgaR678xmRrS4SOetCuO4HhakyQHXZL/B+ocd6StkWUGUaYbm79Ns4FfwrEuhnhHBtxJVO2H3WYDafcnDWosL/GT8fj3GBw=="
+       },
+       {
+        "id": "johannesberg-9-tee-07-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 134],
+        "bounds": [678810.88, 6626056.165, 678839.68, 6626077.6049999995],
+        "seen": [678825.29, 6626066.88, 41.5, 23.18, 678821.44, 6626063.21, 678829.12, 6626070.56],
+        "shape": "XdBBDgQhCETRC3UqilDgWYz3v8YsWmgz25fKD7rWokfIwOBDChsnnPt52SDxsjdYsUNKW6QGqKcRKJ3oZ0wirrGeMhWzyoTlHQMmyfqlB6Qny7dWjFp3pNr1lg7Nhl9pQYu6mpr8/yF7/wA="
+       },
+       {
+        "id": "johannesberg-9-tee-07-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 131],
+        "bounds": [678803.76, 6626027.52, 678832.56, 6626048.48],
+        "seen": [678818.02, 6626037.99, 36.7, 21.78, 678814.56, 6626034.56, 678821.76, 6626041.44],
+        "shape": "bdBhCkQhCATgCz2GLJvsLNH9r7HEU1uW/fsxDupai8NMiCIPWVm0wPbz6sCsrgLV4Alahiedq0A83U7i8qDz6Qs+k86E8Ha3YIV9baKa3DPdc5PW0ZJPJLvnPzaMekviyBL08469Pw=="
+       },
+       {
+        "id": "johannesberg-9-tee-08-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678766.3949999999, 6625906.16, 678795.195, 6625925.359999999],
+        "seen": [678780.76, 6625915.75, 9.5, 12.33, 678779.19, 6625914.24, 678782.4, 6625917.28],
+        "shape": "i46ONjO3MDe31DO01DEzMzK1NDTXM7KI1QELWxjpGZlgFYaJmugZmUBFzS31jLCKopocGwsA"
+       },
+       {
+        "id": "johannesberg-9-tee-08-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678816.16, 6625904.4, 678844.9600000001, 6625923.6],
+        "seen": [678830.51, 6625914.02, 8.99, 12, 678828.8, 6625912.32, 678832.32, 6625915.68],
+        "shape": "XczBCcAwDAPAhYIgMlGVWYz3X6NQ6hT6vcdlpi6bhofEtedCqMajMaGP5WYi+DLRyg36aLD5N1fd"
+       },
+       {
+        "id": "johannesberg-9-tee-09-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679155.12, 6625951.36, 679183.92, 6625970.56],
+        "seen": [679169.44, 6625960.93, 11.85, 13.78, 679167.68, 6625959.2, 679171.36, 6625962.72],
+        "shape": "ZczRCQAhDATRhmTRaDaXWkL6b+NA8U7w9zFMRNC80cCnkKJOgTLLZGuo42OTnzsXq6Pv+pioQ25d68wX"
+       },
+       {
+        "id": "johannesberg-9-tee-09-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679162.32, 6626008.880000001, 679191.12, 6626028.08],
+        "seen": [679176.67, 6626018.51, 10.76, 13.13, 679175.04, 6626016.8, 679178.4, 6626020.16],
+        "shape": "i46ONjO3NDQ31TMw0TEzMzIzMDLQMzSL1YEIW+gZYReGihqa6VnCRRFmGJrpWWCKQoyIjQUA"
+       }
+      ]
+     },
+     {
+      "file": "johannesberg-9-tee-mark-bea59395d011cef8.jpg",
+      "sha256": "bea59395d011cef86392c8e46f2ee321fcf2d65fb45c32209fa492b1683e9e2f",
+      "panels": [
+       {
+        "id": "johannesberg-9-mark-01-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679138.09, 6626151.0200000005, 679166.89, 6626170.22],
+        "seen": [679152.49, 6626160.62, 0, 0, 679152.49, 6626160.62, 679152.49, 6626160.62],
+        "shape": "izYztzQ0NdIzsdQxMzMyMzQz0DMzigUA"
+       },
+       {
+        "id": "johannesberg-9-mark-01-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679108.32, 6626151.36, 679137.12, 6626170.56],
+        "seen": [679122.72, 6626160.96, 0, 0, 679122.72, 6626160.96, 679122.72, 6626160.96],
+        "shape": "izYztzQ0MtIzN9IxMzMyMzQz0LM0iwUA"
+       },
+       {
+        "id": "johannesberg-9-mark-02-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678810.91, 6626152.33, 678839.7100000001, 6626171.529999999],
+        "seen": [678825.31, 6626161.93, 0, 0, 678825.31, 6626161.93, 678825.31, 6626161.93],
+        "shape": "izYzt7AwMtUzNtQxMzMyMzQz1LM0jgUA"
+       },
+       {
+        "id": "johannesberg-9-mark-02-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678801.12, 6626112.32, 678829.92, 6626131.52],
+        "seen": [678815.52, 6626121.92, 0, 0, 678815.52, 6626121.92, 678815.52, 6626121.92],
+        "shape": "izYzt7AwNNUzNdIxMzMyMzQy1LM0igUA"
+       },
+       {
+        "id": "johannesberg-9-mark-03-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678633.76, 6625929.760000001, 678662.56, 6625948.96],
+        "seen": [678648.16, 6625939.36, 0, 0, 678648.16, 6625939.36, 678648.16, 6625939.36],
+        "shape": "izYztzAzsdAzNNMxMzMytTS21DM2iwUA"
+       },
+       {
+        "id": "johannesberg-9-mark-03-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678638.5599999999, 6625970.24, 678667.36, 6625989.4399999995],
+        "seen": [678652.96, 6625979.84, 0, 0, 678652.96, 6625979.84, 678652.96, 6625979.84],
+        "shape": "izYztzAzNdKzNNMxMzMytTS31LMwiQUA"
+       },
+       {
+        "id": "johannesberg-9-mark-04-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678649.44, 6626211.680000001, 678678.24, 6626230.88],
+        "seen": [678663.84, 6626221.28, 0, 0, 678663.84, 6626221.28, 678663.84, 6626221.28],
+        "shape": "izYztzAzM9azMNExMzMyMzIy1DOyiAUA"
+       },
+       {
+        "id": "johannesberg-9-mark-04-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678675.0399999999, 6626185.760000001, 678703.84, 6626204.96],
+        "seen": [678689.44, 6626195.36, 0, 0, 678689.44, 6626195.36, 678689.44, 6626195.36],
+        "shape": "izYztzCzsNQzMdExMzMyM7Q01TM2iwUA"
+       },
+       {
+        "id": "johannesberg-9-mark-05-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678821.44, 6626109.600000001, 678850.24, 6626128.8],
+        "seen": [678835.84, 6626119.2, 0, 0, 678835.84, 6626119.2, 678835.84, 6626119.2],
+        "shape": "izYzt7AwNtWzMNExMzMyMzS01DOKBQA="
+       },
+       {
+        "id": "johannesberg-9-mark-05-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678850.72, 6626101.44, 678879.52, 6626120.64],
+        "seen": [678865.12, 6626111.04, 0, 0, 678865.12, 6626111.04, 678865.12, 6626111.04],
+        "shape": "izYzt7AwM9UzNNIxMzMyMzQ01DMwiQUA"
+       },
+       {
+        "id": "johannesberg-9-mark-06-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679150.96, 6626108.850000001, 679179.76, 6626128.05],
+        "seen": [679165.36, 6626118.45, 0, 0, 679165.36, 6626118.45, 679165.36, 6626118.45],
+        "shape": "izYztzQ0M9UzNtMxMzMyMzS00DMxjQUA"
+       },
+       {
+        "id": "johannesberg-9-mark-06-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679105.44, 6626072.48, 679134.24, 6626091.68],
+        "seen": [679119.84, 6626082.08, 0, 0, 679119.84, 6626082.08, 679119.84, 6626082.08],
+        "shape": "izYztzQ0tNSzMNExMzMyM7Aw0jOwiAUA"
+       },
+       {
+        "id": "johannesberg-9-mark-07-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678811.0399999999, 6626057.12, 678839.84, 6626076.319999999],
+        "seen": [678825.44, 6626066.72, 0, 0, 678825.44, 6626066.72, 678825.44, 6626066.72],
+        "shape": "izYzt7AwMtUzMdExMzMyMzAz0zM3igUA"
+       },
+       {
+        "id": "johannesberg-9-mark-07-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678803.52, 6626028.48, 678832.3200000001, 6626047.68],
+        "seen": [678817.92, 6626038.08, 0, 0, 678817.92, 6626038.08, 678817.92, 6626038.08],
+        "shape": "izYzt7AwNNezNNIxMzMyMzC20DOwiAUA"
+       },
+       {
+        "id": "johannesberg-9-mark-08-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678766.4, 6625906.24, 678795.2000000001, 6625925.4399999995],
+        "seen": [678780.8, 6625915.84, 0, 0, 678780.8, 6625915.84, 678780.8, 6625915.84],
+        "shape": "izYztzC3MNCz0DEzMzK1NDTVszCJBQA="
+       },
+       {
+        "id": "johannesberg-9-mark-08-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [678816.16, 6625904.16, 678844.9600000001, 6625923.359999999],
+        "seen": [678830.56, 6625913.76, 0, 0, 678830.56, 6625913.76, 678830.56, 6625913.76],
+        "shape": "izYzt7AwNtAzNdMxMzMytTQ01jM3iwUA"
+       },
+       {
+        "id": "johannesberg-9-mark-09-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679155.0399999999, 6625951.36, 679183.84, 6625970.56],
+        "seen": [679169.44, 6625960.96, 0, 0, 679169.44, 6625960.96, 679169.44, 6625960.96],
+        "shape": "izYztzQ0s9QzMdExMzMytTQz0LM0iwUA"
+       },
+       {
+        "id": "johannesberg-9-mark-09-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [679162.24, 6626008.800000001, 679191.04, 6626028],
+        "seen": [679176.64, 6626018.4, 0, 0, 679176.64, 6626018.4, 679176.64, 6626018.4],
+        "shape": "izYztzQ0N9MzM9ExMzMyMzC00DOJBQA="
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -71,7 +71,7 @@
       "holes": 18,
       "model": {
         "path": "johannesbergbuild/course-model.json",
-        "sha256": "d8b2b931791709105a6863b4b03b29acb182d5feced01b4cdc2fd984eaa35eed"
+        "sha256": "57c71e646de6ca0ef736e4f6467ce641f432e8df76e1f3f2f4c145ae4a6cf083"
       },
       "heightfields": {
         "path": "johannesbergbuild/heightfields.json",
@@ -126,7 +126,7 @@
       "holes": 9,
       "model": {
         "path": "johannesberg9build/course-model.json",
-        "sha256": "6d8af299e4a3a2f69b8304dcc0c123d2b26f3f77bd1ea44c29603a784d6b0cc3"
+        "sha256": "cb48a6b1c9ea0bb1543b18a67210e81e19797e889da1c6e4b5a440608018b902"
       },
       "heightfields": {
         "path": "johannesberg9build/heightfields.json",
@@ -174,7 +174,7 @@
   "mappingEvidence": [
     {
       "path": "johannesbergbuild/mapping/lm-review-front9.json",
-      "sha256": "c294717df62ca25f8bbf576496b73bccfb06030815c67ecbe95b156e32a80c56"
+      "sha256": "34da92ae918936dd29125921000e56a3753b4e7f938dd943168027761cae7d40"
     },
     {
       "path": "johannesbergbuild/mapping/lm-review-back9.json",
@@ -202,11 +202,11 @@
     },
     {
       "path": "johannesbergbuild/mapping/lm-review-tee-platforms.json",
-      "sha256": "f12af8ec7bfdc5a7d43fd700ac73a050114561730062f6b55371ef47d191cdc9"
+      "sha256": "b47299f5b7644b006ce5579f20895992edbacfff3523d124e8e086f1f7e1b691"
     },
     {
       "path": "johannesbergbuild/mapping/tee-placement-review.json",
-      "sha256": "127fc3a44da9e9d74621aab1f26ce0c86b984b97cac4edd15446e7a2b195af5e"
+      "sha256": "e012ee10ef78a12090a4034bef0733b62c2cde4893800dd6a5251ba1b579a38c"
     },
     {
       "path": "johannesbergbuild/mapping/tee-placement-nine-review.json",
@@ -238,7 +238,7 @@
     "notes": "Imagery source pixels and captures stay local. Empty or unknown categories require review; counts never approve geography.",
     "acquisition": {
       "path": "geo_data/course-v2/johannesberg/reference/lm-ortho-acquisition-2026-09-09.json",
-      "sha256": "0c4d03442123221aa62c4caf195543ae26296f63a67b0673374f37c8e9301d21"
+      "sha256": "420925586abae39c54f8ece89af990bafe5e5794b613beeb19e163bc54032a3e"
     }
   }
 }

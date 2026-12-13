@@ -1,0 +1,864 @@
+{
+ "schemaVersion": 1,
+ "groundId": "johannesberg",
+ "imagery": {
+  "sourceId": "orto-o2-2025",
+  "captured": "2025-06-14"
+ },
+ "reachMetres": 80,
+ "lines": {
+  "sandShare": 0.6,
+  "sandOutsideM2": 4,
+  "sandOutsideShare": 0.02
+ },
+ "surfaces": {
+  "johannesberg": "859e7501e9338a0ece2d5cab5ae91b0ea70e60276cbf4f86287f8f511c49484e",
+  "johannesberg-9": "22a7eabe762f1ca815fb384b25eba5e52671bfa697e89bc2b35c3a150152bc88"
+ },
+ "modelled": {
+  "bunker": 27,
+  "waste_sand": 0
+ },
+ "rings": [
+  {
+   "id": "johannesberg-bunker-01-1",
+   "kind": "bunker",
+   "slug": "johannesberg",
+   "hole": 1,
+   "areaM2": 43.6,
+   "sandShare": 0,
+   "sandOutsideM2": 0,
+   "verdict": "Redrawn on 13 December from the May 2023 photo (43.6 m2): the ring holds the whole oval of sand on April 2021, which reads 71% sand there against 47% for the old ring. On June 2025 it lies in the trees' shadow, so that photo reads no sand in it. The ring stands."
+  },
+  {
+   "id": "johannesberg-bunker-07-1",
+   "kind": "bunker",
+   "slug": "johannesberg",
+   "hole": 7,
+   "areaM2": 53.4,
+   "sandShare": 0.31,
+   "sandOutsideM2": 0,
+   "verdict": "Holds 31% sand on the 2025 photo because the trees' shadow lies over its southern half; north of the shadow the bowl is bright sand to its line in both years. The ring stands."
+  }
+ ],
+ "areas": [
+  {
+   "kind": "bunker",
+   "at": [
+    679306.7,
+    6626178.4
+   ],
+   "areaM2": 132.8,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 61.2,
+   "on": null,
+   "id": "sand-001",
+   "verdict": "A fenced gravel court or yard beside the club buildings, square with lines in both years: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679323.7,
+    6626168.4
+   ],
+   "areaM2": 11.5,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 51.5,
+   "on": null,
+   "id": "sand-002",
+   "verdict": "A bare yard beside a building by the clubhouse, with bins or containers: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679579.8,
+    6626155.7
+   ],
+   "areaM2": 5389.5,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 43.9,
+   "on": null,
+   "id": "sand-003",
+   "verdict": "The gravel path network round the clubhouse and hole 1's tees, drawn as lines: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679333.7,
+    6626146.4
+   ],
+   "areaM2": 102,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 24.9,
+   "on": null,
+   "id": "sand-004",
+   "verdict": "A light roof gable and the gravel path along the building: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679397.5,
+    6626051.6
+   ],
+   "areaM2": 26.9,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 70.5,
+   "on": null,
+   "id": "sand-005",
+   "verdict": "A flat, square-edged gravel pad by the track in the wood beside hole 1: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679396.4,
+    6625980.7
+   ],
+   "areaM2": 74.3,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 73.8,
+   "on": null,
+   "id": "sand-006",
+   "verdict": "A rust-coloured roof, a rectangle in both years, by hole 1's track: not sand"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679407.2,
+    6625969
+   ],
+   "areaM2": 951,
+   "slug": "johannesberg",
+   "hole": 2,
+   "metresFromHole": 2,
+   "on": null,
+   "id": "sand-007",
+   "verdict": "The gravel track running north to south beside hole 2: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679399.7,
+    6625941.6
+   ],
+   "areaM2": 16.8,
+   "slug": "johannesberg",
+   "hole": 2,
+   "metresFromHole": 73.8,
+   "on": null,
+   "id": "sand-008",
+   "verdict": "A bare patch in the rough by the track at hole 2: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679395.8,
+    6625786.4
+   ],
+   "areaM2": 25.8,
+   "slug": "johannesberg",
+   "hole": 2,
+   "metresFromHole": 0.1,
+   "on": null,
+   "id": "sand-009",
+   "verdict": "The gravel path crossing hole 2: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679431.1,
+    6625751.4
+   ],
+   "areaM2": 72,
+   "slug": "johannesberg",
+   "hole": 2,
+   "metresFromHole": 18.8,
+   "on": null,
+   "id": "sand-010",
+   "verdict": "The gravel track along the field edge beside hole 2: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679439.9,
+    6625703.8
+   ],
+   "areaM2": 85.1,
+   "slug": "johannesberg",
+   "hole": 2,
+   "metresFromHole": 22,
+   "on": null,
+   "id": "sand-011",
+   "verdict": "The gravel track along the field edge beside hole 2: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679702.8,
+    6625618.7
+   ],
+   "areaM2": 141.8,
+   "slug": "johannesberg",
+   "hole": 3,
+   "metresFromHole": 35.5,
+   "on": null,
+   "id": "sand-012",
+   "verdict": "The bare bank of the water at hole 3, a shore: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679740.4,
+    6625470.7
+   ],
+   "areaM2": 269.2,
+   "slug": "johannesberg",
+   "hole": 4,
+   "metresFromHole": 26.8,
+   "on": null,
+   "id": "sand-013",
+   "verdict": "The cart path along hole 4: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679866.6,
+    6625304.3
+   ],
+   "areaM2": 638,
+   "slug": "johannesberg",
+   "hole": 5,
+   "metresFromHole": 27.5,
+   "on": null,
+   "id": "sand-014",
+   "verdict": "The cart path curving along hole 5: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679709.7,
+    6625117.3
+   ],
+   "areaM2": 231,
+   "slug": "johannesberg",
+   "hole": 7,
+   "metresFromHole": 0,
+   "on": null,
+   "id": "sand-015",
+   "verdict": "The gravel path to the hut beside hole 7's green: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679886.5,
+    6624743.1
+   ],
+   "areaM2": 50.1,
+   "slug": "johannesberg",
+   "hole": 7,
+   "metresFromHole": 15.3,
+   "on": null,
+   "id": "sand-016",
+   "verdict": "A path in the wood at hole 7: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679880.6,
+    6624683.2
+   ],
+   "areaM2": 65.6,
+   "slug": "johannesberg",
+   "hole": 7,
+   "metresFromHole": 73.3,
+   "on": null,
+   "id": "sand-017",
+   "verdict": "A bare track in the wood beside hole 7: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679478,
+    6624338.7
+   ],
+   "areaM2": 109,
+   "slug": "johannesberg",
+   "hole": 8,
+   "metresFromHole": 72.3,
+   "on": null,
+   "id": "sand-018",
+   "verdict": "The gravel path along hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679540.5,
+    6624325.3
+   ],
+   "areaM2": 66,
+   "slug": "johannesberg",
+   "hole": 8,
+   "metresFromHole": 62.6,
+   "on": null,
+   "id": "sand-019",
+   "verdict": "The gravel path along hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679022.2,
+    6624812.1
+   ],
+   "areaM2": 5.9,
+   "slug": "johannesberg",
+   "hole": 10,
+   "metresFromHole": 75,
+   "on": null,
+   "id": "sand-020",
+   "verdict": "A 6 m2 bare spot in the rough of hole 10, grass in 2021: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679026.7,
+    6624801
+   ],
+   "areaM2": 20.6,
+   "slug": "johannesberg",
+   "hole": 10,
+   "metresFromHole": 68,
+   "on": null,
+   "id": "sand-021",
+   "verdict": "Bare ground by the houses beside hole 10: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679010.1,
+    6624779.1
+   ],
+   "areaM2": 555.6,
+   "slug": "johannesberg",
+   "hole": 10,
+   "metresFromHole": 58.6,
+   "on": null,
+   "id": "sand-022",
+   "verdict": "The yard and drive of the houses beside hole 10: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679093.1,
+    6624727.6
+   ],
+   "areaM2": 59.1,
+   "slug": "johannesberg",
+   "hole": 10,
+   "metresFromHole": 57.2,
+   "on": null,
+   "id": "sand-023",
+   "verdict": "The gravel path along hole 10: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679097.4,
+    6624709.3
+   ],
+   "areaM2": 17.9,
+   "slug": "johannesberg",
+   "hole": 10,
+   "metresFromHole": 76.9,
+   "on": null,
+   "id": "sand-024",
+   "verdict": "The gravel path along hole 10: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679493.6,
+    6624908.1
+   ],
+   "areaM2": 11.4,
+   "slug": "johannesberg",
+   "hole": 11,
+   "metresFromHole": 18.1,
+   "on": null,
+   "id": "sand-025",
+   "verdict": "The path under the trees at hole 11: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679433.5,
+    6625078.9
+   ],
+   "areaM2": 10.7,
+   "slug": "johannesberg",
+   "hole": 15,
+   "metresFromHole": 4.5,
+   "on": null,
+   "id": "sand-026",
+   "verdict": "A white object about 3 m across with the same sharp outline on the 2021, 2023 and 2025 photos (a stone or a small structure), white where Johannesberg's sand is tan: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679262.1,
+    6626257.8
+   ],
+   "areaM2": 594.5,
+   "slug": "johannesberg",
+   "hole": 18,
+   "metresFromHole": 75.4,
+   "on": null,
+   "id": "sand-027",
+   "verdict": "The edge of the car park by the clubhouse: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679221.6,
+    6626204.2
+   ],
+   "areaM2": 84.2,
+   "slug": "johannesberg",
+   "hole": 18,
+   "metresFromHole": 55.4,
+   "on": null,
+   "id": "sand-028",
+   "verdict": "The forked gravel path by hole 18: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679211.3,
+    6626176.6
+   ],
+   "areaM2": 8.8,
+   "slug": "johannesberg",
+   "hole": 18,
+   "metresFromHole": 46.3,
+   "on": null,
+   "id": "sand-029",
+   "verdict": "A light gable of the hotel's roof: not sand"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679213.9,
+    6626165.9
+   ],
+   "areaM2": 1341.3,
+   "slug": "johannesberg",
+   "hole": 18,
+   "metresFromHole": 16.5,
+   "on": null,
+   "id": "sand-030",
+   "verdict": "The paths and terrace round the clubhouse by hole 18's green: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679207.5,
+    6626217.8
+   ],
+   "areaM2": 82,
+   "slug": "johannesberg-9",
+   "hole": 1,
+   "metresFromHole": 70.1,
+   "on": null,
+   "id": "sand-031",
+   "verdict": "The practice bunker by the practice green: the model holds it as a scenery bunker (geometry.scenery.bunkers[0] of the migration model contains this point), which the audit does not read; it is not missing"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678630.3,
+    6626172.5
+   ],
+   "areaM2": 51,
+   "slug": "johannesberg-9",
+   "hole": 3,
+   "metresFromHole": 29.2,
+   "on": null,
+   "id": "sand-032",
+   "verdict": "A bare, sandy patch in the nine's unmown meadow rough (pale dry grass all over in 2021), irregular and unraked: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678601,
+    6626160.8
+   ],
+   "areaM2": 1907,
+   "slug": "johannesberg-9",
+   "hole": 3,
+   "metresFromHole": 42,
+   "on": null,
+   "id": "sand-033",
+   "verdict": "A large bare, sandy area of the nine's unmown meadow rough at hole 3, irregular and unraked: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678692.4,
+    6626128.9
+   ],
+   "areaM2": 12.9,
+   "slug": "johannesberg-9",
+   "hole": 3,
+   "metresFromHole": 16.6,
+   "on": null,
+   "id": "sand-034",
+   "verdict": "A bare patch in the nine's meadow rough at hole 3: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678682,
+    6626005.5
+   ],
+   "areaM2": 54.4,
+   "slug": "johannesberg-9",
+   "hole": 3,
+   "metresFromHole": 15,
+   "on": null,
+   "id": "sand-035",
+   "verdict": "A bare patch in the nine's meadow rough at hole 3: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678673.4,
+    6626208.8
+   ],
+   "areaM2": 18.5,
+   "slug": "johannesberg-9",
+   "hole": 4,
+   "metresFromHole": 4.5,
+   "on": null,
+   "id": "sand-036",
+   "verdict": "A bare patch in the rough beside the nine's hole 4, grass in 2021: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678689.7,
+    6626189.9
+   ],
+   "areaM2": 30.6,
+   "slug": "johannesberg-9",
+   "hole": 4,
+   "metresFromHole": 12.7,
+   "on": null,
+   "id": "sand-037",
+   "verdict": "A bare patch beside a small square structure at the nine's hole 4: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678921.6,
+    6625959.8
+   ],
+   "areaM2": 34,
+   "slug": "johannesberg-9",
+   "hole": 6,
+   "metresFromHole": 27.2,
+   "on": null,
+   "id": "sand-038",
+   "verdict": "A bare patch in the nine's meadow rough at hole 6: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678778.5,
+    6625957.3
+   ],
+   "areaM2": 116,
+   "slug": "johannesberg-9",
+   "hole": 7,
+   "metresFromHole": 23.7,
+   "on": null,
+   "id": "sand-039",
+   "verdict": "A bare patch in the nine's meadow rough at hole 7: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679016.9,
+    6625950.4
+   ],
+   "areaM2": 47.4,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 20.4,
+   "on": null,
+   "id": "sand-040",
+   "verdict": "A bare patch in the nine's meadow rough at hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679036.3,
+    6625949.6
+   ],
+   "areaM2": 87.8,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 21.9,
+   "on": null,
+   "id": "sand-041",
+   "verdict": "A bare patch in the nine's meadow rough at hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678866.7,
+    6625948.5
+   ],
+   "areaM2": 74.5,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 23.8,
+   "on": null,
+   "id": "sand-042",
+   "verdict": "A bare patch in the nine's meadow rough at hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679066.1,
+    6625942.4
+   ],
+   "areaM2": 21.2,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 25.4,
+   "on": null,
+   "id": "sand-043",
+   "verdict": "A bare patch in the nine's meadow rough at hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678758.5,
+    6625920
+   ],
+   "areaM2": 231.7,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 4.6,
+   "on": null,
+   "id": "sand-044",
+   "verdict": "Bare, sparsely grassed ground on the bank of the water at the nine's hole 8, dry grass in 2021, irregular with no raked edge: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    678825.2,
+    6625912.3
+   ],
+   "areaM2": 23.5,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 3.9,
+   "on": null,
+   "id": "sand-045",
+   "verdict": "A bare strip on the bank by the nine's hole 8, beside a small square structure: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679141.9,
+    6625909.7
+   ],
+   "areaM2": 21.3,
+   "slug": "johannesberg-9",
+   "hole": 8,
+   "metresFromHole": 13,
+   "on": null,
+   "id": "sand-046",
+   "verdict": "The bare edge of the bank at the nine's hole 8: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679182.8,
+    6626010.2
+   ],
+   "areaM2": 27.8,
+   "slug": "johannesberg-9",
+   "hole": 9,
+   "metresFromHole": 12.6,
+   "on": null,
+   "id": "sand-047",
+   "verdict": "The bare shore of the pond at the nine's hole 9: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679142,
+    6626003.6
+   ],
+   "areaM2": 78,
+   "slug": "johannesberg-9",
+   "hole": 9,
+   "metresFromHole": 24.5,
+   "on": null,
+   "id": "sand-048",
+   "verdict": "The bare shore of the pond at the nine's hole 9: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679146.9,
+    6625980.5
+   ],
+   "areaM2": 83.4,
+   "slug": "johannesberg-9",
+   "hole": 9,
+   "metresFromHole": 17.2,
+   "on": null,
+   "id": "sand-049",
+   "verdict": "Bare ground at the pond's edge at the nine's hole 9: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    679182.2,
+    6625972.9
+   ],
+   "areaM2": 569.9,
+   "slug": "johannesberg-9",
+   "hole": 9,
+   "metresFromHole": 4.3,
+   "on": null,
+   "id": "sand-050",
+   "verdict": "The bare shore of the pond at the nine's hole 9: not a bunker (sand sheets of 13 December, 2025 and 2021 photos)"
+  },
+  {
+   "kind": "waste_sand",
+   "at": [
+    679443.2,
+    6626171.2
+   ],
+   "areaM2": 3157.5,
+   "slug": "johannesberg",
+   "hole": 1,
+   "metresFromHole": 66,
+   "on": null,
+   "id": "sand-051",
+   "verdict": "The tan gravel path network by hole 1 and the clubhouse: not a waste area"
+  },
+  {
+   "kind": "waste_sand",
+   "at": [
+    679210,
+    6626162.8
+   ],
+   "areaM2": 906.2,
+   "slug": "johannesberg",
+   "hole": 18,
+   "metresFromHole": 23.8,
+   "on": null,
+   "id": "sand-052",
+   "verdict": "The paths and terrace round the clubhouse by hole 18: not a waste area"
+  }
+ ],
+ "before": {
+  "captured": "2021-04-18",
+  "levels": {
+   "sandBrightness": 167,
+   "turfBrightness": 102,
+   "sandNdvi": -0.12,
+   "turfNdvi": 0.28
+  },
+  "lines": {
+   "wasSand": 0.85,
+   "wasGrass": 0.1,
+   "shade": 0.3
+  },
+  "bunkers": 27,
+  "wasSand": 15,
+  "changed": [
+   {
+    "id": "johannesberg-bunker-01-1",
+    "slug": "johannesberg",
+    "hole": 1,
+    "wasSand": 0.71,
+    "wasGrass": 0.24
+   },
+   {
+    "id": "johannesberg-bunker-02-1",
+    "slug": "johannesberg",
+    "hole": 2,
+    "wasSand": 0.83,
+    "wasGrass": 0.17
+   },
+   {
+    "id": "johannesberg-bunker-04-3",
+    "slug": "johannesberg",
+    "hole": 4,
+    "wasSand": 0.75,
+    "wasGrass": 0.2
+   },
+   {
+    "id": "johannesberg-bunker-06-2",
+    "slug": "johannesberg",
+    "hole": 6,
+    "wasSand": 0.77,
+    "wasGrass": 0.21
+   },
+   {
+    "id": "johannesberg-bunker-08-1",
+    "slug": "johannesberg",
+    "hole": 8,
+    "wasSand": 0.72,
+    "wasGrass": 0.26
+   },
+   {
+    "id": "johannesberg-bunker-15-2",
+    "slug": "johannesberg",
+    "hole": 15,
+    "wasSand": 0.82,
+    "wasGrass": 0.18
+   }
+  ],
+  "shaded": [
+   {
+    "id": "johannesberg-bunker-07-1",
+    "slug": "johannesberg",
+    "hole": 7,
+    "wasSand": 0.06,
+    "wasGrass": 0.08
+   },
+   {
+    "id": "johannesberg-bunker-08-2",
+    "slug": "johannesberg",
+    "hole": 8,
+    "wasSand": 0.33,
+    "wasGrass": 0.02
+   },
+   {
+    "id": "johannesberg-bunker-11-1",
+    "slug": "johannesberg",
+    "hole": 11,
+    "wasSand": 0.13,
+    "wasGrass": 0.04
+   },
+   {
+    "id": "johannesberg-bunker-11-2",
+    "slug": "johannesberg",
+    "hole": 11,
+    "wasSand": 0.63,
+    "wasGrass": 0
+   }
+  ]
+ }
+}
