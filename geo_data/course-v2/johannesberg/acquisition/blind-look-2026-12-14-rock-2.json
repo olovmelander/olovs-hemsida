@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "ground": "johannesberg",
+  "date": "2026-12-14",
+  "purpose": "What the third blind look of 14 December (capture 5efdde445bea, the traced-rock build with the map's tee line and two-sided roofs) found that the earlier answers did not cover: the range's dividers in the phone map, the field beyond the long barn w296165889, the snow on the pines, and the nine's 8th photo. Its other findings repeat earlier ones and keep their answers (blind-look-2026-12-14.json, blind-look-2026-12-14-rock.json, regrowth-2026-12-13.json).",
+  "method": "Read off the capture's own pictures and report (johannesbergbuild/cache/visual-review/5efdde445bea-murU88, private) and the published records; colours are medians of the JPEG's pixels.",
+  "rangeDividers": {
+    "sheets": ["johannesberg-site-johannesberg-range-hut-map"],
+    "reading": "Since this build the phone map draws the range's bays: ten mats 4.94 m apart on the pale 4 m strip, as the look saw (blind-look-2026-12-14-rock.json rangeBays). The white dividers between them are 1.1 m panels standing on the strip, and the map draws a range's ground and leaves its standing equipment (dividers, kerbs, posts) to the detailed course, as it does on every range; the measured mats at Tjusta and Bro Hof are flat on the map too."
+  },
+  "fieldBeyondBarn": {
+    "sheets": ["johannesberg-site-johannesberg-building-w296165889-map"],
+    "source": {
+      "path": "johannesbergbuild/course-model.json",
+      "sha256": "7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7"
+    },
+    "reading": "The olive area is the mapped farmland (infra.landuse, one ring from x -14 to 958, z -627 to 42) that begins about 37 m beyond the barn's south wall (the barn's camera plan spans z -701 to -664). Both modes draw it by one field rule (engine/field-ground.mjs, 13 December), each in its own colours. Measured in the two pictures, the field is yellower than the lawn in both: in Detaljerad 3D the far band reads a median of (138, 162, 92) against the lawn round the barn (89, 127, 61) and (75, 106, 48), red to green 0.85 against 0.70; in the phone map (117, 133, 84) against (88, 127, 63), 0.88 against 0.69. The detailed course's crop tone is the gentler of the two and reads mainly from above, as recorded when the rule was made; the rows and edge strips that would make a field read from low views were left as that work's second step."
+  },
+  "winterCrowns": {
+    "sheets": ["johannesberg-winter-crowns"],
+    "reading": "The crowns carrying snow are Norway spruces (conical, level sprays, no orange limbs) and the snow-free ones Scots pines (flat-topped crowns on bare orange limbs): two species in one stand, not one. By the winter rule every conifer holds snow on what faces the sky (engine/snow.mjs SNOW.crown: full snow past 0.5 facing up, a dusting at most 0.18 from 0.12): the spruce's sprays lie level and take it, and the realistic pine's needle tufts stand steeply on their twigs and take little. That the pines hold so little is the shared winter rule on the realistic pine, the same on every course, and is noted for the tree catalogue's next round. The blurred branch at the right edge belongs to a tree beside the camera."
+  },
+  "nine8Photo": {
+    "sheets": ["johannesberg-9-h08"],
+    "reading": "The photo panel covers the whole hole: the capture records its source coverage as 1 (100%) and the panel matches its native photo on 81 of 81 patches (correlation 0.997). It is drawn north up, and the nine's 8th runs west to east, so the strip holds the tee at its west (left) end, where the line of play starts, and the green and pond at its east end. The photo is johannesberg-9-h08-photo.png, sha256 41c192c18b613b74f60057c99acc8c47edaff52a833216219de6c01b61ecac65, in the private capture."
+  }
+}
