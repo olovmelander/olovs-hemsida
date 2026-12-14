@@ -125,6 +125,13 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
         + `give output/water-trace/${groundId}/blind to a second reviewer (.claude/agents/ring-reviewer.md; water-trace.mjs --second), answer each doubt `
         + `(a decision in geo_data/course-v2/${groundId}/water/water-decisions.json and trace again, or --resolve / --fault), emit the packs `
         + "(the builder's emit-pack, or the stages below), then continue with --from water." }),
+    /* the rock beside play and its boulders, traced from the same photos and the laser, and looked at (14 December 2026,
+       owner: "Rock with boulders"). After the water: the dry ground it reads holds the traced water's margins */
+    step('rock', 'the rock beside play and its stones, traced from the photos and the laser, and looked at', when(published, [node('tools/rock-trace.mjs', '--ground', groundId),
+      node('tools/rock-trace.mjs', '--ground', groundId, '--check', '--looked')]),
+      { gate: `Look at output/rock-trace/${groundId}/sheets and record it (rock-trace.mjs --ground ${groundId} --record --reviewer "<who, on what>"), `
+        + `give output/rock-trace/${groundId}/blind to a second reviewer (.claude/agents/ring-reviewer.md; rock-trace.mjs --second), answer each doubt `
+        + "(--resolve or --fault), emit the packs (the builder's emit-pack, or the stages below), then continue with --from rock." }),
     step('tests', 'the builds\' own tests', builds.filter(b => has(`${b}/course.node-test.mjs`)).map(b => node('--test', '--test-concurrency=1', `${b}/course.node-test.mjs`))),
     // only a ground compiled here from EPSG:3006 layers has models to inventory this way
     step('inventory', 'the models and checksums in the ground source records', when(builds.some(b => has(b + '/mapping/course-input.json')), [
@@ -153,10 +160,11 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     // The correction record reads the current map-buildings campus identity.
     // Rebuilding the campus map after this point would invalidate every measured exclusion.
-    step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [
+    step('quality', 'the quality gate, and every pack drawing the traced water and rock', when(hasProfile || published, [
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
+      node('tools/rock-trace.mjs', '--ground', groundId, '--check'),
       ...when(config, routings.map(r => node('packages/course-geo/mapping/green-edge.mjs', '--build', r.build,
         '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',

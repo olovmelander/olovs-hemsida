@@ -11,6 +11,7 @@ import { safePath, writeJson, readJson, inventory, digest } from './io.mjs';
 import { STAGES, assertWorkflow } from './standard.mjs';
 import { readLandmarkSurvey } from '../../tools/tree-pipeline/landmarks.mjs';
 import { tracedWaterPath } from '../course-pack/traced-water.mjs';
+import { tracedRockPath } from '../course-pack/traced-rock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export function verifyCaptureCandidate(ctx, built) {
@@ -43,8 +44,9 @@ export function configuredWorkflow(ctx) {
   const inputs = stageInputFiles(ctx);
   const survey = readLandmarkSurvey(ctx.root, ctx.groundId);
   const landmarkInputs = survey ? [survey.file, ...survey.sources.map(ref => ref.path)] : [];
-  /* the ground's traced water (tools/water-trace.mjs), once it has one: every pack the mapping stage compiles draws it */
-  const water = fs.existsSync(safePath(ctx.root, tracedWaterPath(ctx.groundId))) ? [tracedWaterPath(ctx.groundId)] : [];
+  /* the ground's traced water and rock (tools/water-trace.mjs, rock-trace.mjs), once it has them: every pack the mapping
+     stage compiles draws them */
+  const water = [tracedWaterPath(ctx.groundId), tracedRockPath(ctx.groundId)].filter(file => fs.existsSync(safePath(ctx.root, file)));
   for (const [i, stage] of STAGES.entries()) {
     const previous = i ? STAGES[i - 1] : null;
     w.stages[stage] = {

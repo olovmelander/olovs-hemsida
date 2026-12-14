@@ -20,6 +20,7 @@ import zlib from 'node:zlib';
 import { readPack, inflateStream, readCard } from './lib.mjs';
 import { runtimeWater } from './runtime-water.mjs';
 import { applyTracedWater, loadTracedWater } from './traced-water.mjs';
+import { applyTracedRock, loadTracedRock } from './traced-rock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -71,9 +72,13 @@ gate(Buffer.compare(s1, b64('HF1.b64')) === 0, `HF1 stream byte-identical to the
        its page's rings with the traces, as every pack is compiled (compile-pack.mjs); the page keeps its builder's */
     const traced = loadTracedWater(ROOT, header.slug);
     if (traced?.size) pv.water = applyTracedWater(pv.water, traced).map(runtimeWater);
+    /* the third (14 December 2026): a ground whose rock is traced (tools/rock-trace.mjs) draws its areas as its rock
+       and carries its stones, as every pack is compiled; the page keeps its builder's */
+    const rock = loadTracedRock(ROOT, header.slug);
+    if (rock) { pv.veg = applyTracedRock(pv.veg, rock); pv.rock = { stones: rock.stones }; }
     const same = Object.keys(kv).every(k => meta(pv[k], kv[k]))
               && Object.keys(pv).length === Object.keys(kv).length;
-    gate(same, `vector stream equals the page after the declared migration (isSea defaulted on ${pv.water.length} rings${traced?.size ? `, ${traced.size} drawn as traced` : ''})`);
+    gate(same, `vector stream equals the page after the declared migration (isSea defaulted on ${pv.water.length} rings${traced?.size ? `, ${traced.size} drawn as traced` : ''}${rock ? `, ${rock.stones.length} traced stones` : ''})`);
   }
 }
 const sansBytes = ({ bytes, ...r }) => r;

@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it. Man-made clutter can pass every rock test; no map marks these yards.",
+ "notRock": [
+  {
+   "id": "tjusta-farmyard-west",
+   "ring": [[669067.2, 6611328], [669184, 6611328], [669184, 6611252.2], [669139.2, 6611252.2], [669126.4, 6611231.4], [669096, 6611231.4], [669096, 6611260.2], [669067.2, 6611279.4]],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t669056_6611200): the farm yard round the long black barn north of the green, its rows of machinery and scrap, stacked silage bales and a log pile, traced as rock where they stand grey and mottled. The outcrop west of it (the sheet's west edge, continuing from t668928_6611200) is left out of this ring and stays rock."
+  },
+  {
+   "id": "tjusta-farmyard-east",
+   "ring": [[669184, 6611328], [669230.4, 6611328], [669230.4, 6611300.2], [669232, 6611289], [669278.4, 6611252.2], [669280, 6611233], [669259.2, 6611233], [669216, 6611271.4], [669218.4, 6611245.8], [669184, 6611245.8]],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t669184_6611200): the yard east of the barn with its trailers and containers, the stacks of white silage bales and the two rows of logs along the farm road, traced as rock in pieces. The outcrops in the rough north and east of the log rows are outside this ring and stay rock."
+  },
+  {
+   "id": "tjusta-sawmill-yard",
+   "ring": [[669392, 6611183.4], [669401.6, 6611183.4], [669440, 6611143.4], [669440, 6611105], [669425.6, 6611072], [669425.6, 6611044.2], [669380.8, 6611044.2], [669380.8, 6611130.6], [669392, 6611133.8]],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheets t669312_6611072 and t669312_6610944): the gravel yard by the road with its timber stacks, pallets and white bags, and the strip south of it where brush is piled and burnt (a dark burn heap on the 2021 photo), traced as rock with boulders."
+  },
+  {
+   "id": "tjusta-material-dump",
+   "ring": [[669320, 6611229.8], [669352, 6611229.8], [669352, 6611328], [669379.2, 6611328], [669379.2, 6611365.8], [669328, 6611365.8], [669320, 6611348.2]],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheets t669312_6611200 and t669312_6611328): the material depot west of the green, a heap of dark crushed stone, a pile of sand and rubble beside the cart path, traced as rock. Crushed stone in a heap is not an outcrop or its boulders."
+  }
+ ]
+}

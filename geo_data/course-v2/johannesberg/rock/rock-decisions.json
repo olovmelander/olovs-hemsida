@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "groundId": "johannesberg",
+ "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it.",
+ "notRock": [
+  {
+   "id": "johannesberg-manor-southwest",
+   "ring": [[679286.4, 6626176], [679344, 6626176], [679344, 6626228.2], [679286.4, 6626228.2]],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t679296_6626176): the manor's south-west corner, its car park, the fenced court, the lawn west of the long barn and the work yard south of it. Three small outlines there lay on a dark patch of lawn, at a road's edge and along the parked cars; no rock shows in this corner on either photo."
+  }
+ ]
+}

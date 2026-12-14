@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { sha256 } from './lib.mjs';
 import { compilePack } from './compile-pack.mjs';
 import { loadTracedWater } from './traced-water.mjs';
+import { loadTracedRock } from './traced-rock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const [buildDir, outDir, slugArg] = process.argv.slice(2);
@@ -27,7 +28,7 @@ let cover = null;
 try { cover = readJSON(path.join(HERE, 'tree-cover.json')); } catch {}
 
 const slug = slugArg || path.basename(buildDir.replace(/\/$/, '')).replace(/build$/, '');
-const pack = compilePack({ model, heightfields: hf, cover, slug, tracedWater: loadTracedWater(ROOT, slug) });
+const pack = compilePack({ model, heightfields: hf, cover, slug, tracedWater: loadTracedWater(ROOT, slug), tracedRock: loadTracedRock(ROOT, slug) });
 
 const outAbs = path.join(ROOT, outDir);
 fs.mkdirSync(outAbs, { recursive: true });

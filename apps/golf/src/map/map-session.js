@@ -789,6 +789,7 @@ async function start() {
     rangePoles: course.features.rangePoles,
     practiceFlags: course.features.practiceFlags,
     parkedCars: course.features.parkedCars,
+    rockStones: course.features.rockStones,
     onChange: invalidate,
   });
   if (MEASURED_ROOFS) {

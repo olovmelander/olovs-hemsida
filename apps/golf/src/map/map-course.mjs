@@ -21,6 +21,7 @@ import { measuredMatLine } from '../engine/range-mat-line.mjs';
 import { fittedTransportLine } from '../engine/transport-line.mjs';
 import { roadSurface, parkingSurface } from '../engine/road-surface.mjs';
 import { surveyedParkingSpots } from '../engine/surveyed-parking.mjs';
+import { stoneOf } from '../engine/rock-stones.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
@@ -42,6 +43,8 @@ export const MAP_KNOWS = Object.freeze({
     'railway', 'mappedPoints', 'barriers', 'bridges', 'drainage', 'bulkheads']),
   scenery: Object.freeze(['range', 'greens', 'tees', 'fairways', 'bunkers', 'grass', 'practiceGreens', 'mappedFeatures', 'sourceFeatures',
     'rangeFacilities', 'rangeTee', 'cartPark', 'cartParks', 'woodlandContext']),
+  /* the traced rock's own lists (packages/course-pack/traced-rock.mjs): its areas are vegetation `rock` */
+  rock: Object.freeze(['stones']),
   notDrawn: Object.freeze({
     'infra.preserveMappedBoundaries': 'a flag for the detailed course', 'infra.bridgePlacement': 'a placement policy', 'infra.objectPlacement': 'a placement policy',
     'infra.vegetationPlacement': 'a placement policy', 'infra.terrainPlacement': 'a placement policy',
@@ -178,6 +181,11 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
 
   const features = {
     parkedCars: (infra.parking ?? []).flatMap(lot => surveyedParkingSpots(lot, place)),
+    /* the traced stones (engine/rock-stones.mjs), placed and turned as the map places the ground */
+    rockStones: (vectors.rock?.stones ?? []).map(stoneOf).map(stone => {
+      const [x, z] = place([stone.x, stone.z]), [tx, tz] = place([stone.x + Math.cos(stone.heading), stone.z + Math.sin(stone.heading)]);
+      return { ...stone, x, z, heading: Math.atan2(tz - z, tx - x), c: [x, z] };
+    }),
     landuse: [...(infra.landuse ?? []), ...(far?.landuse ?? [])].filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), kind: item.kind ?? null,
         ...(item.innerRings?.length ? { innerRings: item.innerRings.filter(ring => validRing(ring)).map(placeAll) } : {}) })),

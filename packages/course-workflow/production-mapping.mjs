@@ -4,6 +4,7 @@ import { collectCoordinatePairs, localToLatLon, localToProjected, roundedCoordin
 import { latLonToSweref99Tm, horizontalProjectionBackend } from '../course-geo/proj.mjs';
 import { compilePack } from '../course-pack/compile-pack.mjs';
 import { loadTracedWater } from '../course-pack/traced-water.mjs';
+import { loadTracedRock } from '../course-pack/traced-rock.mjs';
 import { readPack, inflateStream } from '../course-pack/lib.mjs';
 import { validateOrthoRing } from '../../geobuild/mapping/apply-ortho-review.mjs';
 import { readPinned, pinned, writeBytes } from './production-inputs.mjs';
@@ -166,9 +167,10 @@ export function compileMapping(ctx, out) {
     const migrated = migrateModel(model, source);
     writeJson(ctx.root, `${out}/models/${c.slug}.epsg3006.json`, { schemaVersion: 1, groundId: ctx.groundId,
       source: c.model, ...migrated });
-    // the ground's traced water, once it is traced and looked at (tools/water-trace.mjs), as every pack takes it
+    // the ground's traced water and rock, once traced and looked at (tools/water-trace.mjs, rock-trace.mjs), as every pack takes them
     const pack = compilePack({ model, heightfields: readPinned(ctx.root, c.heightfields),
-      cover: c.cover ? readPinned(ctx.root, c.cover) : null, slug: c.slug, tracedWater: loadTracedWater(ctx.root, c.slug) });
+      cover: c.cover ? readPinned(ctx.root, c.cover) : null, slug: c.slug, tracedWater: loadTracedWater(ctx.root, c.slug),
+      tracedRock: loadTracedRock(ctx.root, c.slug) });
     const decoded = readPack(pack);
     assert.equal(decoded.header.slug, c.slug);
     for (const [key, stream] of [['HF0', decoded.s0], ['HF1', decoded.s1]]) {

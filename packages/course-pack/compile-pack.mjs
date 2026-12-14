@@ -5,10 +5,13 @@ import { writePack } from './lib.mjs';
 import { runtimeScenery } from './runtime-scenery.mjs';
 import { runtimeWater } from './runtime-water.mjs';
 import { applyTracedWater } from './traced-water.mjs';
+import { applyTracedRock } from './traced-rock.mjs';
 
 /* `tracedWater`: the layout's traced water (traced-water.mjs), which every ground's water is drawn with once it
-   is traced and looked at; without it the model's water is compiled as it was. */
-export function compilePack({ model, heightfields: hf, cover = null, slug, tracedWater = null }) {
+   is traced and looked at; without it the model's water is compiled as it was. `tracedRock`: the layout's traced
+   rock (traced-rock.mjs), its areas drawn as the vegetation's rock and its stones carried last as `rock.stones`;
+   without it the pack is compiled as it was, byte for byte. */
+export function compilePack({ model, heightfields: hf, cover = null, slug, tracedWater = null, tracedRock = null }) {
 const OLD = model.lakeLevel !== undefined;
 const drawIds = model.drawRecordVersion === 1;
 /* -- verbatim from the builds' embed.mjs; do not "improve" the key order -------- */
@@ -40,12 +43,13 @@ const vec = {
     ...(s.observation && s.contextOnly ? { contextOnly: true, waterSurfaceStatus: s.waterSurfaceStatus } : {}),
     ...(s.reviewedBanks ? { reviewedBanks: s.reviewedBanks } : {}),
     ...(model.infra.bridgePlacement === 'mapped-only' ? Object.fromEntries(['id', 'kind', 'tunnel', 'covered', 'layer', 'width', ...(s.contextOnly ? ['widthMetres', 'widthStatus', 'sourceId', 'waterSurfaceStatus', 'contextOnly'] : [])].filter(k => s[k] !== undefined).map(k => [k, s[k]])) : {}) })),
-  veg: model.vegetation,
+  veg: applyTracedRock(model.vegetation, tracedRock),
   cover,
   infra: model.infra,
   /* the newer builds may carry traced surroundings too (Puttom: the works yard) */
   surround: model.surround ?? { clearfells: [], yard: null, hayfields: null, shallows: [] },
   scenery: runtimeScenery(model),
+  ...(tracedRock ? { rock: { stones: tracedRock.stones } } : {}),
 };
 /* ------------------------------------------------------------------------------- */
 

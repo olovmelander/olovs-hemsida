@@ -7,6 +7,7 @@
    0 a house raised from its footprint, 1 a club's own modelled building (map-gl.mjs). */
 import { RANGE_POLE_COLOUR, rangePoleFaces, practiceFlagFaces } from '../engine/range-poles.mjs';
 import { parkedCarFaces } from '../engine/surveyed-parking.mjs';
+import { stoneFaces, stoneSeat } from '../engine/rock-stones.mjs';
 
 export const HOUSE_FLOATS = 12; // includes the relief offset above the physical ground datum
 
@@ -25,6 +26,18 @@ function raisedEquipment(items, heightAt, facesFor) {
 export const raiseRangePoles = (poles, heightAt) => raisedEquipment(poles, heightAt, ({ c, height }) => rangePoleFaces(c, height));
 export const raisePracticeFlags = (flags, heightAt) => raisedEquipment(flags, heightAt, ({ c }) => practiceFlagFaces(c));
 export const raiseParkedCars = (cars, heightAt) => raisedEquipment(cars, heightAt, parkedCarFaces);
+
+/* The traced stones (engine/rock-stones.mjs): each seated on the lowest ground under its rim, as the detailed
+   course seats it, and raised from there with the model's foot, so it darkens toward the ground it stands in. */
+export function raiseRockStones(stones, heightAt) {
+  const out = [];
+  for (const stone of stones) {
+    const seat = stoneSeat(stone, heightAt);
+    if (!Number.isFinite(seat)) continue;
+    for (const { corners, normal, colour } of stoneFaces(stone, seat)) for (const corner of corners) out.push(...corner, seat, ...normal, ...colour, 1, 0);
+  }
+  return new Float32Array(out);
+}
 
 const DEFAULT_HEIGHT = 5.4;
 

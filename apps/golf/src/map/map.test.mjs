@@ -1805,7 +1805,7 @@ describe('nothing in a pack is left off the map', () => {
     const { vectors } = packFor(packs.find(meta => meta.slug === slug));
     const unknown = [];
     for (const feature of vectors.scenery?.mappedFeatures ?? []) if (!MAP_KNOWS.mappedKinds.includes(feature.kind)) unknown.push(`mapped kind ${feature.kind}`);
-    for (const group of ['infra', 'scenery']) for (const [key, value] of Object.entries(vectors[group] ?? {})) {
+    for (const group of ['infra', 'scenery', 'rock']) for (const [key, value] of Object.entries(vectors[group] ?? {})) {
       if (present(value) && !MAP_KNOWS[group].includes(key) && !MAP_KNOWS.notDrawn[`${group}.${key}`]) unknown.push(`${group}.${key}`);
     }
     expect([...new Set(unknown)], 'paint it in map-course.mjs and map-paint.mjs, or name it under MAP_KNOWS.notDrawn with its reason').toEqual([]);

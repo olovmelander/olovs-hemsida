@@ -78,6 +78,8 @@ export function preparedTintAllowed(search) {
     'crownsun', 'neartree', 'fillbands',
     // nor the ditches' water drawn over the coarser ground round it: its depth is drawn nearer the eye
     'ditchdrape',
+    // nor the traced boulders, which stand on the ground and change none of it
+    'rockstones',
     // and the surface relief pilot, which the painted finish never read
     'surfaceRelief']);
   return [...params.keys()].every(key => displayOnly.has(key));
