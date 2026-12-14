@@ -20,6 +20,25 @@ function along(line, step) {
 const pillsOnSand = typeof location !== 'undefined' && new URLSearchParams(location.search).get('hazardpills') === 'before';
 /* ?pinpills=before lets the flag push a greenside bunker's pill down onto its sand, as it was. */
 const pillsUnderPin = typeof location !== 'undefined' && new URLSearchParams(location.search).get('pinpills') === 'before';
+/* ?pillclear=before lets a bunker's pill stand on another bunker's sand, as it was. */
+const pillsOverOtherSand = typeof location !== 'undefined' && new URLSearchParams(location.search).get('pillclear') === 'before';
+
+function insideRing(x, y, ring) {
+  let within = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i], b = ring[j];
+    if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) within = !within;
+  }
+  return within;
+}
+
+/** Whether a pill centred on `p`, `half` wide and `rise` tall either way, covers ground inside the screen ring:
+    a corner of the ring under the pill, or a point of the pill inside the ring. */
+export function pillOnRing(p, half, rise, ring) {
+  if (ring.some(q => Math.abs(q.x - p.x) <= half && Math.abs(q.y - p.y) <= rise)) return true;
+  for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) if (insideRing(p.x + i * half / 2, p.y + j * rise, ring)) return true;
+  return false;
+}
 
 export function createOverlay(canvas) {
   const ctx = canvas.getContext('2d');
@@ -33,7 +52,7 @@ export function createOverlay(canvas) {
      pill off (the blind review, Bro Hof Stadium 11, 13 and 16 and Castle 12, 27 November). A place on the flag
      does not fit either, and below the sand is the last place before its middle: the flag moved a greenside
      bunker's pill from above it down onto its sand (Tjusta 4, Johannesberg 9, the blind reviews of 13 and 14
-     December). */
+     December). Nor does a place on another bunker's sand (`fits` holds that, below). */
   function besideSand(hazard, middle, words, at, from, to, fits = () => true) {
     const points = hazard.outline.map(([x, z]) => at(x, z)).filter(p => Number.isFinite(p.x));
     if (!points.length) return middle;
@@ -353,6 +372,14 @@ export function createOverlay(canvas) {
           }
         }
 
+        /* A pill never stands on another bunker's sand. With the flag above it and the screen's edge beside
+           it, Tjusta 4's front-left bunker took the place across the line of play, on the second greenside
+           bunker, whose own pill it then crowded out (the blind review, 14 December). */
+        const sands = pillsOverOtherSand ? [] : hazards.filter(h => h.kind === 'bunker' && h.outline?.length > 2)
+          .map(h => ({ hazard: h, ring: h.outline.map(([x, z]) => at(x, z)) }))
+          .filter(({ ring }) => ring.every(p => Number.isFinite(p.x)));
+        const onOtherSand = (p, half, own) => sands.some(({ hazard, ring }) => hazard !== own && pillOnRing(p, half, 6.25 * emphasis + 5, ring));
+
         for (const hazard of hazards) {
           const front = `${hazard.approximate ? '≈' : ''}${Math.round(hazard.front)}`;
           const words = hazard.carry === null ? `${front}${hazard.openWater ? '+' : ''} m` : `${front}–${Math.round(hazard.carry)} m`;
@@ -362,7 +389,7 @@ export function createOverlay(canvas) {
              group's middle the pill hid a small greenside bunker (Bro Hof Castle 2, the blind review,
              27 November). ?hazardpills=before is the pill on the middle. */
           const whole = (p, half) => inside({ x: p.x - half, y: p.y }) && inside({ x: p.x + half, y: p.y })
-            && (pillsUnderPin || !onPin(p));
+            && (pillsUnderPin || !onPin(p)) && !onOtherSand(p, half, hazard);
           if (hazard.kind === 'bunker' && hazard.outline?.length && !pillsOnSand) s = besideSand(hazard, s, words, at, origin && at(origin[0], origin[1]), pin, whole);
           if (onPin(s)) s = { x: s.x, y: s.y + 30 * emphasis };
           /* A pill whose middle is on the screen is shown whole, moved in from the edge. */

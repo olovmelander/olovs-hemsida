@@ -297,6 +297,10 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   on the group's middle. A place on the flag does not count, and below the sand is the last
   place tried before its middle: a greenside bunker whose place above fell on the flag was
   drawn under its own pill (Tjusta 4, Johannesberg 9, 14 December). `?pinpills=before`.
+  Nor does a place on another bunker's sand: with the flag above it and the screen's edge
+  beside it, Tjusta 4's front-left bunker then took the place across the line, on the
+  second greenside bunker, whose own pill it crowded out (the blind review, 14 December).
+  `?pillclear=before`.
 - **An island in a lake is land.** The pack keeps each water's islands (`innerRings`) and
   the map paints them as holes in the lake, with their own shores and shallows (Mälaren's
   1.2 ha island off Stadium 15 stood its trees in open water). `?waterislands=0` is the lake
