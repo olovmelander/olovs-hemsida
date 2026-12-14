@@ -196,7 +196,10 @@ The report names changed tree IDs or stand tile/positions, the hole, and the exc
 Before the quality check, `node tools/bake-map-tree-placement.mjs --ground <id>` derives the map's omissions at
 the exact candidate coordinates rejected by the detailed atlas, apron or campus. Each routing's small record in
 `apps/golf/public/models/map-tree-placement/` is bound to the pack, ground, mowing, landcover and club sources.
-Run with `--check` to compare the record with a fresh calculation. Missing detailed trees or changed species
+Run with `--check` to compare the record with a fresh calculation. Any republished pack moves its pin, and the map
+then plants with no omission or seat at all, so the rebuild's `quality` step bakes it again on every ground that has
+one, whichever builder made the ground (Johannesberg's hard-ground republish of 14 December left it stale and the
+map stood a pine through the range shelter's roof; run the whole step, never a hand list). Missing detailed trees or changed species
 and heights need a planter fix. The bake stops and names them. A tree standing in a club building's footprint is
 omitted wherever the building stands, near play or not (13 December: Johannesberg's roof returns at its barns,
 off every line of play, stood on the map only). The comparison runs on a ground with reviewed crossings, a

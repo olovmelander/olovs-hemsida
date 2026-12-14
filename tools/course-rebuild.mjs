@@ -170,8 +170,12 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     // The correction record reads the current map-buildings campus identity.
     // Rebuilding the campus map after this point would invalidate every measured exclusion.
+    // A republished pack moves the record's pinned inputs, and the map then plants without any omission or seat:
+    // so it is baked again on every ground that has one, whichever builder made it (Johannesberg's own builder
+    // was missed on 14 December, and the map stood a pine through the range shelter's roof).
     step('quality', 'the quality gate, and every pack drawing the traced water, rock and hard ground', when(hasProfile || published, [
-      ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
+      ...when(layers || routings.some(r => has(`apps/golf/public/models/map-tree-placement/${r.slug}.json`)),
+        [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
       node('tools/rock-trace.mjs', '--ground', groundId, '--check'),

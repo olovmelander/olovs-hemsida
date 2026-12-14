@@ -1032,7 +1032,7 @@ test('the rebuild bakes the phone map\'s pictures and the club\'s buildings afte
   const { rebuildPlan } = await import('./course-rebuild.mjs');
   const ids = rebuildPlan('tjusta').map(step => step.id);
   assert.ok(ids.indexOf('map-buildings') > ids.indexOf('map-land') && ids.indexOf('map-land') > ids.indexOf('promote'), ids.join(' '));
-  for (const id of ['tjusta', 'bro-hof']) {
+  for (const id of ['tjusta', 'bro-hof', 'johannesberg']) {
     const commands = rebuildPlan(id, { from:'map-buildings', to:'quality' }).flatMap(step=>step.commands.map(cmd=>cmd[1]));
     assert.ok(commands.indexOf('tools/bake-map-tree-placement.mjs') > commands.indexOf('tools/bake-map-buildings.mjs'), id);
     assert.ok(commands.indexOf('tools/check-course-quality.mjs') > commands.indexOf('tools/bake-map-tree-placement.mjs'), id);
