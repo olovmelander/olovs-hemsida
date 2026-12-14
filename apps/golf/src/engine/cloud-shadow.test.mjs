@@ -194,7 +194,7 @@ describe('cloud shadows', () => {
     expect(water.match(/sunlightAt\(/g)).toHaveLength(1);
     expect(main).toMatch(/cloud: CLOUD, ocean, showBed/);
     expect(main).toMatch(/createFlagMaterial\(flagAtlas, uSun, SUNLIT \? uThroughSun\.mul\(SUNLIT\) : uThroughSun\)/);
-    expect((main.match(/mul\(uSunThrough\)\.mul\(SUNLIT \?\? 1\)/g) || []).length).toBe(3);
+    expect((main.match(/mul\(uSunThrough\)\.mul\(SUNLIT \?\? 1\)/g) || []).length).toBe(4);
     expect(main).toMatch(/CLOUD\.setPreset\(p\); CLOUD\.setSun\(d\);/);
     /* drawn out along a low sun's light, behind its before; the air wraps the drift as the pattern asks */
     expect(main).toMatch(/const CLOUD_STRETCH_ON = new URLSearchParams\(location\.search\)\.get\('cloudstretch'\) !== '0';/);

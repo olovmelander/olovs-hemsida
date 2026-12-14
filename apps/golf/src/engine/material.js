@@ -58,11 +58,10 @@ export function paintedGround({ base, wp, DETAIL, uSun, mow = float(0), turf = f
   let c = base.mul(float(1).add(blotch).add(mow.mul(0.55))).mul(tone).mul(seasonTone)
     .mul(mix(float(1), paintedTurfStrength, turf));
   if (TOUR_TURF_ON) {
-    // Short cuts reveal a little pale leaf and thatch among green blades.
-    // Preserve luminance as the saturation changes, including in tree shade.
+    // Keep rich chlorophyll depth on mown cuts; allow only subtle dry straw in uncut seasonal rough.
     const luminance = c.dot(vec3(.2126, .7152, .0722));
-    const straw = mix(vec3(1), vec3(1.06, 1.005, .91), seasonal);
-    c = mix(c, vec3(luminance).mul(straw), turf.mul(.16));
+    const straw = mix(vec3(1.01, 1.00, .96), vec3(1.08, 1.00, .86), seasonal);
+    c = mix(c, vec3(luminance).mul(straw), turf.mul(mix(float(.035), float(.08), seasonal)));
   }
   if (WIND_SHEEN_ON) {
     /* long grass lays over most: the rough all of it, a fairway about a third, a green nothing */
@@ -74,18 +73,18 @@ export function paintedGround({ base, wp, DETAIL, uSun, mow = float(0), turf = f
   // sun catches the turf at grazing angles and tree shadows still occlude it.
   // Reuse the existing blotch/mowing samples; no glints, normal map or pass.
   /* winter's snow over all of it, thinner on mown turf and steep faces (snow.mjs) */
-  c = snowOnGround({ colour: c, normal: normalWorld, turf, gloss, blotch: blotchA });
+  c = snowOnGround({ colour: c, normal: normalWorld, turf, gloss, blotch: blotchA, fine: blotchC });
   if (TOUR_TURF_ON && gloss) {
-    // Short, rolled cuts have a narrower highlight even in dry conditions.
-    // The renderer lights it with the measured normal and the shadow map.
+    // Grass is a microfiber velvet, never glossy plastic: keep roughness high enough
+    // to eliminate white sky/sun mirror blowout while preserving subtle dew/wet sheen.
     const shortCut = smoothstep(.06, .43, gloss);
-    const cutRoughness = mix(float(.92), float(.53), shortCut)
-      .add(blotchB.mul(.065)).sub(mow.mul(.065))
-      .sub(paintedGrassSheen.mul(shortCut).mul(.08))
-      .sub(paintedWet.mul(shortCut).mul(.10)).clamp(.38, .96);
-    let roughness = mix(float(.94), cutRoughness, turf);
+    const cutRoughness = mix(float(.96), float(.78), shortCut)
+      .add(blotchB.mul(.05)).sub(mow.mul(.04))
+      .sub(paintedGrassSheen.mul(shortCut).mul(.05))
+      .sub(paintedWet.mul(shortCut).mul(.12)).clamp(.64, .98);
+    let roughness = mix(float(.95), cutRoughness, turf);
     if (sand) {
-      const sandRoughness = float(.86).add(blotchB.mul(.07)).sub(paintedWet.mul(.13));
+      const sandRoughness = float(.90).add(blotchB.mul(.06)).sub(paintedWet.mul(.12));
       roughness = mix(roughness, sandRoughness, sand);
     }
     return { colorNode: c, roughnessNode: roughness };

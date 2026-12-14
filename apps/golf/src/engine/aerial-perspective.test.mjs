@@ -144,8 +144,9 @@ describe('the light\'s glaze on the land', () => {
     const turf = new Color(0x4a7827);
     expect(glazed(turf, none).toArray()).toEqual(turf.toArray());
     const aerial = createAerialPerspective(new FogExp2(0xffffff, 0.0003));
-    aerial.setPreset(paintedAtmosphere('storm', ATMOSPHERE_PRESETS.storm));
-    expect(aerial.snapshot().glaze.amount).toBeCloseTo(0.35, 9);
+    const stormPreset = paintedAtmosphere('storm', ATMOSPHERE_PRESETS.storm);
+    aerial.setPreset(stormPreset);
+    expect(aerial.snapshot().glaze.amount).toBeCloseTo(stormPreset.glaze.amount, 9);
     aerial.setPreset(paintedAtmosphere('noon', ATMOSPHERE_PRESETS.noon));
     expect(aerial.snapshot().glaze.amount).toBe(0);
     const source = fs.readFileSync(new URL('./aerial-perspective.mjs', import.meta.url), 'utf8');

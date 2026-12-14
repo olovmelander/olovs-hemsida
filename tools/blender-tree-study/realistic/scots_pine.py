@@ -128,8 +128,8 @@ def _pine_bark_colour(kind, q, h, th, seed):
     up = min(1.0, max(0.0, q.y / max(1.0, h)))
     lo_grey = (.105, .088, .074)
     lo_plate = (.148, .118, .094)
-    flame = (.46, .195, .078)
-    twig = (.23, .142, .088)
+    flame = (.33, .162, .084)
+    twig = (.19, .125, .082)
     if kind in ('trunk', 'leader'):
         t = _smoothstep(.28, .55, up)
         mottle = .5 + .5 * math.sin(th * 3.0 + q.y * 2.2) * math.sin(q.y * 1.2 + th)
@@ -232,8 +232,8 @@ def inland_skeleton(skeleton, h, r, rng, variant):
             sub = smooth_curve([st, st + (lead * .62 + bd * .38) * (span * .30), st.lerp(end, .64) - UP * (span * .04), end], 6)
             br2 = br * (1.0 - .45 * w) * .54
             skeleton.tube(sub, collar_radii(br2, .011, 6, collar=.32), 4, 'branch')
-            pads.append((end + UP * .16, bd, radial(b_az + math.pi / 2), span * .80 + r * .085, .48))
-        pads.append((tip + UP * .18, d, side, reach * .23 + r * .095, .52))
+            pads.append((end + UP * .16, bd, radial(b_az + math.pi / 2), span * .90 + r * .105, .54))
+        pads.append((tip + UP * .18, d, side, reach * .27 + r * .115, .58))
 
     # 2. Terraced upper umbrella boughs off each co-leader — thinner pad_thick (.48-.56) keeps sky windows open!
     for li, (l_pts, l_rads, la) in enumerate(leaders):
@@ -267,8 +267,8 @@ def inland_skeleton(skeleton, h, r, rng, variant):
                 sub = smooth_curve([st, st + (lead * .62 + bd * .38) * (span * .30), st.lerp(end, .64) - UP * (span * .04), end], 6)
                 br2 = br * (1.0 - .40 * w) * .50
                 skeleton.tube(sub, collar_radii(br2, .010, 6, collar=.30), 5, 'branch')
-                pads.append((end + UP * .15, bd, radial(b_az + math.pi / 2), span * .82 + r * .078, .50))
-            pads.append((tip + UP * .18, d, side, reach * .24 + r * .092, .54))
+                pads.append((end + UP * .15, bd, radial(b_az + math.pi / 2), span * .90 + r * .092, .54))
+            pads.append((tip + UP * .18, d, side, reach * .27 + r * .105, .58))
 
         top_dir = (l_pts[-1] - l_pts[-2]).normalized()
         top_h = Vector((top_dir.x, 0, top_dir.z))
@@ -296,7 +296,7 @@ def wood_mesh(skeleton, h, seed, hero):
     for stem_i, item in enumerate(skeleton.stems):
         path, radii, fine = item[:3]
         kind = item[3] if len(item) > 3 else 'trunk'
-        if not hero and kind == 'dead':
+        if not hero and kind in ('dead', 'branch'):
             continue
         sides = fine if hero else max(4 if kind in ('trunk', 'leader') else 3, round(fine * .52))
         if not hero and len(path) > 4:
@@ -359,7 +359,7 @@ def crown_mesh(sites, wood, r, seed, budget, hero):
     if rem_tris <= 300:
         raise ValueError(f'Insufficient needle geometry budget ({rem_tris} tris left)')
     crown = dict(P=[], N=[], U=[], I=[])
-    curved_share = .65 if hero else 0.0
+    curved_share = .65 if hero else .30
     est_cards = int(rem_tris / (2.0 + 2.0 * curved_share))
     diameter = 7.1 * r / math.sqrt(max(200, est_cards))
     rng = random.Random(seed + 202)
@@ -371,7 +371,7 @@ def crown_mesh(sites, wood, r, seed, budget, hero):
         pass_n = i // max(1, len(sites))
         i += 1
 
-        use_curved = hero and (rem_tris - tris_used >= 4) and ((i % 20) < 13)
+        use_curved = (rem_tris - tris_used >= 4) and ((hero and (i % 20) < 13) or ((not hero) and role != 'under' and (i % 10) < 3))
         card_tris = 4 if use_curved else 2
         if tris_used + card_tris > rem_tris:
             use_curved = False

@@ -17,6 +17,12 @@ import { Vector2, Vector3 } from 'three/webgpu';
 import { cos, float, renderGroup, sin, time, uniform, vec2, vec3 } from 'three/tsl';
 import { FLAG_DEFAULT_MS } from './flag-motion.mjs';
 
+/* The sway's clock: the live one, and under det=1 main.js's pinned one (pinSwayClock), as the
+   water's and the clouds' are. On the live clock a frame and its repeat drew every tree at another
+   point of its swing, which the measured render cases read as noise round the crowns (14 December). */
+let swayClock = time;
+export function pinSwayClock(clock) { swayClock = clock; }
+
 export const ONE_WIND = Object.freeze({
   /* the wind the plants' sway was drawn for: the flags' default */
   referenceMs: FLAG_DEFAULT_MS,
@@ -166,7 +172,7 @@ export const swayPhaseAt = (p, scale = 1) => sin(p.x.mul(0.045 * scale).add(sin(
     strength and by the gust passing (0.6 to 1 of it, as the drawn gust was). */
 export function swayOnWind({ p, weight, rate, scale = 1, swing, lean = 0 }) {
   const gust = gustNodeAt(p);
-  const phase = time.mul(rate).add(swayPhaseAt(p, scale));
+  const phase = swayClock.mul(rate).add(swayPhaseAt(p, scale));
   const [along, across] = swing(phase);
   const strength = weight.mul(gust.mul(0.4).add(0.6)).mul(windSway);
   const a = along.add(gust.mul(lean).mul(windSway)).mul(strength), c = across.mul(strength);

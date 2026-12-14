@@ -51,7 +51,7 @@ import { catalogueFor, createTreeRules, loadTreeAtlases, speciesCount } from './
 import { buildGreenGrid, slopeColor, SLOPE_STEPS } from './map-greengrid.mjs';
 import { landRecord, loadForestPicture, loadShores, loadWaterPicture } from './map-land.mjs';
 import { clubRecord, loadClubBuildings } from './map-club-buildings.mjs';
-import { loadRoofColours } from './map-roof-colours.mjs';
+import { roofTable } from './map-roof-colours.mjs';
 import { EVEN_WALLS, MAP_WALL_FOOT } from './map-houses.mjs';
 
 const params = new URLSearchParams(location.search);
@@ -83,6 +83,7 @@ const HOUSE_REACH = Object.freeze({ perDistance: 20, least: 1500, most: 12000, e
    it was, ?treethin=0 the trees at their own size. */
 const TREE_BUDGET_BEFORE = params.get('treebudget') === 'before';
 const TREE_THIN = params.get('treethin') !== '0';
+const MAP_GFX_BEFORE = params.get('mapgfx') === 'before';
 /* The look the detailed course gives houses and the calm far trees take (owner, 27
    November): measured roofs (?roofs=palette, the detailed course's own switch), the
    walls' foot (?wallfoot=0) and far crowns settling between 400 m and 2.5 km
@@ -115,13 +116,13 @@ const QUALITY_STEPS = Object.freeze(TREE_REACH_BEFORE ? [
   { trees: 6000, reach: 0.4, pixelRatio: 1.6 },
   { trees: 3000, reach: 0.25, pixelRatio: 1.3 },
 ] : [
-  { trees: 160000, reach: 1, pixelRatio: 2 },
-  { trees: 60000, reach: 0.8, pixelRatio: 2 },
-  { trees: 16000, reach: 0.5, pixelRatio: 1.6 },
-  { trees: 5000, reach: 0.3, pixelRatio: 1.3 },
+  { trees: 48000, crowns: 320000, shadows: 220000, reach: 1, pixelRatio: 2 },
+  { trees: 28000, crowns: 200000, shadows: 140000, reach: 0.92, pixelRatio: 2 },
+  { trees: 14000, crowns: 110000, shadows: 75000, reach: 0.80, pixelRatio: 1.6 },
+  { trees: 7000, crowns: 55000, shadows: 35000, reach: 0.65, pixelRatio: 1.3 },
 ]);
 const QUALITY_KEY = 'banvy-map-quality-v1';
-const SLOW_FRAME_MS = 36, PACE_SAMPLES = 24;
+const SLOW_FRAME_MS = 36, FAST_FRAME_MS = 20, PACE_SAMPLES = 24, RECOVER_WINDOWS = 2;
 const BAG_KEY = 'banvy-caddie-bag-v1';
 const TEE_KEY = 'banvy-map-tee-v1';
 const LIGHT_KEY = 'banvy-map-light-v1';
@@ -793,9 +794,14 @@ async function start() {
     onChange: invalidate,
   });
   if (MEASURED_ROOFS) {
-    loadRoofColours(course.ground.groundId)
-      .then(roofs => { if (roofs.size) store.setRoofColours(roofs); })
-      .catch(error => console.warn('Kartans tak:', error.message));
+    /* Kept in map-session so map-offline-build includes the ground's measured roofs in the offline package. */
+    const roofRecords = import.meta.glob('../engine/scenery/*-roof-colours.json', { import: 'default' });
+    const loadRoofs = roofRecords[`../engine/scenery/${course.ground.groundId}-roof-colours.json`];
+    if (loadRoofs) {
+      loadRoofs()
+        .then(record => { const roofs = roofTable(record); if (roofs.size) store.setRoofColours(roofs); })
+        .catch(error => console.warn('Kartans tak:', error.message));
+    }
   }
   if (clubFiles) {
     loadClubBuildings(clubFiles, fetchAsset, course.ground.frame.fingerprint)
@@ -886,7 +892,7 @@ async function start() {
     weather: null,
     windTurn: null,
     scoreHole: null,
-    pace: { start: 0, end: null, samples: [] },
+    pace: { start: 0, end: null, samples: [], fastWindows: 0 },
     stats: { triangles: 0, trees: 0, patches: 0, frames: 0, pulseFrames: 0, lastDrawMs: 0 },
   };
   const diary = createDiary({ read: key => savedText(key, null), write: remember });
@@ -4300,20 +4306,35 @@ async function start() {
   const pixelRatio = () => Math.min(devicePixelRatio || 1, QUALITY_STEPS[state.quality].pixelRatio);
 
   /* Only moving frames count: a still map draws one frame and stops, so the time
-     between two of those says nothing about the device. */
-  function notePace(time) {
+     between two of those says nothing about the device. Frames spent uploading new
+     tiles or baking hill shades are excluded so a zoom burst never locks a phone
+     into a lower step, and sustained fast movement can step back up cleanly. */
+  function notePace(time, streaming) {
     const { pace } = state;
     const duration = activeFrameMs(pace, frameRequestedAt, time);
-    if (duration !== null) pace.samples.push(duration);
+    if (duration !== null && !streaming) pace.samples.push(duration);
     pace.start = time;
     if (pace.samples.length < PACE_SAMPLES) return;
     const typical = [...pace.samples].sort((a, b) => a - b)[PACE_SAMPLES >> 1];
     pace.samples.length = 0;
-    if (typical > SLOW_FRAME_MS && state.quality < QUALITY_STEPS.length - 1 && !params.has('mapquality')) {
+    if (params.has('mapquality')) return;
+    if (typical > SLOW_FRAME_MS && state.quality < QUALITY_STEPS.length - 1) {
+      pace.fastWindows = 0;
       state.quality++;
       diary.add('quality', state.quality);
       try { localStorage.setItem(QUALITY_KEY, String(state.quality)); } catch { /* it holds for this visit */ }
       resize();
+    } else if (typical < FAST_FRAME_MS && state.quality > 0) {
+      pace.fastWindows = (pace.fastWindows ?? 0) + 1;
+      if (pace.fastWindows >= RECOVER_WINDOWS) {
+        pace.fastWindows = 0;
+        state.quality--;
+        diary.add('quality', state.quality);
+        try { localStorage.setItem(QUALITY_KEY, String(state.quality)); } catch { /* it holds for this visit */ }
+        resize();
+      }
+    } else {
+      pace.fastWindows = 0;
     }
   }
 
@@ -4393,7 +4414,7 @@ async function start() {
       }
     }
     const measurePace = time !== undefined && !state.greenGrid && !document.hidden;
-    if (measurePace) notePace(time);
+    if (measurePace) notePace(time, store.stats().busy > 0 || shadesWaiting > 0);
     /* A dragged point reads its numbers once a frame, not once a pointer event. */
     if (state.numbersDirty) {
       state.numbersDirty = false;
@@ -4467,18 +4488,24 @@ async function start() {
         : clamp(distance * TREE_REACH.perDistance, pixelsPerRadian * pixelRatio() / 2.6, TREE_REACH.most));
       state.stats.treeReach = treeReach;
       const forest = store.forest({ planes, eye, reach: treeReach, exaggeration: state.exaggeration,
-        holeTiles: state.mode === 'hole' ? hole().tileIds : [], fetch: !passing });
+        holeTiles: state.mode === 'hole' ? hole().tileIds : [], fetch: !passing, shadowSun: state.light.shadowSun });
       const houseReach = state.atEye ? HOUSE_REACH.eye : clamp(distance * HOUSE_REACH.perDistance, HOUSE_REACH.least, HOUSE_REACH.most);
-      const houses = store.houses({ planes, eye, reach: houseReach, exaggeration: state.exaggeration });
+      const houses = store.houses({ planes, eye, reach: houseReach, exaggeration: state.exaggeration, shadowSun: state.light.shadowSun });
       /* A low sun throws the land's own shadow, tile by tile, nearest first. */
       const lowSun = state.light.sun[1] < SHADE_BELOW_SUN && params.get('hillshade') !== '0';
       if (lowSun) shadesWaiting = store.bakeHillShades(selection.patches, state.light.sun, state.exaggeration, store.root.maxY * state.exaggeration);
       else shadesWaiting = 0;
       const metresPerPixel = distance / pixelsPerRadian;
       const interval = contourInterval(metresPerPixel);
+      const tanY = Math.tan(camera.state.fov * Math.PI / 360);
+      const camTan = [tanY * camera.state.width / Math.max(camera.state.height, 1), tanY];
       const drawn = renderer.draw(selection.patches, {
         clip,
         eye,
+        camRight: camera.derived.right,
+        camUp: camera.derived.up,
+        camForward: camera.derived.forward,
+        camTan,
         exaggeration: state.exaggeration,
         /* One sun over the whole course, so shadows lie one way and a tree's falls
            where it would. A fill turns with the map, always from the top left of
@@ -4495,7 +4522,10 @@ async function start() {
         treeFade: [treeReach * 0.8, treeReach],
         forest,
         treeBudget: step.trees,
+        treeCrownBudget: step.crowns,
+        treeShadowBudget: step.shadows,
         treeThin: TREE_THIN,
+        mapPolish: !MAP_GFX_BEFORE,
         houses,
         houseFade: [houseReach * 0.85, houseReach],
         wallFoot: WALL_FOOT,
@@ -4515,6 +4545,7 @@ async function start() {
       state.stats.trees = drawn.trees;
       state.stats.holeTrees = drawn.holeTrees;
       state.stats.detailedTrees = drawn.detailedTrees;
+      state.stats.shadowTrees = drawn.shadowTrees;
       state.stats.patches = drawn.patches;
       state.stats.frames++;
       store.markUsed(selection);

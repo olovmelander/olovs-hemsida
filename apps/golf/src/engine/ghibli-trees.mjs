@@ -42,7 +42,7 @@ export function playerTreeMeshTier(search = '', lowQuality = false) {
 /* relief loads the realistic catalogue's leaf normals and bark maps; false leaves them out and
    draws what ?leafnormals=0&bark=0 draws, the models and the leaves' own colours. */
 /* bandTier also loads that tier's meshes as `band`, for the trees further from the holes (main.js TREE_BANDS) */
-export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, crownSun = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false } = {}) {
+export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, crownSun = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false, lowQuality = false } = {}) {
   if (!PLAYER_TREE_MESH_TIERS.includes(tier)) throw new Error(`Ghibli trees: the player draws no ${tier} tier`);
   const coastalPine = courseSlug === 'visby';
   const realistic = treeset === 'v2';
@@ -75,7 +75,7 @@ export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl 
     /* `realistic`: the material reads the sprigs' own leaf colours (ghibli-foliage-material.mjs) */
     /* the modelled sprigs (sprig_atlas.py) add their normals and light through, and every realistic atlas its leaves' mean */
     const foliage = { key: entry.foliage.key, map: null, realistic, woodland: !!woodland, playingHeight: !!tierOverrides?.[key], meshTier: tier,
-      normals: null, mean: realistic ? entry.foliage.mean ?? null : null };
+      lowQuality: !!lowQuality, normals: null, mean: realistic ? entry.foliage.mean ?? null : null };
     const sprigs = woodland?.sprigs[key];
     jobs.push(async () => {
       // Publish the paired maps and their reflectance together. A missing
