@@ -271,6 +271,134 @@
       ]
     },
     {
+      "id": "johannesberg-hole-01-bunker-0",
+      "hole": 1,
+      "kind": "bunker",
+      "status": "accepted",
+      "action": "replace",
+      "originalRingSha256": "f8ffc61d1659b7fcf6bb02d57b757b2afcd73b91883f2ab16bd51f99699fb5a5",
+      "evidence": {
+        "sourceFiles": [
+          {
+            "path": "johannesbergbuild/cache/ortho/2023/water-3-2023.tif",
+            "sha256": "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa"
+          },
+          {
+            "path": "johannesbergbuild/cache/ortho/2021/water-3-2021.tif",
+            "sha256": "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f"
+          }
+        ],
+        "sourceCaptureDates": [
+          "2023-05-10",
+          "2021-04-18"
+        ],
+        "uncertaintyM": 0.8,
+        "note": "Replaces the inherited satellite ring, which covered only the north-west part of the bunker (21 m2). On the 2025-06-14 photo the bunker lies in the shadow of the wood south of it; on the 2023-05-10 photo it is an open oval of tan sand (43.6 m2, centroid 679341.35, 6625873.55 in EPSG:3006), traced where the ground is brighter than halfway from the turf round it to the sand at its centre and clearly bare, simplified to 0.24 m. The April 2021 photo shows the same oval within 1 m, and the neighbouring reviewed bunker (johannesberg-hole-01-bunker-1) reads within 0.15 m on both older photos, so the two years agree in registration. Sand audit fault and second-look doubt of 13 December 2026.",
+        "measuredWith": "output/course-workflow/johannesberg/trace-bunker.py (private), 2026-12-13",
+        "epsg3006Ring": [
+          [
+            679338.62,
+            6625877.88
+          ],
+          [
+            679339.9,
+            6625877.88
+          ],
+          [
+            679341.34,
+            6625877.24
+          ],
+          [
+            679343.42,
+            6625875.32
+          ],
+          [
+            679343.74,
+            6625874.36
+          ],
+          [
+            679345.66,
+            6625871.8
+          ],
+          [
+            679345.34,
+            6625870.36
+          ],
+          [
+            679343.9,
+            6625869.4
+          ],
+          [
+            679342.3,
+            6625869.24
+          ],
+          [
+            679340.38,
+            6625870.68
+          ],
+          [
+            679337.34,
+            6625874.52
+          ],
+          [
+            679337.5,
+            6625876.6
+          ]
+        ]
+      },
+      "index": 0,
+      "ring": [
+        [
+          -97.175,
+          -518.573
+        ],
+        [
+          -95.9,
+          -518.511
+        ],
+        [
+          -94.495,
+          -517.803
+        ],
+        [
+          -92.515,
+          -515.787
+        ],
+        [
+          -92.242,
+          -514.814
+        ],
+        [
+          -90.452,
+          -512.166
+        ],
+        [
+          -90.839,
+          -510.744
+        ],
+        [
+          -92.32,
+          -509.855
+        ],
+        [
+          -93.923,
+          -509.773
+        ],
+        [
+          -95.767,
+          -511.302
+        ],
+        [
+          -98.612,
+          -515.281
+        ],
+        [
+          -98.353,
+          -517.349
+        ]
+      ]
+    },
+    {
       "id": "johannesberg-hole-01-bunker-1",
       "hole": 1,
       "kind": "bunker",

@@ -87,6 +87,56 @@ describe('Johannesberg authored facility installation', () => {
     expect(result.replacedBuildingIds.size).toBe(0);
   });
 
+  it('keeps a trunk out of an installed footprint, and only while the model stands', async () => {
+    const f = fixture();
+    Object.assign(f.manifest.facilities[0], { excludeVegetation: true, footprintLocal: f.buildings[0].ring });
+    const scenery = await import('./johannesberg.js');
+    const result = await scenery.loadFacilities(f.context);
+    expect(result.report.status, result.report.reason).toBe('loaded');
+    expect(result.report.vegetationExclusionIds).toEqual(['facility-0']);
+    expect(scenery.isFacilityInterior(-230, -850)).toBe(true);
+    expect(scenery.isFacilityInterior(-226.9, -850)).toBe(true);
+    expect(scenery.isFacilityInterior(-226.7, -850)).toBe(false);
+    expect(scenery.isFacilityInterior(-222, -850)).toBe(false);
+    result.dispose();
+    expect(scenery.isFacilityInterior(-230, -850)).toBe(false);
+  });
+
+  it('keeps a roof return beside the walls out, by its evidence record', async () => {
+    const f = fixture();
+    const ring = [[-219, -851], [-217, -851], [-217, -849], [-219, -849]];
+    Object.assign(f.manifest.facilities[0], { excludeVegetation: true, footprintLocal: f.buildings[0].ring,
+      vegetationExclusionsLocal: [{ record: 'tree-demo-1', evidence: 'geo_data/demo/roof-returns.json', ring }] });
+    const scenery = await import('./johannesberg.js');
+    const result = await scenery.loadFacilities(f.context);
+    expect(result.report.status, result.report.reason).toBe('loaded');
+    expect(result.report.vegetationExclusionIds).toEqual(['facility-0', 'facility-0 tree-demo-1']);
+    expect(scenery.isFacilityInterior(-218, -850)).toBe(true);
+    expect(scenery.isFacilityInterior(-222, -850)).toBe(false);
+    // the named record stays out wherever the planter seats its trunk; another tree there stands
+    expect(scenery.isFacilityTreeObstruction({ id: 'tree-demo-1', x: -222, z: -850 })).toBe(true);
+    expect(scenery.isFacilityTreeObstruction({ id: 'tree-demo-2', x: -222, z: -850 })).toBe(false);
+    expect(scenery.isFacilityTreeObstruction({ x: -218, z: -850 })).toBe(true);
+    result.dispose();
+    expect(scenery.isFacilityInterior(-218, -850)).toBe(false);
+    expect(scenery.isFacilityTreeObstruction({ id: 'tree-demo-1', x: -222, z: -850 })).toBe(false);
+    for (const bad of [[{ record: 'tree-demo-1', ring }], [{ record: '', evidence: 'x', ring }], [{ record: 'r', evidence: 'x', ring: ring.slice(0, 2) }]]) {
+      const g = fixture();
+      Object.assign(g.manifest.facilities[0], { excludeVegetation: true, footprintLocal: g.buildings[0].ring, vegetationExclusionsLocal: bad });
+      const refused = await loadJohannesbergFacilities(g.context);
+      expect(refused.report.reason).toBe('Invalid facility vegetation exclusion');
+    }
+  });
+
+  it('refuses a vegetation exclusion without its footprint', async () => {
+    const f = fixture();
+    f.manifest.facilities[1].excludeVegetation = true;
+    const result = await loadJohannesbergFacilities(f.context);
+    expect(result.report.status).toBe('fallback');
+    expect(result.report.reason).toBe('Facility vegetation footprint is unavailable');
+    expect(result.facilityFootprints).toEqual([]);
+  });
+
   it('uses the visible terrain for a coarse-surroundings node and for all nodes in v2 fallback', async () => {
     const f = fixture();
     f.manifest.facilities[0].placement = 'terrain-anchor';

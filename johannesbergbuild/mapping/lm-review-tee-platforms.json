@@ -643,6 +643,379 @@
         ],
         "pixelConvention": "pixel-edge coordinates: E=minE+x*resolution, N=maxN-y*resolution"
       }
+    },
+    {
+      "id": "johannesberg-hole-10-tee-laser-platform",
+      "hole": 10,
+      "kind": "tee",
+      "status": "accepted",
+      "action": "replace",
+      "originalRingSha256": "aff3de650f04267a89d18c1b48f6d0820b84bad8895a03398530f2dc76f27edd",
+      "evidence": {
+        "sourceFiles": [
+          {
+            "path": "packages/course-geo/toolchain/.cache/acquisition/johannesberg-ground-rings/l0.f32",
+            "sha256": "6155cee17eb0a43d86133c2c035c34f459a09234f4175b2c94250b29f1359ce4"
+          },
+          {
+            "path": "johannesbergbuild/cache/ortho/2023/water-3-2023.tif",
+            "sha256": "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa"
+          }
+        ],
+        "sourceCaptureDates": [
+          "2021-04-17",
+          "2023-05-10"
+        ],
+        "uncertaintyM": 1,
+        "note": "Replaces the inherited canopy-obscured square (pad johannesberg-h10-tee-01), which lay on the bank west of the deck it stood for. Under the canopy the 1 m laser ground (ring 0, republished terrain of 2026-11-08, flown 2021-04-17) holds a distinct level platform: 66 cells within 0.10 m of 24.63 m RH2000 (24.53-24.66 m), slope 0.05%, 95% of cells within 0.055 m of its plane, ending at a bank on every side, centroid 679437.66, 6624560.43 in EPSG:3006. It is the grassy strip beside the path on the 2023-05-10 photo. From its centroid the hole measures 409.7 m along its line, against the white card length of 411 m, where the old square measured 17-25 m too long. Traced by growing level cells from a seed, opening by one cell and simplifying to 0.5 m. Second-look doubt of 13 December 2026.",
+        "measuredWith": "output/course-workflow/johannesberg/laser-platform.py and card-fit.py (private), 2026-12-13",
+        "epsg3006Ring": [
+          [
+            679433.92,
+            6624561.63
+          ],
+          [
+            679432,
+            6624565
+          ],
+          [
+            679434,
+            6624567
+          ],
+          [
+            679437,
+            6624566
+          ],
+          [
+            679439,
+            6624564
+          ],
+          [
+            679439.16,
+            6624562.26
+          ],
+          [
+            679442,
+            6624560
+          ],
+          [
+            679442.01,
+            6624557.56
+          ],
+          [
+            679443,
+            6624557
+          ],
+          [
+            679443,
+            6624556
+          ],
+          [
+            679441,
+            6624554
+          ],
+          [
+            679439,
+            6624554
+          ],
+          [
+            679437,
+            6624556
+          ],
+          [
+            679436.84,
+            6624557.74
+          ],
+          [
+            679434,
+            6624560
+          ]
+        ],
+        "laser": {
+          "seedHeight": 24.63,
+          "heights": [
+            24.53,
+            24.66
+          ],
+          "slopePercent": 0.05,
+          "offPlane95": 0.055,
+          "cells": 66
+        }
+      },
+      "index": 1,
+      "ring": [
+        [
+          -65.359,
+          799.707
+        ],
+        [
+          -67.11,
+          796.251
+        ],
+        [
+          -65.022,
+          794.351
+        ],
+        [
+          -62.081,
+          795.493
+        ],
+        [
+          -60.185,
+          797.586
+        ],
+        [
+          -60.109,
+          799.33
+        ],
+        [
+          -57.388,
+          801.722
+        ],
+        [
+          -57.496,
+          804.158
+        ],
+        [
+          -56.536,
+          804.764
+        ],
+        [
+          -56.584,
+          805.762
+        ],
+        [
+          -58.672,
+          807.662
+        ],
+        [
+          -60.665,
+          807.566
+        ],
+        [
+          -62.561,
+          805.474
+        ],
+        [
+          -62.637,
+          803.73
+        ],
+        [
+          -65.358,
+          801.338
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-hole-17-tee-laser-platform",
+      "hole": 17,
+      "kind": "tee",
+      "status": "accepted",
+      "action": "replace",
+      "originalRingSha256": "eb9ab813bcd2249ce4966ee2c6a2f0ab9d3c79f3ac0d7ace5f596b6ec93c2475",
+      "evidence": {
+        "sourceFiles": [
+          {
+            "path": "packages/course-geo/toolchain/.cache/acquisition/johannesberg-ground-rings/l0.f32",
+            "sha256": "6155cee17eb0a43d86133c2c035c34f459a09234f4175b2c94250b29f1359ce4"
+          },
+          {
+            "path": "johannesbergbuild/cache/ortho/2023/water-3-2023.tif",
+            "sha256": "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa"
+          }
+        ],
+        "sourceCaptureDates": [
+          "2021-04-17",
+          "2023-05-10",
+          "2025-06-14"
+        ],
+        "uncertaintyM": 1,
+        "note": "Moves the back platform (pad johannesberg-h17-tee-00) onto the round tee south of it. The September ring lay on the bank between that tee and the yellow platform, where the laser ground rises 12% across it. The large round tee is mown in concentric rings on the 2023-05-10 and 2025-06-14 photos, and the 1 m laser ground holds it as a level platform: 182 cells within 0.10 m of 14.72 m RH2000 (14.62-14.82 m), slope 0.6%, 95% within 0.088 m of its plane, centroid 679262.53, 6625520.83 in EPSG:3006. From its centroid the hole measures 157.4 m along its line, and its back half reaches the white card length of 168 m; from the old ring it measured 152.6 m. Traced by growing level cells from a seed, opening by one cell and simplifying to 0.5 m. Second-look doubt and deck check of 13 December 2026.",
+        "measuredWith": "output/course-workflow/johannesberg/laser-platform.py and card-fit.py (private), 2026-12-13",
+        "epsg3006Ring": [
+          [
+            679256,
+            6625515
+          ],
+          [
+            679256,
+            6625523
+          ],
+          [
+            679256.99,
+            6625523.56
+          ],
+          [
+            679257,
+            6625527
+          ],
+          [
+            679258,
+            6625528
+          ],
+          [
+            679259.74,
+            6625528.16
+          ],
+          [
+            679261,
+            6625530
+          ],
+          [
+            679264,
+            6625530
+          ],
+          [
+            679269,
+            6625525
+          ],
+          [
+            679269.08,
+            6625523.37
+          ],
+          [
+            679270,
+            6625523
+          ],
+          [
+            679270,
+            6625520
+          ],
+          [
+            679268.05,
+            6625517.57
+          ],
+          [
+            679268,
+            6625515
+          ],
+          [
+            679267.08,
+            6625514.63
+          ],
+          [
+            679267,
+            6625513
+          ],
+          [
+            679265,
+            6625512
+          ],
+          [
+            679264.63,
+            6625512.92
+          ],
+          [
+            679261.63,
+            6625514
+          ],
+          [
+            679260,
+            6625512
+          ],
+          [
+            679259,
+            6625512
+          ]
+        ],
+        "laser": {
+          "seedHeight": 14.72,
+          "heights": [
+            14.62,
+            14.82
+          ],
+          "slopePercent": 0.6,
+          "offPlane95": 0.088,
+          "cells": 182
+        }
+      },
+      "index": 0,
+      "ring": [
+        [
+          -196.904,
+          -160.364
+        ],
+        [
+          -196.52,
+          -168.348
+        ],
+        [
+          -195.507,
+          -168.86
+        ],
+        [
+          -195.332,
+          -172.293
+        ],
+        [
+          -194.288,
+          -173.243
+        ],
+        [
+          -192.546,
+          -173.319
+        ],
+        [
+          -191.203,
+          -175.095
+        ],
+        [
+          -188.213,
+          -174.951
+        ],
+        [
+          -183.471,
+          -169.72
+        ],
+        [
+          -183.469,
+          -168.09
+        ],
+        [
+          -182.571,
+          -167.676
+        ],
+        [
+          -182.714,
+          -164.682
+        ],
+        [
+          -184.774,
+          -162.35
+        ],
+        [
+          -184.947,
+          -159.788
+        ],
+        [
+          -185.881,
+          -159.463
+        ],
+        [
+          -186.039,
+          -157.84
+        ],
+        [
+          -188.08,
+          -156.937
+        ],
+        [
+          -188.404,
+          -157.873
+        ],
+        [
+          -191.342,
+          -159.095
+        ],
+        [
+          -193.062,
+          -157.178
+        ],
+        [
+          -194.058,
+          -157.226
+        ]
+      ]
     }
   ],
   "unresolved": [

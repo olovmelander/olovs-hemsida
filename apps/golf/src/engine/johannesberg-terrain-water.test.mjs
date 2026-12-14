@@ -97,22 +97,38 @@ describe('Johannesberg published terrain regression', () => {
     }
   });
 
-  it('classifies the existing service yard at one metre and retains the grass in its concave edge', () => {
+  it('classifies the reviewed works yard at one metre and retains the grass round and inside it', () => {
+    // September's traced yard (surround.yard) took in grass and the crop field's edge; on 13 December the course
+    // model took the ground-surface review's gravel in its place (apply-ground-surface-review.mjs), so both modes
+    // draw it. The review's controls are read here at the atlas's one metre.
+    expect(model.surround.yard).toBeNull();
+    const review = read(new URL('../../../../johannesbergbuild/mapping/ground-surface-review.json', import.meta.url));
+    expect(model.groundSurfaceReview.id).toBe(review.id);
+    const yard = model.scenery.mappedFeatures.filter(f => f.reviewId === review.id && f.material === 'gravel');
+    expect(yard.map(f => f.id).sort()).toEqual(['works-east-access', 'works-hall-east-apron', 'works-north-access']);
     const features = buildGroundSurfaceFeatures({ holes: model.holes, model });
-    const CORE = { x0: 20, z0: -830, x1: 200, z1: -640 };
+    const own = new Set(yard.map(f => f.id));
+    // The window frames the reviewed gravel with 10 m to spare: the east lane runs on past September's window, and
+    // a polygon cut by the window's edge fills the border column.
+    const xs = yard.flatMap(f => f.rings[0].map(p => p[0])), zs = yard.flatMap(f => f.rings[0].map(p => p[1]));
+    const CORE = { x0: Math.floor(Math.min(...xs)) - 10, z0: Math.floor(Math.min(...zs)) - 10,
+      x1: Math.ceil(Math.max(...xs)) + 10, z1: Math.ceil(Math.max(...zs)) + 10 };
     const atlas = rasterizeGroundAtlas({ CORE, features, res: 1, classesOnly: true });
-    const prior = rasterizeGroundAtlas({ CORE, features: features.filter(f => !f.rings?.includes(model.surround.yard)),
-      res: 1, classesOnly: true });
-    const at = (x, z) => atlas.classes[(z - CORE.z0) * atlas.bounds.w + x - CORE.x0];
-    expect(at(80, -760)).toBe(SURFACE.GRAVEL);
-    expect(at(160, -730)).toBe(SURFACE.GRAVEL);
-    expect(at(80, -680)).not.toBe(SURFACE.GRAVEL);
-    // The west edge also has a mapped gravel road: preserve its real class.
+    const prior = rasterizeGroundAtlas({ CORE, features: features.filter(f => !own.has(f.sourceId)), res: 1, classesOnly: true });
+    const cell = (x, z) => (Math.floor(z) - CORE.z0) * atlas.bounds.w + Math.floor(x) - CORE.x0;
+    const controls = review.controls.filter(c => c.sourceId === 'works-yard');
+    expect(controls.length).toBe(6);
+    for (const c of controls) {
+      if (c.expectedMaterial === 'gravel') expect(atlas.classes[cell(...c.point)], c.id).toBe(SURFACE.GRAVEL);
+      else expect(atlas.classes[cell(...c.point)], c.id).not.toBe(SURFACE.GRAVEL);
+    }
+    // Outside the reviewed gravel (its islands included) every cell keeps its class: the west edge's mapped gravel
+    // road among them.
+    const inYard = (x, z) => yard.some(f => inRingIndexed(x, z, f.rings[0]) && !f.rings.slice(1).some(r => inRingIndexed(x, z, r)));
     for (let z = CORE.z0; z < CORE.z1; z++) for (let x = CORE.x0; x < CORE.x1; x++) {
-      if (inRingIndexed(x + .5, z + .5, model.surround.yard)) continue;
-      const i = (z - CORE.z0) * atlas.bounds.w + x - CORE.x0;
+      if (inYard(x + .5, z + .5)) continue;
+      const i = cell(x, z);
       expect(atlas.classes[i]).toBe(prior.classes[i]);
     }
-    expect(features.find(f => f.rings?.includes(model.surround.yard)).rings[0]).toEqual(model.surround.yard);
   });
 });

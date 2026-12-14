@@ -41,10 +41,14 @@ function originalGeometry(hole, feature) {
   return (feature.kind === 'tee' ? hole.tees.pads : hole.bunkers)[feature.index]?.ring;
 }
 
+/* A re-traced green's target is the centre of its own outline, where a card measures to (13 December). The
+   earlier target was the September trace's centroid of the ring this replaces, never a surveyed hole: kept
+   wherever it still fell inside, it stood at the fringe of the 7th, 9th and 12th (0.5, 1.5 and 1.8 m in), and
+   behind two trees beside the line from the nine's 4th tee. A review that knows better states `target`. */
 function interior(ring, old) {
-  if (point(old) && pointInPoly(...old,ring)) return old;
   const c = centroid(ring);
   if (pointInPoly(...c,ring)) return c;
+  if (point(old) && pointInPoly(...old,ring)) return old;
   for (let i=0;i<ring.length;i++) {
     const p = ring[i].map((v,a) => v*.01+c[a]*.99);
     if (pointInPoly(...p,ring)) return p;

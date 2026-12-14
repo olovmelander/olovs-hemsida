@@ -59,7 +59,13 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   const aprons = vectors.holes.flatMap(h => [{ ring: h.green.ring, pad: 13, inside: 3, weight: 0.85 },
     ...h.tees.pads.filter(t => owners.has(t)).map(t => ({ ring: t.ring, pad: 7, inside: 1, weight: 0.7 }))]);
   for (const a of aprons) a.box = bbox(a.ring);
-  const feet = (facility?.facilities ?? []).filter(f => f.excludeVegetation);
+  // A facility keeps vegetation out of its footprint, and out of each place beside its walls that an evidence
+  // record shows to be its roof (vegetationExclusionsLocal), as the ground's scenery module does at boot.
+  const feet = (facility?.facilities ?? []).filter(f => f.excludeVegetation).flatMap(f => [{ ...f, box: bbox(f.footprintLocal) },
+    ...(f.vegetationExclusionsLocal ?? []).map(e => ({ id: `${f.id} ${e.record}`, footprintLocal: e.ring, box: bbox(e.ring) }))]);
+  // A record named so is left out wherever its trunk would be seated, as the ground's scenery module leaves it out.
+  const withheld = new Set((facility?.facilities ?? []).filter(f => f.excludeVegetation)
+    .flatMap(f => (f.vegetationExclusionsLocal ?? []).map(e => e.record)));
   const points = [...vectors.holes.flatMap(h => [...h.line, ...h.green.ring]), ...vectors.scenery.greens.flat(), ...vectors.scenery.range.flat()];
   const bounds = bbox(points), snap = n => Math.round(n / 36) * 36;
   const CORE = { x0: snap(bounds[0] - 150), z0: snap(bounds[1] - 150), x1: snap(bounds[2] + 150), z1: snap(bounds[3] + 150) };
@@ -105,7 +111,14 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     // Structural samples include crowns that overhang the plot from another tile.
     const intersecting = treePlots.filter(({ bbox: [west, south, east, north], includeCrowns }) => includeCrowns ||
       (t.bounds.minEasting <= east && t.bounds.maxEasting >= west && t.bounds.minNorthing <= north && t.bounds.maxNorthing >= south));
-    if (!nearby.length && !controls.length && !intersecting.length) continue;
+    // The detailed player keeps every trunk out of a facility's footprint, near play
+    // or not (main.js isFacilityInterior), so a tile under a footprint is read too.
+    const corners = [[node.x0, node.z0], [node.x0 + node.size, node.z0 + node.size]].map(([x, z]) => map.frame.toPack(x, z));
+    const tileBox = [Math.min(corners[0][0], corners[1][0]), Math.min(corners[0][1], corners[1][1]),
+      Math.max(corners[0][0], corners[1][0]), Math.max(corners[0][1], corners[1][1])];
+    const campus = feet.some(f => f.box[0] <= tileBox[2] + 0.2 && f.box[2] >= tileBox[0] - 0.2
+      && f.box[1] <= tileBox[3] + 0.2 && f.box[3] >= tileBox[1] - 0.2);
+    if (!nearby.length && !controls.length && !intersecting.length && !campus) continue;
     const recordDraw = (mode, id, x, z, height, crownRadius, keptLow = false, original = null, difference = null) => {
       const e = easting + x, n = northing - z;
       for (const plot of intersecting) if (nearBox(e, n, plot.bbox, plot.includeCrowns ? crownRadius : 0)) {
@@ -147,8 +160,8 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
       // falls back to its analytic classifier there), so it seats nothing there.
       if (!isMeasuredTree(record) || exclude(x, z, record) === 'outside detailed atlas') return null;
       const seat = measuredTrunkSpot(x, z, trunkSeatReach(record), groundOf);
-      // main.js cuts a tree that stands in a facility's footprint after planting it
-      if (!seat || footAt(...map.frame.toPack(...seat))) return null;
+      // main.js cuts a tree that stands in a facility's footprint after planting it, and one its facility names
+      if (!seat || footAt(...map.frame.toPack(...seat)) || withheld.has(record.id)) return null;
       tileSeats.set(key(x, z), { id: record.id, tile: t.id, at: [Math.fround(x), Math.fround(z)], seat });
       return seat;
     };
@@ -172,6 +185,14 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
         const difference = detailedPositions && !detailedPositions.has(key(x, z))
           ? (exclude(instance?.x ?? x, instance?.z ?? z, byId.get(id)) ?? 'missing from detailed placement') : null;
         recordDraw('map', id, x, z, data[k + 5] * shape.templateHeight, data[k + 4] * shape.templateRadius, false, instance, difference);
+      }
+      // Away from play the comparison is not kept tree by tree, but a map tree standing
+      // in a facility the detailed player keeps clear is still recorded for omission.
+      const foot = hole == null && feet.length ? footAt(...map.frame.toPack(x, z)) : null;
+      if (foot) {
+        const pos = key(x, z);
+        differences.push({ id: objectAt.get(pos) ?? `${t.id}/stand/${pos}`, tile: t.id, hole: null,
+          mode: 'map only or different height/species', at: [x, z], reason: `campus exclusion ${foot.id}` });
       }
       if (hole != null) {
         const pos = key(x, z), id = objectAt.get(pos) ?? `${t.id}/stand/${pos}`;

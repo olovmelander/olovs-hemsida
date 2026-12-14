@@ -59,6 +59,34 @@ function bounds(rings) {
 export function readVectors(bytes) {
   return JSON.parse(inflateStream(readPack(bytes).sv));
 }
+/* A facility record that predates measured extents (Johannesberg's and Ängsö's exporters wrote none) takes them
+   from its own node in the model: those exporters wrote the course's frame and absolute RH2000 heights into the
+   vertices, with no node transforms (the map's building bake holds the same), so the POSITION accessors' min and max
+   under the node are its extent. A node that carries a transform is refused rather than measured wrongly. */
+export function measuredFacilityBounds(glb, nodeName) {
+  if (!glb || glb.readUInt32LE(0) !== 0x46546c67) throw Error('facility model is not a GLB');
+  const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
+  const start = (gltf.nodes ?? []).findIndex((n) => n.name === nodeName);
+  if (start < 0) return null;
+  const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  const visit = (index) => {
+    const node = gltf.nodes[index];
+    if (node.matrix || node.translation || node.rotation || node.scale)
+      throw Error('facility node ' + node.name + ' carries a transform; its extent must be declared');
+    for (const primitive of node.mesh === undefined ? [] : gltf.meshes[node.mesh].primitives) {
+      const accessor = gltf.accessors[primitive.attributes.POSITION];
+      if (!accessor?.min || !accessor?.max) throw Error('facility node ' + node.name + ' has positions without min and max');
+      for (let k = 0; k < 3; k++) {
+        min[k] = Math.min(min[k], accessor.min[k]);
+        max[k] = Math.max(max[k], accessor.max[k]);
+      }
+    }
+    for (const child of node.children ?? []) visit(child);
+  };
+  visit(start);
+  return Number.isFinite(min[0]) ? { min, max } : null;
+}
+
 export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) {
   const views = [];
   for (const { slug, holes } of routings) {
@@ -209,13 +237,14 @@ export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
   const mapPayload = map ? JSON.parse(bytes(map.file, map.sha256)) : null;
   const facilityPath = 'models/' + ground + '/facilities-v1.json';
   const facility = fs.existsSync(path.join(pub, facilityPath)) ? JSON.parse(bytes(facilityPath)) : null;
-  if (facility) bytes(facility.asset.url, facility.asset.sha256);
+  const facilityModel = facility ? bytes(facility.asset.url, facility.asset.sha256) : null;
   for (const ref of map?.sources ?? [])
     if (ref.path.startsWith('apps/golf/public/')) bytes(ref.path.slice(17), ref.sha256);
   const views = cameraPlan(
     ground,
     routes,
-    facility?.facilities ?? [],
+    (facility?.facilities ?? []).map((f) =>
+      f.boundsLocalRh2000 || !f.nodeName ? f : { ...f, boundsLocalRh2000: measuredFacilityBounds(facilityModel, f.nodeName) ?? undefined }),
     mapPayload?.buildings ?? [],
     readVectors(packs[routes[0].slug]).scenery ?? {}
   );

@@ -294,127 +294,127 @@
         "status": "horizontal-seed-only-pending-independent-control",
         "source": "legacyFrame.originWgs84"
       },
-      "coordinatePairCount": 18509,
+      "coordinatePairCount": 19035,
       "outsideCourseVicinity5km": 486,
       "scopes": {
         "playingGeometry": {
-          "coordinatePairCount": 3901,
+          "coordinatePairCount": 3929,
           "directFrameDelta": {
-            "count": 3901,
+            "count": 3929,
             "biasMetres": {
-              "x": -2.911552,
-              "z": 2.069292
+              "x": -2.823071,
+              "z": 2.091822
             },
-            "rmseMetres": 30.732997,
-            "p50Metres": 26.698838,
-            "p95Metres": 49.042672,
-            "p99Metres": 55.475372,
+            "rmseMetres": 30.718303,
+            "p50Metres": 26.695397,
+            "p95Metres": 48.986296,
+            "p99Metres": 55.471039,
             "maxMetres": 57.311799
           },
           "bestFitSimilarity": {
-            "scale": 1.001348658,
-            "rotationDegrees": -2.77993173,
+            "scale": 1.001345282,
+            "rotationDegrees": -2.779779433,
             "translationMetres": {
-              "x": 0.00175,
-              "z": -0.001007
+              "x": -0.000083,
+              "z": -0.00213
             },
             "residuals": {
-              "count": 3901,
+              "count": 3929,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.415507,
-              "p50Metres": 0.30678,
-              "p95Metres": 0.825064,
-              "p99Metres": 0.875215,
-              "maxMetres": 0.895496
+              "rmseMetres": 0.415634,
+              "p50Metres": 0.307956,
+              "p95Metres": 0.824008,
+              "p99Metres": 0.876512,
+              "maxMetres": 0.899582
             }
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 18023,
+          "coordinatePairCount": 18549,
           "directFrameDelta": {
-            "count": 18023,
+            "count": 18549,
             "biasMetres": {
-              "x": -9.630047,
-              "z": 9.167329
+              "x": -9.971905,
+              "z": 9.020872
             },
-            "rmseMetres": 89.343065,
-            "p50Metres": 52.455437,
-            "p95Metres": 190.616002,
-            "p99Metres": 227.824455,
+            "rmseMetres": 88.267405,
+            "p50Metres": 50.701574,
+            "p95Metres": 188.301216,
+            "p99Metres": 227.310571,
             "maxMetres": 248.123971
           },
           "bestFitSimilarity": {
-            "scale": 1.001482438,
-            "rotationDegrees": -2.755933696,
+            "scale": 1.001481435,
+            "rotationDegrees": -2.755936737,
             "translationMetres": {
-              "x": -0.201582,
-              "z": -0.039112
+              "x": -0.197662,
+              "z": -0.029616
             },
             "residuals": {
-              "count": 18023,
+              "count": 18549,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 1.806315,
-              "p50Metres": 0.930453,
-              "p95Metres": 3.818987,
-              "p99Metres": 6.69032,
-              "maxMetres": 8.648834
+              "rmseMetres": 1.783025,
+              "p50Metres": 0.827506,
+              "p95Metres": 3.737694,
+              "p99Metres": 6.667559,
+              "maxMetres": 8.653128
             }
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 18509,
+          "coordinatePairCount": 19035,
           "directFrameDelta": {
-            "count": 18509,
+            "count": 19035,
             "biasMetres": {
-              "x": -5.909156,
-              "z": 2.925673
+              "x": -6.345106,
+              "z": 2.955433
             },
-            "rmseMetres": 98.509382,
-            "p50Metres": 54.572383,
-            "p95Metres": 211.659478,
-            "p99Metres": 276.397705,
+            "rmseMetres": 97.3157,
+            "p50Metres": 52.54741,
+            "p95Metres": 210.344655,
+            "p99Metres": 276.13358,
             "maxMetres": 301.313237
           },
           "bestFitSimilarity": {
-            "scale": 1.001643713,
-            "rotationDegrees": -2.772490308,
+            "scale": 1.001641906,
+            "rotationDegrees": -2.772484751,
             "translationMetres": {
-              "x": 0.051146,
-              "z": -0.176322
+              "x": 0.052029,
+              "z": -0.162134
             },
             "residuals": {
-              "count": 18509,
+              "count": 19035,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 2.24473,
-              "p50Metres": 0.944817,
-              "p95Metres": 5.323618,
-              "p99Metres": 7.76355,
-              "maxMetres": 9.207152
+              "rmseMetres": 2.216318,
+              "p50Metres": 0.89856,
+              "p95Metres": 5.229452,
+              "p99Metres": 7.748672,
+              "maxMetres": 9.219455
             }
           }
         }
       },
       "report": {
         "path": "geo_data/course-v2/johannesberg/migration/residual-report.json",
-        "sha256": "00be9c86908db465b90f887a82ffebad0d09f09b307e0b14582ef3b834cd06b7"
+        "sha256": "039e8d6f3dcba7ba252eb95c0895df48d964df617999f701140bb35e26de6e7b"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json",
-          "sha256": "1fbfc8dac4b330ef5181a2ab72e786ba9a32e8bd7b3683b5d7a42ca1eb7eea7b"
+          "sha256": "c62ea24ed1897d526fa0b54766c939d3622d129698eeac31a318a6844464d993"
         },
         {
           "path": "geo_data/course-v2/johannesberg/migration/nine-course-model.epsg3006.json",
-          "sha256": "4b1253f96523618a6ac8b0e873f5b5b3445e797213bb6bacffb6e0944f64df6e"
+          "sha256": "923d27b2699cdcc896173c8b02144c3d7fee0112bd4978a14fc4498ba87b4a93"
         }
       ]
     },

@@ -14,6 +14,7 @@ import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-
 import { routingDrawProof, buildingDrawProof, surveyedChannelDrawProof } from './course-draw-proof.mjs';
 import { treeDrawProof, readTreeRaster } from './course-tree-draw-proof.mjs';
 import { treePlacementRecord } from './bake-map-tree-placement.mjs';
+import { withoutDetail } from './bake-map-buildings.mjs';
 import { compilePack } from '../packages/course-pack/compile-pack.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { plantTile } from '../apps/golf/src/map/map-trees.mjs';
@@ -384,9 +385,11 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);
-  const older = ids(rebuildPlan('johannesberg'));  // built before the shared tracer: no trace, no ring sheets, its own model inventory
+  // built before the shared tracer: no trace and its own model inventory, but since 13 December its rings are looked
+  // at, its decks measured and its sand read from the photo as every ground's are (johannesbergbuild/mapping/trace-config.json)
+  const older = ids(rebuildPlan('johannesberg'));
   assert.equal(older[0], 'card', 'every ground has a card, and a rebuild checks it first');
-  assert.ok(!older.includes('trace') && !older.includes('decks') && !older.includes('sand') && !older.includes('inventory') && older.includes('stages') && older.includes('walkthrough'));
+  assert.ok(!older.includes('trace') && !older.includes('inventory') && older.includes('decks') && older.includes('sand') && older.includes('stages') && older.includes('walkthrough'));
 });
 
 test('a rebuild serves a ground before it has a production profile, and an older ground with its own builder', t => {
@@ -870,7 +873,12 @@ test('named tree readiness reads the active benchmark and its actual authority',
   assert.equal(bro.findings[0].stage, 7);
   assert.ok(bro.findings[0].evidence && bro.findings[0].history.acceptance && bro.candidate);
   assert.equal(joh.ready, true);
-  assert.match(joh.findings[0].text, /0\.934.*0\.810.*owner exception/);
+  assert.match(joh.findings.find(row => !row.feature).text, /0\.934.*0\.810.*owner exception/);
+  /* The laser's roof returns are still in the September registry (its stages cannot run on the re-issued terrain);
+     the club's model withholds each by name, so the golfer sees clear ground and the finding says so. */
+  const roofs = joh.findings.filter(row => /roof|gable|valley/.test(row.feature ?? ''));
+  assert.equal(roofs.length, 6);
+  assert.ok(roofs.every(row => row.level === 'known' && /Withheld from both players by johannesberg-/.test(row.text)), JSON.stringify(roofs.map(r => [r.level, r.text])));
   assert.equal(norr.ready, true);
   assert.match(norr.findings[0].text, /0\.938.*0\.938.*112.*gate met/);
   const missing = treeFinding('tjusta', { round: 'r1', benchmark: 'missing.json' });
@@ -1043,6 +1051,11 @@ test('the reviewer that releases a course looks blind: its own Claude, outside t
   assert.ok(blindFolderProblems(path.join(ROOT, 'tools', 'x')).some(problem => /CLAUDE\.md/.test(problem)), 'a folder inside the repository is refused: its CLAUDE.md would reach the reviewer');
   const brief = briefOf(fs.readFileSync(path.join(ROOT, '.claude/agents/course-reviewer.md'), 'utf8'));
   assert.ok(!brief.startsWith('---') && /verdicts|doubts/.test(brief) && /stop/.test(brief), 'the brief is the agent\'s, without its header, and still tells it to stop when it is not blind');
+  // several observations on one sheet written as a list are kept, in its words and order, as the one string the record holds
+  const { observationsAsText } = await import('./course-review-run.mjs');
+  const said = { reviewer: 'r', doubts: { a: ['First thing seen.', ' Second thing seen. '], b: 'Only one thing.' }, cannotTell: { c: ['Cannot tell this.'] } };
+  assert.deepEqual(observationsAsText(said), { reviewer: 'r', doubts: { a: 'First thing seen. Second thing seen.', b: 'Only one thing.' }, cannotTell: { c: 'Cannot tell this.' } });
+  assert.deepEqual(observationsAsText({ doubts: { a: [1] } }).doubts.a, [1], 'anything else is left for the check to refuse');
 });
 
 test('the isolated ring reviewer receives the actual blind JPEGs from this capture', async t => {
@@ -1438,6 +1451,23 @@ test('real club model replacements distinguish masses from site pieces and rejec
   assert.match(buildingDrawProof(args).errors.join('\n'), /w48232863: footprint remains/);
 });
 
+test('a club building on the map leaves out its small parts, never a wall, and a roof on posts keeps its posts', () => {
+  const box = (x0, y0, z0, x1, y1, z1, colour = [1, 1, 1]) => {
+    const p = (x, y, z) => [x, y, z], c = [p(x0,y0,z0), p(x1,y0,z0), p(x1,y1,z0), p(x0,y1,z0), p(x0,y0,z1), p(x1,y0,z1), p(x1,y1,z1), p(x0,y1,z1)];
+    return [[0,1,2],[0,2,3],[4,6,5],[4,7,6],[0,4,5],[0,5,1],[3,2,6],[3,6,7],[0,3,7],[0,7,4],[1,5,6],[1,6,2]]
+      .map(([a, b, d]) => ({ a: c[a], b: c[b], c: c[d], colour }));
+  };
+  const wall = box(0, 0, 0, 10, 4, 0.3), pane = box(2, 1, -0.05, 3.2, 2.4, 0.04), frame = box(1.9, 0.9, -0.1, 3.3, 2.5, 0);
+  const kept = withoutDetail([...wall, ...pane, ...frame], 3);
+  assert.equal(kept.length, wall.length);
+  assert.ok(kept.every(t => wall.includes(t)));
+  /* a piece is its welded faces: a frame joined to the wall to the millimetre stays with it */
+  const joined = box(10, 0, 0, 11, 1, 0.3);
+  assert.equal(withoutDetail([...wall, ...joined], 3).length, wall.length + joined.length);
+  /* a post is under three metres, so a building on posts does not take mapDetailLeast */
+  assert.equal(withoutDetail(box(0, 0, 0, 0.15, 2.3, 0.15), 3).length, 0);
+});
+
 test('near-play tree comparison exposes a dropped actual GPU-input buffer and accounts for low-quality stands separately', () => {
   const fix = drawingFixture('tjusta'), publicRoot = path.join(ROOT, 'apps/golf/public');
   const map = buildMapCourse({ ...fix, landcover: readTreeRaster(publicRoot, fix.meta.landcover) });
@@ -1462,6 +1492,33 @@ test('near-play tree comparison exposes a dropped actual GPU-input buffer and ac
   assert.ok(changed.mapCount < proof.mapCount);
   assert.ok(changed.differences.some(d => d.mode.startsWith('detailed only')));
   assert.throws(() => treePlacementRecord(changed), /cannot resolve/);
+});
+
+test('a map tree standing in a club building away from play is recorded for omission, as the detailed player omits it', () => {
+  const publicRoot = path.join(ROOT, 'apps/golf/public'), published = file => JSON.parse(fs.readFileSync(path.join(publicRoot, file), 'utf8'));
+  const meta = published('courses/index.json').courses.find(c => c.slug === 'johannesberg');
+  const course = published(published('courses/v2-index.json').courses.find(c => c.slug === 'johannesberg').manifest.url);
+  const b = fs.readFileSync(path.join(publicRoot, meta.packUrl)), n = b.readUInt32LE(4), h = JSON.parse(b.subarray(8, 8 + n));
+  const fix = { meta, geo: h.GEO, course, ground: published(course.groundManifest.url),
+    vectors: JSON.parse(zlib.inflateRawSync(b.subarray(8 + n + h.HF0.bytes + h.HF1.bytes))) };
+  const map = buildMapCourse({ ...fix, landcover: readTreeRaster(publicRoot, fix.meta.landcover) });
+  const facility = JSON.parse(fs.readFileSync(path.join(publicRoot, 'models/johannesberg/facilities-v1.json')));
+  const args = { map, vectors: fix.vectors, publicRoot, heightAtWorld: () => 20, placementRecord: null };
+  const proof = treeDrawProof({ ...args, facility }), away = proof.differences.filter(d => d.hole === null);
+  // the laser's returns off the grey hall's annex and the black barn's gable (roof-returns-2026-12-13.json), off the
+  // range shelter's edge beside its wall (roof-returns-2026-12-14.json) and off the middle of the barn's gable, read on
+  // three photo years (roof-returns-2026-12-14-gable.json): by the range, so away from every hole
+  assert.deepEqual(away.map(d => d.id).sort(), ['tree-johannesberg-034648', 'tree-johannesberg-037318', 'tree-johannesberg-040976', 'tree-johannesberg-045848']);
+  assert.ok(away.every(d => /^campus exclusion johannesberg-/.test(d.reason)));
+  // the two beside the walls that the photo shows to be roof, the stable's near play
+  const roofs = proof.differences.filter(d => ['tree-johannesberg-035254', 'tree-johannesberg-045848'].includes(d.id));
+  assert.deepEqual(roofs.map(d => d.reason).sort(), ['campus exclusion johannesberg-old-stable tree-johannesberg-035254',
+    'campus exclusion johannesberg-range-shelter tree-johannesberg-045848']);
+  // a roof return the club's model names is left out, never seated on the open ground beside its roof
+  const named = new Set(facility.facilities.flatMap(f => (f.vegetationExclusionsLocal ?? []).map(e => e.record)));
+  assert.equal(named.size, 6);
+  assert.ok(!proof.seats.some(s => named.has(s.id)), JSON.stringify(proof.seats.filter(s => named.has(s.id))));
+  assert.deepEqual(treeDrawProof({ ...args, facility: null }).differences.filter(d => d.hole === null), []);
 });
 
 test('a measured crown the detailed planter seats moves the map tree with it instead of omitting it', () => {

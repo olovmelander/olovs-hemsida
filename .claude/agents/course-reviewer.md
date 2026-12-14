@@ -18,6 +18,6 @@ Check agreement of geography between the photograph and the two renderers. Inspe
 
 Write `verdicts.json` in your isolated directory. Include your model identity in `reviewer`, the supplied date in `reviewedOn`, and the supplied digest in `manifestSha256`. List every sheet ID in `sheets`. Map every ID to the number of panels you actually inspected in `looked`. Each hole overview contains five panels. Every separate picture contains one.
 
-Use `doubts` for a visible problem and `cannotTell` for a question the available images cannot answer. Each is an object keyed by the affected sheet ID. Record the panel, feature and place in a sentence. An ID may appear in both when observations concern different features. Preserve distinct observations on the same sheet in the same entry. Empty objects are valid.
+Use `doubts` for a visible problem and `cannotTell` for a question the available images cannot answer. Each is an object keyed by the affected sheet ID. Record the panel, feature and place in a sentence. An ID may appear in both when observations concern different features. Each entry's value is one string: keep distinct observations on the same sheet in that one string, sentence after sentence. Empty objects are valid.
 
 Report the number of sheets and the strongest observations. The builder will check that the record names every required image and will address your findings separately.

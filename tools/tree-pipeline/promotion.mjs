@@ -7,6 +7,7 @@ import { loadGroundConfig } from './config.mjs';
 import { gateReport, surveyedPopulationGate } from './benchmark.mjs';
 import { readReceipt } from './receipts.mjs';
 import { treeLandmarks } from './landmarks.mjs';
+import { heldLandmark, withheldTrees } from './withheld.mjs';
 
 /** Reuse the owner's historical decision only over the same placed trees and stands. */
 export function sameVegetation(previous, candidate, readPrevious, readCandidate) {
@@ -44,7 +45,8 @@ export function previouslyAccepted(root, groundId, publicRoot, candidateRoot, re
 export function treePromotion(root, groundId, { publicRoot, candidateRoot, vegetation }) {
   if (!vegetation?.isolatedCrowns && !vegetation?.reviewed && vegetation?.reviewMode !== 'reviewed-candidates-v1') return { status: 'automatic' };
   const landmarks = treeLandmarks(root, groundId, candidateRoot);
-  const missed = landmarks?.checks.filter(row => !row.ok) ?? [];
+  const withheld = withheldTrees(root, groundId);
+  const missed = landmarks?.checks.filter(row => !row.ok && !heldLandmark(row, withheld)) ?? [];
   if (missed.length) throw Error(`${groundId}: reviewed tree landmarks differ at ${missed.map(row => row.id).join(', ')}; see ${landmarks.file}`);
   const ctx = loadGroundConfig(root, groundId);
   if (vegetation.isolatedCrowns) {

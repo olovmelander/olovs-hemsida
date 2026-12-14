@@ -68,6 +68,12 @@ export function copyBlindReleasePictures(sheets, folder, report) {
 
 export const briefOf = text => text.replace(/^---[\s\S]*?\n---\n/, '').trim();
 
+/** A reviewer who keeps several observations on one sheet as a list of sentences has said them all: they are kept as
+ * one string, in its own words and order, as the record holds an observation (14 December: a list failed the run). */
+export const observationsAsText = verdicts => ({ ...verdicts, ...Object.fromEntries(['doubts', 'cannotTell'].filter(key => verdicts[key])
+  .map(key => [key, Object.fromEntries(Object.entries(verdicts[key]).map(([id, said]) =>
+    [id, Array.isArray(said) && said.length && said.every(line => typeof line === 'string') ? said.map(line => line.trim()).join(' ') : said]))])) });
+
 /** Give the independent reviewer only the identified JPEGs. Source paths and panel metadata stay with the builder. */
 export function blindRingSheets(manifestPath) {
   const bytes = fs.readFileSync(manifestPath);
@@ -120,7 +126,7 @@ async function main() {
   const said = `${run.stdout ?? ''}${run.stderr ?? ''}`.trim();
   const verdictsFile = path.join(folder, 'verdicts.json');
   if (run.status !== 0 || !fs.existsSync(verdictsFile)) throw new Error(`the reviewer wrote no verdicts (exit ${run.status}): ${said.slice(-600)}`);
-  const verdicts = JSON.parse(fs.readFileSync(verdictsFile, 'utf8'));
+  const asWritten = JSON.parse(fs.readFileSync(verdictsFile, 'utf8')), verdicts = observationsAsText(asWritten);
   const missing = keys.filter(id => !(id in (verdicts.looked ?? {})));
   if (missing.length) throw new Error(`the reviewer did not look at ${missing.length} sheets: ${missing.slice(0, 6).join(', ')}`);
   if(!rings)verifyBlindLook(report,verdicts);
@@ -128,6 +134,7 @@ async function main() {
     throw new Error(`the observed counts or manifest identity differ; inspect the review in ${folder}`);
   }
   fs.writeFileSync(path.join(sheets, 'verdicts.json'), `${JSON.stringify(verdicts, null, 1)}\n`);
+  if (JSON.stringify(verdicts) !== JSON.stringify(asWritten)) fs.writeFileSync(path.join(sheets, 'verdicts-as-written.json'), `${JSON.stringify(asWritten, null, 1)}\n`);
   fs.writeFileSync(path.join(sheets, 'reviewer-report.txt'), `${said}\n`);
   fs.rmSync(folder, { recursive: true, force: true });
   const doubts = Object.keys(verdicts.doubts ?? {}).length, cannot = Object.keys(verdicts.cannotTell ?? {}).length;

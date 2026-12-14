@@ -63,9 +63,9 @@ describe('every tee\'s line of play', () => {
     expect(main).toMatch(/const TEE_PLAY = TEE_CORRIDOR_ON \? teeCorridors\(HOLES\) : null;/);
     const cell = main.slice(main.indexOf('const coverCell = '), main.indexOf("await scatterGrid('cover'"));
     expect(cell).toMatch(/if \(c\.dLine < 24 \|\| c\.dLine > 300\) return;\n\s+if \(TEE_PLAY\?\.within\(px, pz\)\) return;/);
-    /* and the reed scan, which the hole line's rule only thins */
+    /* and the reed scan, which the hole line's rule only thins (the field rule of 14 December may stand between) */
     const reeds = main.slice(main.indexOf('const reedCell = '), main.indexOf("await scatterGrid('reeds'"));
-    expect(reeds).toMatch(/if \(TEE_PLAY\?\.within\(px, pz\)\) return;\n\s+if \(c\.dLine < 34\) dens \*= 0\.12;/);
+    expect(reeds).toMatch(/if \(TEE_PLAY\?\.within\(px, pz\)\) return;\n(?:\s+\/\*[^\n]*\*\/\n\s+if \(REED_FIELDS_ON [^\n]*\n[^\n]*\) return;\n)?\s+if \(c\.dLine < 34\) dens \*= 0\.12;/);
     expect(main.indexOf('const TEE_PLAY = ')).toBeLessThan(main.indexOf('const reedCell = '));
   });
 });

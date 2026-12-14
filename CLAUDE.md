@@ -553,7 +553,9 @@ land cover's WATER class is a colour verdict: never paint from it. See
   - reeds stand at the first lake's level by any water, as before, and also
     where the ground lies at a lake's or pond's own level beside it
     (`reedWaterAt`); that rule moves plantings, so change it only with a re-bake.
-    No reed stands in sand: bunkers, open sand and waste areas (`?reedsand=0`).
+    No reed stands in sand: bunkers, open sand and waste areas (`?reedsand=0`), nor on a
+    mapped field, which lies at its water's level only because it is ploughed to the bank
+    (`?reedfields=0`; a mapped bed keeps its reeds).
 
   `?groundedges=0`, `?stripereach=0`, `?hardground=0`, `?coverlight=0`,
   `?covershadow=0`, `?covercolour=0` and `?coverseat=0` are drawn befores;

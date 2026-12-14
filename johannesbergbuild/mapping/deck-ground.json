@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "slug": "johannesberg",
+ "surfacesSha256": "859e7501e9338a0ece2d5cab5ae91b0ea70e60276cbf4f86287f8f511c49484e",
+ "terrainSha256": "6155cee17eb0a43d86133c2c035c34f459a09234f4175b2c94250b29f1359ce4",
+ "line": {
+  "slopePercent": 3,
+  "offPlaneMetres": 0.08
+ },
+ "decks": 50,
+ "measured": 50,
+ "tooSmall": [],
+ "level": 40,
+ "off": [
+  {
+   "id": "johannesberg-tee-01-1",
+   "hole": 1,
+   "tees": [],
+   "cells": 218,
+   "slope": 0.2,
+   "offPlane": 0.12,
+   "aboveRim": 0.33
+  },
+  {
+   "id": "johannesberg-tee-02-2",
+   "hole": 2,
+   "tees": [],
+   "cells": 59,
+   "slope": 5.2,
+   "offPlane": 0.12,
+   "aboveRim": 0.02
+  },
+  {
+   "id": "johannesberg-tee-04-3",
+   "hole": 4,
+   "tees": [],
+   "cells": 73,
+   "slope": 2.6,
+   "offPlane": 0.09,
+   "aboveRim": 0.54
+  },
+  {
+   "id": "johannesberg-tee-07-2",
+   "hole": 7,
+   "tees": [],
+   "cells": 81,
+   "slope": 5.2,
+   "offPlane": 0.09,
+   "aboveRim": 0.24
+  },
+  {
+   "id": "johannesberg-tee-08-1",
+   "hole": 8,
+   "tees": [],
+   "cells": 24,
+   "slope": 3.4,
+   "offPlane": 0.02,
+   "aboveRim": 0.25
+  },
+  {
+   "id": "johannesberg-tee-10-1",
+   "hole": 10,
+   "tees": [],
+   "cells": 160,
+   "slope": 3.5,
+   "offPlane": 0.19,
+   "aboveRim": 0.19
+  },
+  {
+   "id": "johannesberg-tee-12-1",
+   "hole": 12,
+   "tees": [],
+   "cells": 55,
+   "slope": 3.6,
+   "offPlane": 0.05,
+   "aboveRim": 0.34
+  },
+  {
+   "id": "johannesberg-tee-13-1",
+   "hole": 13,
+   "tees": [],
+   "cells": 41,
+   "slope": 5.8,
+   "offPlane": 0.09,
+   "aboveRim": 0.01
+  },
+  {
+   "id": "johannesberg-tee-14-2",
+   "hole": 14,
+   "tees": [],
+   "cells": 99,
+   "slope": 3.4,
+   "offPlane": 0.13,
+   "aboveRim": 0.61
+  },
+  {
+   "id": "johannesberg-tee-18-2",
+   "hole": 18,
+   "tees": [],
+   "cells": 26,
+   "slope": 4.5,
+   "offPlane": 0.08,
+   "aboveRim": 0.29
+  }
+ ],
+ "bunkers": {
+  "line": {
+   "bowlMetres": 0.15
+  },
+  "count": 26,
+  "measured": 26,
+  "bowled": 25,
+  "flat": [
+   {
+    "id": "johannesberg-bunker-08-1",
+    "hole": 8,
+    "cells": 100,
+    "depth": 0.11
+   }
+  ]
+ }
+}

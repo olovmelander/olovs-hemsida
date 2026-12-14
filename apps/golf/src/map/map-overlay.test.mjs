@@ -115,6 +115,14 @@ describe('hazard pills', () => {
     expect(water.x - half).toBeGreaterThanOrEqual(8);
   });
 
+  it("keeps a greenside bunker's pill off its sand when the flag takes the place above it", () => {
+    /* The pin is drawn at (360, 150): the place above this bunker falls on the flag, and the flag rule moved the
+       pill down onto the sand (Tjusta 4 and Johannesberg 9, the blind reviews of 13 and 14 December). */
+    const half = '95–108 m'.length * 3.7 + 12, at = pillOf(bunker(360, 178, 'mitt'));
+    expect(Math.abs(at.x - 360) < 6 + half && Math.abs(at.y - 0.5 - 178) < 5 + 12, 'on the sand').toBe(false);
+    expect(Math.abs(at.x - 360) < 42 && Math.abs(at.y - 0.5 - 138) < 30, 'on the flag').toBe(false);
+  });
+
   it('keeps a hazard without an outline on its middle', () => {
     const water = pillOf({ kind: 'water', at: [250, 240], front: 95, carry: 108, side: 'höger' });
     expect(water.x).toBe(250);

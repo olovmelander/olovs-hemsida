@@ -53,11 +53,11 @@ export const LEGACY_COURSE_MODEL_SOURCES = Object.freeze({
   }),
   johannesberg: Object.freeze({
     path: 'johannesbergbuild/course-model.json',
-    sha256: 'd8b2b931791709105a6863b4b03b29acb182d5feced01b4cdc2fd984eaa35eed',
+    sha256: '7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7',
   }),
   'johannesberg-9': Object.freeze({
     path: 'johannesberg9build/course-model.json',
-    sha256: '6d8af299e4a3a2f69b8304dcc0c123d2b26f3f77bd1ea44c29603a784d6b0cc3',
+    sha256: '230b86a47510fdfba3ffef2fb166c04b3b0ac3d5cac6a567d1b66427fcb6a3e6',
   }),
   veckefjarden: Object.freeze({
     path: 'geobuild/course-model.json',

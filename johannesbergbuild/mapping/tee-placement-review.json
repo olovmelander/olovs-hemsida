@@ -3103,26 +3103,70 @@
         {
           "padId": "johannesberg-h10-tee-01",
           "index": 1,
-          "status": "inherited-canopy-obscured",
+          "status": "laser-measured-platform",
           "ring": [
             [
-              -79.6,
-              798.1
+              -65.359,
+              799.707
             ],
             [
-              -68.3,
-              789.8
+              -67.11,
+              796.251
             ],
             [
-              -62.4,
-              797.9
+              -65.022,
+              794.351
             ],
             [
-              -73.7,
-              806.2
+              -62.081,
+              795.493
+            ],
+            [
+              -60.185,
+              797.586
+            ],
+            [
+              -60.109,
+              799.33
+            ],
+            [
+              -57.388,
+              801.722
+            ],
+            [
+              -57.496,
+              804.158
+            ],
+            [
+              -56.536,
+              804.764
+            ],
+            [
+              -56.584,
+              805.762
+            ],
+            [
+              -58.672,
+              807.662
+            ],
+            [
+              -60.665,
+              807.566
+            ],
+            [
+              -62.561,
+              805.474
+            ],
+            [
+              -62.637,
+              803.73
+            ],
+            [
+              -65.358,
+              801.338
             ]
           ],
-          "geometrySha256": "aff3de650f04267a89d18c1b48f6d0820b84bad8895a03398530f2dc76f27edd"
+          "geometrySha256": "8179e569ba650d26cfbc202634981ad0c077638080155a0c78bda39d7296215e"
         },
         {
           "padId": "johannesberg-h10-tee-02",
@@ -3182,12 +3226,21 @@
             -65.2,
             805
           ],
-          "padId": null,
-          "displayC": null,
-          "displayMarkers": false,
-          "surfaceKind": "unverified",
-          "status": "unresolved-suppressed",
-          "note": "Separate tee group appears in the official guide but exact surface remains unresolved. Preserve reference coordinate and suppress physical marker rendering."
+          "padId": "johannesberg-h10-tee-01",
+          "displayC": [
+            -61.69,
+            801.087
+          ],
+          "displayMarkers": true,
+          "surfaceKind": "tee",
+          "status": "laser-platform-provisional-daily-position",
+          "padIndex": 1,
+          "aimC": [
+            -195.761,
+            667.826
+          ],
+          "note": "The rearmost distinct platform, measured in the laser ground under the canopy (lm-review-tee-platforms.json johannesberg-hole-10-tee-laser-platform): level within 0.13 m over 66 m2, and 409.7 m from the green along the hole against the white card length of 411 m. Accepted as the white tee on the laser and the card, 13 December 2026; the photos cannot see it. Actual daily marker locations remain provisional.",
+          "shiftFromInheritedM": 5.257
         },
         {
           "teeIndex": 1,
@@ -5001,50 +5054,94 @@
         {
           "padId": "johannesberg-h17-tee-00",
           "index": 0,
-          "status": "orthophoto-reviewed",
+          "status": "laser-measured-platform",
           "ring": [
             [
-              -199.389,
-              -181.812
+              -196.904,
+              -160.364
             ],
             [
-              -196.154,
-              -182.616
+              -196.52,
+              -168.348
             ],
             [
-              -193.362,
-              -180.881
+              -195.507,
+              -168.86
             ],
             [
-              -191.905,
-              -177.93
+              -195.332,
+              -172.293
             ],
             [
-              -192.393,
-              -174.432
+              -194.288,
+              -173.243
             ],
             [
-              -194.732,
-              -172.304
+              -192.546,
+              -173.319
             ],
             [
-              -197.936,
-              -172.138
+              -191.203,
+              -175.095
             ],
             [
-              -200.714,
-              -174.193
+              -188.213,
+              -174.951
             ],
             [
-              -201.851,
-              -177.128
+              -183.471,
+              -169.72
             ],
             [
-              -201.394,
-              -179.988
+              -183.469,
+              -168.09
+            ],
+            [
+              -182.571,
+              -167.676
+            ],
+            [
+              -182.714,
+              -164.682
+            ],
+            [
+              -184.774,
+              -162.35
+            ],
+            [
+              -184.947,
+              -159.788
+            ],
+            [
+              -185.881,
+              -159.463
+            ],
+            [
+              -186.039,
+              -157.84
+            ],
+            [
+              -188.08,
+              -156.937
+            ],
+            [
+              -188.404,
+              -157.873
+            ],
+            [
+              -191.342,
+              -159.095
+            ],
+            [
+              -193.062,
+              -157.178
+            ],
+            [
+              -194.058,
+              -157.226
             ]
           ],
-          "geometrySha256": "eb9ab813bcd2249ce4966ee2c6a2f0ab9d3c79f3ac0d7ace5f596b6ec93c2475"
+          "geometrySha256": "2863759a6fb72835ed9816d8f1b4613e3d5a9815b7243e8c3ded6cca8d37d5b6"
         },
         {
           "padId": "johannesberg-h17-tee-01",
@@ -5162,19 +5259,19 @@
           ],
           "padId": "johannesberg-h17-tee-00",
           "displayC": [
-            -196.842,
-            -177.276
+            -190.121,
+            -165.875
           ],
           "displayMarkers": true,
           "surfaceKind": "tee",
-          "status": "reviewed-platform-provisional-daily-position",
+          "status": "laser-platform-provisional-daily-position",
           "padIndex": 0,
           "aimC": [
             -104.988,
             -283.461
           ],
-          "note": "Photographed platform interior, distinct length groups ordered along playing direction. Actual daily marker locations remain provisional.",
-          "shiftFromInheritedM": 18.995
+          "note": "The round back tee, mown in rings on the 2023 and 2025 photos and level in the laser ground (lm-review-tee-platforms.json johannesberg-hole-17-tee-laser-platform); the September platform lay on the bank north of it. 157.4 m from the green along the hole from its centre against the white card length of 168 m (152.6 m from the old platform). Moved 13 December 2026. Actual daily marker locations remain provisional.",
+          "shiftFromInheritedM": 10.715
         },
         {
           "teeIndex": 1,

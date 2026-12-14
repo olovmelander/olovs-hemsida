@@ -1,0 +1,79 @@
+{
+ "schemaVersion": 1,
+ "slug": "johannesberg-9",
+ "surfacesSha256": "22a7eabe762f1ca815fb384b25eba5e52671bfa697e89bc2b35c3a150152bc88",
+ "terrainSha256": "6155cee17eb0a43d86133c2c035c34f459a09234f4175b2c94250b29f1359ce4",
+ "line": {
+  "slopePercent": 3,
+  "offPlaneMetres": 0.08
+ },
+ "decks": 15,
+ "measured": 7,
+ "tooSmall": [
+  "johannesberg-9-tee-01-1",
+  "johannesberg-9-tee-02-1",
+  "johannesberg-9-tee-03-2",
+  "johannesberg-9-tee-05-2",
+  "johannesberg-9-tee-08-1",
+  "johannesberg-9-tee-08-2",
+  "johannesberg-9-tee-09-1",
+  "johannesberg-9-tee-09-2"
+ ],
+ "level": 2,
+ "off": [
+  {
+   "id": "johannesberg-9-tee-03-1",
+   "hole": 3,
+   "tees": [],
+   "cells": 25,
+   "slope": 3.4,
+   "offPlane": 0.08,
+   "aboveRim": 0.06
+  },
+  {
+   "id": "johannesberg-9-tee-04-1",
+   "hole": 4,
+   "tees": [],
+   "cells": 16,
+   "slope": 2.5,
+   "offPlane": 0.09,
+   "aboveRim": 0.34
+  },
+  {
+   "id": "johannesberg-9-tee-05-1",
+   "hole": 5,
+   "tees": [],
+   "cells": 100,
+   "slope": 6.8,
+   "offPlane": 0.27,
+   "aboveRim": 0.28
+  },
+  {
+   "id": "johannesberg-9-tee-06-1",
+   "hole": 6,
+   "tees": [],
+   "cells": 21,
+   "slope": 4.2,
+   "offPlane": 0.02,
+   "aboveRim": 0.01
+  },
+  {
+   "id": "johannesberg-9-tee-07-2",
+   "hole": 7,
+   "tees": [],
+   "cells": 16,
+   "slope": 4.7,
+   "offPlane": 0.03,
+   "aboveRim": 0.01
+  }
+ ],
+ "bunkers": {
+  "line": {
+   "bowlMetres": 0.15
+  },
+  "count": 1,
+  "measured": 1,
+  "bowled": 1,
+  "flat": []
+ }
+}

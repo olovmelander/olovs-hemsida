@@ -61,3 +61,14 @@ waste area beside a pond took stems wherever the bank rule let them stand (twelv
 the mown-bank list happened to remove). The scan now skips any cell whose classifier reads sand over 0.02, from the
 analytic classifier or the ground atlas, which counts a waste area as sand too (`main.js`, `REED_SAND_ON`).
 `?reedsand=0` plants as before. It moves plantings, so prepared data was baked again for every course.
+
+## No reed on a field (14 December 2026)
+
+The bank rule plants reeds wherever the ground lies near a lake's or pond's level beside it. A mapped field ploughed to
+its water lies there too, and Johannesberg's third blind look found a long row of reed spikes across the field beyond
+the nine's channel (behind its 2nd and 7th greens): the field lies within 0.2 m of the channel's water, and the 2021,
+2023 and 2025 photos show it ploughed and under crop to the bank. The scan now skips a cell inside a mapped field
+(farmland or farmyard, `isFieldKind` in `field-ground.mjs`, as the water rules refuse a field as a lake in
+`mapped-fields.mjs`), unless the cell is a mapped bed or reads wet; the narrow bank between the field and the water
+keeps its reeds (`main.js`, `REED_FIELDS_ON`).
+`?reedfields=0` plants as before. It moves plantings, so prepared data was baked again for every course.

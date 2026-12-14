@@ -82,9 +82,9 @@
     "bytes": 7945
    },
    "forest": {
-    "file": "models/map-land/johannesberg-forest-330492f7136cfbe0.png",
-    "sha256": "330492f7136cfbe0b7ed0685cf179d706e579bd2c20b16741d5a517f1fa9d644",
-    "bytes": 162394
+    "file": "models/map-land/johannesberg-forest-ac9133b1d3172570.png",
+    "sha256": "ac9133b1d31725708c53d809afe4ccbdbd9e0a5f03fadbea7de895385cd541c1",
+    "bytes": 162396
    },
    "width": 2049,
    "height": 2049,
@@ -94,19 +94,19 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/johannesberg-shores-adfbaa34b31bafdc.png",
-     "sha256": "adfbaa34b31bafdc5ea7915922d3a70d726baa8635d9997da6d9a980df34227b",
-     "bytes": 2417
+     "file": "models/map-land/johannesberg-shores-219601d0acdfccbd.png",
+     "sha256": "219601d0acdfccbd7af054a4dd52aab0f0fde389a69b7ba61f4eaadde3e8029e",
+     "bytes": 2713
     },
     "lakes": {
-     "file": "models/map-land/johannesberg-shores-29d15d5dc7bd5ce9.json",
-     "sha256": "29d15d5dc7bd5ce9408aafbdba57a2be4a15dbd55dfccb34a339788ffbfa9cb1",
-     "bytes": 680
+     "file": "models/map-land/johannesberg-shores-b951cc45f8f277ad.json",
+     "sha256": "b951cc45f8f277ad45a05b44cfcdacba942d221022b1941d9687d2c92a0cc93b",
+     "bytes": 1112
     },
     "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
-     "johannesberg": "a34b1940feaeba6d4a33dc00f106c6d3121753d6847680000c30fbdaee8ee4ec",
-     "johannesberg-9": "6b4ee3888810bb985b8fb794cf069b563ab1ee8a976784a5cbeaa73ea87ccf24"
+     "johannesberg": "7faea1cca69bfcd923b80b58e3b85407f9256640f7f2d5685400fde3583087a6",
+     "johannesberg-9": "62e2a5c7da6fd9e9bef770e573d94e5cd61e1840e5e047383fce5dfc26ba8622"
     }
    },
    "ground": "3b6db48a9134351129c33ee0e167aa1f5a295f9724f1e3a42ab797a2153209d4",

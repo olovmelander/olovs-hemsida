@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "groundId": "johannesberg",
+  "why": "Johannesberg is built with its own builder (johannesbergbuild and johannesberg9build, from the reviewed orthophoto records lm-review-*.json), and is not traced from decisions. This configuration lets pipeline v2's looks read it: the ring sheets, the deck check and the sand audit read the published outlines of both layouts from their playing-surfaces.geojson, which packages/course-geo/mapping/export-model-surfaces.mjs writes from each model's migration record. The tracer is never run on it.",
+  "box": [
+    678547,
+    6624286,
+    680324,
+    6626324
+  ],
+  "imagery": {
+    "sourceId": "orto-o2-2025",
+    "captured": "2025-06-14",
+    "why": "The June 2025 leaf-on flight at its native 0.16 m, the three windows the water trace fetched on 5 December 2026 over every hole of both layouts and 250 m round them (tools/water-photos.mjs; records in geo_data/course-v2/johannesberg/acquisition/orthophoto-water-2025.json, checksums verified 13 December 2026).",
+    "rasters": [
+      "johannesbergbuild/cache/ortho/2025/water-1-2025.tif",
+      "johannesbergbuild/cache/ortho/2025/water-2-2025.tif",
+      "johannesbergbuild/cache/ortho/2025/water-3-2025.tif"
+    ]
+  },
+  "compare": {
+    "why": "The other photo years over the same windows, at 0.16 m (orthophoto-water-2023.json and orthophoto-water-2021.json): pass one as --compare. April 2021 is leaf-off and shows tee decks under crowns; May 2023 has the grass started and the rough not.",
+    "2023-05-10": [
+      "johannesbergbuild/cache/ortho/2023/water-1-2023.tif",
+      "johannesbergbuild/cache/ortho/2023/water-2-2023.tif",
+      "johannesbergbuild/cache/ortho/2023/water-3-2023.tif"
+    ],
+    "2021-04-18": [
+      "johannesbergbuild/cache/ortho/2021/water-1-2021.tif",
+      "johannesbergbuild/cache/ortho/2021/water-2-2021.tif",
+      "johannesbergbuild/cache/ortho/2021/water-3-2021.tif"
+    ]
+  },
+  "sand": {
+    "measured": "Johannesberg's raked sand is tan, not white, and the 2025-06-14 photo is darker than Bro Hof's: the 27 modelled bunkers of both layouts, read 0.6 m in from their edge, have brightness 90-142 (5th to 95th percentile of the bunkers' medians, median 109), NDVI -0.15 to -0.10 (median -0.13) and warmth 3-19 (median 14), against the turf 3-8 m round them at brightness 83-97, NDVI +0.22 to +0.28 and warmth -4 to +5. Two bunkers read otherwise and are not in the bands: 01-1 (brightness 55, NDVI +0.01, warmth -23: dark and not bare) and 07-1 (brightness 88, warmth +1: in shade). On the April 2021 photo the same bunkers read brightness 124-183 (median 164), NDVI -0.16 to -0.07, warmth 4-16 (measured 2026-12-13 with output/course-workflow/johannesberg/measure-sand.py, private). The core is at least 100 bright, clearly bare (NDVI under -0.09) and warm (warmth 5-32); it grows over ground at least 90 bright with NDVI under -0.03.",
+    "bunker": {
+      "core": {
+        "brightness": [100, 210],
+        "ndviBelow": -0.09,
+        "warmth": [5, 32]
+      },
+      "grow": {
+        "brightness": [90, 230],
+        "ndviBelow": -0.03,
+        "warmth": [0, 40]
+      }
+    }
+  },
+  "terrain": {
+    "path":"packages/course-geo/toolchain/.cache/acquisition/johannesberg-ground-rings/l0.f32",
+    "sha256": "6155cee17eb0a43d86133c2c035c34f459a09234f4175b2c94250b29f1359ce4",
+    "side": 4097,
+    "firstEasting": 677379.5,
+    "firstNorthing": 6627348.5,
+    "why": "The ground's 1 m ring 0 as read on 2026-11-08 from Lantmäteriet's republished terrain (geo_data/course-v2/johannesberg/acquisition/ground-rings-2026-11-08-republished-dtm.json, whose rasterSha256 this is). Against the published terrain it differs by 2 mm on average and 18 cm at its worst sample (1,488 of 16.9 million samples outside the quantum)."
+  },
+  "courses": [
+    {
+      "slug": "johannesberg",
+      "prefix": "johannesberg",
+      "card": "johannesbergbuild/card.json",
+      "outDir": "johannesbergbuild/mapping"
+    },
+    {
+      "slug": "johannesberg-9",
+      "prefix": "johannesberg-9",
+      "card": "johannesberg9build/card.json",
+      "outDir": "johannesberg9build/mapping"
+    }
+  ]
+}

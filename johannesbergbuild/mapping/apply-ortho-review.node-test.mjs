@@ -31,7 +31,7 @@ function review(model, features) {
 
 test('later baseline drift rejects the whole review without mutating the input',()=>{
   const model=fixture(),before=structuredClone(model),h=model.holes[0];
-  const good=feature('green',h.green.ring,rectangle(94,-6));
+  const good=feature('green',h.green.ring,rectangle(94,-5)); // centred on the old target, so the target stays
   const stale=feature('fairway',[rectangle(999,999)], [rectangle(20,-8,66,16)]);
   assert.throws(()=>applyOrthoReview(model,review(model,[good,stale])),/baseline geometry changed/);
   assert.deepEqual(model,before);
@@ -51,6 +51,17 @@ test('moved green target changes only the route end and recomputes measured leng
   assert.equal(out.holes[0].lenDev,25);
   assert.deepEqual(out.holes[0].elev,{tee:10,green:12.5,rise:2.5});
   assert.deepEqual(model,before);
+});
+
+test('a re-traced green without a stated target takes its own outline\'s centre, not the old one kept inside it',()=>{
+  const model=fixture(),h=model.holes[0];
+  /* the old target [100,0] still falls inside the new ring, 1 m from its edge */
+  const f=feature('green',h.green.ring,rectangle(99,-4,16,12));
+  const out=applyOrthoReview(model,review(model,[f]),{heightAt:()=>10});
+  assert.deepEqual(out.holes[0].pin,[107,2]);
+  assert.deepEqual(out.holes[0].green.c,[107,2]);
+  assert.deepEqual(out.holes[0].line.at(-1),[107,2]);
+  assert.deepEqual(out.holes[0].routingReview.originalLine,h.line);
 });
 
 test('multiple bunker removals preserve untouched indexes and remain idempotent',()=>{

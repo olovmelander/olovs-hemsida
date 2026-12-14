@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "scene": "Johannesberg | Facilities architecture 2026-09-10 v5",
+  "scene": "Johannesberg | Facilities architecture 2026-09-10 v5-2026-12-14",
   "facilities": [
     {
-      "id": "johannesberg-building-w296165889.004",
+      "id": "johannesberg-building-w296165889",
       "sourceBuildingId": "w296165889",
       "boundsGridLocal": [
         [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "id": "johannesberg-manor.004",
+      "id": "johannesberg-manor",
       "sourceBuildingId": "w296165891",
       "boundsGridLocal": [
         [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "johannesberg-old-stable.004",
+      "id": "johannesberg-old-stable",
       "sourceBuildingId": "w296165892",
       "boundsGridLocal": [
         [
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "id": "johannesberg-east-slottsvilla.004",
+      "id": "johannesberg-east-slottsvilla",
       "sourceBuildingId": "w296165893",
       "boundsGridLocal": [
         [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "id": "johannesberg-east-wing.004",
+      "id": "johannesberg-east-wing",
       "sourceBuildingId": "w296165894",
       "boundsGridLocal": [
         [
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "id": "johannesberg-clubhouse.004",
+      "id": "johannesberg-clubhouse",
       "sourceBuildingId": "w296165896",
       "boundsGridLocal": [
         [
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "id": "johannesberg-clubhouse-shed.004",
+      "id": "johannesberg-clubhouse-shed",
       "sourceBuildingId": "w296165897",
       "boundsGridLocal": [
         [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "id": "johannesberg-west-slottsvilla.004",
+      "id": "johannesberg-west-slottsvilla",
       "sourceBuildingId": "w296165898",
       "boundsGridLocal": [
         [
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "id": "johannesberg-karolinerhuset.004",
+      "id": "johannesberg-karolinerhuset",
       "sourceBuildingId": "w296165899",
       "boundsGridLocal": [
         [
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-w296165900.004",
+      "id": "johannesberg-building-w296165900",
       "sourceBuildingId": "w296165900",
       "boundsGridLocal": [
         [
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "id": "johannesberg-west-wing.004",
+      "id": "johannesberg-west-wing",
       "sourceBuildingId": "w296165901",
       "boundsGridLocal": [
         [
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-w296165903.004",
+      "id": "johannesberg-building-w296165903",
       "sourceBuildingId": "w296165903",
       "boundsGridLocal": [
         [
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "id": "johannesberg-johannesbergsvillan.004",
+      "id": "johannesberg-johannesbergsvillan",
       "sourceBuildingId": "w296165904",
       "boundsGridLocal": [
         [
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "id": "johannesberg-johannesbergsflygeln.004",
+      "id": "johannesberg-johannesbergsflygeln",
       "sourceBuildingId": "w296165905",
       "boundsGridLocal": [
         [
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-w296165906.004",
+      "id": "johannesberg-building-w296165906",
       "sourceBuildingId": "w296165906",
       "boundsGridLocal": [
         [
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-w296165907.004",
+      "id": "johannesberg-building-w296165907",
       "sourceBuildingId": "w296165907",
       "boundsGridLocal": [
         [
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-w296165908.004",
+      "id": "johannesberg-building-w296165908",
       "sourceBuildingId": "w296165908",
       "boundsGridLocal": [
         [
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "id": "johannesberg-private-residence.004",
+      "id": "johannesberg-private-residence",
       "sourceBuildingId": "w296165909",
       "boundsGridLocal": [
         [
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "id": "johannesberg-range-hut.004",
+      "id": "johannesberg-range-hut",
       "sourceBuildingId": "w378922988",
       "boundsGridLocal": [
         [
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-w426174582.004",
+      "id": "johannesberg-building-w426174582",
       "sourceBuildingId": "w426174582",
       "boundsGridLocal": [
         [
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "id": "johannesberg-building-trace-tower.004",
+      "id": "johannesberg-building-trace-tower",
       "sourceBuildingId": "trace-tower",
       "boundsGridLocal": [
         [
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "id": "johannesberg-range-shelter.004",
+      "id": "johannesberg-range-shelter",
       "sourceBuildingId": "trace-range-shelter",
       "boundsGridLocal": [
         [
@@ -355,13 +355,13 @@
       ]
     }
   ],
-  "triangles": 56637,
+  "triangles": 63679,
   "photoTexturesExported": false,
   "gridGlbPath": "johannesbergbuild/cache/facilities-model/johannesberg-facilities-grid.glb",
-  "gridGlbSha256": "6dd136ae1fb43a4439e18235144be6fb54e34d9da64a5b35de4491eb4d46d1f0",
-  "gridGlbBytes": 3668364,
+  "gridGlbSha256": "dcc78b733a010a5c55977c7ceb5e801e43ba2d05a2d3e996dd75856f20b90896",
+  "gridGlbBytes": 4107256,
   "workspacePath": "johannesbergbuild/cache/facilities-model/johannesberg-facilities-v1.blend",
-  "workspaceSha256": "1465c095b6fbc36286e113958420de553dd3eda4f0e120a904690333c71ec75c",
+  "workspaceSha256": "505f9f4023bd6eb6fc03e8b9a579ea080a939c89b0b39dfc0cd1a852aba69e62",
   "previews": [
     {
       "view": "clubhouse-front",

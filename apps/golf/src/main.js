@@ -2284,6 +2284,11 @@ const REED_BANK_ON = new URLSearchParams(location.search).get('reedbank') !== '0
 /* and no reed in sand: a bunker, open sand or a waste area by a pond took stems wherever the bank rule
    let them stand (twelve in a Castle bunker, 27 November); ?reedsand=0 plants as before */
 const REED_SAND_ON = new URLSearchParams(location.search).get('reedsand') !== '0';
+/* and none on a mapped field: a field lying at its lake's level is ploughed to the water, and its reeds
+   stood across the crop beyond Johannesberg 9's channel as a row of spikes (the third blind look,
+   14 December 2026; the 2021, 2023 and 2025 photos show tillage and crop to the bank). As the water
+   rules refuse a field as a lake (mapped-fields.mjs). ?reedfields=0 plants as before */
+const REED_FIELDS_ON = new URLSearchParams(location.search).get('reedfields') !== '0';
 const TEE_CORRIDOR_ON = new URLSearchParams(location.search).get('teecorridor') !== '0';
 /* The grass round the ball (near-grass.mjs): blades round the eye in every low
    view -- the tee view, and wherever the camera goes down to the ground -- grown
@@ -5408,6 +5413,9 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
       if (MOWN_BANKS?.marked.size && !bedClump && !(c.wet > 0.3) && onMownBank(WI.at(px, pz), px, pz, ringSD, inRingIndexed)) return;
       /* nor in a tee's line of play: a lone stem there stood on Stadium 7's aim line */
       if (TEE_PLAY?.within(px, pz)) return;
+      /* nor on a mapped field (REED_FIELDS_ON); a mapped bed in one keeps its reeds */
+      if (REED_FIELDS_ON && !bedClump && !(c.wet > 0.3)
+        && LI.at(px, pz).some(q => isFieldKind(q.kind) && polygonSignedDistance(px, pz, q, ringSD, 1) < 0)) return;
       if (c.dLine < 34) dens *= 0.12;                    /* play stays open -- the moat above all */
       if (c.wet > 0.3) dens *= 2.2;                      /* the mapped reedbed */
       if (c.fair > 0.05 || c.green > 0.02 || c.tee > 0.02 || c.path > 0.1) return;

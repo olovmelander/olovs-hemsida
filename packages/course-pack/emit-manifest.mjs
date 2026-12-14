@@ -211,13 +211,16 @@ const entries = COURSES.filter(c => !only || c.slug === only).map(c => {
 let manifest = { fmt: 1, courses: entries };
 // A provenance correction can change the ground while leaving all GPK bytes identical.
 async function keepBaked(entry, before) {
-  if (before.sha256 !== entry.sha256) return entry;
   const pub = path.join(ROOT, 'apps/golf/public');
   const read = file => JSON.parse(fs.readFileSync(path.join(pub, file), 'utf8'));
   const published = read('courses/v2-index.json').courses.find(c => c.slug === entry.slug);
   if (!published) return entry;
   const ground = read(published.manifest.url).groundManifest.sha256;
+  // The startup packages hold the ground's chunks, never the pack (tools/build-startup-packs.mjs keys
+  // them by the ground), so they stay while the ground does: dropped with a republished pack, the
+  // prepared check failed until every course's startup was rebuilt (Johannesberg, 13 December).
   const startup = before.startup && read(before.startup.url).groundSha256 === ground ? before.startup : null;
+  if (before.sha256 !== entry.sha256) return { ...entry, ...(startup ? { startup } : {}) };
   const revision = courseSourceRevisions(ROOT, [entry.slug])[entry.slug];
   return { ...entry, ...(startup ? { startup } : {}), ...await retainedPreparation(entry, before, ground, revision) };
 }

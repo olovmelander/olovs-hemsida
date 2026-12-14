@@ -84,8 +84,8 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
   ribbingsfors: 'b2d9068b06a10b064d247b7e20dd16bded702b867ceb35672ad60415dea819e8',
   upsala: 'f9eea6dd02d04d2e74334c7a06e2fe3192118ba535d656564400682aa54e7ebb',
   'upsala-mellanbanan': 'fe252ba09bfc33b02a9dfd99f74d2fcadd488970a9143d133616563122af3649',
-  johannesberg: '1fbfc8dac4b330ef5181a2ab72e786ba9a32e8bd7b3683b5d7a42ca1eb7eea7b',
-  'johannesberg-9': '4b1253f96523618a6ac8b0e873f5b5b3445e797213bb6bacffb6e0944f64df6e',
+  johannesberg: 'c62ea24ed1897d526fa0b54766c939d3622d129698eeac31a318a6844464d993',
+  'johannesberg-9': '923d27b2699cdcc896173c8b02144c3d7fee0112bd4978a14fc4498ba87b4a93',
   veckefjarden: 'a421b7d8c59b12869ec5f0f48b7c17a5a8223ff6154656e9e3e4e2d7f775bd3d',
   'veckefjarden-korthalsbanan': '155a87b7c81cecc4c8c40ba68c5c5a3b989d653b19c2b704001de45f7783effc',
 });

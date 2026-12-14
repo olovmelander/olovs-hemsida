@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "johannesberg-ground-surfaces-2026-09-13",
+  "id": "johannesberg-ground-surfaces-2026-12-13",
   "groundId": "johannesberg",
   "courseSlugs": [
     "johannesberg",
@@ -69,6 +69,52 @@
       "horizontalCrs": "EPSG:3006",
       "layer": "Ortofoto_0.16",
       "pixelConvention": "continuous pixel edges; north at row zero"
+    },
+    {
+      "id": "eighteen-06-hole",
+      "url": null,
+      "boundsEpsg3006": [
+        679658.56,
+        6625053.44,
+        679912.3200000001,
+        6625256
+      ],
+      "width": 793,
+      "height": 633,
+      "sha256": "b5a29892c36d00f3013facb73c9a22af22cc2759816b0c3119edffd0cdf6ccf8",
+      "observedAt": "2026-12-13",
+      "captureDate": "2025-06-14",
+      "horizontalCrs": "EPSG:3006",
+      "layer": "orto-o2-2025 (0.16 m, averaged to 0.32 m)",
+      "pixelConvention": "continuous pixel edges; north at row zero",
+      "acquisition": {
+        "path": "geo_data/course-v2/johannesberg/reference/lm-ortho-acquisition-2026-09-09.json",
+        "window": "eighteen-06-hole",
+        "rgbFile": "eighteen-06-hole.png"
+      }
+    },
+    {
+      "id": "eighteen-13-hole",
+      "url": null,
+      "boundsEpsg3006": [
+        679619.52,
+        6624903.36,
+        679802.24,
+        6625141.44
+      ],
+      "width": 571,
+      "height": 744,
+      "sha256": "875fe3e0a4be2db972e5ae9d8c08124bf20956353623b27f29f0a5254184d622",
+      "observedAt": "2026-12-13",
+      "captureDate": "2025-06-14",
+      "horizontalCrs": "EPSG:3006",
+      "layer": "orto-o2-2025 (0.16 m, averaged to 0.32 m)",
+      "pixelConvention": "continuous pixel edges; north at row zero",
+      "acquisition": {
+        "path": "geo_data/course-v2/johannesberg/reference/lm-ortho-acquisition-2026-09-09.json",
+        "window": "eighteen-13-hole",
+        "rgbFile": "eighteen-13-hole.png"
+      }
     }
   ],
   "baseline": {
@@ -1605,6 +1651,316 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "h06-island-rock",
+      "sourceId": "eighteen-06-hole",
+      "material": "rock",
+      "boundaryUncertaintyMetres": 1.5,
+      "note": "The rock and rubble of the island 14 m east of the 6th green, right of it from the fairway. The tree clump on its south side is not an exposed-rock surface. Found missing by the first blind look of 13 December.",
+      "pixelRings": [
+        [
+          [
+            253.9,
+            187.8
+          ],
+          [
+            258.3,
+            178.8
+          ],
+          [
+            268.9,
+            174.9
+          ],
+          [
+            279.8,
+            176.8
+          ],
+          [
+            287.9,
+            182.3
+          ],
+          [
+            294.1,
+            188.8
+          ],
+          [
+            304.1,
+            192.2
+          ],
+          [
+            310.2,
+            197.8
+          ],
+          [
+            312.3,
+            207.5
+          ],
+          [
+            310,
+            214.4
+          ],
+          [
+            301.1,
+            212.9
+          ],
+          [
+            293.1,
+            209.4
+          ],
+          [
+            285.2,
+            207.4
+          ],
+          [
+            275.4,
+            207.3
+          ],
+          [
+            269.4,
+            204.7
+          ],
+          [
+            262.4,
+            202.1
+          ],
+          [
+            255.4,
+            198.5
+          ]
+        ]
+      ],
+      "rings": [
+        [
+          [
+            269.81,
+            181.38
+          ],
+          [
+            271.38,
+            178.56
+          ],
+          [
+            274.81,
+            177.5
+          ],
+          [
+            278.25,
+            178.25
+          ],
+          [
+            280.75,
+            180.13
+          ],
+          [
+            282.63,
+            182.31
+          ],
+          [
+            285.75,
+            183.56
+          ],
+          [
+            287.63,
+            185.44
+          ],
+          [
+            288.13,
+            188.56
+          ],
+          [
+            287.31,
+            190.75
+          ],
+          [
+            284.5,
+            190.13
+          ],
+          [
+            282,
+            188.88
+          ],
+          [
+            279.5,
+            188.13
+          ],
+          [
+            276.38,
+            187.94
+          ],
+          [
+            274.5,
+            187
+          ],
+          [
+            272.31,
+            186.06
+          ],
+          [
+            270.13,
+            184.81
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "h13-island-rock",
+      "sourceId": "eighteen-13-hole",
+      "material": "rock",
+      "boundaryUncertaintyMetres": 1.5,
+      "note": "The rock and boulders of the island 13 m south-east of the 13th green, right of it from the tee. The dark tree at its south-west end is not an exposed-rock surface. Found missing by the first blind look of 13 December.",
+      "pixelRings": [
+        [
+          [
+            257.3,
+            204.2
+          ],
+          [
+            264,
+            200.4
+          ],
+          [
+            275.8,
+            201.4
+          ],
+          [
+            287.7,
+            205.5
+          ],
+          [
+            299.7,
+            208.8
+          ],
+          [
+            311.6,
+            212.2
+          ],
+          [
+            323,
+            217.5
+          ],
+          [
+            329.3,
+            224.6
+          ],
+          [
+            327.5,
+            229.8
+          ],
+          [
+            318.5,
+            233
+          ],
+          [
+            306.8,
+            235.9
+          ],
+          [
+            298,
+            236.3
+          ],
+          [
+            291.1,
+            235.2
+          ],
+          [
+            290.1,
+            226.5
+          ],
+          [
+            285.5,
+            219.3
+          ],
+          [
+            277.5,
+            217.3
+          ],
+          [
+            269.6,
+            215.7
+          ],
+          [
+            261.5,
+            211.2
+          ]
+        ]
+      ],
+      "rings": [
+        [
+          [
+            226.25,
+            299.13
+          ],
+          [
+            228.44,
+            298
+          ],
+          [
+            232.19,
+            298.5
+          ],
+          [
+            235.94,
+            300
+          ],
+          [
+            239.69,
+            301.25
+          ],
+          [
+            243.44,
+            302.5
+          ],
+          [
+            247,
+            304.38
+          ],
+          [
+            248.88,
+            306.75
+          ],
+          [
+            248.25,
+            308.38
+          ],
+          [
+            245.31,
+            309.25
+          ],
+          [
+            241.56,
+            310
+          ],
+          [
+            238.75,
+            310
+          ],
+          [
+            236.56,
+            309.56
+          ],
+          [
+            236.38,
+            306.75
+          ],
+          [
+            235,
+            304.38
+          ],
+          [
+            232.5,
+            303.63
+          ],
+          [
+            230,
+            303
+          ],
+          [
+            227.5,
+            301.44
+          ]
+        ]
+      ]
     }
   ],
   "appearance": {
@@ -1759,6 +2115,42 @@
         -224.675
       ],
       "expectedMaterial": "rock"
+    },
+    {
+      "id": "h06-island-visible-rock",
+      "sourceId": "eighteen-06-hole",
+      "pixel": [
+        278.2,
+        191.7
+      ],
+      "point": [
+        277.5,
+        183
+      ],
+      "expectedMaterial": "rock"
+    },
+    {
+      "id": "h13-island-visible-rock",
+      "sourceId": "eighteen-13-hole",
+      "pixel": [
+        310.7,
+        223.2
+      ],
+      "point": [
+        243,
+        306
+      ],
+      "expectedMaterial": "rock"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-12-13",
+      "added": [
+        "h06-island-rock",
+        "h13-island-rock"
+      ],
+      "why": "The first blind course review found the rock islands beside the 6th and 13th greens missing; both stand on the June 2025 photo, in the review windows the owner approved re-pinning that day."
     }
   ]
 }

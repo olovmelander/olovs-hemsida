@@ -92,6 +92,10 @@ The builder creates a separate versioned scene and library while preserving the 
 
 The background exporter refreshes the fixed release file `johannesberg-facilities-v1.blend`; versioned libraries retain earlier iterations. The publisher writes the course-frame GLB and `facilities-v1.json` under `apps/golf/public/models/johannesberg/`. Review source/profile changes before regenerating assets.
 
+**Without the September cache (14 December 2026).** The retained cache (laser window, orthophoto, review environment, Blender projects) is no longer on the working machine. The build needs none of it: the builder runs headless (`blender --background --factory-startup --python build-next.py`, Blender 5.3), leaves out the review scene's context ground when its grid is absent (recorded as `reviewGroundContext` in the build report), and the spec compiler carries the grid's September pin forward. Use the toolchain's `mapping` environment for the Python steps. An unchanged rebuild reproduced all 22 buildings to the millimetre; compare every rebuild with `compare-facility-glb.mjs` before publishing. After publishing, run `apply-roof-returns.mjs --write` (the publisher rewrites `facilities-v1.json`), then `tools/bake-map-buildings.mjs` and `tools/bake-map-tree-placement.mjs --ground johannesberg`. `verify-model-sources.py` still checks the receipts, scene and public asset, and reports the absent retained sources as missing.
+
+The 14 December rebuild stands each mansard dormer on the lower slope 0.3 m behind its wall, under the roof break; gives each curved facade gable a body reaching back into the roof; and closes a roof cut by its plan mask with wall-coloured faces (`cap_cut` in `roof_clip.py`). The second blind look had seen the dormers past the eaves, the gables as floating discs and the cut as pale wedges at the manor's wing.
+
 Run the focused runtime tests, then build and serve the app:
 
 ```powershell

@@ -17,9 +17,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { publishedTreeBaseline, treeBaseline } from './tree-identity-baseline.mjs';
+import { fileDigest } from './io.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SHA = /^[a-f0-9]{64}$/;
@@ -38,7 +38,10 @@ export function pinProduction(profile, { root = ROOT, treeBaselineSha = null } =
     assert.match(ref.sha256, SHA, `${at}: not a checksum`);
     const file = path.join(root, ref.path);
     if (!fs.existsSync(file)) { missing.push({ at, path: ref.path }); continue; }
-    const sha256 = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    /* the digest every reader of the profile checks (production-inputs.mjs pinned, the review pictures): a text
+       file with CRLF line endings (Johannesberg's mapping ledgers, stored so in git) is hashed as LF, as it was
+       pinned in September; raw bytes made a pin no reader could match */
+    const sha256 = fileDigest(root, ref.path);
     if (at === 'vegetation.identityBaseline') {
       assert.equal(sha256, ref.sha256, 'immutable tree identity baseline checksum mismatch');
     }

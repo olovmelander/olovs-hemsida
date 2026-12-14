@@ -105,6 +105,26 @@ class RoofClipTests(unittest.TestCase):
         self.assertEqual(model.faces, [])
         self.assertEqual(model.colors, [])
 
+    def test_cut_is_closed_from_underside_to_top_where_the_roof_covers_the_mask(self):
+        def slab(x0, y0, x1, y1):
+            top = [(x, y, 6+.5*x) for x, y in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]]
+            return [top, [(x, y, 2) for x, y, _ in reversed(top)]]
+        for boundary, roof, length in [(L_MASK, (-1, -1, 5, 5), 16), (SQUARE, (0, 0, 2, 4), 8)]:
+            model = SimpleNamespace(vertices=[], faces=[], colors=[], parts={})
+            model.mesh = lambda part, points, faces, color: (
+                model.faces.extend(tuple(len(model.vertices)+i for i in f) for f in faces),
+                model.colors.extend(color for _ in faces), model.vertices.extend(points))
+            added = HELPER['cap_cut'](model, slab(*roof), mask(boundary), 'wall')
+            self.assertEqual(added, len(model.faces))
+            self.assertTrue(all(color == 'wall' for color in model.colors))
+            plan = sum(math.dist(model.vertices[f[0]][:2], model.vertices[f[1]][:2]) for f in model.faces)
+            self.assertAlmostEqual(plan, length, places=6)
+            for face in model.faces:
+                low_a, low_b, high_b, high_a = (model.vertices[i] for i in face)
+                self.assertAlmostEqual(low_a[2], 2)
+                self.assertAlmostEqual(high_a[2], 6+.5*high_a[0])
+                self.assertEqual(low_a[:2], high_a[:2])
+
     def test_invalid_mask_fails_before_any_mutation(self):
         model = architecture([(0, 0, 0), (1, 0, 0), (1, 1, 0)])
         before = repr(model)
