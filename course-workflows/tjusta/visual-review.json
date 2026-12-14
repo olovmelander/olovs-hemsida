@@ -5,10 +5,10 @@
   "candidate": {
    "ground": "tjusta",
    "indexEntries": {
-    "tjusta": "eb61ab8845f8cbc96ff19f7785a7744478d06fb4df64607be32b3596675f3258"
+    "tjusta": "1b2899971b72e9fc7189b0776b44324b3b6fd92cb3490232023c62b8e6674a38"
    },
    "packs": {
-    "tjusta": "6264ae4ba51daa1e257e2d59123d78a2c69dba24c1c030e0dad8c1b62a0e7809"
+    "tjusta": "1c5b26183e25f36e2a6afcfe41fbc41ea95c9d2c0960fab74d3cbd7315d8ad37"
    },
    "groundSha256": "693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7",
    "routes": [
@@ -18,12 +18,12 @@
     }
    ],
    "player": {
-    "tjusta": "89a6f8ec810ad8ecaf8cbf245c159580813359cbeb6382b22cc3435413481cd7"
+    "tjusta": "c60b107c49cf61014b01ae04bab076a44b79c88b8da74b1b8e6cc244641ec6b4"
    },
    "revisions": {
-    "tjusta": "3fb56a6b0432c5ceb2b3cc80f7401cffe6e07dc68364fed7856ae4ab6cde14b9"
+    "tjusta": "d7e9d4f31662325fc1f71d6b078e996f99fba671165ff7a63d53dde8f2f75417"
    },
-   "mapRevision": "8d426125812935c9a3dc40e7fdde6b66b7db05ade699e212f5ea6be191188e4c",
+   "mapRevision": "808ca2d033c884b4ef954e054c58cb75b29b127f6b7bf5871ce777c9752476dd",
    "photo": {
     "acquisition": {
      "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
@@ -104,22 +104,22 @@
     "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69"
    },
    "mapTrees": "2a1edaaf7b7e1480bec64e2e7a855da0e32179f521df04ad63ac25e72b0e8d8a",
-   "mapLand": "834e8525699b4a6a0428de1cf05345f4f8aa20bd87ccd67b2cb23e7f13724fb3",
+   "mapLand": "52f8c2d0d7b3aaddf85ea8c2cb137121479d2b98b01046a036e608501f213fa6",
    "mapBuilding": "d78319f86b9d4b3476f982aaebfbe993cbc67b5f6620e72a3803e69b209b85ec",
    "assets": {
-    "courses/tjusta/pack.bin": "6264ae4ba51daa1e257e2d59123d78a2c69dba24c1c030e0dad8c1b62a0e7809",
-    "courses/tjusta/course-v2-e6b9c14783573e4cca60259a5f6b2ce3a8b1d1dd0cbdf8401b598a86ee3d99d6.json": "e6b9c14783573e4cca60259a5f6b2ce3a8b1d1dd0cbdf8401b598a86ee3d99d6",
+    "courses/tjusta/pack.bin": "1c5b26183e25f36e2a6afcfe41fbc41ea95c9d2c0960fab74d3cbd7315d8ad37",
+    "courses/tjusta/course-v2-1f6d71f7d7f74fa74399edece0d83f6684316f6229cb9f88991d13ef5603bd3b.json": "1f6d71f7d7f74fa74399edece0d83f6684316f6229cb9f88991d13ef5603bd3b",
     "grounds/tjusta/ground-v2-693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7.json": "693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7",
-    "courses/tjusta/scorecard-940d6e71e26e6fa641de3de26fad2486fb36f0e5971bb06546df028412b3ae0e.json": "940d6e71e26e6fa641de3de26fad2486fb36f0e5971bb06546df028412b3ae0e",
+    "courses/tjusta/scorecard-130bf450f058334b53efbb20261ff52dfc06d094c9e78e48d1a91db3f48d1355.json": "130bf450f058334b53efbb20261ff52dfc06d094c9e78e48d1a91db3f48d1355",
     "courses/tjusta/landcover.json": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c",
     "courses/tjusta/surroundings.json": "a163664702d9c91cf1fb538e2e4a699140bc61cf0bababf59965b09aa527da63",
     "grounds/tjusta/startup/manifest-5dfc84397caafaf0bcb9365b97a230395b981f9ca61230ae4b92868ee3ffcfe0.json": "5dfc84397caafaf0bcb9365b97a230395b981f9ca61230ae4b92868ee3ffcfe0",
-    "courses/tjusta/prepared/water-b4917280947c4917e8eb451b6d1fa091d90f676259872f010c7bdd4c240710af.bin": "b4917280947c4917e8eb451b6d1fa091d90f676259872f010c7bdd4c240710af",
-    "courses/tjusta/prepared/tint-19d231152132f228ef992446663bd6392490cc74b19716c3e9037cf8dfdf36d9.bin": "19d231152132f228ef992446663bd6392490cc74b19716c3e9037cf8dfdf36d9",
+    "courses/tjusta/prepared/water-2e4085785b286832d4fcaac5cbd4801cd2f5b4ac086f9c1a2adc4133c214ef43.bin": "2e4085785b286832d4fcaac5cbd4801cd2f5b4ac086f9c1a2adc4133c214ef43",
+    "courses/tjusta/prepared/tint-6c350ba7c5be2304b4c0fa4704c8b98275e4ac63146032c9f8f0de7fb5f25087.bin": "6c350ba7c5be2304b4c0fa4704c8b98275e4ac63146032c9f8f0de7fb5f25087",
     "courses/tjusta/prepared/vista-4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a.bin": "4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a",
     "courses/tjusta/prepared/vista-4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c.bin": "4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c",
-    "courses/tjusta/prepared/scatter-d0119d33f26665594eb020d8214b821ed2bee62af5a78051e2e537d46589678c.bin": "d0119d33f26665594eb020d8214b821ed2bee62af5a78051e2e537d46589678c",
-    "courses/tjusta/prepared/scatter-9e03cf5ce0bf612c6e9f8d28ef1ba7251caef7098058eace178fde77439a2d0a.bin": "9e03cf5ce0bf612c6e9f8d28ef1ba7251caef7098058eace178fde77439a2d0a",
+    "courses/tjusta/prepared/scatter-8c3142d5962ad0efe2189f97fffbb894d8396d9d90e2ac9516da65c52098063d.bin": "8c3142d5962ad0efe2189f97fffbb894d8396d9d90e2ac9516da65c52098063d",
+    "courses/tjusta/prepared/scatter-95715f5c377b0c3fd15f8e98cca68b3949487a48fb3e91629ea489eed02f8862.bin": "95715f5c377b0c3fd15f8e98cca68b3949487a48fb3e91629ea489eed02f8862",
     "grounds/tjusta/terrain/e743dafe3c5e01ce4f6db5d136f2a527f50ac61b08dc688158db2f0df3af540c.bvch": "e743dafe3c5e01ce4f6db5d136f2a527f50ac61b08dc688158db2f0df3af540c",
     "grounds/tjusta/terrain/ae4c3ecb0570b51f8474b057b975d4e25a00299a168264aa46dc2b09d2348644.bvch": "ae4c3ecb0570b51f8474b057b975d4e25a00299a168264aa46dc2b09d2348644",
     "grounds/tjusta/terrain/0c9ec7e75ad8151c68bdb298b2c63334d2e03eb7791cc685f81bc162983755bf.bvch": "0c9ec7e75ad8151c68bdb298b2c63334d2e03eb7791cc685f81bc162983755bf",
@@ -961,47 +961,47 @@
     "models/tjusta/facilities-v1.json": "71bafc255f1221b0eeaec43fd6eb5888ebea9ef1bd0bf1158656399d13dfaeec",
     "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6"
    },
-   "viewSpecification": "f4e720aa084fd40ccde24bbd0f0f5b1da9852b6febc87e4f01cf6c794b23bc1d"
+   "viewSpecification": "03e3e494d11238bb394a41f8bc574eb12025b302752203b115bb7d859fdac1ec"
   },
   "served": {
-   "candidateDigest": "9040c63cf4bebb7c95bb85df6c88f79e4cf9c2fcbb5b57d4975a62ef404aa532",
-   "rendererBuild": "fb9f5769d9d8ebf3de0f9bdcb9bbb15e88e2af5790bddabe122b7c53567d2f5b",
-   "base": "http://127.0.0.1:58004/"
+   "candidateDigest": "d27a99437618488def66fe44fa906ee824041c35b73d7d60c3c13d1f95b7632d",
+   "rendererBuild": "5eb4159a78bf6313687334a5091ed3bc20822f28fcd52ead6c11c556d2d98512",
+   "base": "http://127.0.0.1:64670/"
   },
   "cases": {
-   "candidateDigest": "9040c63cf4bebb7c95bb85df6c88f79e4cf9c2fcbb5b57d4975a62ef404aa532",
+   "candidateDigest": "d27a99437618488def66fe44fa906ee824041c35b73d7d60c3c13d1f95b7632d",
    "groups": {
     "pine-ditch": {
      "files": {
-      "approach-mask.png": "e623fbe9dcef8b0077b8280ebc991d26b154b6afeb34c0515b0d42355065eb0f",
-      "approach-repeat.png": "0ad587ff225c2566456cc6ccbc604d45ed2b74480b97b1290f428a6486882102",
-      "approach-without-crown.png": "1cec7d893dde07f69c6aa72c01d88af9e08bbb36df0a58530f90ac1fa06090bf",
-      "approach.png": "f23814235f1023663c083e2a49bd4acebe4241f798392d299de3395d2f803b09",
-      "ditch-draped.png": "27233a6964b0fc5753b22d8014b2d736f07d834b9379f455f1f950b6112ecd1a",
-      "ditch-undraped.png": "33f6379ffa0d3a0db56a3287b46771eb1f8924d13199e576dfa38809f5561a4e",
-      "dry-crossing-15.png": "cfc651a409c5de7376a7c3484d9c016a27aa5e608393711ebfcc1115d2b8166e",
-      "ground-mask.png": "0974af5617e702a173d72348e7fb0ba8eb7b7d1644b092ee128c35b4bdee0950",
-      "ground-repeat.png": "7684e7109c9491e5003c57f490af4d0f784b20e02511f98dde590783cce2f5e4",
-      "ground-without-crown.png": "56f8dbda7da94ff3f487a582ddd823a4fbafd3f646547ad2c41f5204aafb3fe7",
-      "ground.png": "590419090baea96abfbf3dc2c88375aaf01c825e683a7a11609c7414f8146653",
-      "overhead-mask.png": "2f76a77094a7850f657eebc5fc5aec764d7df94c95d63b7a16463771094dbfae",
-      "overhead-repeat.png": "c65e7b58c15528cb3afcaabf88d4f44a6c6dffcff096b3e3acfbeac67ba77f3b",
-      "overhead-without-crown.png": "8674597847282ce3029fc0cbdbfcdcae78ca2d157cc9f966dc0dc6619a934298",
-      "overhead.png": "a066ece8a70474742f722f8e60381a9481b5f7b93faace8f3057b385f6c3e9fc",
-      "side-mask.png": "0d79d3f4899a29a5738fef62e1c4ba9aaa4763dbef8548dae507cf8210cf9802",
-      "side-repeat.png": "685a450ab4beaa51ed68c34db71048fc748feb3382cdcae52cadef8ac2b2bc7d",
-      "side-without-crown.png": "04e417424cde72c758957b70b3e963e9b74f8a296851efcc5a1f9e5965d29e85",
-      "side.png": "3f3416cdd7a3fb8e115dbff5945ad460732840049c4f03d55dabc9d050257d16"
+      "approach-mask.png": "88edab752d9bd9d895dd89f445002a7c56bdfef78823cfb8894436c0fdeb96f9",
+      "approach-repeat.png": "70f34191f2fc62690a83b5de53e63d1d553b2668565b76c9ef31e325938eda29",
+      "approach-without-crown.png": "43f6f268281971284a298a0d3d701380203d21505458e8e7ee662fd1ecca2e19",
+      "approach.png": "3ce9572f0d04425fe68d0961de73d6babf1476ebd76a28fe5229ba48b8bd1bb1",
+      "ditch-draped.png": "064056ac651e3314c364d9e36722d0e38644550f29704b4faf99581d84578c9d",
+      "ditch-undraped.png": "bfa1cd5437dd81b226c47afa2cd4898391ea81786fb10253f7bfeebd3f046930",
+      "dry-crossing-15.png": "9e4b24646ca443ee7e9c390b117c0267919f2d17a3c0c1df550e9437c8d3beff",
+      "ground-mask.png": "85d0f295ac3d9b56a880e3d84ca544199d22a6a45b359b6c264f698805a06c4d",
+      "ground-repeat.png": "529fa8480892364f88bfe8e415a2f47d7468006b52ba55d8c587963570e3c6c0",
+      "ground-without-crown.png": "71f2cf809e6ee61d7a8d38ed7de780a637b34bce4ed90ed5ade7ebaf4ba9c5a5",
+      "ground.png": "4deccd2a1055d624e535439978e59346c24b09955969dce75d95e53acdab41ff",
+      "overhead-mask.png": "2de5baaaf7ee20b15c019c67af41cb79ebcc0cf81cfd99b87b7923fe12619428",
+      "overhead-repeat.png": "dedbe020dbe06858f43201fddfd6a17a607f58751c5891063171b12e22f73cf5",
+      "overhead-without-crown.png": "ddf1667369ad06daaabd500a97fdb122f065792356d86ffe8989b108ccf40762",
+      "overhead.png": "748702d5636b85943d05725c041237568d1bcf8d5c0cb5f001b07cc109c2012f",
+      "side-mask.png": "8582e9cb295c938716368c3463731b89208c3ebd199b1664e223ba907a698d3b",
+      "side-repeat.png": "6adaf7457b162e71f64580706a56ce347ec92906712c9de3658b103224a6fcdf",
+      "side-without-crown.png": "61b10ab325ae15283b07d49cce21fd479b711373b687ffcb8ed8351dfafd4740",
+      "side.png": "90bc681a43a00d74fd21d7928282acdced1997cf90eed664bfe709835cedfb9a"
      },
      "coverage": {
       "ground": {
-       "changed": 20093,
-       "ambiguous": 36658,
+       "changed": 21412,
+       "ambiguous": 36504,
        "bounds": [
-        1,
-        50,
+        0,
+        48,
         1279,
-        719
+        718
        ],
        "roi": [
         435,
@@ -1009,9 +1009,9 @@
         112,
         306
        ],
-       "interior": 7163,
+       "interior": 7846,
        "pixels": 65325,
-       "fraction": 0.10965174129353233,
+       "fraction": 0.12010715652506697,
        "instances": [
         [
          "trees-pine0-crown-t0",
@@ -1030,13 +1030,13 @@
        "mutatedInterior": 0
       },
       "approach": {
-       "changed": 24207,
-       "ambiguous": 29627,
+       "changed": 21604,
+       "ambiguous": 21212,
        "bounds": [
         0,
-        54,
-        1279,
-        512
+        16,
+        1278,
+        558
        ],
        "roi": [
         401,
@@ -1044,9 +1044,9 @@
         60,
         289
        ],
-       "interior": 4379,
+       "interior": 4704,
        "pixels": 91080,
-       "fraction": 0.048078612209046995,
+       "fraction": 0.05164690382081687,
        "instances": [
         [
          "trees-pine0-crown-t0",
@@ -1065,13 +1065,13 @@
        "mutatedInterior": 0
       },
       "overhead": {
-       "changed": 41622,
-       "ambiguous": 46785,
+       "changed": 40973,
+       "ambiguous": 55736,
        "bounds": [
-        369,
+        368,
         0,
         1279,
-        718
+        717
        ],
        "roi": [
         454,
@@ -1079,9 +1079,9 @@
         119,
         434
        ],
-       "interior": 7031,
+       "interior": 5221,
        "pixels": 171904,
-       "fraction": 0.04090073529411765,
+       "fraction": 0.03037160275502606,
        "instances": [
         [
          "trees-pine0-crown-t0",
@@ -1100,10 +1100,10 @@
        "mutatedInterior": 0
       },
       "side": {
-       "changed": 56849,
-       "ambiguous": 43082,
+       "changed": 65756,
+       "ambiguous": 52507,
        "bounds": [
-        6,
+        147,
         0,
         1279,
         719
@@ -1114,9 +1114,9 @@
         17,
         305
        ],
-       "interior": 4481,
+       "interior": 5731,
        "pixels": 143922,
-       "fraction": 0.031134920304053584,
+       "fraction": 0.039820180375481164,
        "instances": [
         [
          "trees-pine0-crown-t0",
@@ -1231,12 +1231,16 @@
          301,
          325
         ],
-        "wet": 0,
+        "wet": 1,
         "columns": 215,
-        "longestDry": 215,
+        "longestDry": 205,
         "dry": [
          [
           760,
+          964
+         ],
+         [
+          966,
           974
          ]
         ]
@@ -1619,36 +1623,36 @@
        }
       ]
      },
-     "metadataSha256": "7006d3e7fd139a16805754baaac87f0aa14cdefe38b9329683df20a8b5c2d7fe"
+     "metadataSha256": "848ad00e52dd66b94172dd5c3f30f7e739d05a3dfd0df791e1ae249baca6e6cd"
     },
     "shot-plan": {
      "files": {
-      "current-east-pine-mask.png": "6945532afa74daab24cd5602cf996b7a65f6f2052e65f1f3b20f8d73bf8f0f44",
-      "current-east-pine-repeat.png": "6185c71476f0b41f9e47fa574838eacd4bc28433c2478ea47a9819934e6b7368",
-      "current-east-pine-without-crown.png": "dc7c85a8cbe2843fed876c24eabc32f03f13c539001d2a59973e9ef309dc0531",
-      "current-east-pine.png": "1f9ddf52b3e686c94cc7f9ca518c529d7f3877ec6550ea8f5f4447a9829b31bb",
-      "current-west-pine-mask.png": "f9224e0134be7f55e4f91d1086d1e3f2a7151d3b40ba236e2599a3f58b6ee874",
-      "current-west-pine-repeat.png": "d2c4454fe516776486ded5126057493192f29ed5478dabebf245d50ea0ed9a67",
-      "current-west-pine-without-crown.png": "c622ee97280c9a299ad506feb866895d1aff447229de8ac5a9513c80b7a74f62",
-      "current-west-pine.png": "f5758bec3393cb56e940f908af704788c450d5451bfef9ed6c46d4ef8c388c15",
-      "recorded-east-pine-mask.png": "4bab2742a31bb4d2d1c22a72bace6f1d354fe4dbee8cb0d3d8300edf52f29a12",
-      "recorded-east-pine-repeat.png": "6289a0088fc84e4e7018784ff164fbd6097711edb61b5859244b7a96d21a6016",
-      "recorded-east-pine-without-crown.png": "293fea7dcba965e046fa857fc5b96f98f09764d1f83f18d8312d5c3e11bf296a",
-      "recorded-east-pine.png": "ca190c07187d223ecbf8144e2e2b875b1cdb3d83009fb7f9f8a409f5048111c3",
-      "recorded-west-pine-mask.png": "8a5104f06301c427a361f6f76570c7c04bab9113624333e8f8ccd76ad890b10f",
-      "recorded-west-pine-repeat.png": "f9330772d79fe648794796c4f3c259ffe221195a2d4df6816a6bcf721f9fbc2a",
-      "recorded-west-pine-without-crown.png": "b7f9b312e0874aedb227d6dc06253c30e21a1139b737949b71062bbe0043354d",
-      "recorded-west-pine.png": "690e00cbee9398facc9012ebb5ea2403bd2699f1427824035fa5bf58cf2a631a"
+      "current-east-pine-mask.png": "60e9d4e9a21065f299a459b6ea711a079d606406322283885e86ded2ba76096d",
+      "current-east-pine-repeat.png": "5ff8f3bdf13a2a086550a5ee73749c30d568e6f73c2a1cb5dcf9d2635a5da58f",
+      "current-east-pine-without-crown.png": "369f31323f1fb3adc9296d0ab6512ce2b8dc05e821e249eed4bbd757f9c44303",
+      "current-east-pine.png": "3b70a9bc5c670975bea590f7dc8cc4dcd380dfd4ccdd7aeeb72619a038894c0b",
+      "current-west-pine-mask.png": "b2cbc92e5cfa0cb8030436c1ecb695dfe14133be64e3b78b57c2d5bb95111e3b",
+      "current-west-pine-repeat.png": "3f622fbaf7e557ba1588f4d5a817ee27cb0da03e200295957d6fa7c2c6fa4a96",
+      "current-west-pine-without-crown.png": "edc474c1f938add01c5cddc7e36d4d46e65ca4e30bfd1ed0dbfd32ba2bbc01ba",
+      "current-west-pine.png": "bbce34a2c55754b78bcc88453bb6906a5bd13f14b7b137c415e634161c787378",
+      "recorded-east-pine-mask.png": "710c78aa2e45cbd33a8b09adf13fecdc812ca64c72f4a788d9265304e27cef6b",
+      "recorded-east-pine-repeat.png": "9d52bbd30dc84a0846e2aa770a3b80055227c943d68e7209a64a83b0d2720009",
+      "recorded-east-pine-without-crown.png": "5fde0fa6711a65e1b761424696bc07fa30d1a4cf70540f70f3877748afd51d26",
+      "recorded-east-pine.png": "701558757329cd9ebb6e44852eadb8f0aff4d007aca57c869b680a648761f3e2",
+      "recorded-west-pine-mask.png": "86948fb66ec38668348a8bd1c21287372fa4f47aee4514717c03316fc1f22743",
+      "recorded-west-pine-repeat.png": "f41d0c86cb31cb0bc00cbf8564f1f4cfd7cd683ea38b02f7a6458170e5f2f8c4",
+      "recorded-west-pine-without-crown.png": "772da90752348db3ccf612e08346a67345ef297a9a7dcf90f2131fb5570d8880",
+      "recorded-west-pine.png": "92358c7b1162237ded2d535ba87475ef0ff8b6001f811be6ddc637959105bd51"
      },
      "coverage": {
       "recorded-west-pine": {
-       "changed": 14556,
-       "ambiguous": 8320,
+       "changed": 13889,
+       "ambiguous": 10754,
        "bounds": [
-        0,
-        73,
-        1276,
-        702
+        1,
+        105,
+        1279,
+        715
        ],
        "roi": [
         5,
@@ -1656,12 +1660,12 @@
         173,
         364
        ],
-       "interior": 2754,
+       "interior": 2174,
        "pixels": 63552,
-       "fraction": 0.04333459214501511,
+       "fraction": 0.03420820745216516,
        "crownSpan": {
-        "horizontal": 0.4471299093655589,
-        "vertical": 0.7708333333333334
+        "horizontal": 0.45317220543806647,
+        "vertical": 0.7604166666666666
        },
        "instances": [
         [
@@ -1681,13 +1685,13 @@
        "mutatedInterior": 0
       },
       "recorded-east-pine": {
-       "changed": 5191,
-       "ambiguous": 7822,
+       "changed": 3830,
+       "ambiguous": 12867,
        "bounds": [
-        3,
-        104,
-        1269,
-        707
+        0,
+        52,
+        1276,
+        700
        ],
        "roi": [
         360,
@@ -1695,12 +1699,12 @@
         151,
         270
        ],
-       "interior": 455,
+       "interior": 386,
        "pixels": 24720,
-       "fraction": 0.018406148867313916,
+       "fraction": 0.015614886731391586,
        "crownSpan": {
-        "horizontal": 0.35436893203883496,
-        "vertical": 0.75
+        "horizontal": 0.3058252427184466,
+        "vertical": 0.725
        },
        "instances": [
         [
@@ -1720,13 +1724,13 @@
        "mutatedInterior": 0
       },
       "current-west-pine": {
-       "changed": 14323,
-       "ambiguous": 22701,
+       "changed": 19284,
+       "ambiguous": 9556,
        "bounds": [
         0,
-        86,
-        1277,
-        632
+        55,
+        1278,
+        604
        ],
        "roi": [
         1,
@@ -1734,12 +1738,12 @@
         142,
         380
        ],
-       "interior": 2154,
+       "interior": 4751,
        "pixels": 62379,
-       "fraction": 0.034530851728947244,
+       "fraction": 0.07616345244393145,
        "crownSpan": {
-        "horizontal": 0.6245210727969349,
-        "vertical": 0.6276150627615062
+        "horizontal": 0.6206896551724138,
+        "vertical": 0.7322175732217573
        },
        "instances": [
         [
@@ -1759,13 +1763,13 @@
        "mutatedInterior": 0
       },
       "current-east-pine": {
-       "changed": 11026,
-       "ambiguous": 16932,
+       "changed": 8664,
+       "ambiguous": 22624,
        "bounds": [
         0,
-        58,
-        1278,
-        708
+        86,
+        1277,
+        709
        ],
        "roi": [
         329,
@@ -1773,12 +1777,12 @@
         129,
         262
        ],
-       "interior": 698,
+       "interior": 591,
        "pixels": 30686,
-       "fraction": 0.022746529361924006,
+       "fraction": 0.01925959721045428,
        "crownSpan": {
-        "horizontal": 0.36681222707423583,
-        "vertical": 0.746268656716418
+        "horizontal": 0.35807860262008734,
+        "vertical": 0.753731343283582
        },
        "instances": [
         [
@@ -1798,14 +1802,14 @@
        "mutatedInterior": 0
       }
      },
-     "metadataSha256": "4adad889698a017e409136971a4026547dfe887ac4a20af7ca5608486201df36"
+     "metadataSha256": "ecd8d4ccfcef22552d29ab339336416568a3d2aa9a60f1a2633cfd61da1cb1f8"
     }
    }
   },
   "groundId": "tjusta",
   "drawnOn": "2026-12-14",
   "gpu": true,
-  "seconds": 373,
+  "seconds": 361,
   "courses": [
    "tjusta"
   ],
@@ -1849,20 +1853,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-clubhouse-detailed.jpg",
-    "sha256": "39284514a8e71977b4360ff47128348480fba6cb872d1a728ac9583bfe485cfd",
+    "sha256": "be2efe398caaaa76d8fb8bd9d67f92ead8181a0b1003015a235ded5b35ac3b0b",
     "width": 1280,
     "height": 720,
-    "colours": 281,
-    "lumaDeviation": 34.95,
+    "colours": 279,
+    "lumaDeviation": 35.06,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-clubhouse-detailed.jpg",
-      "sha256": "39284514a8e71977b4360ff47128348480fba6cb872d1a728ac9583bfe485cfd",
+      "sha256": "be2efe398caaaa76d8fb8bd9d67f92ead8181a0b1003015a235ded5b35ac3b0b",
       "width": 1280,
       "height": 720,
-      "colours": 281,
-      "lumaDeviation": 34.95
+      "colours": 279,
+      "lumaDeviation": 35.06
      }
     ],
     "camera": {
@@ -2030,20 +2034,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-clubhouse-terrace-detailed.jpg",
-    "sha256": "1a70848d1f64e1e8389f3484ced39ee0f4ab558c5f267d081a4364202959b37c",
+    "sha256": "0a500dcd364c7da9e0e55014ae0b06a2aa4c42e5fc02fbaa893ea8bedf11c650",
     "width": 1280,
     "height": 720,
-    "colours": 212,
-    "lumaDeviation": 37.63,
+    "colours": 210,
+    "lumaDeviation": 37.66,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-clubhouse-terrace-detailed.jpg",
-      "sha256": "1a70848d1f64e1e8389f3484ced39ee0f4ab558c5f267d081a4364202959b37c",
+      "sha256": "0a500dcd364c7da9e0e55014ae0b06a2aa4c42e5fc02fbaa893ea8bedf11c650",
       "width": 1280,
       "height": 720,
-      "colours": 212,
-      "lumaDeviation": 37.63
+      "colours": 210,
+      "lumaDeviation": 37.66
      }
     ],
     "camera": {
@@ -2211,20 +2215,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-machine-hall-detailed.jpg",
-    "sha256": "5559ae6140ca2f693dce4c05fae8c10687f3bb50fdccf2d5acb4642ea3f7d9c2",
+    "sha256": "e9443e8d5047c0061aa451eb8321db399168fa56cb1b0835267177b37dbec7b2",
     "width": 1280,
     "height": 720,
-    "colours": 237,
-    "lumaDeviation": 36.51,
+    "colours": 232,
+    "lumaDeviation": 36.77,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-machine-hall-detailed.jpg",
-      "sha256": "5559ae6140ca2f693dce4c05fae8c10687f3bb50fdccf2d5acb4642ea3f7d9c2",
+      "sha256": "e9443e8d5047c0061aa451eb8321db399168fa56cb1b0835267177b37dbec7b2",
       "width": 1280,
       "height": 720,
-      "colours": 237,
-      "lumaDeviation": 36.51
+      "colours": 232,
+      "lumaDeviation": 36.77
      }
     ],
     "camera": {
@@ -2392,20 +2396,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-farm-silo-detailed.jpg",
-    "sha256": "5d4bba686bc6d55a1eab7239c4bb33fbbee908ce4473f139f2041be9b18f3baf",
+    "sha256": "9b74f35aff26a9853cfb5744a731e5edc9b6485f83d65600a062b6bf6b227634",
     "width": 1280,
     "height": 720,
-    "colours": 213,
-    "lumaDeviation": 25.69,
+    "colours": 209,
+    "lumaDeviation": 25.65,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-farm-silo-detailed.jpg",
-      "sha256": "5d4bba686bc6d55a1eab7239c4bb33fbbee908ce4473f139f2041be9b18f3baf",
+      "sha256": "9b74f35aff26a9853cfb5744a731e5edc9b6485f83d65600a062b6bf6b227634",
       "width": 1280,
       "height": 720,
-      "colours": 213,
-      "lumaDeviation": 25.69
+      "colours": 209,
+      "lumaDeviation": 25.65
      }
     ],
     "camera": {
@@ -2573,20 +2577,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-farm-silo-mast-detailed.jpg",
-    "sha256": "b0a91391818bf990ac52505ba538168ccacc7983b8089c27cc9f4f97261a2cbc",
+    "sha256": "441b40662e468acc8e01563fac01329150029580e85ead0839dcb2182e7d6ed5",
     "width": 1280,
     "height": 720,
-    "colours": 202,
-    "lumaDeviation": 24.46,
+    "colours": 211,
+    "lumaDeviation": 24.44,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-farm-silo-mast-detailed.jpg",
-      "sha256": "b0a91391818bf990ac52505ba538168ccacc7983b8089c27cc9f4f97261a2cbc",
+      "sha256": "441b40662e468acc8e01563fac01329150029580e85ead0839dcb2182e7d6ed5",
       "width": 1280,
       "height": 720,
-      "colours": 202,
-      "lumaDeviation": 24.46
+      "colours": 211,
+      "lumaDeviation": 24.44
      }
     ],
     "camera": {
@@ -2754,20 +2758,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-grey-hall-detailed.jpg",
-    "sha256": "c7580d2bd050021da630233407fc3dbd9e5cb51b51a15e5b5f664564326fb39e",
+    "sha256": "3130ab9143b40525d8fe12f12f8a05cd34fcc832ee4b414648f49b63f2136ffa",
     "width": 1280,
     "height": 720,
-    "colours": 225,
-    "lumaDeviation": 29.35,
+    "colours": 227,
+    "lumaDeviation": 29.34,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-grey-hall-detailed.jpg",
-      "sha256": "c7580d2bd050021da630233407fc3dbd9e5cb51b51a15e5b5f664564326fb39e",
+      "sha256": "3130ab9143b40525d8fe12f12f8a05cd34fcc832ee4b414648f49b63f2136ffa",
       "width": 1280,
       "height": 720,
-      "colours": 225,
-      "lumaDeviation": 29.35
+      "colours": 227,
+      "lumaDeviation": 29.34
      }
     ],
     "camera": {
@@ -2935,20 +2939,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-range-shelter-detailed.jpg",
-    "sha256": "46e8bd923a89679922d3874dafbd367c1b1a9479bc0ab1f77b77bfe2d0b76bc0",
+    "sha256": "7313c576ecf2d88b97b758cb8abe4e3c316e83d5381c1de5fd55605f10e76f0e",
     "width": 1280,
     "height": 720,
-    "colours": 207,
-    "lumaDeviation": 28.45,
+    "colours": 215,
+    "lumaDeviation": 28.44,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-range-shelter-detailed.jpg",
-      "sha256": "46e8bd923a89679922d3874dafbd367c1b1a9479bc0ab1f77b77bfe2d0b76bc0",
+      "sha256": "7313c576ecf2d88b97b758cb8abe4e3c316e83d5381c1de5fd55605f10e76f0e",
       "width": 1280,
       "height": 720,
-      "colours": 207,
-      "lumaDeviation": 28.45
+      "colours": 215,
+      "lumaDeviation": 28.44
      }
     ],
     "camera": {
@@ -3113,20 +3117,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-range-detailed.jpg",
-    "sha256": "620793846a3a2ee57e9296cf0457bbbb5a17d490ea24be1f964d4de495ddab7d",
+    "sha256": "06ecaa95a978c0362197cee4b81cecd2b47bb1ade3e2aba898ebec9087c6f85b",
     "width": 1280,
     "height": 720,
-    "colours": 331,
-    "lumaDeviation": 28.4,
+    "colours": 336,
+    "lumaDeviation": 28.38,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-range-detailed.jpg",
-      "sha256": "620793846a3a2ee57e9296cf0457bbbb5a17d490ea24be1f964d4de495ddab7d",
+      "sha256": "06ecaa95a978c0362197cee4b81cecd2b47bb1ade3e2aba898ebec9087c6f85b",
       "width": 1280,
       "height": 720,
-      "colours": 331,
-      "lumaDeviation": 28.4
+      "colours": 336,
+      "lumaDeviation": 28.38
      }
     ],
     "camera": {
@@ -3239,20 +3243,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-practice-green-range-detailed.jpg",
-    "sha256": "cd7e73a1777300d5451da1c95ac14e204362b3ff7131ae4bc60e0df227b7ee67",
+    "sha256": "2b8916f480f3db61c3fa76aefa0d06d6df5a1079ab07c66b8a456f96c634abc6",
     "width": 1280,
     "height": 720,
-    "colours": 154,
-    "lumaDeviation": 20.16,
+    "colours": 155,
+    "lumaDeviation": 19.42,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-practice-green-range-detailed.jpg",
-      "sha256": "cd7e73a1777300d5451da1c95ac14e204362b3ff7131ae4bc60e0df227b7ee67",
+      "sha256": "2b8916f480f3db61c3fa76aefa0d06d6df5a1079ab07c66b8a456f96c634abc6",
       "width": 1280,
       "height": 720,
-      "colours": 154,
-      "lumaDeviation": 20.16
+      "colours": 155,
+      "lumaDeviation": 19.42
      }
     ],
     "camera": {
@@ -3365,20 +3369,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-practice-green-chipping-detailed.jpg",
-    "sha256": "1a52627c73d0bff12c98ca1139d038320ca499d279057b339f739f59be5bdcbe",
+    "sha256": "16e9d3bd812326bf2c824b11390886889c24e8aad083e474f96c739df85872b6",
     "width": 1280,
     "height": 720,
-    "colours": 95,
-    "lumaDeviation": 17.06,
+    "colours": 92,
+    "lumaDeviation": 17.03,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-practice-green-chipping-detailed.jpg",
-      "sha256": "1a52627c73d0bff12c98ca1139d038320ca499d279057b339f739f59be5bdcbe",
+      "sha256": "16e9d3bd812326bf2c824b11390886889c24e8aad083e474f96c739df85872b6",
       "width": 1280,
       "height": 720,
-      "colours": 95,
-      "lumaDeviation": 17.06
+      "colours": 92,
+      "lumaDeviation": 17.03
      }
     ],
     "camera": {
@@ -3491,20 +3495,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-chipping-target-1-detailed.jpg",
-    "sha256": "a5b615fad82a3e0cc1f873bfe9b3fb0e15b6b13d65c5fdd018679717f06795fa",
+    "sha256": "8e6a746ad6f710b89ff4a58ebd20dc6a980e131adf504893ad66c6dbd1f25f28",
     "width": 1280,
     "height": 720,
-    "colours": 63,
-    "lumaDeviation": 9.74,
+    "colours": 91,
+    "lumaDeviation": 8.87,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-chipping-target-1-detailed.jpg",
-      "sha256": "a5b615fad82a3e0cc1f873bfe9b3fb0e15b6b13d65c5fdd018679717f06795fa",
+      "sha256": "8e6a746ad6f710b89ff4a58ebd20dc6a980e131adf504893ad66c6dbd1f25f28",
       "width": 1280,
       "height": 720,
-      "colours": 63,
-      "lumaDeviation": 9.74
+      "colours": 91,
+      "lumaDeviation": 8.87
      }
     ],
     "camera": {
@@ -3617,20 +3621,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-chipping-target-2-detailed.jpg",
-    "sha256": "941fe1a8dde679fa5ca99c117aef73574fe2feca7dad1cf192eff02f11d1fbf6",
+    "sha256": "9efed8928b8f366eb732421b2dff9701fdfb0f6c8d679356bf2579bda86a176d",
     "width": 1280,
     "height": 720,
-    "colours": 120,
-    "lumaDeviation": 14.63,
+    "colours": 124,
+    "lumaDeviation": 14.4,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-chipping-target-2-detailed.jpg",
-      "sha256": "941fe1a8dde679fa5ca99c117aef73574fe2feca7dad1cf192eff02f11d1fbf6",
+      "sha256": "9efed8928b8f366eb732421b2dff9701fdfb0f6c8d679356bf2579bda86a176d",
       "width": 1280,
       "height": 720,
-      "colours": 120,
-      "lumaDeviation": 14.63
+      "colours": 124,
+      "lumaDeviation": 14.4
      }
     ],
     "camera": {
@@ -3743,20 +3747,20 @@
     },
     "role": "detailed",
     "file": "tjusta-site-chipping-target-3-detailed.jpg",
-    "sha256": "655402c5d4303880b7e035a4c30ad4b49c7701ec0f1b7f249c9405e0382d332b",
+    "sha256": "c2953f2c16bf909b4a75d3188f9ccacba03bf9bb78396c0b716de791c074edd5",
     "width": 1280,
     "height": 720,
-    "colours": 108,
-    "lumaDeviation": 17.02,
+    "colours": 121,
+    "lumaDeviation": 15.58,
     "panels": [
      {
       "role": "detailed",
       "file": "tjusta-site-chipping-target-3-detailed.jpg",
-      "sha256": "655402c5d4303880b7e035a4c30ad4b49c7701ec0f1b7f249c9405e0382d332b",
+      "sha256": "c2953f2c16bf909b4a75d3188f9ccacba03bf9bb78396c0b716de791c074edd5",
       "width": 1280,
       "height": 720,
-      "colours": 108,
-      "lumaDeviation": 17.02
+      "colours": 121,
+      "lumaDeviation": 15.58
      }
     ],
     "camera": {
@@ -3873,20 +3877,20 @@
     },
     "role": "winter-campus",
     "file": "tjusta-winter-campus.jpg",
-    "sha256": "f769a378bf176f19170b3ee1ab7b499c6d2bbdc142107ca05d908b3ec0547e46",
+    "sha256": "6a42bd6f71788c80dd2ceb6ae1550122ceed118b39446c076403817ef25816bd",
     "width": 1280,
     "height": 720,
-    "colours": 249,
-    "lumaDeviation": 40.86,
+    "colours": 250,
+    "lumaDeviation": 40.97,
     "panels": [
      {
       "role": "winter-campus",
       "file": "tjusta-winter-campus.jpg",
-      "sha256": "f769a378bf176f19170b3ee1ab7b499c6d2bbdc142107ca05d908b3ec0547e46",
+      "sha256": "6a42bd6f71788c80dd2ceb6ae1550122ceed118b39446c076403817ef25816bd",
       "width": 1280,
       "height": 720,
-      "colours": 249,
-      "lumaDeviation": 40.86
+      "colours": 250,
+      "lumaDeviation": 40.97
      }
     ],
     "camera": {
@@ -4032,20 +4036,20 @@
     },
     "role": "winter-crowns",
     "file": "tjusta-winter-crowns.jpg",
-    "sha256": "731037e5901171ace357195f6494998742272622d6f09a0de19c8b8953b1f0e8",
+    "sha256": "06d2cc523e79a5ff6f66b54455dfbc6f0f79d0e6ed0ffb8746fe6d1310b86095",
     "width": 1280,
     "height": 720,
-    "colours": 245,
-    "lumaDeviation": 55.85,
+    "colours": 243,
+    "lumaDeviation": 55.74,
     "panels": [
      {
       "role": "winter-crowns",
       "file": "tjusta-winter-crowns.jpg",
-      "sha256": "731037e5901171ace357195f6494998742272622d6f09a0de19c8b8953b1f0e8",
+      "sha256": "06d2cc523e79a5ff6f66b54455dfbc6f0f79d0e6ed0ffb8746fe6d1310b86095",
       "width": 1280,
       "height": 720,
-      "colours": 245,
-      "lumaDeviation": 55.85
+      "colours": 243,
+      "lumaDeviation": 55.74
      }
     ],
     "camera": {
@@ -4081,20 +4085,20 @@
     },
     "role": "winter-play",
     "file": "tjusta-winter-play.jpg",
-    "sha256": "7b52f213a4b94ad653f5ea72600b24bc679d2135d2d93cd66548b418ed6e0398",
+    "sha256": "69cea6c3ac01253691f9efc5ca6c21dfbebb11832058770a36decd2adc8d05ff",
     "width": 1280,
     "height": 720,
-    "colours": 197,
-    "lumaDeviation": 38.46,
+    "colours": 200,
+    "lumaDeviation": 38.45,
     "panels": [
      {
       "role": "winter-play",
       "file": "tjusta-winter-play.jpg",
-      "sha256": "7b52f213a4b94ad653f5ea72600b24bc679d2135d2d93cd66548b418ed6e0398",
+      "sha256": "69cea6c3ac01253691f9efc5ca6c21dfbebb11832058770a36decd2adc8d05ff",
       "width": 1280,
       "height": 720,
-      "colours": 197,
-      "lumaDeviation": 38.46
+      "colours": 200,
+      "lumaDeviation": 38.45
      }
     ],
     "camera": {
@@ -4132,20 +4136,20 @@
     },
     "role": "detailed-mobile-emulation",
     "file": "tjusta-phone-low.jpg",
-    "sha256": "ed25fa1213d81c5d21a3f5a064cd775ba75ff6750c45f2e7ed1285b686e68340",
+    "sha256": "d0e0c5e1b1ad493628baccca98089f073b228b92df57ab4e331fdd875b69a6a8",
     "width": 412,
     "height": 915,
-    "colours": 173,
-    "lumaDeviation": 45.82,
+    "colours": 174,
+    "lumaDeviation": 45.81,
     "panels": [
      {
       "role": "detailed-mobile-emulation",
       "file": "tjusta-phone-low.jpg",
-      "sha256": "ed25fa1213d81c5d21a3f5a064cd775ba75ff6750c45f2e7ed1285b686e68340",
+      "sha256": "d0e0c5e1b1ad493628baccca98089f073b228b92df57ab4e331fdd875b69a6a8",
       "width": 412,
       "height": 915,
-      "colours": 173,
-      "lumaDeviation": 45.82
+      "colours": 174,
+      "lumaDeviation": 45.81
      }
     ],
     "device": "browser-emulation",
@@ -4167,20 +4171,20 @@
     },
     "role": "detailed-mobile-emulation",
     "file": "tjusta-phone-low-approach.jpg",
-    "sha256": "1c01267a2dcb5dc43d46c603fc7048a029791739cf6a7a92fbcb8599c797f81d",
+    "sha256": "30806357cfa345397d1017ec3d472127fedb1567421707b500e1fedb5eb22dd1",
     "width": 412,
     "height": 915,
-    "colours": 210,
-    "lumaDeviation": 43.29,
+    "colours": 211,
+    "lumaDeviation": 43.23,
     "panels": [
      {
       "role": "detailed-mobile-emulation",
       "file": "tjusta-phone-low-approach.jpg",
-      "sha256": "1c01267a2dcb5dc43d46c603fc7048a029791739cf6a7a92fbcb8599c797f81d",
+      "sha256": "30806357cfa345397d1017ec3d472127fedb1567421707b500e1fedb5eb22dd1",
       "width": 412,
       "height": 915,
-      "colours": 210,
-      "lumaDeviation": 43.29
+      "colours": 211,
+      "lumaDeviation": 43.23
      }
     ],
     "device": "browser-emulation",
@@ -4254,20 +4258,20 @@
     },
     "role": "map",
     "file": "tjusta-site-clubhouse-map.jpg",
-    "sha256": "8954dddcaf27c43b3d047e562cb2ed9f822945702cb000d2856272067272768d",
+    "sha256": "34fa053143ad69348838d8009dc43b9ea97772ec8d4796183cdf3e126ebcc89e",
     "width": 824,
     "height": 1830,
-    "colours": 346,
-    "lumaDeviation": 40,
+    "colours": 357,
+    "lumaDeviation": 39.95,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-clubhouse-map.jpg",
-      "sha256": "8954dddcaf27c43b3d047e562cb2ed9f822945702cb000d2856272067272768d",
+      "sha256": "34fa053143ad69348838d8009dc43b9ea97772ec8d4796183cdf3e126ebcc89e",
       "width": 824,
       "height": 1830,
-      "colours": 346,
-      "lumaDeviation": 40
+      "colours": 357,
+      "lumaDeviation": 39.95
      }
     ],
     "camera": {
@@ -4281,16 +4285,16 @@
       387.9999960876779,
       600.3778466561125
      ],
-     "distance": 336.19961151230615,
+     "distance": 336.1995947669507,
      "pos": [
-      -149.37575730064225,
-      157.38442810020132,
-      -353.2556294676784
+      -149.37574957608436,
+      157.38442045261348,
+      -353.25561491841887
      ],
      "look": [
-      -5.768889588978773,
+      -5.768889017159786,
       3.8423865208936023,
-      -90.89692884060084
+      -90.89692735884505
      ]
     }
    },
@@ -4333,20 +4337,20 @@
     },
     "role": "map",
     "file": "tjusta-site-clubhouse-terrace-map.jpg",
-    "sha256": "07e0f1d5053418951193c27c176b27f98cb959db4ba9a68ae81a0449f27cd5c5",
+    "sha256": "02aaf595142f8cd20c432b3e066401d997e79f583acdbac94008981114c2f128",
     "width": 824,
     "height": 1830,
-    "colours": 301,
-    "lumaDeviation": 35.76,
+    "colours": 302,
+    "lumaDeviation": 35.68,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-clubhouse-terrace-map.jpg",
-      "sha256": "07e0f1d5053418951193c27c176b27f98cb959db4ba9a68ae81a0449f27cd5c5",
+      "sha256": "02aaf595142f8cd20c432b3e066401d997e79f583acdbac94008981114c2f128",
       "width": 824,
       "height": 1830,
-      "colours": 301,
-      "lumaDeviation": 35.76
+      "colours": 302,
+      "lumaDeviation": 35.68
      }
     ],
     "camera": {
@@ -4360,16 +4364,16 @@
       388.00001574244703,
       592.9124933658582
      ],
-     "distance": 111.55489754385493,
+     "distance": 111.5548888423537,
      "pos": [
-      -74.30089768532062,
-      50.79261581518901,
-      -209.41940617786221
+      -74.30089402311904,
+      50.79261185913882,
+      -209.41939949132762
      ],
      "look": [
-      -26.59402975434461,
+      -26.594029813372472,
       0.07530145936393529,
-      -122.26262822704072
+      -122.26262833890608
      ]
     }
    },
@@ -4412,20 +4416,20 @@
     },
     "role": "map",
     "file": "tjusta-site-machine-hall-map.jpg",
-    "sha256": "d7b6809fff142cc82d3c3a3a20378d380f6f5a38310b9061a42e90b1c5cf5507",
+    "sha256": "bed740fa94b84b0e56afec9d50b8ee8d28f719acfcd242b11fe1bcebfc07397e",
     "width": 824,
     "height": 1830,
-    "colours": 310,
-    "lumaDeviation": 39.6,
+    "colours": 328,
+    "lumaDeviation": 39.76,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-machine-hall-map.jpg",
-      "sha256": "d7b6809fff142cc82d3c3a3a20378d380f6f5a38310b9061a42e90b1c5cf5507",
+      "sha256": "bed740fa94b84b0e56afec9d50b8ee8d28f719acfcd242b11fe1bcebfc07397e",
       "width": 824,
       "height": 1830,
-      "colours": 310,
-      "lumaDeviation": 39.6
+      "colours": 328,
+      "lumaDeviation": 39.76
      }
     ],
     "camera": {
@@ -4491,20 +4495,20 @@
     },
     "role": "map",
     "file": "tjusta-site-farm-silo-map.jpg",
-    "sha256": "9b8c2a7f0af7d392d9916ab92c1c82c831f142ca7b4781e317dd1e24e3457adb",
+    "sha256": "036740d81cd3a74a9d9e5a3426e7f667d77e757a72225739a1bf2593d7a874e0",
     "width": 824,
     "height": 1830,
-    "colours": 249,
-    "lumaDeviation": 31.19,
+    "colours": 250,
+    "lumaDeviation": 31.21,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-farm-silo-map.jpg",
-      "sha256": "9b8c2a7f0af7d392d9916ab92c1c82c831f142ca7b4781e317dd1e24e3457adb",
+      "sha256": "036740d81cd3a74a9d9e5a3426e7f667d77e757a72225739a1bf2593d7a874e0",
       "width": 824,
       "height": 1830,
-      "colours": 249,
-      "lumaDeviation": 31.19
+      "colours": 250,
+      "lumaDeviation": 31.21
      }
     ],
     "camera": {
@@ -4570,20 +4574,20 @@
     },
     "role": "map",
     "file": "tjusta-site-farm-silo-mast-map.jpg",
-    "sha256": "edb6c0df8a1722bd311b317281a81d310341dbaad9da93fbcf65786cca32411a",
+    "sha256": "91d84526010df9c5bb1c6016404d3f3b5db8f79ae5ca625adc9267392e76c7ea",
     "width": 824,
     "height": 1830,
-    "colours": 237,
-    "lumaDeviation": 35.01,
+    "colours": 238,
+    "lumaDeviation": 35.03,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-farm-silo-mast-map.jpg",
-      "sha256": "edb6c0df8a1722bd311b317281a81d310341dbaad9da93fbcf65786cca32411a",
+      "sha256": "91d84526010df9c5bb1c6016404d3f3b5db8f79ae5ca625adc9267392e76c7ea",
       "width": 824,
       "height": 1830,
-      "colours": 237,
-      "lumaDeviation": 35.01
+      "colours": 238,
+      "lumaDeviation": 35.03
      }
     ],
     "camera": {
@@ -4649,20 +4653,20 @@
     },
     "role": "map",
     "file": "tjusta-site-grey-hall-map.jpg",
-    "sha256": "f2b06af82e0de4354db5c79b79f32ae0e4b02d2b1b6dca42a934246f46c3c5ae",
+    "sha256": "3f5b74cbef5b4a00f0cd746e36c0bdb484122ce2567b04a71f7b9a998c92cff8",
     "width": 824,
     "height": 1830,
-    "colours": 332,
-    "lumaDeviation": 39.78,
+    "colours": 333,
+    "lumaDeviation": 39.79,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-grey-hall-map.jpg",
-      "sha256": "f2b06af82e0de4354db5c79b79f32ae0e4b02d2b1b6dca42a934246f46c3c5ae",
+      "sha256": "3f5b74cbef5b4a00f0cd746e36c0bdb484122ce2567b04a71f7b9a998c92cff8",
       "width": 824,
       "height": 1830,
-      "colours": 332,
-      "lumaDeviation": 39.78
+      "colours": 333,
+      "lumaDeviation": 39.79
      }
     ],
     "camera": {
@@ -4728,20 +4732,20 @@
     },
     "role": "map",
     "file": "tjusta-site-range-shelter-map.jpg",
-    "sha256": "91f65804e1135d5f33b3aad2731099d8dc8455d6fee485682fb54fa1b8496a50",
+    "sha256": "d8c506e6a0e092d9aa61d8efb18c2a3fa7911763e5a185bfaf5fdd526fc00fb8",
     "width": 824,
     "height": 1830,
-    "colours": 245,
-    "lumaDeviation": 42.45,
+    "colours": 242,
+    "lumaDeviation": 42.36,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-range-shelter-map.jpg",
-      "sha256": "91f65804e1135d5f33b3aad2731099d8dc8455d6fee485682fb54fa1b8496a50",
+      "sha256": "d8c506e6a0e092d9aa61d8efb18c2a3fa7911763e5a185bfaf5fdd526fc00fb8",
       "width": 824,
       "height": 1830,
-      "colours": 245,
-      "lumaDeviation": 42.45
+      "colours": 242,
+      "lumaDeviation": 42.36
      }
     ],
     "camera": {
@@ -4804,20 +4808,20 @@
     },
     "role": "map",
     "file": "tjusta-site-range-map.jpg",
-    "sha256": "ab4da532948027fadd7ebee37ff3fd57449d1eff9c79e19a95626be5efc095e6",
+    "sha256": "4cbf4f840976af6406c6babf30de813d2f2100f2e737d90273d4ac357d68f9a6",
     "width": 824,
     "height": 1830,
-    "colours": 435,
-    "lumaDeviation": 40.51,
+    "colours": 424,
+    "lumaDeviation": 40.48,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-range-map.jpg",
-      "sha256": "ab4da532948027fadd7ebee37ff3fd57449d1eff9c79e19a95626be5efc095e6",
+      "sha256": "4cbf4f840976af6406c6babf30de813d2f2100f2e737d90273d4ac357d68f9a6",
       "width": 824,
       "height": 1830,
-      "colours": 435,
-      "lumaDeviation": 40.51
+      "colours": 424,
+      "lumaDeviation": 40.48
      }
     ],
     "camera": {
@@ -4880,20 +4884,20 @@
     },
     "role": "map",
     "file": "tjusta-site-practice-green-range-map.jpg",
-    "sha256": "5cd76b58d408ed01d7693b0d3f733d048b10e38e037f3f9f8311ff7f8211ec71",
+    "sha256": "05733aef0f1f4e15ed2059952cb66f2bf6ce4ddf5576c3bf17eb8e45af786059",
     "width": 824,
     "height": 1830,
-    "colours": 251,
-    "lumaDeviation": 47.43,
+    "colours": 256,
+    "lumaDeviation": 47.42,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-practice-green-range-map.jpg",
-      "sha256": "5cd76b58d408ed01d7693b0d3f733d048b10e38e037f3f9f8311ff7f8211ec71",
+      "sha256": "05733aef0f1f4e15ed2059952cb66f2bf6ce4ddf5576c3bf17eb8e45af786059",
       "width": 824,
       "height": 1830,
-      "colours": 251,
-      "lumaDeviation": 47.43
+      "colours": 256,
+      "lumaDeviation": 47.42
      }
     ],
     "camera": {
@@ -4956,20 +4960,20 @@
     },
     "role": "map",
     "file": "tjusta-site-practice-green-chipping-map.jpg",
-    "sha256": "a81e1eda43587e761c4c51c1f5c6079ccdf26b88d33566ee1849b2b76fe64b2c",
+    "sha256": "d8f7141adc2882644c02b220f2adca7235f1bcabe7a2c3a2244a9d10620a7e0a",
     "width": 824,
     "height": 1830,
-    "colours": 282,
-    "lumaDeviation": 48.39,
+    "colours": 306,
+    "lumaDeviation": 48.51,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-practice-green-chipping-map.jpg",
-      "sha256": "a81e1eda43587e761c4c51c1f5c6079ccdf26b88d33566ee1849b2b76fe64b2c",
+      "sha256": "d8f7141adc2882644c02b220f2adca7235f1bcabe7a2c3a2244a9d10620a7e0a",
       "width": 824,
       "height": 1830,
-      "colours": 282,
-      "lumaDeviation": 48.39
+      "colours": 306,
+      "lumaDeviation": 48.51
      }
     ],
     "camera": {
@@ -5032,20 +5036,20 @@
     },
     "role": "map",
     "file": "tjusta-site-chipping-target-1-map.jpg",
-    "sha256": "0a8cf09f9efcffdf4ef91153c510f46536cfd4725e5f107a3d799b2018709df9",
+    "sha256": "c0d86b6e4830ca3a41f25d9bedd48fa09fb79212ea2d0db30bb1b449225d59a1",
     "width": 824,
     "height": 1830,
-    "colours": 167,
-    "lumaDeviation": 43.87,
+    "colours": 172,
+    "lumaDeviation": 43.88,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-chipping-target-1-map.jpg",
-      "sha256": "0a8cf09f9efcffdf4ef91153c510f46536cfd4725e5f107a3d799b2018709df9",
+      "sha256": "c0d86b6e4830ca3a41f25d9bedd48fa09fb79212ea2d0db30bb1b449225d59a1",
       "width": 824,
       "height": 1830,
-      "colours": 167,
-      "lumaDeviation": 43.87
+      "colours": 172,
+      "lumaDeviation": 43.88
      }
     ],
     "camera": {
@@ -5108,20 +5112,20 @@
     },
     "role": "map",
     "file": "tjusta-site-chipping-target-2-map.jpg",
-    "sha256": "010e392403fc25d0ae8f6b6aa64812b0ba00d278e6919b6810670865fa877841",
+    "sha256": "5583664974dda1057e9e040d2287df270c16af09385c1b3ec5745b5fd98f825e",
     "width": 824,
     "height": 1830,
-    "colours": 172,
-    "lumaDeviation": 41.45,
+    "colours": 173,
+    "lumaDeviation": 41.51,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-chipping-target-2-map.jpg",
-      "sha256": "010e392403fc25d0ae8f6b6aa64812b0ba00d278e6919b6810670865fa877841",
+      "sha256": "5583664974dda1057e9e040d2287df270c16af09385c1b3ec5745b5fd98f825e",
       "width": 824,
       "height": 1830,
-      "colours": 172,
-      "lumaDeviation": 41.45
+      "colours": 173,
+      "lumaDeviation": 41.51
      }
     ],
     "camera": {
@@ -5184,20 +5188,20 @@
     },
     "role": "map",
     "file": "tjusta-site-chipping-target-3-map.jpg",
-    "sha256": "41fc40534a80d2b399edb6b3417946d3825f56a3efa4284991a03666eabb3c37",
+    "sha256": "f0c1f8f47035a811bc6d5d82226bd1e434d906498e97a8fe525d1383765a1823",
     "width": 824,
     "height": 1830,
-    "colours": 177,
-    "lumaDeviation": 44.44,
+    "colours": 176,
+    "lumaDeviation": 44.49,
     "panels": [
      {
       "role": "map",
       "file": "tjusta-site-chipping-target-3-map.jpg",
-      "sha256": "41fc40534a80d2b399edb6b3417946d3825f56a3efa4284991a03666eabb3c37",
+      "sha256": "f0c1f8f47035a811bc6d5d82226bd1e434d906498e97a8fe525d1383765a1823",
       "width": 824,
       "height": 1830,
-      "colours": 177,
-      "lumaDeviation": 44.44
+      "colours": 176,
+      "lumaDeviation": 44.49
      }
     ],
     "camera": {
@@ -5241,20 +5245,20 @@
     },
     "role": "summary",
     "file": "tjusta-h01.jpg",
-    "sha256": "18f8a78eabe5b9cb6edd3d06c9d8630b587e325efc47178f3d897f6d84838fc1",
+    "sha256": "184e3f7dbf9cf8b722d74674f0dca16c843447bec39098c70a3281c3ab4f841f",
     "width": 1560,
     "height": 1560,
-    "colours": 580,
+    "colours": 562,
     "lumaDeviation": 47.19,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h01-tee.jpg",
-      "sha256": "33cf2f43c04a087b8fd24d76d2ed77b23d4b4bc2f7d834f561876ece4322f223",
+      "sha256": "1aba6d8a809fc1d8bd0b4a5b544e20b83eed0501b88dcbf6e7bc72f4797b08d4",
       "width": 1280,
       "height": 720,
-      "colours": 278,
-      "lumaDeviation": 40.67,
+      "colours": 282,
+      "lumaDeviation": 40.69,
       "onSheet": {
        "bounds": [
         10,
@@ -5265,18 +5269,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.74,
+       "meanChannelError": 0.8,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h01-top.jpg",
-      "sha256": "9b030c269389eb6a9dcb0bdbdbf8835f861ea3f74ddf7f4aadff4d3c6a4e2d2c",
+      "sha256": "2a91e5f5b0cd0b100f7cb8f4062a9fd0044e6c00176b0807dc9c9a8a0fe75448",
       "width": 1280,
       "height": 720,
-      "colours": 293,
-      "lumaDeviation": 24.54,
+      "colours": 310,
+      "lumaDeviation": 24.79,
       "onSheet": {
        "bounds": [
         785,
@@ -5286,19 +5290,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.999,
-       "meanChannelError": 0.93,
+       "correlation": 0.998,
+       "meanChannelError": 1,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h01-map.jpg",
-      "sha256": "70cfd32611b85f2fd8430377f1bb2b1a23d74b58e1ac7755a91caacac2e3c38a",
+      "sha256": "bcd0d9b74d8039234ee32ce52c03f0174df36fef595dd163b27330767535c3bf",
       "width": 824,
       "height": 1830,
-      "colours": 315,
-      "lumaDeviation": 37.37,
+      "colours": 334,
+      "lumaDeviation": 37.45,
       "onSheet": {
        "bounds": [
         10,
@@ -5309,18 +5313,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.37,
+       "meanChannelError": 1.57,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h01-approach.jpg",
-      "sha256": "7476b1520d63ca04cc839ce47ed354529e6a59791d84e4d4db5388b9029b9bcd",
+      "sha256": "efa876e3bb32d09cb91b2ada088f63188667c5251faafc3b889ba242636de47f",
       "width": 1280,
       "height": 720,
-      "colours": 299,
-      "lumaDeviation": 44.63,
+      "colours": 301,
+      "lumaDeviation": 44.62,
       "onSheet": {
        "bounds": [
         500,
@@ -5331,7 +5335,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.94,
+       "meanChannelError": 0.89,
        "visibleFraction": 1
       }
      },
@@ -5404,20 +5408,20 @@
     },
     "role": "approach",
     "file": "tjusta-h01-approach.jpg",
-    "sha256": "7476b1520d63ca04cc839ce47ed354529e6a59791d84e4d4db5388b9029b9bcd",
+    "sha256": "efa876e3bb32d09cb91b2ada088f63188667c5251faafc3b889ba242636de47f",
     "width": 1280,
     "height": 720,
-    "colours": 299,
-    "lumaDeviation": 44.63,
+    "colours": 301,
+    "lumaDeviation": 44.62,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h01-approach.jpg",
-      "sha256": "7476b1520d63ca04cc839ce47ed354529e6a59791d84e4d4db5388b9029b9bcd",
+      "sha256": "efa876e3bb32d09cb91b2ada088f63188667c5251faafc3b889ba242636de47f",
       "width": 1280,
       "height": 720,
-      "colours": 299,
-      "lumaDeviation": 44.63
+      "colours": 301,
+      "lumaDeviation": 44.62
      }
     ],
     "camera": {
@@ -5456,20 +5460,20 @@
     },
     "role": "summary",
     "file": "tjusta-h02.jpg",
-    "sha256": "9fc351f5614465fd0aec98827afe16479d21261bd11c833ee4a30a4595440856",
+    "sha256": "ccb92c751dff80bd59174f97198eb038320ca470b0798a72026873463236b04f",
     "width": 1560,
     "height": 1560,
-    "colours": 480,
-    "lumaDeviation": 49.02,
+    "colours": 479,
+    "lumaDeviation": 49.03,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h02-tee.jpg",
-      "sha256": "42e0bc1f0923dfa3915f4ddf41c607b17e514b0ac260fdeb65cef14764631e18",
+      "sha256": "4ea8c4298cf7d7e2d315ff2b6b989fd435da3ea25ebede06270cdea30f6eab90",
       "width": 1280,
       "height": 720,
-      "colours": 297,
-      "lumaDeviation": 43.81,
+      "colours": 305,
+      "lumaDeviation": 43.74,
       "onSheet": {
        "bounds": [
         10,
@@ -5480,18 +5484,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.03,
+       "meanChannelError": 0.9,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h02-top.jpg",
-      "sha256": "ca8e501f2c88414cc0935d6458f1a770a94ce3b97a63ca5166abd78794879e0b",
+      "sha256": "f92afe29dd5a216ff070ef1791d49fc384e5c05873406c6fb0733a8028c1f30d",
       "width": 1280,
       "height": 720,
-      "colours": 274,
-      "lumaDeviation": 25.62,
+      "colours": 278,
+      "lumaDeviation": 25.7,
       "onSheet": {
        "bounds": [
         785,
@@ -5502,18 +5506,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.996,
-       "meanChannelError": 1.16,
+       "meanChannelError": 1.22,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h02-map.jpg",
-      "sha256": "afd5718ee5129d825262b03e06b10ffc195ac4010d1868aa7b2cfeb057ce0b4e",
+      "sha256": "d03dd64b40183029e34e85c906bd0fdf6261b65855f33e2063de6def8ceb6ca7",
       "width": 824,
       "height": 1830,
-      "colours": 298,
-      "lumaDeviation": 38.52,
+      "colours": 314,
+      "lumaDeviation": 38.62,
       "onSheet": {
        "bounds": [
         10,
@@ -5524,18 +5528,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.44,
+       "meanChannelError": 1.48,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h02-approach.jpg",
-      "sha256": "48fcb0e83f647cfa9aef15027a65d3d3c6d6a7e2112c61190ac47ff2b13c0396",
+      "sha256": "6544db9410270facd400e77f5b880d0bcb775e0b8601a8b015dcefb7451e3fed",
       "width": 1280,
       "height": 720,
-      "colours": 269,
-      "lumaDeviation": 42.21,
+      "colours": 265,
+      "lumaDeviation": 42.17,
       "onSheet": {
        "bounds": [
         500,
@@ -5546,7 +5550,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.03,
+       "meanChannelError": 1,
        "visibleFraction": 1
       }
      },
@@ -5612,20 +5616,20 @@
     },
     "role": "approach",
     "file": "tjusta-h02-approach.jpg",
-    "sha256": "48fcb0e83f647cfa9aef15027a65d3d3c6d6a7e2112c61190ac47ff2b13c0396",
+    "sha256": "6544db9410270facd400e77f5b880d0bcb775e0b8601a8b015dcefb7451e3fed",
     "width": 1280,
     "height": 720,
-    "colours": 269,
-    "lumaDeviation": 42.21,
+    "colours": 265,
+    "lumaDeviation": 42.17,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h02-approach.jpg",
-      "sha256": "48fcb0e83f647cfa9aef15027a65d3d3c6d6a7e2112c61190ac47ff2b13c0396",
+      "sha256": "6544db9410270facd400e77f5b880d0bcb775e0b8601a8b015dcefb7451e3fed",
       "width": 1280,
       "height": 720,
-      "colours": 269,
-      "lumaDeviation": 42.21
+      "colours": 265,
+      "lumaDeviation": 42.17
      }
     ],
     "camera": {
@@ -5664,20 +5668,20 @@
     },
     "role": "summary",
     "file": "tjusta-h03.jpg",
-    "sha256": "30c0d10be1d986746da68ca4c3c472131f2cfed6e0c0e421ab86af1ce3a37d2b",
+    "sha256": "91c1dbbcda6fadc4e90ad176ec1ea0344a48f5e6c0d47690fd807a898620614a",
     "width": 1560,
     "height": 1560,
-    "colours": 485,
-    "lumaDeviation": 46.67,
+    "colours": 484,
+    "lumaDeviation": 46.65,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h03-tee.jpg",
-      "sha256": "8b76bc3106e5577f2dccc5eee6083b4b523b90961189be28514ca8045366be1a",
+      "sha256": "6136d11123441398e6a38d63e96d60d11daa32ac80fbae6ab8c5e68d3c1f0415",
       "width": 1280,
       "height": 720,
-      "colours": 279,
-      "lumaDeviation": 47.74,
+      "colours": 276,
+      "lumaDeviation": 47.76,
       "onSheet": {
        "bounds": [
         10,
@@ -5688,18 +5692,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.98,
+       "meanChannelError": 0.92,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h03-top.jpg",
-      "sha256": "d487b6d80b767049b71b79d20d1db4e22a5168345a7969dbf0d74f6a79f462af",
+      "sha256": "86ae47e19e445d00fd2f00e6984d11ae68360502fc086eab9199d00bfff175f5",
       "width": 1280,
       "height": 720,
-      "colours": 207,
-      "lumaDeviation": 26.4,
+      "colours": 210,
+      "lumaDeviation": 26.44,
       "onSheet": {
        "bounds": [
         785,
@@ -5710,17 +5714,17 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.05,
+       "meanChannelError": 0.99,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h03-map.jpg",
-      "sha256": "ebf64d056f48375f7ef8df33834780ba6d25c15d2e23fbb37f02326ae1e9648d",
+      "sha256": "4d781afa3c48ea156887c482d201019096b061c3ba80829c5f9434ef54f86359",
       "width": 824,
       "height": 1830,
-      "colours": 285,
+      "colours": 284,
       "lumaDeviation": 37.11,
       "onSheet": {
        "bounds": [
@@ -5732,18 +5736,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.995,
-       "meanChannelError": 1.61,
+       "meanChannelError": 1.6,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h03-approach.jpg",
-      "sha256": "5c55e653abc7a52153cf98744e69d71b48dde1d69bf18ca44889f676a61a5c0d",
+      "sha256": "a98840c940f900ecd69251a94e16cecba01db2fb405c95614a7adcd042204f90",
       "width": 1280,
       "height": 720,
-      "colours": 240,
-      "lumaDeviation": 42.33,
+      "colours": 231,
+      "lumaDeviation": 42.35,
       "onSheet": {
        "bounds": [
         500,
@@ -5754,7 +5758,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.06,
+       "meanChannelError": 0.95,
        "visibleFraction": 1
       }
      },
@@ -5820,20 +5824,20 @@
     },
     "role": "approach",
     "file": "tjusta-h03-approach.jpg",
-    "sha256": "5c55e653abc7a52153cf98744e69d71b48dde1d69bf18ca44889f676a61a5c0d",
+    "sha256": "a98840c940f900ecd69251a94e16cecba01db2fb405c95614a7adcd042204f90",
     "width": 1280,
     "height": 720,
-    "colours": 240,
-    "lumaDeviation": 42.33,
+    "colours": 231,
+    "lumaDeviation": 42.35,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h03-approach.jpg",
-      "sha256": "5c55e653abc7a52153cf98744e69d71b48dde1d69bf18ca44889f676a61a5c0d",
+      "sha256": "a98840c940f900ecd69251a94e16cecba01db2fb405c95614a7adcd042204f90",
       "width": 1280,
       "height": 720,
-      "colours": 240,
-      "lumaDeviation": 42.33
+      "colours": 231,
+      "lumaDeviation": 42.35
      }
     ],
     "camera": {
@@ -5872,20 +5876,20 @@
     },
     "role": "summary",
     "file": "tjusta-h04.jpg",
-    "sha256": "6baa3f140d8996a97fd2e768ae2de7ee58b3658e56bd6b17808e76e4dcc81b0d",
+    "sha256": "e6c9e704eedc7f93385700f2ba375d2f63b876f69c9f6d43afd0b604e6c2417f",
     "width": 1560,
     "height": 1560,
-    "colours": 537,
-    "lumaDeviation": 49.53,
+    "colours": 543,
+    "lumaDeviation": 49.69,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h04-tee.jpg",
-      "sha256": "a60a84f342d7951aa6aa65f2dadb12b51aa46d65856741ce7ac1b52e834fc2bd",
+      "sha256": "f18e8f32c01aa97e30abfa6c33c703e993201514059a6b3d99f14bd9092db16a",
       "width": 1280,
       "height": 720,
-      "colours": 276,
-      "lumaDeviation": 58.41,
+      "colours": 286,
+      "lumaDeviation": 58.31,
       "onSheet": {
        "bounds": [
         10,
@@ -5896,18 +5900,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.97,
+       "meanChannelError": 1.01,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h04-top.jpg",
-      "sha256": "56b74d7144f8bd588ee4757c60383e9b97d757c711660b9413def8f071bbc561",
+      "sha256": "47c4e716fae9c6015c971458015d70fd4b3f8795bb3b1bef4ef92a557216ac5f",
       "width": 1280,
       "height": 720,
-      "colours": 267,
-      "lumaDeviation": 27.6,
+      "colours": 275,
+      "lumaDeviation": 27.68,
       "onSheet": {
        "bounds": [
         785,
@@ -5918,18 +5922,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.995,
-       "meanChannelError": 1.41,
+       "meanChannelError": 1.37,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h04-map.jpg",
-      "sha256": "c489114b6bacabe797e8c8051f0a1590703964488843fd9cd6a419916192c655",
+      "sha256": "0901f1f2512e27cf768e1b18243d83ce348ad76d0deb6fa721b2caf16482dd83",
       "width": 824,
       "height": 1830,
-      "colours": 383,
-      "lumaDeviation": 43.62,
+      "colours": 388,
+      "lumaDeviation": 44.94,
       "onSheet": {
        "bounds": [
         10,
@@ -5939,19 +5943,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.998,
-       "meanChannelError": 1.67,
+       "correlation": 0.997,
+       "meanChannelError": 1.86,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h04-approach.jpg",
-      "sha256": "07523290177fed367a7b9e377960292d9e0113d3c107e0922b63ef3e103a83f9",
+      "sha256": "e2db6c8f3a3757bd546b0f71f7138a4021f8f441e6d1893306437cf6bc1daed0",
       "width": 1280,
       "height": 720,
-      "colours": 259,
-      "lumaDeviation": 46.12,
+      "colours": 249,
+      "lumaDeviation": 46.09,
       "onSheet": {
        "bounds": [
         500,
@@ -5962,7 +5966,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.98,
+       "meanChannelError": 1.06,
        "visibleFraction": 1
       }
      },
@@ -6028,20 +6032,20 @@
     },
     "role": "approach",
     "file": "tjusta-h04-approach.jpg",
-    "sha256": "07523290177fed367a7b9e377960292d9e0113d3c107e0922b63ef3e103a83f9",
+    "sha256": "e2db6c8f3a3757bd546b0f71f7138a4021f8f441e6d1893306437cf6bc1daed0",
     "width": 1280,
     "height": 720,
-    "colours": 259,
-    "lumaDeviation": 46.12,
+    "colours": 249,
+    "lumaDeviation": 46.09,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h04-approach.jpg",
-      "sha256": "07523290177fed367a7b9e377960292d9e0113d3c107e0922b63ef3e103a83f9",
+      "sha256": "e2db6c8f3a3757bd546b0f71f7138a4021f8f441e6d1893306437cf6bc1daed0",
       "width": 1280,
       "height": 720,
-      "colours": 259,
-      "lumaDeviation": 46.12
+      "colours": 249,
+      "lumaDeviation": 46.09
      }
     ],
     "camera": {
@@ -6080,20 +6084,20 @@
     },
     "role": "summary",
     "file": "tjusta-h05.jpg",
-    "sha256": "5a47a9645948fe30efdbd3e8c587f5656c004caddc92b84d91364d5a9f96d43c",
+    "sha256": "e0a0b1cb812c95e368f6d5780f12d9cc3912cc7993590a3fc271b3b8a4150986",
     "width": 1560,
     "height": 1560,
-    "colours": 568,
+    "colours": 570,
     "lumaDeviation": 52.63,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h05-tee.jpg",
-      "sha256": "b99e955a3d4a039a1baa9bbc49b146fee2f17387d3a1916dc6325fec7ce114f0",
+      "sha256": "a752d0225ca6a17a61079e3d1ae26a503a791d3851e0e4a31a918a5cde39365d",
       "width": 1280,
       "height": 720,
-      "colours": 262,
-      "lumaDeviation": 43.84,
+      "colours": 270,
+      "lumaDeviation": 43.87,
       "onSheet": {
        "bounds": [
         10,
@@ -6104,18 +6108,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.91,
+       "meanChannelError": 0.82,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h05-top.jpg",
-      "sha256": "94a95982a1c63649de1cb10b59b47a96a014b615cc8142daccaca2eaea53b3ea",
+      "sha256": "9378601bbffe93c4f412feb189bbf13bae656c9fad2c21450cc6c8a66a2d7f03",
       "width": 1280,
       "height": 720,
-      "colours": 350,
-      "lumaDeviation": 26.12,
+      "colours": 344,
+      "lumaDeviation": 26.23,
       "onSheet": {
        "bounds": [
         785,
@@ -6125,19 +6129,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.997,
-       "meanChannelError": 1.24,
+       "correlation": 0.996,
+       "meanChannelError": 1.29,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h05-map.jpg",
-      "sha256": "971653299b38de2584e405cd53cc89a309fbdaf21f0b5cab1ce2dd3a0d14389b",
+      "sha256": "0497e0e9e859634a34b29f1753e0bc49b70c6eaa73790a8a58962956c5eeff89",
       "width": 824,
       "height": 1830,
-      "colours": 419,
-      "lumaDeviation": 39.01,
+      "colours": 418,
+      "lumaDeviation": 38.96,
       "onSheet": {
        "bounds": [
         10,
@@ -6148,18 +6152,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.996,
-       "meanChannelError": 1.7,
+       "meanChannelError": 1.71,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h05-approach.jpg",
-      "sha256": "5044538841398c042834e9324a3ff2a6236e3ff1dd477e334837a520b0c0c2f2",
+      "sha256": "13d253ef2a8e78517b78bcf039979e7a841f25ec47971d79f3cae97811507315",
       "width": 1280,
       "height": 720,
-      "colours": 241,
-      "lumaDeviation": 42.29,
+      "colours": 236,
+      "lumaDeviation": 42.3,
       "onSheet": {
        "bounds": [
         500,
@@ -6170,7 +6174,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.98,
+       "meanChannelError": 0.99,
        "visibleFraction": 1
       }
      },
@@ -6243,20 +6247,20 @@
     },
     "role": "approach",
     "file": "tjusta-h05-approach.jpg",
-    "sha256": "5044538841398c042834e9324a3ff2a6236e3ff1dd477e334837a520b0c0c2f2",
+    "sha256": "13d253ef2a8e78517b78bcf039979e7a841f25ec47971d79f3cae97811507315",
     "width": 1280,
     "height": 720,
-    "colours": 241,
-    "lumaDeviation": 42.29,
+    "colours": 236,
+    "lumaDeviation": 42.3,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h05-approach.jpg",
-      "sha256": "5044538841398c042834e9324a3ff2a6236e3ff1dd477e334837a520b0c0c2f2",
+      "sha256": "13d253ef2a8e78517b78bcf039979e7a841f25ec47971d79f3cae97811507315",
       "width": 1280,
       "height": 720,
-      "colours": 241,
-      "lumaDeviation": 42.29
+      "colours": 236,
+      "lumaDeviation": 42.3
      }
     ],
     "camera": {
@@ -6295,20 +6299,20 @@
     },
     "role": "summary",
     "file": "tjusta-h06.jpg",
-    "sha256": "0dbf5b1ec4fbddfd7edd2a416f5166df3810dec84900bd06c12536997a66cc96",
+    "sha256": "406430c305dd7fd3097f4c19b14dbe22f228259d0c54f9f45956d510d2a53958",
     "width": 1560,
     "height": 1560,
     "colours": 561,
-    "lumaDeviation": 46.34,
+    "lumaDeviation": 46.32,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h06-tee.jpg",
-      "sha256": "6b277db10994c9a80bbed53e5b3fd587fe6733603231d1df06359bb7a6d1e4f9",
+      "sha256": "9fb58d91f01685e8ce2f550effa4f60cabd7d64331b49b0cbd9c3a3238b3fdd1",
       "width": 1280,
       "height": 720,
-      "colours": 310,
-      "lumaDeviation": 46.16,
+      "colours": 322,
+      "lumaDeviation": 46.12,
       "onSheet": {
        "bounds": [
         10,
@@ -6319,18 +6323,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.87,
+       "meanChannelError": 0.98,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h06-top.jpg",
-      "sha256": "32b8336d39ea23ea013393959aa3373630a3423044979b4062ebcef16e4a2fb5",
+      "sha256": "ca71452d39e5234fdf2d0b7c42ec830080d2f815b7447652c8626798f1932e42",
       "width": 1280,
       "height": 720,
-      "colours": 277,
-      "lumaDeviation": 24.94,
+      "colours": 285,
+      "lumaDeviation": 25.17,
       "onSheet": {
        "bounds": [
         785,
@@ -6341,18 +6345,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.83,
+       "meanChannelError": 0.86,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h06-map.jpg",
-      "sha256": "3f9f1d3e4668aed5d902e365e5d13ab8f2d75096209e4122c92012410a803a9e",
+      "sha256": "c0490ffb87994ae871320c0dc60ceac6b799f6392be8660ffc0b3be93a9869b1",
       "width": 824,
       "height": 1830,
-      "colours": 318,
-      "lumaDeviation": 39.91,
+      "colours": 317,
+      "lumaDeviation": 39.79,
       "onSheet": {
        "bounds": [
         10,
@@ -6362,18 +6366,18 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.996,
-       "meanChannelError": 1.82,
+       "correlation": 0.998,
+       "meanChannelError": 1.36,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h06-approach.jpg",
-      "sha256": "1a54bf5a4a3ae0a7eafec825532980cd09b12257c0f72d2ab9f9eade1931d61a",
+      "sha256": "fffb6031c9800b5b4c2e51b09a29241b162a996ad954c3c88c407da1fd5e4a69",
       "width": 1280,
       "height": 720,
-      "colours": 324,
+      "colours": 330,
       "lumaDeviation": 40.46,
       "onSheet": {
        "bounds": [
@@ -6384,7 +6388,7 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.999,
+       "correlation": 1,
        "meanChannelError": 0.94,
        "visibleFraction": 1
       }
@@ -6472,19 +6476,19 @@
     },
     "role": "approach",
     "file": "tjusta-h06-approach.jpg",
-    "sha256": "1a54bf5a4a3ae0a7eafec825532980cd09b12257c0f72d2ab9f9eade1931d61a",
+    "sha256": "fffb6031c9800b5b4c2e51b09a29241b162a996ad954c3c88c407da1fd5e4a69",
     "width": 1280,
     "height": 720,
-    "colours": 324,
+    "colours": 330,
     "lumaDeviation": 40.46,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h06-approach.jpg",
-      "sha256": "1a54bf5a4a3ae0a7eafec825532980cd09b12257c0f72d2ab9f9eade1931d61a",
+      "sha256": "fffb6031c9800b5b4c2e51b09a29241b162a996ad954c3c88c407da1fd5e4a69",
       "width": 1280,
       "height": 720,
-      "colours": 324,
+      "colours": 330,
       "lumaDeviation": 40.46
      }
     ],
@@ -6524,20 +6528,20 @@
     },
     "role": "summary",
     "file": "tjusta-h07.jpg",
-    "sha256": "9e629da27d45be742eaa6164f216594d0ded31b0bb290912e1503ba35c77e1f0",
+    "sha256": "ca92958ded5c3ce728ae62e009d651fda1dc0c150fbb11420b9a262acbd4aaa9",
     "width": 1560,
     "height": 1560,
-    "colours": 556,
-    "lumaDeviation": 51.34,
+    "colours": 555,
+    "lumaDeviation": 51.35,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h07-tee.jpg",
-      "sha256": "8603505f8944a71d8c1edf576f155b2f348700db6a29f3924b2d5619e1f5ba65",
+      "sha256": "0b648a19b07f2660452a66cdc60e59b4aba77a7b52ccac71b82733e1bd53dc70",
       "width": 1280,
       "height": 720,
-      "colours": 284,
-      "lumaDeviation": 54.17,
+      "colours": 288,
+      "lumaDeviation": 54.16,
       "onSheet": {
        "bounds": [
         10,
@@ -6548,18 +6552,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.92,
+       "meanChannelError": 0.91,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h07-top.jpg",
-      "sha256": "6b09175b7617bfe4356ae1f8188c74bf7e5b1b9f1ecf92531512cf6ff29a8b5b",
+      "sha256": "1bd06b22b8ccbb3c79bef15524b16592a6082930287703b778c45e79d16b8280",
       "width": 1280,
       "height": 720,
-      "colours": 299,
-      "lumaDeviation": 30.13,
+      "colours": 306,
+      "lumaDeviation": 30.17,
       "onSheet": {
        "bounds": [
         785,
@@ -6569,19 +6573,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.996,
-       "meanChannelError": 1.6,
+       "correlation": 0.995,
+       "meanChannelError": 1.71,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h07-map.jpg",
-      "sha256": "96d10f22064c7bad6edd89213fe5c10b53d097d763b1370b973c183fe23f7d2f",
+      "sha256": "242107d7719f5968a9f14614ca54e6b2965c9749600cdb3fd747452635339cb1",
       "width": 824,
       "height": 1830,
-      "colours": 386,
-      "lumaDeviation": 38.2,
+      "colours": 391,
+      "lumaDeviation": 38.24,
       "onSheet": {
        "bounds": [
         10,
@@ -6599,11 +6603,11 @@
      {
       "role": "approach",
       "file": "tjusta-h07-approach.jpg",
-      "sha256": "5b69c53f7330eea6ef6a5aa447c67dcbd435f21ef1615e4a74ca1677303ffd0f",
+      "sha256": "e21b996a6a2f22d93ebbb5cc8c82ac23f3a3acfdbf7f243267b86f0b55dbd8f3",
       "width": 1280,
       "height": 720,
-      "colours": 283,
-      "lumaDeviation": 46.01,
+      "colours": 287,
+      "lumaDeviation": 45.99,
       "onSheet": {
        "bounds": [
         500,
@@ -6614,7 +6618,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.09,
+       "meanChannelError": 1.08,
        "visibleFraction": 1
       }
      },
@@ -6701,20 +6705,20 @@
     },
     "role": "approach",
     "file": "tjusta-h07-approach.jpg",
-    "sha256": "5b69c53f7330eea6ef6a5aa447c67dcbd435f21ef1615e4a74ca1677303ffd0f",
+    "sha256": "e21b996a6a2f22d93ebbb5cc8c82ac23f3a3acfdbf7f243267b86f0b55dbd8f3",
     "width": 1280,
     "height": 720,
-    "colours": 283,
-    "lumaDeviation": 46.01,
+    "colours": 287,
+    "lumaDeviation": 45.99,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h07-approach.jpg",
-      "sha256": "5b69c53f7330eea6ef6a5aa447c67dcbd435f21ef1615e4a74ca1677303ffd0f",
+      "sha256": "e21b996a6a2f22d93ebbb5cc8c82ac23f3a3acfdbf7f243267b86f0b55dbd8f3",
       "width": 1280,
       "height": 720,
-      "colours": 283,
-      "lumaDeviation": 46.01
+      "colours": 287,
+      "lumaDeviation": 45.99
      }
     ],
     "camera": {
@@ -6753,20 +6757,20 @@
     },
     "role": "summary",
     "file": "tjusta-h08.jpg",
-    "sha256": "9bf1531b4cb641ea243af720c6ac6dcf68546bd72f41913b5a27536ae5a013f4",
+    "sha256": "651386a13b089c440a0562e3f61ba61c201ca9c931a67d3ea0ad782e3773bad8",
     "width": 1560,
     "height": 1560,
-    "colours": 527,
-    "lumaDeviation": 47.12,
+    "colours": 530,
+    "lumaDeviation": 47.11,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h08-tee.jpg",
-      "sha256": "131ee2b601ab41201703aced5935fc5719783102b114dfa84fe6362a61420045",
+      "sha256": "cbf8a2e70f4ae7df374bdf5e3f6a6dd6dd0a7ed316464746a76c6a97664af67e",
       "width": 1280,
       "height": 720,
-      "colours": 207,
-      "lumaDeviation": 50.17,
+      "colours": 204,
+      "lumaDeviation": 50.15,
       "onSheet": {
        "bounds": [
         10,
@@ -6777,18 +6781,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.71,
+       "meanChannelError": 0.74,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h08-top.jpg",
-      "sha256": "c9fc044c7bc8efb12dfb4d0251f87a9c4d555b42b6214ea9b17880efaa79f2ba",
+      "sha256": "6d669993699c2ccef166b990f94abe06698d252e97299aff66aab39beaf2b40f",
       "width": 1280,
       "height": 720,
-      "colours": 264,
-      "lumaDeviation": 23.33,
+      "colours": 271,
+      "lumaDeviation": 23.49,
       "onSheet": {
        "bounds": [
         785,
@@ -6798,19 +6802,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.995,
-       "meanChannelError": 1.07,
+       "correlation": 0.994,
+       "meanChannelError": 1.1,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h08-map.jpg",
-      "sha256": "19b5e1512fa44d39e0ac6ac45aa5feb5637f760481b2b9832ff71cff2976ba53",
+      "sha256": "850a8553481f1daa6a58441d9afff25e3f831d4616f3416de0ce083d61275b5a",
       "width": 824,
       "height": 1830,
-      "colours": 375,
-      "lumaDeviation": 38.19,
+      "colours": 361,
+      "lumaDeviation": 38.12,
       "onSheet": {
        "bounds": [
         10,
@@ -6821,17 +6825,17 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.88,
+       "meanChannelError": 0.87,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h08-approach.jpg",
-      "sha256": "3adeb5e517e9bde04a714316d000e138d3aea1ac9afaa2bba7280ce88c4f598f",
+      "sha256": "37b11a255ef1156f33f22d7bf2a53f23165ee1919020ce03805a0f56aa3d544a",
       "width": 1280,
       "height": 720,
-      "colours": 184,
+      "colours": 178,
       "lumaDeviation": 51.29,
       "onSheet": {
        "bounds": [
@@ -6843,7 +6847,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.96,
+       "meanChannelError": 0.92,
        "visibleFraction": 1
       }
      },
@@ -6916,19 +6920,19 @@
     },
     "role": "approach",
     "file": "tjusta-h08-approach.jpg",
-    "sha256": "3adeb5e517e9bde04a714316d000e138d3aea1ac9afaa2bba7280ce88c4f598f",
+    "sha256": "37b11a255ef1156f33f22d7bf2a53f23165ee1919020ce03805a0f56aa3d544a",
     "width": 1280,
     "height": 720,
-    "colours": 184,
+    "colours": 178,
     "lumaDeviation": 51.29,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h08-approach.jpg",
-      "sha256": "3adeb5e517e9bde04a714316d000e138d3aea1ac9afaa2bba7280ce88c4f598f",
+      "sha256": "37b11a255ef1156f33f22d7bf2a53f23165ee1919020ce03805a0f56aa3d544a",
       "width": 1280,
       "height": 720,
-      "colours": 184,
+      "colours": 178,
       "lumaDeviation": 51.29
      }
     ],
@@ -6968,20 +6972,20 @@
     },
     "role": "summary",
     "file": "tjusta-h09.jpg",
-    "sha256": "18785906085d81a0b26aebc2f8140519d77903559f10f8131893aef223ae2ce3",
+    "sha256": "74d7a72df6337bee8104554a98e86ba13f4230e24719d10a7d5a4fefe91e194a",
     "width": 1560,
     "height": 1560,
-    "colours": 547,
-    "lumaDeviation": 47.08,
+    "colours": 542,
+    "lumaDeviation": 47.12,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h09-tee.jpg",
-      "sha256": "99b13f35517b71bbd1fcafbcd07edc0ef562c5ab2f02ac204d78da9df231ea23",
+      "sha256": "0beea7b4ffa35831f2f4378329675f026913c0b1dd7aa7cb0586031cbad4c0d2",
       "width": 1280,
       "height": 720,
-      "colours": 293,
-      "lumaDeviation": 56.69,
+      "colours": 290,
+      "lumaDeviation": 56.75,
       "onSheet": {
        "bounds": [
         10,
@@ -6992,18 +6996,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.91,
+       "meanChannelError": 0.92,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h09-top.jpg",
-      "sha256": "5ff89e0b6e5b40630c4d17e01fa1884b23a1c760e9b01bfd4f5b716815bfbcde",
+      "sha256": "e0b2e3e227fd9aa74b52be3a630aa21e86b0f6fff9fc5096321cfe9f6d6fbf32",
       "width": 1280,
       "height": 720,
-      "colours": 315,
-      "lumaDeviation": 29.92,
+      "colours": 322,
+      "lumaDeviation": 29.94,
       "onSheet": {
        "bounds": [
         785,
@@ -7013,19 +7017,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.995,
-       "meanChannelError": 1.5,
+       "correlation": 0.994,
+       "meanChannelError": 1.54,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h09-map.jpg",
-      "sha256": "84fcc96a53ce7b5a8b30279931531ad56b4d3011d1165a106793a3a9a10e32e9",
+      "sha256": "e5f68d31b1a199120299b97dc7d0f45279de9a15c2a915916137d4a94151eaa9",
       "width": 824,
       "height": 1830,
-      "colours": 374,
-      "lumaDeviation": 37.86,
+      "colours": 380,
+      "lumaDeviation": 37.97,
       "onSheet": {
        "bounds": [
         10,
@@ -7036,18 +7040,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.1,
+       "meanChannelError": 1.14,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h09-approach.jpg",
-      "sha256": "c8e3a6e5421fadc9eec02efd142e6912dfe8b711d0193483f3edd1bc5f8c3448",
+      "sha256": "7b8445f0f264af1c5c3004fe9207442fc3bb510d560c105b1441ad5fad07995d",
       "width": 1280,
       "height": 720,
-      "colours": 343,
-      "lumaDeviation": 40.65,
+      "colours": 339,
+      "lumaDeviation": 40.6,
       "onSheet": {
        "bounds": [
         500,
@@ -7058,7 +7062,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.33,
+       "meanChannelError": 1.32,
        "visibleFraction": 1
       }
      },
@@ -7131,20 +7135,20 @@
     },
     "role": "approach",
     "file": "tjusta-h09-approach.jpg",
-    "sha256": "c8e3a6e5421fadc9eec02efd142e6912dfe8b711d0193483f3edd1bc5f8c3448",
+    "sha256": "7b8445f0f264af1c5c3004fe9207442fc3bb510d560c105b1441ad5fad07995d",
     "width": 1280,
     "height": 720,
-    "colours": 343,
-    "lumaDeviation": 40.65,
+    "colours": 339,
+    "lumaDeviation": 40.6,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h09-approach.jpg",
-      "sha256": "c8e3a6e5421fadc9eec02efd142e6912dfe8b711d0193483f3edd1bc5f8c3448",
+      "sha256": "7b8445f0f264af1c5c3004fe9207442fc3bb510d560c105b1441ad5fad07995d",
       "width": 1280,
       "height": 720,
-      "colours": 343,
-      "lumaDeviation": 40.65
+      "colours": 339,
+      "lumaDeviation": 40.6
      }
     ],
     "camera": {
@@ -7183,20 +7187,20 @@
     },
     "role": "summary",
     "file": "tjusta-h10.jpg",
-    "sha256": "9c1890280f67776829436d2890a5165d21b55721e723de1de9cb1bb32baa4355",
+    "sha256": "11b61f05c20c3e5f131cbc6b193b4844acc931f4cc75bae3646ee13ca4b72211",
     "width": 1560,
     "height": 1560,
-    "colours": 671,
-    "lumaDeviation": 49.04,
+    "colours": 672,
+    "lumaDeviation": 49.06,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h10-tee.jpg",
-      "sha256": "f40d206b5024b6415b5c739c9705ad147e5421f6539b6f5f961b79554a00bcdb",
+      "sha256": "4eb021a0dd4ed1030b0a50b6430c936875bd7cc183cb0631a1fb16b853002fb6",
       "width": 1280,
       "height": 720,
-      "colours": 347,
-      "lumaDeviation": 52.79,
+      "colours": 349,
+      "lumaDeviation": 52.76,
       "onSheet": {
        "bounds": [
         10,
@@ -7207,18 +7211,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.37,
+       "meanChannelError": 1.32,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h10-top.jpg",
-      "sha256": "db8542a52d7f63d99820a1b56d731f6d8c69674e018f8aaf7dde5de925cf324c",
+      "sha256": "5cb6dc9e54f5163e04e45d0cba4ddf2554650bad584285fb14f9f6f3fac68574",
       "width": 1280,
       "height": 720,
-      "colours": 347,
-      "lumaDeviation": 27.85,
+      "colours": 359,
+      "lumaDeviation": 27.96,
       "onSheet": {
        "bounds": [
         785,
@@ -7228,19 +7232,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.996,
-       "meanChannelError": 1.34,
+       "correlation": 0.997,
+       "meanChannelError": 1.33,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h10-map.jpg",
-      "sha256": "13bb16f47834a9482ab77dceb4cd653584f40eca14823f377ab2f4770487a967",
+      "sha256": "5746d96f93a7886cb26e8f902f10e311df216fe83fd27c2f58bb57f6b68c1ade",
       "width": 824,
       "height": 1830,
-      "colours": 464,
-      "lumaDeviation": 39.82,
+      "colours": 459,
+      "lumaDeviation": 39.9,
       "onSheet": {
        "bounds": [
         10,
@@ -7251,18 +7255,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.42,
+       "meanChannelError": 1.43,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h10-approach.jpg",
-      "sha256": "98c63f4d24402140abe8011b4886993a9c3db502f497358a740a84725aa40528",
+      "sha256": "77f96593d83b7b8ba93698f95c46acdda444c221ec42a5751180eafca006c343",
       "width": 1280,
       "height": 720,
-      "colours": 311,
-      "lumaDeviation": 51.47,
+      "colours": 307,
+      "lumaDeviation": 51.52,
       "onSheet": {
        "bounds": [
         500,
@@ -7272,8 +7276,8 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 1,
-       "meanChannelError": 0.95,
+       "correlation": 0.999,
+       "meanChannelError": 1.01,
        "visibleFraction": 1
       }
      },
@@ -7346,20 +7350,20 @@
     },
     "role": "approach",
     "file": "tjusta-h10-approach.jpg",
-    "sha256": "98c63f4d24402140abe8011b4886993a9c3db502f497358a740a84725aa40528",
+    "sha256": "77f96593d83b7b8ba93698f95c46acdda444c221ec42a5751180eafca006c343",
     "width": 1280,
     "height": 720,
-    "colours": 311,
-    "lumaDeviation": 51.47,
+    "colours": 307,
+    "lumaDeviation": 51.52,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h10-approach.jpg",
-      "sha256": "98c63f4d24402140abe8011b4886993a9c3db502f497358a740a84725aa40528",
+      "sha256": "77f96593d83b7b8ba93698f95c46acdda444c221ec42a5751180eafca006c343",
       "width": 1280,
       "height": 720,
-      "colours": 311,
-      "lumaDeviation": 51.47
+      "colours": 307,
+      "lumaDeviation": 51.52
      }
     ],
     "camera": {
@@ -7398,20 +7402,20 @@
     },
     "role": "summary",
     "file": "tjusta-h11.jpg",
-    "sha256": "0fc8b10b0d500ff18ab1d29768568262f4367c4fcd1fa801706d4413eeccc60c",
+    "sha256": "877004c5bc57ca5fe7733baef377df76c6b0dde392ae84d75fae60963c80cdc8",
     "width": 1560,
     "height": 1560,
-    "colours": 579,
-    "lumaDeviation": 51.11,
+    "colours": 573,
+    "lumaDeviation": 51.12,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h11-tee.jpg",
-      "sha256": "b58126fa427cc6078bfe69e92c4ec60a977e19f8f2f5525a820b3a6a6c25c97e",
+      "sha256": "00cd009449076374b83ad4a6a8be5969b51c7379d1651ae88b48dad1500c5df9",
       "width": 1280,
       "height": 720,
-      "colours": 239,
-      "lumaDeviation": 56.2,
+      "colours": 234,
+      "lumaDeviation": 56.24,
       "onSheet": {
        "bounds": [
         10,
@@ -7422,18 +7426,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.84,
+       "meanChannelError": 1,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h11-top.jpg",
-      "sha256": "f2b38c68e7833de1cb724c173bf083bc7701bafced213dba8e28b0aaf63ece12",
+      "sha256": "24872a3c72f5604c35120b4122a18433b612c5f60d0cef14bd5d18160d88cdc6",
       "width": 1280,
       "height": 720,
-      "colours": 297,
-      "lumaDeviation": 28.15,
+      "colours": 298,
+      "lumaDeviation": 28.19,
       "onSheet": {
        "bounds": [
         785,
@@ -7443,19 +7447,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.995,
-       "meanChannelError": 1.57,
+       "correlation": 0.994,
+       "meanChannelError": 1.67,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h11-map.jpg",
-      "sha256": "6817005f020745f40ff8ed9a8ad28730af776ad5317ba9e2219a6381a5fd0c82",
+      "sha256": "947ad9784e34ee2f3b939fedbe53b0d1e4cdb9b3e98ee371998e3540f2b2df69",
       "width": 824,
       "height": 1830,
-      "colours": 379,
-      "lumaDeviation": 39.48,
+      "colours": 387,
+      "lumaDeviation": 39.51,
       "onSheet": {
        "bounds": [
         10,
@@ -7466,18 +7470,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.07,
+       "meanChannelError": 1.09,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h11-approach.jpg",
-      "sha256": "22a154d1da5f385984b7908e912251fcdfb6021f00800b75914edb00c5564f3a",
+      "sha256": "e5ebf5e71e49841721b66aea136c6ac46613e9361d7c26b1d504853557a72602",
       "width": 1280,
       "height": 720,
-      "colours": 189,
-      "lumaDeviation": 52.79,
+      "colours": 182,
+      "lumaDeviation": 52.77,
       "onSheet": {
        "bounds": [
         500,
@@ -7488,7 +7492,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.74,
+       "meanChannelError": 0.84,
        "visibleFraction": 1
       }
      },
@@ -7561,20 +7565,20 @@
     },
     "role": "approach",
     "file": "tjusta-h11-approach.jpg",
-    "sha256": "22a154d1da5f385984b7908e912251fcdfb6021f00800b75914edb00c5564f3a",
+    "sha256": "e5ebf5e71e49841721b66aea136c6ac46613e9361d7c26b1d504853557a72602",
     "width": 1280,
     "height": 720,
-    "colours": 189,
-    "lumaDeviation": 52.79,
+    "colours": 182,
+    "lumaDeviation": 52.77,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h11-approach.jpg",
-      "sha256": "22a154d1da5f385984b7908e912251fcdfb6021f00800b75914edb00c5564f3a",
+      "sha256": "e5ebf5e71e49841721b66aea136c6ac46613e9361d7c26b1d504853557a72602",
       "width": 1280,
       "height": 720,
-      "colours": 189,
-      "lumaDeviation": 52.79
+      "colours": 182,
+      "lumaDeviation": 52.77
      }
     ],
     "camera": {
@@ -7613,19 +7617,19 @@
     },
     "role": "summary",
     "file": "tjusta-h12.jpg",
-    "sha256": "745d5ee335d5817180995aea8b006e42a993c3dbdd2935238b37b3d70fc8291b",
+    "sha256": "7faf9ad48c776a57387f0e430f57ba1cacf57c0c46ca9835888aad51488c4040",
     "width": 1560,
     "height": 1560,
-    "colours": 631,
-    "lumaDeviation": 45.05,
+    "colours": 632,
+    "lumaDeviation": 45.03,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h12-tee.jpg",
-      "sha256": "93fd22e26a137b242a8369d3e5af8816cfc1f9c927d477f96b4fd7205fa8647e",
+      "sha256": "02aacfdd06da460048c4dba24d1030588e5a84323ea12689bfc5cb5291cfc19a",
       "width": 1280,
       "height": 720,
-      "colours": 271,
+      "colours": 274,
       "lumaDeviation": 53.02,
       "onSheet": {
        "bounds": [
@@ -7637,18 +7641,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.7,
+       "meanChannelError": 0.75,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h12-top.jpg",
-      "sha256": "65b6466af64c2cf0e28b9f2fa34c47557c1f673076b8bfe842b4138b6e32dd50",
+      "sha256": "441288851090442253671d9abf788063169d4bed886ae84e5ee85ce30115ad0a",
       "width": 1280,
       "height": 720,
-      "colours": 192,
-      "lumaDeviation": 22.58,
+      "colours": 204,
+      "lumaDeviation": 22.74,
       "onSheet": {
        "bounds": [
         785,
@@ -7659,18 +7663,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.77,
+       "meanChannelError": 0.82,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h12-map.jpg",
-      "sha256": "434a30e7a07fa7521669ac358dc22c42325f36e84646b210e07e5aeb17781d87",
+      "sha256": "c6900828bf95609498821930300a383d4d3717f0c0db4e474dd99bbf112d096e",
       "width": 824,
       "height": 1830,
-      "colours": 403,
-      "lumaDeviation": 41.21,
+      "colours": 426,
+      "lumaDeviation": 41.28,
       "onSheet": {
        "bounds": [
         10,
@@ -7681,18 +7685,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.96,
+       "meanChannelError": 1.02,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h12-approach.jpg",
-      "sha256": "19bee5003659a4b6fc4e2e4a4f5d69d9d65da44cbc7cff90153f064fa06bbb62",
+      "sha256": "659ad82c41287860d4795e2dbfac25212cbe007a271de2be75472da9430733b4",
       "width": 1280,
       "height": 720,
-      "colours": 275,
-      "lumaDeviation": 37.8,
+      "colours": 270,
+      "lumaDeviation": 37.77,
       "onSheet": {
        "bounds": [
         500,
@@ -7703,7 +7707,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.78,
+       "meanChannelError": 0.82,
        "visibleFraction": 1
       }
      },
@@ -7769,20 +7773,20 @@
     },
     "role": "approach",
     "file": "tjusta-h12-approach.jpg",
-    "sha256": "19bee5003659a4b6fc4e2e4a4f5d69d9d65da44cbc7cff90153f064fa06bbb62",
+    "sha256": "659ad82c41287860d4795e2dbfac25212cbe007a271de2be75472da9430733b4",
     "width": 1280,
     "height": 720,
-    "colours": 275,
-    "lumaDeviation": 37.8,
+    "colours": 270,
+    "lumaDeviation": 37.77,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h12-approach.jpg",
-      "sha256": "19bee5003659a4b6fc4e2e4a4f5d69d9d65da44cbc7cff90153f064fa06bbb62",
+      "sha256": "659ad82c41287860d4795e2dbfac25212cbe007a271de2be75472da9430733b4",
       "width": 1280,
       "height": 720,
-      "colours": 275,
-      "lumaDeviation": 37.8
+      "colours": 270,
+      "lumaDeviation": 37.77
      }
     ],
     "camera": {
@@ -7821,20 +7825,20 @@
     },
     "role": "summary",
     "file": "tjusta-h13.jpg",
-    "sha256": "163cce9f9bfa6907e25d4b9f908a37670be0029524a4638f36f0dbbfac6b3cfa",
+    "sha256": "e36b60fdae7c6b1b05e7efddbba5220c0773a4a5387bc97774f398ac45b7222c",
     "width": 1560,
     "height": 1560,
-    "colours": 604,
-    "lumaDeviation": 45.34,
+    "colours": 616,
+    "lumaDeviation": 45.3,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h13-tee.jpg",
-      "sha256": "829237da9421803c2bc0da0b1c133df1fda6f1b67cee389090c83a47cf41bfbb",
+      "sha256": "3a9740a5bef646fa0f47cc0fd2887fe3e62f6429f6955414404437730e1ac602",
       "width": 1280,
       "height": 720,
       "colours": 212,
-      "lumaDeviation": 50.95,
+      "lumaDeviation": 50.97,
       "onSheet": {
        "bounds": [
         10,
@@ -7845,18 +7849,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.77,
+       "meanChannelError": 0.88,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h13-top.jpg",
-      "sha256": "fd2cb0962ec90d6f6ee263597bc6ddb7f74662ba1b569c264886968d46f8a004",
+      "sha256": "0579cc4912164045f967a6625f4dfab39dbed822537f9976819a599e20c5c10e",
       "width": 1280,
       "height": 720,
-      "colours": 224,
-      "lumaDeviation": 19.96,
+      "colours": 225,
+      "lumaDeviation": 20.14,
       "onSheet": {
        "bounds": [
         785,
@@ -7867,18 +7871,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.06,
+       "meanChannelError": 1.08,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h13-map.jpg",
-      "sha256": "65b5b32d9ce201c96bb3d56b71945883c86f95c633cf24ec0789054d5e6d5483",
+      "sha256": "e45809cc7adf5a16a394b9806c2e5e3804ce73729e3d04afc1950253202584ce",
       "width": 824,
       "height": 1830,
-      "colours": 418,
-      "lumaDeviation": 37.36,
+      "colours": 421,
+      "lumaDeviation": 37,
       "onSheet": {
        "bounds": [
         10,
@@ -7889,18 +7893,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.17,
+       "meanChannelError": 1.22,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h13-approach.jpg",
-      "sha256": "a9c679cf9c34b21b63277a0a35b87c08e289f7e2691120303c45f220601c37ad",
+      "sha256": "9adf451980b57506fa09838a6bb3d6201aa12c660bf69ac393d6017aeb719733",
       "width": 1280,
       "height": 720,
-      "colours": 211,
-      "lumaDeviation": 50.76,
+      "colours": 217,
+      "lumaDeviation": 50.77,
       "onSheet": {
        "bounds": [
         500,
@@ -7911,7 +7915,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.93,
+       "meanChannelError": 0.87,
        "visibleFraction": 1
       }
      },
@@ -7977,20 +7981,20 @@
     },
     "role": "approach",
     "file": "tjusta-h13-approach.jpg",
-    "sha256": "a9c679cf9c34b21b63277a0a35b87c08e289f7e2691120303c45f220601c37ad",
+    "sha256": "9adf451980b57506fa09838a6bb3d6201aa12c660bf69ac393d6017aeb719733",
     "width": 1280,
     "height": 720,
-    "colours": 211,
-    "lumaDeviation": 50.76,
+    "colours": 217,
+    "lumaDeviation": 50.77,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h13-approach.jpg",
-      "sha256": "a9c679cf9c34b21b63277a0a35b87c08e289f7e2691120303c45f220601c37ad",
+      "sha256": "9adf451980b57506fa09838a6bb3d6201aa12c660bf69ac393d6017aeb719733",
       "width": 1280,
       "height": 720,
-      "colours": 211,
-      "lumaDeviation": 50.76
+      "colours": 217,
+      "lumaDeviation": 50.77
      }
     ],
     "camera": {
@@ -8029,20 +8033,20 @@
     },
     "role": "summary",
     "file": "tjusta-h14.jpg",
-    "sha256": "d9bb173ac65c5a96fd919778339ac9c7a4837ce42aa8771974f2c662528b39bf",
+    "sha256": "41f870e4090a8c6b14851129825d8711f3a939f2229d04cb25fbea5efcf8a971",
     "width": 1560,
     "height": 1560,
-    "colours": 602,
-    "lumaDeviation": 48.09,
+    "colours": 601,
+    "lumaDeviation": 48.04,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h14-tee.jpg",
-      "sha256": "92f20853b5142f991527ec662aeaeffaaca84694f9f5cbc3bda387fe25d5b29e",
+      "sha256": "7fdb2032a7610ee92e8803e60d592979ff75d8a46a91bb2b33ed7b8f8f3bba36",
       "width": 1280,
       "height": 720,
-      "colours": 282,
-      "lumaDeviation": 54.72,
+      "colours": 285,
+      "lumaDeviation": 54.73,
       "onSheet": {
        "bounds": [
         10,
@@ -8053,18 +8057,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.93,
+       "meanChannelError": 0.84,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h14-top.jpg",
-      "sha256": "6025ef9111accb472b3f0ef09d8297e736a726046e4fe8fbd0ed92efa905f8ce",
+      "sha256": "73dab7eed41991a8df4f4f106f009fc25b7afdf86af3fc1bd97faba6ebaaf0c0",
       "width": 1280,
       "height": 720,
-      "colours": 271,
-      "lumaDeviation": 20.72,
+      "colours": 269,
+      "lumaDeviation": 20.87,
       "onSheet": {
        "bounds": [
         785,
@@ -8075,18 +8079,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.01,
+       "meanChannelError": 1.06,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h14-map.jpg",
-      "sha256": "260767eddac54d30065390cefe2bfc055c4811d2c974751a8bd4ae05fad7d5ec",
+      "sha256": "49707c5eefdd5c209f02458d34e50492d94f4f14065b9a89b7260c151f738308",
       "width": 824,
       "height": 1830,
-      "colours": 424,
-      "lumaDeviation": 35.6,
+      "colours": 443,
+      "lumaDeviation": 35.16,
       "onSheet": {
        "bounds": [
         10,
@@ -8097,18 +8101,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.14,
+       "meanChannelError": 1.15,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h14-approach.jpg",
-      "sha256": "ba2f3b6f18b5f76963a3671eb2a15c2b15722a60df8b68ad27f54d062e94bc39",
+      "sha256": "a0387826d53155aa4cdcabd9d89abcc3af09d965d960c8b1786d986d02aeb5f5",
       "width": 1280,
       "height": 720,
-      "colours": 283,
-      "lumaDeviation": 47.75,
+      "colours": 289,
+      "lumaDeviation": 47.72,
       "onSheet": {
        "bounds": [
         500,
@@ -8119,7 +8123,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.03,
+       "meanChannelError": 0.99,
        "visibleFraction": 1
       }
      },
@@ -8192,20 +8196,20 @@
     },
     "role": "approach",
     "file": "tjusta-h14-approach.jpg",
-    "sha256": "ba2f3b6f18b5f76963a3671eb2a15c2b15722a60df8b68ad27f54d062e94bc39",
+    "sha256": "a0387826d53155aa4cdcabd9d89abcc3af09d965d960c8b1786d986d02aeb5f5",
     "width": 1280,
     "height": 720,
-    "colours": 283,
-    "lumaDeviation": 47.75,
+    "colours": 289,
+    "lumaDeviation": 47.72,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h14-approach.jpg",
-      "sha256": "ba2f3b6f18b5f76963a3671eb2a15c2b15722a60df8b68ad27f54d062e94bc39",
+      "sha256": "a0387826d53155aa4cdcabd9d89abcc3af09d965d960c8b1786d986d02aeb5f5",
       "width": 1280,
       "height": 720,
-      "colours": 283,
-      "lumaDeviation": 47.75
+      "colours": 289,
+      "lumaDeviation": 47.72
      }
     ],
     "camera": {
@@ -8244,20 +8248,20 @@
     },
     "role": "summary",
     "file": "tjusta-h15.jpg",
-    "sha256": "37b82b51edf569e53de39ca93b10d5b8d9f02e664dd5bed9cd7f79f98724345b",
+    "sha256": "47c308d0d01e18fee45f5bf614a850ec59394d7ee904d2b992b8358db9d2e6be",
     "width": 1560,
     "height": 1560,
-    "colours": 542,
-    "lumaDeviation": 50.39,
+    "colours": 549,
+    "lumaDeviation": 50.42,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h15-tee.jpg",
-      "sha256": "6c81da18ff78b62a90d013960e2b0b961e58546cc2527e6ef1220e66d9cb0b80",
+      "sha256": "42dd09d9b1ddfb147d143e5c52cef10903a464d48af9de9eee75d652d33cb777",
       "width": 1280,
       "height": 720,
-      "colours": 261,
-      "lumaDeviation": 46.12,
+      "colours": 271,
+      "lumaDeviation": 46.09,
       "onSheet": {
        "bounds": [
         10,
@@ -8268,18 +8272,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.87,
+       "meanChannelError": 0.85,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h15-top.jpg",
-      "sha256": "f24e8e0b2d8ae8d518b7869839b88616e08a33b9537097f62aea51abcc99e2aa",
+      "sha256": "c45c3f81df5c3d250e1ea554a9f2a5cb2166a5aa3f6d26e31953cc5018521e6f",
       "width": 1280,
       "height": 720,
-      "colours": 316,
-      "lumaDeviation": 29.22,
+      "colours": 323,
+      "lumaDeviation": 29.23,
       "onSheet": {
        "bounds": [
         785,
@@ -8290,17 +8294,17 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.62,
+       "meanChannelError": 1.63,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h15-map.jpg",
-      "sha256": "e2a566ba25c9b2f1c4f36b4c5992cb487a31fde75eaa2f34b6ba310d0edbe854",
+      "sha256": "452a64c34f593a814fd6c11f4232f108fde704ba20178c292973c930afed2d47",
       "width": 824,
       "height": 1830,
-      "colours": 340,
+      "colours": 353,
       "lumaDeviation": 39.05,
       "onSheet": {
        "bounds": [
@@ -8319,11 +8323,11 @@
      {
       "role": "approach",
       "file": "tjusta-h15-approach.jpg",
-      "sha256": "2d510d6f2305fdc11dfe25ddf4afea152e76e4c347ec2ff9625d1bde8e2e1f3f",
+      "sha256": "41c9274495b4ae86b4812db07bed8cecdbf8c3bf4c7d94302d7a1641bf20dad5",
       "width": 1280,
       "height": 720,
-      "colours": 266,
-      "lumaDeviation": 46.47,
+      "colours": 269,
+      "lumaDeviation": 46.41,
       "onSheet": {
        "bounds": [
         500,
@@ -8334,7 +8338,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.06,
+       "meanChannelError": 0.94,
        "visibleFraction": 1
       }
      },
@@ -8407,20 +8411,20 @@
     },
     "role": "approach",
     "file": "tjusta-h15-approach.jpg",
-    "sha256": "2d510d6f2305fdc11dfe25ddf4afea152e76e4c347ec2ff9625d1bde8e2e1f3f",
+    "sha256": "41c9274495b4ae86b4812db07bed8cecdbf8c3bf4c7d94302d7a1641bf20dad5",
     "width": 1280,
     "height": 720,
-    "colours": 266,
-    "lumaDeviation": 46.47,
+    "colours": 269,
+    "lumaDeviation": 46.41,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h15-approach.jpg",
-      "sha256": "2d510d6f2305fdc11dfe25ddf4afea152e76e4c347ec2ff9625d1bde8e2e1f3f",
+      "sha256": "41c9274495b4ae86b4812db07bed8cecdbf8c3bf4c7d94302d7a1641bf20dad5",
       "width": 1280,
       "height": 720,
-      "colours": 266,
-      "lumaDeviation": 46.47
+      "colours": 269,
+      "lumaDeviation": 46.41
      }
     ],
     "camera": {
@@ -8459,20 +8463,20 @@
     },
     "role": "summary",
     "file": "tjusta-h16.jpg",
-    "sha256": "804725a16a8edd0696a4b2952108ad3a5b3f941bd46ceb9d85d4d7dab17daa57",
+    "sha256": "d9e835160b41177b6530f6b699cc30f9c6b18b9c7142a9eb2dcdb15b154cf1b3",
     "width": 1560,
     "height": 1560,
-    "colours": 537,
-    "lumaDeviation": 48.33,
+    "colours": 540,
+    "lumaDeviation": 48.37,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h16-tee.jpg",
-      "sha256": "4b9551a05702f7244f828ee391daf718bf68f10b2c8929a9f36346d1885d3e11",
+      "sha256": "4a3cbee27db0a8c1db8f0396b621cb2e13a7b95eb3cbf379891141793538d2f0",
       "width": 1280,
       "height": 720,
-      "colours": 302,
-      "lumaDeviation": 51.8,
+      "colours": 309,
+      "lumaDeviation": 51.86,
       "onSheet": {
        "bounds": [
         10,
@@ -8483,18 +8487,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.87,
+       "meanChannelError": 1.01,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h16-top.jpg",
-      "sha256": "011015efd999f78e28b8cd114e9c645d6755b2fd2fdd6b59d0ba60fa2ee85cd8",
+      "sha256": "08873d1c948381b7e38a1ded5ba689c23bf602a1a21292095aafa3b724f2ba49",
       "width": 1280,
       "height": 720,
-      "colours": 309,
-      "lumaDeviation": 30.23,
+      "colours": 319,
+      "lumaDeviation": 30.15,
       "onSheet": {
        "bounds": [
         785,
@@ -8504,19 +8508,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.991,
-       "meanChannelError": 1.9,
+       "correlation": 0.992,
+       "meanChannelError": 1.86,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h16-map.jpg",
-      "sha256": "b81766fd629e75954999951e9e34134f7b473e4496a6426971b5bf98aee52280",
+      "sha256": "31376f315df862043deeaab39e6707f62b009f622a33ae92ecb523ad0654a961",
       "width": 824,
       "height": 1830,
-      "colours": 370,
-      "lumaDeviation": 37.07,
+      "colours": 371,
+      "lumaDeviation": 37.22,
       "onSheet": {
        "bounds": [
         10,
@@ -8527,17 +8531,17 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.57,
+       "meanChannelError": 1.59,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h16-approach.jpg",
-      "sha256": "e59d8d36c570a5b24e7cded7e6717dfe2d0d0d7ed8b26e177b3440f81ed24995",
+      "sha256": "ee27958b00a15c8a56c18cbe95fbabd0c804aa22a32f90f41af214b1ba82e549",
       "width": 1280,
       "height": 720,
-      "colours": 318,
+      "colours": 313,
       "lumaDeviation": 49.05,
       "onSheet": {
        "bounds": [
@@ -8549,7 +8553,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.32,
+       "meanChannelError": 1.31,
        "visibleFraction": 1
       }
      },
@@ -8636,19 +8640,19 @@
     },
     "role": "approach",
     "file": "tjusta-h16-approach.jpg",
-    "sha256": "e59d8d36c570a5b24e7cded7e6717dfe2d0d0d7ed8b26e177b3440f81ed24995",
+    "sha256": "ee27958b00a15c8a56c18cbe95fbabd0c804aa22a32f90f41af214b1ba82e549",
     "width": 1280,
     "height": 720,
-    "colours": 318,
+    "colours": 313,
     "lumaDeviation": 49.05,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h16-approach.jpg",
-      "sha256": "e59d8d36c570a5b24e7cded7e6717dfe2d0d0d7ed8b26e177b3440f81ed24995",
+      "sha256": "ee27958b00a15c8a56c18cbe95fbabd0c804aa22a32f90f41af214b1ba82e549",
       "width": 1280,
       "height": 720,
-      "colours": 318,
+      "colours": 313,
       "lumaDeviation": 49.05
      }
     ],
@@ -8688,20 +8692,20 @@
     },
     "role": "summary",
     "file": "tjusta-h17.jpg",
-    "sha256": "3f14ef03bb537d438c5ef89d1542a15bb2ae81d3d6fd80ee051c22441014930b",
+    "sha256": "9273b8b66b141476522026cdf601b1a7c20aaec9f63ffb40271c02da55d7b26a",
     "width": 1560,
     "height": 1560,
-    "colours": 472,
-    "lumaDeviation": 45,
+    "colours": 483,
+    "lumaDeviation": 44.98,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h17-tee.jpg",
-      "sha256": "83f61041025791508b5dc8b496524821cb37abc7c0d8d06661580c3183b8e0d0",
+      "sha256": "f9023c0e4a9a1cc3aeca82133d3606f8a798f4c9458dfdceac06ac06ec474042",
       "width": 1280,
       "height": 720,
-      "colours": 292,
-      "lumaDeviation": 41.95,
+      "colours": 295,
+      "lumaDeviation": 41.91,
       "onSheet": {
        "bounds": [
         10,
@@ -8712,18 +8716,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.82,
+       "meanChannelError": 0.8,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "tjusta-h17-top.jpg",
-      "sha256": "310ec77e926160e07c90bfa81535eaedc4c1d50b954dc3f614cf53642d207411",
+      "sha256": "3e195703a4daeebe206953b548cb9599621cee9a8fd2da1ac4b37c40b19e9394",
       "width": 1280,
       "height": 720,
-      "colours": 228,
-      "lumaDeviation": 23.12,
+      "colours": 247,
+      "lumaDeviation": 23.35,
       "onSheet": {
        "bounds": [
         785,
@@ -8733,19 +8737,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.999,
-       "meanChannelError": 0.85,
+       "correlation": 0.998,
+       "meanChannelError": 0.93,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h17-map.jpg",
-      "sha256": "e756968ed27e2b6a63d64b6cd9c1827a018bbab743b62083578c790af58d2824",
+      "sha256": "b794a7188089eb8a0f56eb00ea55ee69f8f868a7e91f090cd94062aee78edbb4",
       "width": 824,
       "height": 1830,
-      "colours": 260,
-      "lumaDeviation": 32.87,
+      "colours": 272,
+      "lumaDeviation": 32.65,
       "onSheet": {
        "bounds": [
         10,
@@ -8755,19 +8759,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.999,
-       "meanChannelError": 0.9,
+       "correlation": 0.998,
+       "meanChannelError": 0.99,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "tjusta-h17-approach.jpg",
-      "sha256": "1839d4290162e280f114ca34331b35a05397384a57572ced9b912e8f20f2fa68",
+      "sha256": "ca5b575a8e85d034ae513f46d6619a6ff864c9e0a5476680ec788e55dab274cb",
       "width": 1280,
       "height": 720,
-      "colours": 248,
-      "lumaDeviation": 39.55,
+      "colours": 254,
+      "lumaDeviation": 39.53,
       "onSheet": {
        "bounds": [
         500,
@@ -8778,7 +8782,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.04,
+       "meanChannelError": 1.06,
        "visibleFraction": 1
       }
      },
@@ -8851,20 +8855,20 @@
     },
     "role": "approach",
     "file": "tjusta-h17-approach.jpg",
-    "sha256": "1839d4290162e280f114ca34331b35a05397384a57572ced9b912e8f20f2fa68",
+    "sha256": "ca5b575a8e85d034ae513f46d6619a6ff864c9e0a5476680ec788e55dab274cb",
     "width": 1280,
     "height": 720,
-    "colours": 248,
-    "lumaDeviation": 39.55,
+    "colours": 254,
+    "lumaDeviation": 39.53,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h17-approach.jpg",
-      "sha256": "1839d4290162e280f114ca34331b35a05397384a57572ced9b912e8f20f2fa68",
+      "sha256": "ca5b575a8e85d034ae513f46d6619a6ff864c9e0a5476680ec788e55dab274cb",
       "width": 1280,
       "height": 720,
-      "colours": 248,
-      "lumaDeviation": 39.55
+      "colours": 254,
+      "lumaDeviation": 39.53
      }
     ],
     "camera": {
@@ -8903,20 +8907,20 @@
     },
     "role": "summary",
     "file": "tjusta-h18.jpg",
-    "sha256": "c5008c11bdd1eff78fb8b8f442eb26b2fe8c2123a731ce78be30e4169a9599c4",
+    "sha256": "2f4a10774221541c2a248fd4dddb8c884591fa67f6e7c5f64a3d5765a3f2c289",
     "width": 1560,
     "height": 1560,
-    "colours": 653,
-    "lumaDeviation": 48.35,
+    "colours": 660,
+    "lumaDeviation": 48.33,
     "panels": [
      {
       "role": "tee",
       "file": "tjusta-h18-tee.jpg",
-      "sha256": "2d1b565c1c5e55717c2ceb5c181bb2e231363490e781d4cf8013473e442e3ebf",
+      "sha256": "57cf5d4879ab7eaffab621c6ff899a407ef39695d15ab4560e94d4bad922e4f3",
       "width": 1280,
       "height": 720,
-      "colours": 295,
-      "lumaDeviation": 50.72,
+      "colours": 300,
+      "lumaDeviation": 51,
       "onSheet": {
        "bounds": [
         10,
@@ -8934,11 +8938,11 @@
      {
       "role": "top",
       "file": "tjusta-h18-top.jpg",
-      "sha256": "c82af069dfae484c1cb3bbc5ed4885594166f23267149efcce521deec69af2d7",
+      "sha256": "cc44cfc5aa9df73e9644863efb288e53a43c406a078740b9103d25d6964d64ba",
       "width": 1280,
       "height": 720,
-      "colours": 308,
-      "lumaDeviation": 24.53,
+      "colours": 301,
+      "lumaDeviation": 24.83,
       "onSheet": {
        "bounds": [
         785,
@@ -8949,18 +8953,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.94,
+       "meanChannelError": 0.96,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "tjusta-h18-map.jpg",
-      "sha256": "4e3cb73c7ca4444dd8d8cf35c58428fe47e28e69e8458799c5b22b1af766087c",
+      "sha256": "735d87a454d9fb471a341741c33b92d247e5a772555f57b3fa3c8a3d1c79a2fb",
       "width": 824,
       "height": 1830,
-      "colours": 418,
-      "lumaDeviation": 38.9,
+      "colours": 422,
+      "lumaDeviation": 38.87,
       "onSheet": {
        "bounds": [
         10,
@@ -8978,11 +8982,11 @@
      {
       "role": "approach",
       "file": "tjusta-h18-approach.jpg",
-      "sha256": "72ada03c87989fe997c192f6595973be2c3a5b6f1484991b32ef68f5ae9badf3",
+      "sha256": "7085515aea466ede6a4fa61dd190b87ecde51fa39b16ab104edd1796d07e0f1e",
       "width": 1280,
       "height": 720,
       "colours": 321,
-      "lumaDeviation": 46.1,
+      "lumaDeviation": 46.08,
       "onSheet": {
        "bounds": [
         500,
@@ -8993,7 +8997,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.05,
+       "meanChannelError": 1.03,
        "visibleFraction": 1
       }
      },
@@ -9066,20 +9070,20 @@
     },
     "role": "approach",
     "file": "tjusta-h18-approach.jpg",
-    "sha256": "72ada03c87989fe997c192f6595973be2c3a5b6f1484991b32ef68f5ae9badf3",
+    "sha256": "7085515aea466ede6a4fa61dd190b87ecde51fa39b16ab104edd1796d07e0f1e",
     "width": 1280,
     "height": 720,
     "colours": 321,
-    "lumaDeviation": 46.1,
+    "lumaDeviation": 46.08,
     "panels": [
      {
       "role": "approach",
       "file": "tjusta-h18-approach.jpg",
-      "sha256": "72ada03c87989fe997c192f6595973be2c3a5b6f1484991b32ef68f5ae9badf3",
+      "sha256": "7085515aea466ede6a4fa61dd190b87ecde51fa39b16ab104edd1796d07e0f1e",
       "width": 1280,
       "height": 720,
       "colours": 321,
-      "lumaDeviation": 46.1
+      "lumaDeviation": 46.08
      }
     ],
     "camera": {
@@ -9105,9 +9109,9 @@
   "problems": []
  },
  "blind": {
-  "reviewer": "claude-opus-5-5 (Claude Opus 5.5)",
+  "reviewer": "claude-opus-5-5",
   "reviewedOn": "2026-12-14",
-  "manifestSha256": "7a5c684b7c3fba205847749992982bbe4feec04b586043188c9ddd760b98f031",
+  "manifestSha256": "3886e530f720db0b548f95d187ce91637c9a5e6e749a5fff0bebf7daedaa86aa",
   "sheets": [
    "tjusta-site-clubhouse-detailed",
    "tjusta-site-clubhouse-terrace-detailed",
@@ -9247,17 +9251,17 @@
    "tjusta-h18-approach": 1
   },
   "doubts": {
-   "tjusta-site-clubhouse-map": "In the phone map panel a conical grey mound with gravel texture rises from the yard just right of the silo's grass patch, between the silo and the main barn; the detailed clubhouse view shows that same spot as a flat gravel yard.",
-   "tjusta-site-clubhouse-terrace-map": "Near the top of the phone map panel, beside the silo's grass patch behind the long barn roof, a pointed grey mound with gravel texture sticks up out of the yard; the detailed clubhouse and terrace views show flat gravel there, so the map terrain appears to have a spike that the detailed renderer lacks.",
-   "tjusta-winter-campus": "On the snow at the far left of the picture, west of the grey hall and roughly level with its roof, there is a dark green smear that looks like grass or summer shading showing through the snow cover.",
-   "tjusta-winter-play": "In the left foreground beyond the snow-covered tee, blurred bright-green streaks lie across the snow on the slope, as if a summer-coloured bush or ground patch is drawn without snow (a texture or LOD fault)."
+   "tjusta-site-range-shelter-detailed": "In the single detailed panel, the free-standing dark pole on the grass to the left of the shelter leans visibly off vertical and stands alone with no net, sign or other structure attached to it.",
+   "tjusta-site-practice-green-range-detailed": "In the single detailed panel, the row of dark poles at upper right beside the striped walkway leans at visibly different angles instead of standing vertical. In the same panel, the rock outcrop at lower right sits in a dark, blurred bluish smear that spreads beyond the rocks and reads as a texture blend fault rather than a cast shadow.",
+   "tjusta-winter-play": "In the single winter panel, flat, smeared green patches lie on the snow at the far left edge just above the horizon line (left of the first birches); they read as unsnowed foliage or a texture fault rather than trees.",
+   "tjusta-winter-campus": "In the single winter panel, a dark, blurred streak lies on the open snow at the left edge between the grey hall and the tree line; no object casts it and it reads as a texture smudge."
   },
   "cannotTell": {
-   "tjusta-site-farm-silo-mast-detailed": "The ladder and its safety cage hang from the free-standing brown mast in front of the silo rather than from the silo wall, with open space between them and the silo; the pictures cannot show whether the real mast and ladder stand apart from the silo like this.",
-   "tjusta-site-farm-silo-mast-map": "As in the detailed view, the phone map shows the ladder and cage attached to the separate mast, whose base stands well in front of the silo, and the ladder's shadow falls from the mast; whether this separation matches the real site cannot be judged from these images.",
-   "tjusta-h03": "In the from-tee panel the green of this 133 m par 3 is barely distinguishable: only a thin light sliver shows under the aim label. I cannot tell whether a rise in the terrain blinds the green, which would be correct, or whether the label and viewing angle simply hide it.",
-   "tjusta-h06": "In the dated photograph a small grey-roofed building with a gravel yard stands just west of the green, beyond the path; neither the detailed overhead panel nor the approach view clearly shows a matching building there (the overhead has trees and a tee box in that area), and the available angles cannot confirm whether it is modelled.",
-   "tjusta-h17": "In the detailed overhead panel the hole 17 green is completely covered by the hole marker and aim label, so its outline cannot be compared with the traced green in the photograph; the photograph also shows a pronounced circular surround around the green whose elevation cannot be judged from these images."
+   "tjusta-site-farm-silo-mast-detailed": "In the single detailed panel, the ladder and its safety cage hang from the free-standing brown mast in front of the silo, not from the silo wall, and the ladder stops well above the ground; the available images cannot show whether the real ladder is fixed to the mast or to the silo. The silo top is drawn as a flat grey disc with no roof, and no picture shows the real roof shape.",
+   "tjusta-site-farm-silo-mast-map": "In the single phone map panel, the ladder's shadow on the ground begins far from the mast base, which confirms that the ladder ends high above the ground; the images cannot show whether the real ladder starts at that height.",
+   "tjusta-site-practice-green-range-map": "In the single phone map panel, thin dark dashed lines cross the putting surfaces and the surrounding grass; the images cannot show whether these are intended slope or contour lines or surface seam artifacts.",
+   "tjusta-site-chipping-target-1-map": "In the single phone map panel, irregular thin dark dotted lines run across the grass around and through the chipping target; the images cannot show whether these are intended contour lines or seam artifacts.",
+   "tjusta-h10": "In the dated photograph panel, a pale oval patch lies inside the traced fairway on its northern arm (above the pond); neither renderer shows anything there, and the photo cannot tell whether it is a worn or dried area or a sand or waste feature that should be modelled."
   }
  },
  "carried": {
@@ -9508,6 +9512,259 @@
    },
    "sheet": "tjusta-site-practice-green-range-detailed",
    "previousSheetSha256": "9bda4076f18603a02d97472bde0257a008ed59a5c132fd58df432325baad61a3"
+  },
+  "doubts@tjusta-site-clubhouse-detailed": {
+   "reason": "In the detailed view the irregular patches in the rough at upper left (around x130-200 y120-135 and x60-150 y180-260) and at the right edge (x1180-1280 y290-390) render as pale blue, cloudy, sky-reflecting water or ice with stones lying in them, while the phone map (tjusta-site-clubhouse-map) shows the same places as grey rock outcrops; the rock outcrops have a water-like texture in the detailed renderer.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 32% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-clubhouse-detailed",
+   "previousSheetSha256": "55c3f03b52907624d8ccf66cd8846f55f44d0f1a062ebe18ae7aa31d2ddf1152",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-machine-hall-detailed": {
+   "reason": "Bottom right of the detailed view (x1060-1280 y470-720): a large outcrop patch is shaded as pale blue, cloud-reflecting water with grey boulders standing in it, inconsistent with the grey rock rendering of the same features in the phone map.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 49% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-machine-hall-detailed",
+   "previousSheetSha256": "9e32eb9c7014c2dea75efa65a7a27c60510c1cfdb50bc42a27cf1957cd0d1316",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-grey-hall-detailed": {
+   "reason": "Left half of the detailed view (x50-260 y115-265 and the small patch at bottom left x260-300 y670-700): outcrop patches render as pale blue water/ice texture with stones, not as rock.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 15% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-grey-hall-detailed",
+   "previousSheetSha256": "4f3210de25430f82f9d0d38c022ab7c71a3679d6cc634802ded62a7cc075271a",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-range-detailed": {
+   "reason": "Across the range overview, many small patches in the rough (e.g. x330-410 y515-585 among the trees bottom left, x590-620 y225-240, x690-720 y255-265, x770-800 y265-275, x1100-1140 y355-375) render as pale blue-white water/snow-like texture; in tjusta-site-range-map the same places are grey rock outcrops.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 28% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-range-detailed",
+   "previousSheetSha256": "2628e0ce731727840d56f2081db5cc3aa44ec681c8b9308ad8d99f36bf11bcb6",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-practice-green-range-detailed": {
+   "reason": "Right of the practice green (x1040-1280 y405-620) a cloudy pale blue patch with three boulders lying in it reads as standing water/ice rather than the rock outcrop shown in the phone map (grey rock at the right edge of tjusta-site-practice-green-range-map).",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 39% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-practice-green-range-detailed",
+   "previousSheetSha256": "e39ae909e412b6100df885ff981b97a04536bb7d4c060e69b87a7b0578676c19",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-practice-green-chipping-detailed": {
+   "reason": "Top left background (x30-60 y35-42 and x200-260 y30-45): small pale blue water-like outcrop patches, same texture fault as the other detailed site views.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 28% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-practice-green-chipping-detailed",
+   "previousSheetSha256": "8c965ca28053b94ce600c853de5f552c90b44200de2c0558ea9e5180a1e485a0",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-chipping-target-1-detailed": {
+   "reason": "Hillside behind the target at top right (x590-920 y15-85 and x1030-1280 y50-105): pale blue water-like patches with boulders lie on a visibly sloping bank, where open water cannot stand; they read as a texture fault on rock outcrops.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 19% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-chipping-target-1-detailed",
+   "previousSheetSha256": "576a2622c717db6a06ca2d3a8bf59f17a6b5dbd3cbe98f529c77b21946a63485",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-chipping-target-2-detailed": {
+   "reason": "Top left (x210-390 y10-55) and right slope (x1060-1280 y60-150): pale blue water-like patches with stones on sloping ground, same outcrop texture fault.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 29% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-chipping-target-2-detailed",
+   "previousSheetSha256": "93323e27cf0c8ff12b29bb0af44555f71d8761e6ab6fb38d2c7bbe7de234d2c4",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-site-chipping-target-3-detailed": {
+   "reason": "Right-hand hillside (x790-1280 y70-295): several pale blue, cloud-reflecting patches with boulders lie on the slope of the bank; water on a slope is impossible, so the outcrops are rendered with a water/ice texture.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 21% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-site-chipping-target-3-detailed",
+   "previousSheetSha256": "817a97f37fc8ede0183251b2502d832cf5df5d1d0a5fa283d58de2bff5420f91",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-h01-approach": {
+   "reason": "Left middle distance (x100-290 y320-345 and x60-100 y340-350): pale blue water-like outcrop patches in the rough left of the green, same texture fault.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 20% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-h01-approach",
+   "previousSheetSha256": "6a3784c1791e821eecb56dc60b03450f5221fca6f9231554208af810a1b6b04d",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-h04-approach": {
+   "reason": "Right side of the approach (x960-1100 y350-375 and x1240-1280 y385-395): outcrop patches render as pale blue water-like texture.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 22% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-h04-approach",
+   "previousSheetSha256": "20017a63508882c3c0d29fb7d08139c6834d11fe74d674fbc824ee44bc04643e",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-h06-approach": {
+   "reason": "Upper left beyond the green (x135-225 y240-265 and x290-350 y220-245): outcrop patches render as pale blue water with stones on the mound.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 34% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-h06-approach",
+   "previousSheetSha256": "937a92036429d754a1f59f1f93876d4aebbcc3f7907c17934e7428b8bf579346",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-h08": {
+   "reason": "Overhead detailed panel (native top, around x565-665 y345-400) and phone map panel (native map, around x200-460 y875-1010): the diagonal ditch that the photograph traces as mapped (blue) water crossing between the tee and the fairway is broken exactly where the line of play crosses it; only the far end near hole 14 (x500-565) and the junction stub to the east are drawn, so the ditch in front of the tee is missing over roughly its eastern half in both renderers.",
+   "resolution": "The gap is in the source record, and both modes draw it alike. On all four photo years (2019, 2021, 2023 and 2025) the ditch's open cut ends 78.5 m from its head. The next 47.5 m, where a worn diagonal path crosses, shows no distinguishable water, and the 16 m after it, at the line of play, is a vegetated hollow with a mapped bed (17 bank pairs, 3.5 to 7.2 m wide) and no open water on the photographs, so neither mode draws water there. Open water is drawn again from 142 m. No pipe under the path is recorded, so none is drawn.",
+   "fault": null,
+   "sheet": "tjusta-h08",
+   "previousSheetSha256": "50cce864a72c1530c79bf7d1b64048f7a0551b1fa55b1cda9e33602fe48e72c0",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json",
+    "sha256": "eb220d27b37460edefdd7cab6198ccd8dfa25e00f8f2036ddcfdd8c433478707"
+   }
+  },
+  "doubts@tjusta-h15-approach": {
+   "reason": "Left foreground and middle (x20-440 y385-530): large pale blue-white patches with stones on flat rough read as water/ice or snow rather than rock outcrop.",
+   "resolution": "Fixed on this build. The traced outcrops were drawn in the painted palette's rock colour, a pale blue-grey; Tjusta's granite is now drawn in the grey measured off its 2025 photo (tjusta.js, commit 4cef72eb). In the boxes this observation names, 17% of the pixels were pale blue before and none are now, and the look at this build raised no water doubt on any outcrop (blind-look-2026-12-14-rock.json rockColour).",
+   "fault": null,
+   "sheet": "tjusta-h15-approach",
+   "previousSheetSha256": "2ce6b7db1a8d721de2cf1625a3a077d186bd41362da5af50c7c3083d2ea8dfbb",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "cannotTell@tjusta-h04": {
+   "reason": "Phone map panel (native map): only the front-left greenside bunker is visible; the position where the second (front-right) bunker shown in the detailed overhead and approach should be is covered by the 236–250 m label, so the map's second bunker cannot be confirmed.",
+   "resolution": "Fixed on this build: the map draws both greenside bunkers, each with its own pill. The left bunker's pill had taken the place across the line of play, on the second bunker, and crowded out that bunker's own pill; a pill no longer stands on another bunker's sand (map-overlay.mjs, commit 0e52b3c8). In the second bunker's box there are now 1,053 sand pixels and 62 of pill, against 460 and 1,749 before, and both pills, 236-250 m and 242-253 m, are drawn (blind-look-2026-12-14-rock.json hole04Pills).",
+   "fault": null,
+   "sheet": "tjusta-h04",
+   "previousSheetSha256": "d639b6fbcb1d23992bfd295cba5b2aec725787db70e1c2d70f7ca6a7f954139d",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "cannotTell@tjusta-h15": {
+   "reason": "Overhead detailed and phone map panels: the drainage ditch between the tee and the fairway is drawn on both sides but is absent where the line of play crosses it; the photograph marks exactly that stretch in tan (open water unconfirmed), so the images cannot tell whether open water should appear there.",
+   "resolution": "The crossing is dry ground, as the photos show it: where the line of play crosses the ditch, the 2025 photo shows the fairway's drought colour and the May 2023 photo continuous turf, with no deck, so both modes draw turf there and the ditch's two arms on either side. The stretch the photograph marks tan is that dry crossing (crossing-review.json, tjusta-route-15).",
+   "fault": null,
+   "sheet": "tjusta-h15",
+   "previousSheetSha256": "47054d86955370ea8737e27382effe5033c75436ef81966c83826c20f07b4c50",
+   "evidence": {
+    "path": "tjustabuild/mapping/crossing-review.json",
+    "sha256": "c36905f0da6c55b3d0235b83772f6f83a874ed3c3639bdb261223b8ca88ae2be"
+   }
+  },
+  "cannotTell@tjusta-site-clubhouse-detailed": {
+   "reason": "The phone map (tjusta-site-clubhouse-map at x340-400 y720-760, and tjusta-site-clubhouse-terrace-map at x200-330 y170-260) shows a grey conical heap beside the silo yard; the detailed clubhouse view shows flat gravel and grass at that spot, and no detailed picture frames the place closely enough to tell whether the heap is missing in detailed mode.",
+   "resolution": "The mound is the farm yard's stored material on the April 2021 laser ground, and both modes have it: between its west flank and its crest the ground rises 1.57 m within 3 m. Lätt 3D draws all relief twice over, so on the map it stands 3.1 m tall and reads as a heap; the detailed course shows it at its true height, which from the clubhouse views reads as nearly flat gravel (blind-look-2026-12-13c.json yardRise).",
+   "fault": null,
+   "sheet": "tjusta-site-clubhouse-detailed",
+   "previousSheetSha256": "55c3f03b52907624d8ccf66cd8846f55f44d0f1a062ebe18ae7aa31d2ddf1152",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json",
+    "sha256": "eb220d27b37460edefdd7cab6198ccd8dfa25e00f8f2036ddcfdd8c433478707"
+   }
+  },
+  "cannotTell@tjusta-winter-play": {
+   "reason": "Left edge (x0-40 y320-330 and x100-155 y340-360): green streaks on the snow could be uncovered low shrubs or a texture fault; two small upright green objects at the right edge (x1240-1255 y290-340) cannot be identified at this resolution.",
+   "resolution": "The green streaks at the left edge are steep banks 150-250 m away that shed their snow by the winter rule: their bare pixels lie on median 53 degree slopes against 36 under the snowed ones, and they stay with every tree hidden. The two small upright objects at the right edge are two young trees the laser measured beside play, tree-tjusta-035629 (2.76 m tall, 87 m away) and tree-tjusta-035764 (2.79 m, 96 m away): in this camera their feet and tops fall exactly on them (blind-look-2026-12-14-rock.json winterPlayRightEdge; blind-look-2026-12-13c.json winter).",
+   "fault": null,
+   "sheet": "tjusta-winter-play",
+   "previousSheetSha256": "b0eeb3963d1853c32e761260bd19759a85a92d056938e66802ab0e8549891999",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-winter-campus": {
+   "reason": "In the single winter campus panel, a dark green blurred streak lies on the snow-covered slope at the left edge (around x 70-100, y 215-275), west of the grey hall; it reads as an un-snowed texture or foliage smear rather than terrain or a tree shadow.",
+   "resolution": "The streak is ground, not paint: a bank 156-202 m away whose bare pixels lie on median 31 degree slopes, steep enough to shed part of its snow by the winter rule, against 16 degrees under the snowed ones, and it stays with every tree hidden. The box is the night look's picture within 0.4 levels, so that measurement stands (blind-look-2026-12-14-rock.json sameAsTheNightLook; blind-look-2026-12-13c.json winter).",
+   "fault": null,
+   "sheet": "tjusta-winter-campus",
+   "previousSheetSha256": "fd7cd9ef7da9a90861f36a1150f03baba351056415b8e8eda96b0cb04e9b3271",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "doubts@tjusta-winter-play": {
+   "reason": "In the single winter play panel, blurry green smears float over the snow at the far left (around x 0-160, y 315-360) below the tree line; they do not match the snow-covered crowns around them and look like low-detail foliage or impostor artifacts.",
+   "resolution": "The green patches are steep banks 150-250 m away that shed their snow by the winter rule (snow lies fully only within 31 degrees of level and not at all past 53): their bare pixels lie on median 53 degree slopes against 36 under the snowed ones, and they stay with every tree hidden. The boxes are the night look's pictures within 2.4 levels, so that measurement stands (blind-look-2026-12-14-rock.json sameAsTheNightLook; blind-look-2026-12-13c.json winter).",
+   "fault": null,
+   "sheet": "tjusta-winter-play",
+   "previousSheetSha256": "48af426e7387b0d07bb16e103a7f88d307143ff65347879e5e6edd776ea974f0",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "cannotTell@tjusta-h03": {
+   "reason": "In the detailed tee panel (checked on the full-size native tee), the 133 m green sits directly behind the distance label in the centre, and only a faint pale strip shows beneath it, so I cannot confirm that the green and flag are visible from the tee.",
+   "resolution": "A rise blinds it: the eye on the tee is at 17.98 m and the green's edge between 21.04 and 21.94 m, at the top of a slope rising 5.5 m over the last 105 m, so the green is seen edge-on from below, 4 pixels tall, with 86 of its 95 edge points in clear sight. The picture is the night look's within 0.8 levels, so that measurement stands (blind-look-2026-12-13.json hole03Green).",
+   "fault": null,
+   "sheet": "tjusta-h03",
+   "previousSheetSha256": "cfe3d3e9435074bb2e07c67272a98ea9f7c1d14ec87cb31d25516f8cab7d0edf",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+    "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+   }
+  },
+  "cannotTell-ec60510e0bf5@tjusta-h04": {
+   "reason": "In the phone map panel (checked on the full-size native map), the '236-250 m' label covers the area front-right of the green; the dated photo and both detailed views show a second, smaller greenside bunker on that side, but the map shows only the front-left bunker, so I cannot tell whether the map draws the second bunker.",
+   "resolution": "Fixed on this build: the map draws the second, smaller greenside bunker with its own pill beside it. The 236-250 m pill belongs to the front-left bunker and had taken the place across the line of play, on the second bunker; a pill no longer stands on another bunker's sand (map-overlay.mjs, commit 0e52b3c8). In the second bunker's box there are now 1,053 sand pixels and 62 of pill, against 460 and 1,749 before (blind-look-2026-12-14-rock.json hole04Pills).",
+   "fault": null,
+   "sheet": "tjusta-h04",
+   "previousSheetSha256": "256411075fdcde70cd64b3b2891b68ef1ae59888e7fc478d013286a862199576",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "cannotTell@tjusta-site-clubhouse-terrace-map": {
+   "reason": "At the top of the phone map view, a raised grey rocky mound appears beside the silo lawn (around x 180-340, y 170-260); in the detailed clubhouse and silo views the ground there looks like flat gravel, and no photograph of the site is supplied, so I cannot tell which elevation is correct.",
+   "resolution": "The mound is the farm yard's stored material on the April 2021 laser ground, and both modes have it: between its west flank and its crest the ground rises 1.57 m within 3 m. Lätt 3D draws all relief twice over, so on the map it stands 3.1 m tall and reads as a heap; the detailed course shows it at its true height, which from the clubhouse views reads as nearly flat gravel (blind-look-2026-12-13c.json yardRise).",
+   "fault": null,
+   "sheet": "tjusta-site-clubhouse-terrace-map",
+   "previousSheetSha256": "4fdca7115ddadb6039bf44107baa0a08c94f24358e4ee3e086baaabdbcf7d785",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json",
+    "sha256": "eb220d27b37460edefdd7cab6198ccd8dfa25e00f8f2036ddcfdd8c433478707"
+   }
   }
  },
  "groundId": "tjusta",
@@ -9519,76 +9776,76 @@
   "drawnOn": "2026-12-14",
   "gpu": true,
   "sheets": {
-   "tjusta-site-clubhouse-detailed": "39284514a8e71977b4360ff47128348480fba6cb872d1a728ac9583bfe485cfd",
-   "tjusta-site-clubhouse-terrace-detailed": "1a70848d1f64e1e8389f3484ced39ee0f4ab558c5f267d081a4364202959b37c",
-   "tjusta-site-machine-hall-detailed": "5559ae6140ca2f693dce4c05fae8c10687f3bb50fdccf2d5acb4642ea3f7d9c2",
-   "tjusta-site-farm-silo-detailed": "5d4bba686bc6d55a1eab7239c4bb33fbbee908ce4473f139f2041be9b18f3baf",
-   "tjusta-site-farm-silo-mast-detailed": "b0a91391818bf990ac52505ba538168ccacc7983b8089c27cc9f4f97261a2cbc",
-   "tjusta-site-grey-hall-detailed": "c7580d2bd050021da630233407fc3dbd9e5cb51b51a15e5b5f664564326fb39e",
-   "tjusta-site-range-shelter-detailed": "46e8bd923a89679922d3874dafbd367c1b1a9479bc0ab1f77b77bfe2d0b76bc0",
-   "tjusta-site-range-detailed": "620793846a3a2ee57e9296cf0457bbbb5a17d490ea24be1f964d4de495ddab7d",
-   "tjusta-site-practice-green-range-detailed": "cd7e73a1777300d5451da1c95ac14e204362b3ff7131ae4bc60e0df227b7ee67",
-   "tjusta-site-practice-green-chipping-detailed": "1a52627c73d0bff12c98ca1139d038320ca499d279057b339f739f59be5bdcbe",
-   "tjusta-site-chipping-target-1-detailed": "a5b615fad82a3e0cc1f873bfe9b3fb0e15b6b13d65c5fdd018679717f06795fa",
-   "tjusta-site-chipping-target-2-detailed": "941fe1a8dde679fa5ca99c117aef73574fe2feca7dad1cf192eff02f11d1fbf6",
-   "tjusta-site-chipping-target-3-detailed": "655402c5d4303880b7e035a4c30ad4b49c7701ec0f1b7f249c9405e0382d332b",
-   "tjusta-winter-campus": "f769a378bf176f19170b3ee1ab7b499c6d2bbdc142107ca05d908b3ec0547e46",
-   "tjusta-winter-crowns": "731037e5901171ace357195f6494998742272622d6f09a0de19c8b8953b1f0e8",
-   "tjusta-winter-play": "7b52f213a4b94ad653f5ea72600b24bc679d2135d2d93cd66548b418ed6e0398",
-   "tjusta-phone-low": "ed25fa1213d81c5d21a3f5a064cd775ba75ff6750c45f2e7ed1285b686e68340",
-   "tjusta-phone-low-approach": "1c01267a2dcb5dc43d46c603fc7048a029791739cf6a7a92fbcb8599c797f81d",
-   "tjusta-site-clubhouse-map": "8954dddcaf27c43b3d047e562cb2ed9f822945702cb000d2856272067272768d",
-   "tjusta-site-clubhouse-terrace-map": "07e0f1d5053418951193c27c176b27f98cb959db4ba9a68ae81a0449f27cd5c5",
-   "tjusta-site-machine-hall-map": "d7b6809fff142cc82d3c3a3a20378d380f6f5a38310b9061a42e90b1c5cf5507",
-   "tjusta-site-farm-silo-map": "9b8c2a7f0af7d392d9916ab92c1c82c831f142ca7b4781e317dd1e24e3457adb",
-   "tjusta-site-farm-silo-mast-map": "edb6c0df8a1722bd311b317281a81d310341dbaad9da93fbcf65786cca32411a",
-   "tjusta-site-grey-hall-map": "f2b06af82e0de4354db5c79b79f32ae0e4b02d2b1b6dca42a934246f46c3c5ae",
-   "tjusta-site-range-shelter-map": "91f65804e1135d5f33b3aad2731099d8dc8455d6fee485682fb54fa1b8496a50",
-   "tjusta-site-range-map": "ab4da532948027fadd7ebee37ff3fd57449d1eff9c79e19a95626be5efc095e6",
-   "tjusta-site-practice-green-range-map": "5cd76b58d408ed01d7693b0d3f733d048b10e38e037f3f9f8311ff7f8211ec71",
-   "tjusta-site-practice-green-chipping-map": "a81e1eda43587e761c4c51c1f5c6079ccdf26b88d33566ee1849b2b76fe64b2c",
-   "tjusta-site-chipping-target-1-map": "0a8cf09f9efcffdf4ef91153c510f46536cfd4725e5f107a3d799b2018709df9",
-   "tjusta-site-chipping-target-2-map": "010e392403fc25d0ae8f6b6aa64812b0ba00d278e6919b6810670865fa877841",
-   "tjusta-site-chipping-target-3-map": "41fc40534a80d2b399edb6b3417946d3825f56a3efa4284991a03666eabb3c37",
-   "tjusta-h01": "18f8a78eabe5b9cb6edd3d06c9d8630b587e325efc47178f3d897f6d84838fc1",
-   "tjusta-h01-approach": "7476b1520d63ca04cc839ce47ed354529e6a59791d84e4d4db5388b9029b9bcd",
-   "tjusta-h02": "9fc351f5614465fd0aec98827afe16479d21261bd11c833ee4a30a4595440856",
-   "tjusta-h02-approach": "48fcb0e83f647cfa9aef15027a65d3d3c6d6a7e2112c61190ac47ff2b13c0396",
-   "tjusta-h03": "30c0d10be1d986746da68ca4c3c472131f2cfed6e0c0e421ab86af1ce3a37d2b",
-   "tjusta-h03-approach": "5c55e653abc7a52153cf98744e69d71b48dde1d69bf18ca44889f676a61a5c0d",
-   "tjusta-h04": "6baa3f140d8996a97fd2e768ae2de7ee58b3658e56bd6b17808e76e4dcc81b0d",
-   "tjusta-h04-approach": "07523290177fed367a7b9e377960292d9e0113d3c107e0922b63ef3e103a83f9",
-   "tjusta-h05": "5a47a9645948fe30efdbd3e8c587f5656c004caddc92b84d91364d5a9f96d43c",
-   "tjusta-h05-approach": "5044538841398c042834e9324a3ff2a6236e3ff1dd477e334837a520b0c0c2f2",
-   "tjusta-h06": "0dbf5b1ec4fbddfd7edd2a416f5166df3810dec84900bd06c12536997a66cc96",
-   "tjusta-h06-approach": "1a54bf5a4a3ae0a7eafec825532980cd09b12257c0f72d2ab9f9eade1931d61a",
-   "tjusta-h07": "9e629da27d45be742eaa6164f216594d0ded31b0bb290912e1503ba35c77e1f0",
-   "tjusta-h07-approach": "5b69c53f7330eea6ef6a5aa447c67dcbd435f21ef1615e4a74ca1677303ffd0f",
-   "tjusta-h08": "9bf1531b4cb641ea243af720c6ac6dcf68546bd72f41913b5a27536ae5a013f4",
-   "tjusta-h08-approach": "3adeb5e517e9bde04a714316d000e138d3aea1ac9afaa2bba7280ce88c4f598f",
-   "tjusta-h09": "18785906085d81a0b26aebc2f8140519d77903559f10f8131893aef223ae2ce3",
-   "tjusta-h09-approach": "c8e3a6e5421fadc9eec02efd142e6912dfe8b711d0193483f3edd1bc5f8c3448",
-   "tjusta-h10": "9c1890280f67776829436d2890a5165d21b55721e723de1de9cb1bb32baa4355",
-   "tjusta-h10-approach": "98c63f4d24402140abe8011b4886993a9c3db502f497358a740a84725aa40528",
-   "tjusta-h11": "0fc8b10b0d500ff18ab1d29768568262f4367c4fcd1fa801706d4413eeccc60c",
-   "tjusta-h11-approach": "22a154d1da5f385984b7908e912251fcdfb6021f00800b75914edb00c5564f3a",
-   "tjusta-h12": "745d5ee335d5817180995aea8b006e42a993c3dbdd2935238b37b3d70fc8291b",
-   "tjusta-h12-approach": "19bee5003659a4b6fc4e2e4a4f5d69d9d65da44cbc7cff90153f064fa06bbb62",
-   "tjusta-h13": "163cce9f9bfa6907e25d4b9f908a37670be0029524a4638f36f0dbbfac6b3cfa",
-   "tjusta-h13-approach": "a9c679cf9c34b21b63277a0a35b87c08e289f7e2691120303c45f220601c37ad",
-   "tjusta-h14": "d9bb173ac65c5a96fd919778339ac9c7a4837ce42aa8771974f2c662528b39bf",
-   "tjusta-h14-approach": "ba2f3b6f18b5f76963a3671eb2a15c2b15722a60df8b68ad27f54d062e94bc39",
-   "tjusta-h15": "37b82b51edf569e53de39ca93b10d5b8d9f02e664dd5bed9cd7f79f98724345b",
-   "tjusta-h15-approach": "2d510d6f2305fdc11dfe25ddf4afea152e76e4c347ec2ff9625d1bde8e2e1f3f",
-   "tjusta-h16": "804725a16a8edd0696a4b2952108ad3a5b3f941bd46ceb9d85d4d7dab17daa57",
-   "tjusta-h16-approach": "e59d8d36c570a5b24e7cded7e6717dfe2d0d0d7ed8b26e177b3440f81ed24995",
-   "tjusta-h17": "3f14ef03bb537d438c5ef89d1542a15bb2ae81d3d6fd80ee051c22441014930b",
-   "tjusta-h17-approach": "1839d4290162e280f114ca34331b35a05397384a57572ced9b912e8f20f2fa68",
-   "tjusta-h18": "c5008c11bdd1eff78fb8b8f442eb26b2fe8c2123a731ce78be30e4169a9599c4",
-   "tjusta-h18-approach": "72ada03c87989fe997c192f6595973be2c3a5b6f1484991b32ef68f5ae9badf3"
+   "tjusta-site-clubhouse-detailed": "be2efe398caaaa76d8fb8bd9d67f92ead8181a0b1003015a235ded5b35ac3b0b",
+   "tjusta-site-clubhouse-terrace-detailed": "0a500dcd364c7da9e0e55014ae0b06a2aa4c42e5fc02fbaa893ea8bedf11c650",
+   "tjusta-site-machine-hall-detailed": "e9443e8d5047c0061aa451eb8321db399168fa56cb1b0835267177b37dbec7b2",
+   "tjusta-site-farm-silo-detailed": "9b74f35aff26a9853cfb5744a731e5edc9b6485f83d65600a062b6bf6b227634",
+   "tjusta-site-farm-silo-mast-detailed": "441b40662e468acc8e01563fac01329150029580e85ead0839dcb2182e7d6ed5",
+   "tjusta-site-grey-hall-detailed": "3130ab9143b40525d8fe12f12f8a05cd34fcc832ee4b414648f49b63f2136ffa",
+   "tjusta-site-range-shelter-detailed": "7313c576ecf2d88b97b758cb8abe4e3c316e83d5381c1de5fd55605f10e76f0e",
+   "tjusta-site-range-detailed": "06ecaa95a978c0362197cee4b81cecd2b47bb1ade3e2aba898ebec9087c6f85b",
+   "tjusta-site-practice-green-range-detailed": "2b8916f480f3db61c3fa76aefa0d06d6df5a1079ab07c66b8a456f96c634abc6",
+   "tjusta-site-practice-green-chipping-detailed": "16e9d3bd812326bf2c824b11390886889c24e8aad083e474f96c739df85872b6",
+   "tjusta-site-chipping-target-1-detailed": "8e6a746ad6f710b89ff4a58ebd20dc6a980e131adf504893ad66c6dbd1f25f28",
+   "tjusta-site-chipping-target-2-detailed": "9efed8928b8f366eb732421b2dff9701fdfb0f6c8d679356bf2579bda86a176d",
+   "tjusta-site-chipping-target-3-detailed": "c2953f2c16bf909b4a75d3188f9ccacba03bf9bb78396c0b716de791c074edd5",
+   "tjusta-winter-campus": "6a42bd6f71788c80dd2ceb6ae1550122ceed118b39446c076403817ef25816bd",
+   "tjusta-winter-crowns": "06d2cc523e79a5ff6f66b54455dfbc6f0f79d0e6ed0ffb8746fe6d1310b86095",
+   "tjusta-winter-play": "69cea6c3ac01253691f9efc5ca6c21dfbebb11832058770a36decd2adc8d05ff",
+   "tjusta-phone-low": "d0e0c5e1b1ad493628baccca98089f073b228b92df57ab4e331fdd875b69a6a8",
+   "tjusta-phone-low-approach": "30806357cfa345397d1017ec3d472127fedb1567421707b500e1fedb5eb22dd1",
+   "tjusta-site-clubhouse-map": "34fa053143ad69348838d8009dc43b9ea97772ec8d4796183cdf3e126ebcc89e",
+   "tjusta-site-clubhouse-terrace-map": "02aaf595142f8cd20c432b3e066401d997e79f583acdbac94008981114c2f128",
+   "tjusta-site-machine-hall-map": "bed740fa94b84b0e56afec9d50b8ee8d28f719acfcd242b11fe1bcebfc07397e",
+   "tjusta-site-farm-silo-map": "036740d81cd3a74a9d9e5a3426e7f667d77e757a72225739a1bf2593d7a874e0",
+   "tjusta-site-farm-silo-mast-map": "91d84526010df9c5bb1c6016404d3f3b5db8f79ae5ca625adc9267392e76c7ea",
+   "tjusta-site-grey-hall-map": "3f5b74cbef5b4a00f0cd746e36c0bdb484122ce2567b04a71f7b9a998c92cff8",
+   "tjusta-site-range-shelter-map": "d8c506e6a0e092d9aa61d8efb18c2a3fa7911763e5a185bfaf5fdd526fc00fb8",
+   "tjusta-site-range-map": "4cbf4f840976af6406c6babf30de813d2f2100f2e737d90273d4ac357d68f9a6",
+   "tjusta-site-practice-green-range-map": "05733aef0f1f4e15ed2059952cb66f2bf6ce4ddf5576c3bf17eb8e45af786059",
+   "tjusta-site-practice-green-chipping-map": "d8f7141adc2882644c02b220f2adca7235f1bcabe7a2c3a2244a9d10620a7e0a",
+   "tjusta-site-chipping-target-1-map": "c0d86b6e4830ca3a41f25d9bedd48fa09fb79212ea2d0db30bb1b449225d59a1",
+   "tjusta-site-chipping-target-2-map": "5583664974dda1057e9e040d2287df270c16af09385c1b3ec5745b5fd98f825e",
+   "tjusta-site-chipping-target-3-map": "f0c1f8f47035a811bc6d5d82226bd1e434d906498e97a8fe525d1383765a1823",
+   "tjusta-h01": "184e3f7dbf9cf8b722d74674f0dca16c843447bec39098c70a3281c3ab4f841f",
+   "tjusta-h01-approach": "efa876e3bb32d09cb91b2ada088f63188667c5251faafc3b889ba242636de47f",
+   "tjusta-h02": "ccb92c751dff80bd59174f97198eb038320ca470b0798a72026873463236b04f",
+   "tjusta-h02-approach": "6544db9410270facd400e77f5b880d0bcb775e0b8601a8b015dcefb7451e3fed",
+   "tjusta-h03": "91c1dbbcda6fadc4e90ad176ec1ea0344a48f5e6c0d47690fd807a898620614a",
+   "tjusta-h03-approach": "a98840c940f900ecd69251a94e16cecba01db2fb405c95614a7adcd042204f90",
+   "tjusta-h04": "e6c9e704eedc7f93385700f2ba375d2f63b876f69c9f6d43afd0b604e6c2417f",
+   "tjusta-h04-approach": "e2db6c8f3a3757bd546b0f71f7138a4021f8f441e6d1893306437cf6bc1daed0",
+   "tjusta-h05": "e0a0b1cb812c95e368f6d5780f12d9cc3912cc7993590a3fc271b3b8a4150986",
+   "tjusta-h05-approach": "13d253ef2a8e78517b78bcf039979e7a841f25ec47971d79f3cae97811507315",
+   "tjusta-h06": "406430c305dd7fd3097f4c19b14dbe22f228259d0c54f9f45956d510d2a53958",
+   "tjusta-h06-approach": "fffb6031c9800b5b4c2e51b09a29241b162a996ad954c3c88c407da1fd5e4a69",
+   "tjusta-h07": "ca92958ded5c3ce728ae62e009d651fda1dc0c150fbb11420b9a262acbd4aaa9",
+   "tjusta-h07-approach": "e21b996a6a2f22d93ebbb5cc8c82ac23f3a3acfdbf7f243267b86f0b55dbd8f3",
+   "tjusta-h08": "651386a13b089c440a0562e3f61ba61c201ca9c931a67d3ea0ad782e3773bad8",
+   "tjusta-h08-approach": "37b11a255ef1156f33f22d7bf2a53f23165ee1919020ce03805a0f56aa3d544a",
+   "tjusta-h09": "74d7a72df6337bee8104554a98e86ba13f4230e24719d10a7d5a4fefe91e194a",
+   "tjusta-h09-approach": "7b8445f0f264af1c5c3004fe9207442fc3bb510d560c105b1441ad5fad07995d",
+   "tjusta-h10": "11b61f05c20c3e5f131cbc6b193b4844acc931f4cc75bae3646ee13ca4b72211",
+   "tjusta-h10-approach": "77f96593d83b7b8ba93698f95c46acdda444c221ec42a5751180eafca006c343",
+   "tjusta-h11": "877004c5bc57ca5fe7733baef377df76c6b0dde392ae84d75fae60963c80cdc8",
+   "tjusta-h11-approach": "e5ebf5e71e49841721b66aea136c6ac46613e9361d7c26b1d504853557a72602",
+   "tjusta-h12": "7faf9ad48c776a57387f0e430f57ba1cacf57c0c46ca9835888aad51488c4040",
+   "tjusta-h12-approach": "659ad82c41287860d4795e2dbfac25212cbe007a271de2be75472da9430733b4",
+   "tjusta-h13": "e36b60fdae7c6b1b05e7efddbba5220c0773a4a5387bc97774f398ac45b7222c",
+   "tjusta-h13-approach": "9adf451980b57506fa09838a6bb3d6201aa12c660bf69ac393d6017aeb719733",
+   "tjusta-h14": "41f870e4090a8c6b14851129825d8711f3a939f2229d04cb25fbea5efcf8a971",
+   "tjusta-h14-approach": "a0387826d53155aa4cdcabd9d89abcc3af09d965d960c8b1786d986d02aeb5f5",
+   "tjusta-h15": "47c308d0d01e18fee45f5bf614a850ec59394d7ee904d2b992b8358db9d2e6be",
+   "tjusta-h15-approach": "41c9274495b4ae86b4812db07bed8cecdbf8c3bf4c7d94302d7a1641bf20dad5",
+   "tjusta-h16": "d9e835160b41177b6530f6b699cc30f9c6b18b9c7142a9eb2dcdb15b154cf1b3",
+   "tjusta-h16-approach": "ee27958b00a15c8a56c18cbe95fbabd0c804aa22a32f90f41af214b1ba82e549",
+   "tjusta-h17": "9273b8b66b141476522026cdf601b1a7c20aaec9f63ffb40271c02da55d7b26a",
+   "tjusta-h17-approach": "ca5b575a8e85d034ae513f46d6619a6ff864c9e0a5476680ec788e55dab274cb",
+   "tjusta-h18": "2f4a10774221541c2a248fd4dddb8c884591fa67f6e7c5f64a3d5765a3f2c289",
+   "tjusta-h18-approach": "7085515aea466ede6a4fa61dd190b87ecde51fa39b16ab104edd1796d07e0f1e"
   }
  },
- "reviewer": "claude-opus-5-5 (Claude Opus 5.5)",
+ "reviewer": "claude-opus-5-5",
  "reviewedOn": "2026-12-14",
  "looked": [
   "tjusta-h01",
@@ -9660,87 +9917,87 @@
   "tjusta-winter-play"
  ],
  "doubts": {
-  "tjusta-site-clubhouse-map": {
-   "reason": "In the phone map panel a conical grey mound with gravel texture rises from the yard just right of the silo's grass patch, between the silo and the main barn; the detailed clubhouse view shows that same spot as a flat gravel yard.",
-   "resolution": "The mound is the farm yard's stored material on the April 2021 laser ground: it rises 1.57 m within 3 m in both modes, and Lätt 3D draws all relief twice over, so it stands 3.1 m tall on the map; the picture is the night look's within 0.06 levels (blind-look-2026-12-14.json sameAsTheNightLook; blind-look-2026-12-13c.json yardRise).",
+  "tjusta-site-range-shelter-detailed": {
+   "reason": "In the single detailed panel, the free-standing dark pole on the grass to the left of the shelter leans visibly off vertical and stands alone with no net, sign or other structure attached to it.",
+   "resolution": "The pole is one of the range's three surveyed poles (5.5 m, surveyed from the on-course footage), and it stands upright. An upright pole at its surveyed point projects to the line in the picture (foot 242, 413; top 194, 227): the camera looks down from the side, so a vertical left of the picture's centre leans left, 14.6 degrees here. The picture is the night look's within 1.6 levels, so that measurement stands (blind-look-2026-12-14-rock.json sameAsTheNightLook; blind-look-2026-12-13c.json rangeShelterPole).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json",
+    "sha256": "eb220d27b37460edefdd7cab6198ccd8dfa25e00f8f2036ddcfdd8c433478707"
    }
   },
-  "tjusta-site-clubhouse-terrace-map": {
-   "reason": "Near the top of the phone map panel, beside the silo's grass patch behind the long barn roof, a pointed grey mound with gravel texture sticks up out of the yard; the detailed clubhouse and terrace views show flat gravel there, so the map terrain appears to have a spike that the detailed renderer lacks.",
-   "resolution": "The same mound as on the clubhouse map: the farm yard's stored material on the 2021 laser ground, rising 1.57 m within 3 m in both modes and drawn with the map's doubled relief; the picture is the night look's within 0.06 levels (blind-look-2026-12-14.json sameAsTheNightLook; blind-look-2026-12-13c.json yardRise).",
+  "tjusta-site-practice-green-range-detailed": {
+   "reason": "In the single detailed panel, the row of dark poles at upper right beside the striped walkway leans at visibly different angles instead of standing vertical. In the same panel, the rock outcrop at lower right sits in a dark, blurred bluish smear that spreads beyond the rocks and reads as a texture blend fault rather than a cast shadow.",
+   "resolution": "Both are as they should be. The poles stand upright: this camera looks down 27.3 degrees, and each pole leans as an upright one does at its place in the picture, within 0.6 degrees (drawn 11.1, 15.6 and 17.2 degrees against 11.7, 15.1 and 17.0), so their angles differ with their distance from the picture's centre. The dark patch over the outcrop's right half and the grass past it is the shadow of two measured trees just outside the right edge (tree-tjusta-037152, 8.2 m, and tree-tjusta-004148, 8.7 m): under the review's midday sun their crowns' shadows fall exactly there, as the pine inside the picture casts its own below and left of it. Shade keeps a share of the sky's blue, which shows bluer on grey rock than on turf (blind-look-2026-12-14-rock.json practiceGreenRange).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
-   }
-  },
-  "tjusta-winter-campus": {
-   "reason": "On the snow at the far left of the picture, west of the grey hall and roughly level with its roof, there is a dark green smear that looks like grass or summer shading showing through the snow cover.",
-   "resolution": "The smear is ground, not summer paint: a bank 156-202 m away whose bare pixels lie on median 31 degree slopes, steep enough to shed its snow by the winter rule, against 16 degrees under the snowed ones; it stays with every tree hidden, and the box is the night look's within 0.47 levels (blind-look-2026-12-14.json sameAsTheNightLook; blind-look-2026-12-13c.json winter).",
-   "fault": null,
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
    }
   },
   "tjusta-winter-play": {
-   "reason": "In the left foreground beyond the snow-covered tee, blurred bright-green streaks lie across the snow on the slope, as if a summer-coloured bush or ground patch is drawn without snow (a texture or LOD fault).",
-   "resolution": "The green streaks are steep banks 150-250 m away that shed their snow by the winter rule: their bare pixels lie on median 53 degree slopes against 36 under the snowed ones, and they stay with every tree hidden; the box is the night look's within 1.67 levels (blind-look-2026-12-14.json sameAsTheNightLook; blind-look-2026-12-13c.json winter).",
+   "reason": "In the single winter panel, flat, smeared green patches lie on the snow at the far left edge just above the horizon line (left of the first birches); they read as unsnowed foliage or a texture fault rather than trees.",
+   "resolution": "The green patches are steep banks 150-250 m away that shed their snow by the winter rule (snow lies fully only within 31 degrees of level and not at all past 53): their bare pixels lie on median 53 degree slopes against 36 under the snowed ones, and they stay with every tree hidden. The boxes are the night look's pictures within 2.4 levels, so that measurement stands (blind-look-2026-12-14-rock.json sameAsTheNightLook; blind-look-2026-12-13c.json winter).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
+   }
+  },
+  "tjusta-winter-campus": {
+   "reason": "In the single winter panel, a dark, blurred streak lies on the open snow at the left edge between the grey hall and the tree line; no object casts it and it reads as a texture smudge.",
+   "resolution": "The streak is ground, not paint: a bank 156-202 m away whose bare pixels lie on median 31 degree slopes, steep enough to shed part of its snow by the winter rule, against 16 degrees under the snowed ones, and it stays with every tree hidden. The box is the night look's picture within 0.4 levels, so that measurement stands (blind-look-2026-12-14-rock.json sameAsTheNightLook; blind-look-2026-12-13c.json winter).",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14-rock.json",
+    "sha256": "d0775c584a44ed3b18207fc5f5b91cab9c3dd6ef1e210254ff284f30c2cbdccb"
    }
   }
  },
  "cannotTell": {
   "tjusta-site-farm-silo-mast-detailed": {
-   "reason": "The ladder and its safety cage hang from the free-standing brown mast in front of the silo rather than from the silo wall, with open space between them and the silo; the pictures cannot show whether the real mast and ladder stand apart from the silo like this.",
-   "resolution": "The mast is its own shaft 7.2 m from the silo's centre, 4.7 m clear of its wall: the farm record finds shaft and silo apart in four orthophotos and the April laser, and the farm's own photograph shows the guard and rails on the shaft, as drawn (blind-look-2026-12-14.json siloMast).",
+   "reason": "In the single detailed panel, the ladder and its safety cage hang from the free-standing brown mast in front of the silo, not from the silo wall, and the ladder stops well above the ground; the available images cannot show whether the real ladder is fixed to the mast or to the silo. The silo top is drawn as a flat grey disc with no roof, and no picture shows the real roof shape.",
+   "resolution": "The ladder belongs to the mast: the mast is its own shaft, 7.2 m from the silo's centre and 4.7 m clear of its wall, in four orthophotos and the April laser, and the farm's own photograph shows the guard and rails on that shaft. Its rails are drawn down to 24.5 m above sea level, the lowest point the April footage shows them, 3.9 m above the mast's foot; below that the farm buildings hide them, and the model goes no further than the sources. The silo's top is its measured shallow cap: laser returns at 33.69-33.85 m over a wall top of 33.65 m, and the ground film shows a dark shallow cap (farmSilo, farmMast).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+    "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
    }
   },
   "tjusta-site-farm-silo-mast-map": {
-   "reason": "As in the detailed view, the phone map shows the ladder and cage attached to the separate mast, whose base stands well in front of the silo, and the ladder's shadow falls from the mast; whether this separation matches the real site cannot be judged from these images.",
-   "resolution": "As in the detailed view, the ladder stands on the mast, a separate shaft 7.2 m from the silo's centre and 4.7 m clear of its wall, as the farm record finds in four orthophotos, the April laser and the farm's photograph (blind-look-2026-12-14.json siloMast).",
+   "reason": "In the single phone map panel, the ladder's shadow on the ground begins far from the mast base, which confirms that the ladder ends high above the ground; the images cannot show whether the real ladder starts at that height.",
+   "resolution": "The ladder ends where the sources last show it: its rails are drawn down to 24.5 m above sea level, the lowest point the April footage shows them, 3.9 m above the mast's foot, so its shadow begins away from the mast's base. Below that the farm buildings hide the shaft, and the model goes no further than the sources (farmMast).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+    "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
    }
   },
-  "tjusta-h03": {
-   "reason": "In the from-tee panel the green of this 133 m par 3 is barely distinguishable: only a thin light sliver shows under the aim label. I cannot tell whether a rise in the terrain blinds the green, which would be correct, or whether the label and viewing angle simply hide it.",
-   "resolution": "A rise blinds it: the eye on the tee is at 17.98 m and the green's edge between 21.04 and 21.94 m, at the top of a slope rising 5.5 m over the last 105 m, so the green is seen edge-on from below, 4 pixels tall, with 86 of its 95 edge points in clear sight; the picture is the night look's within 0.72 levels (blind-look-2026-12-14.json; blind-look-2026-12-13.json hole03Green).",
+  "tjusta-site-practice-green-range-map": {
+   "reason": "In the single phone map panel, thin dark dashed lines cross the putting surfaces and the surrounding grass; the images cannot show whether these are intended slope or contour lines or surface seam artifacts.",
+   "resolution": "The lines are the phone map's height curves (Höjdkurvor), a setting a golfer can switch off; they are not seams. Measured on 13 December, with the setting off they are gone: 11,142 steady pixels of this view were darker with the curves on and 71 lighter. The detailed course draws no height curves, and on nearly level ground a curve wanders, so it looks broken or dotted (blind-look-2026-12-13.json heightCurves).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+    "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
    }
   },
-  "tjusta-h06": {
-   "reason": "In the dated photograph a small grey-roofed building with a gravel yard stands just west of the green, beyond the path; neither the detailed overhead panel nor the approach view clearly shows a matching building there (the overhead has trees and a tee box in that area), and the available angles cannot confirm whether it is modelled.",
-   "resolution": "No building stands there: the photograph shows a heap of grey crushed stone with tan sand on a bare yard, a material store whose heaps change in every photo year (2019, 2021, 2023, 2025), and the model maps no building within 90 m (blind-look-2026-12-14.json hole06Store).",
+  "tjusta-site-chipping-target-1-map": {
+   "reason": "In the single phone map panel, irregular thin dark dotted lines run across the grass around and through the chipping target; the images cannot show whether these are intended contour lines or seam artifacts.",
+   "resolution": "The lines are the phone map's height curves (Höjdkurvor), a setting a golfer can switch off; they are not seams. Measured on 13 December, with the setting off they are gone: 8,988 steady pixels of this view were darker with the curves on and 28 lighter. The detailed course draws no height curves, and on nearly level ground a curve wanders, so it looks broken or dotted (blind-look-2026-12-13.json heightCurves).",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+    "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
    }
   },
-  "tjusta-h17": {
-   "reason": "In the detailed overhead panel the hole 17 green is completely covered by the hole marker and aim label, so its outline cannot be compared with the traced green in the photograph; the photograph also shows a pronounced circular surround around the green whose elevation cannot be judged from these images.",
-   "resolution": "The overhead's hole marker stands on the green by the picture's design; the green is its traced ring (94 points), and there is no raised surround: 3 m outside the edge the ground lies on average 1 cm lower and never more than 14 cm higher, so the photograph's ring is a change of turf tone (blind-look-2026-12-14.json; blind-look-2026-12-13.json hole17Green).",
+  "tjusta-h10": {
+   "reason": "In the dated photograph panel, a pale oval patch lies inside the traced fairway on its northern arm (above the pond); neither renderer shows anything there, and the photo cannot tell whether it is a worn or dried area or a sand or waste feature that should be modelled.",
+   "resolution": "The pale oval is turf that dries out in summer, not sand or a waste area. Of its roughly 725 m² only 53 m² lies inside the fairway, and its centre is 7 m outside the cut. In the April 2021 photo it is as green as the grass beside it (vegetation index 0.24 against 0.25), and it is pale only in the dry summers of 2019 and 2025. The laser finds no hollow there: the ground is an even 4% slope, and the published ground matches the laser within 5 mm. So both modes draw it as the grass it is.",
    "fault": null,
    "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
-    "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-10-and-12-pale-ground.json",
+    "sha256": "830555ed34a50da1f56c92571918efbb0ab7b6932a6903ba7751c848505021e7"
    }
   }
  },
