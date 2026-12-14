@@ -16,8 +16,13 @@ export { roofColours };
 /* THE SAND. Tjusta's bunkers are raked tan sand, not white: inside the fourteen traced bunkers the
    2025-06-14 photo reads a median of 170, 157, 148 of 255 (quartiles 164-178 in red), in the same
    campaign and exposure in which Bro Hof's marble reads 220. It is well under the glow's threshold. */
+/* THE ROCK. Tjusta's traced granite (geo_data/course-v2/tjusta/rock/traced-rock.json) reads a median of 90, 90, 86
+   of 255 inside its outlines on the 2025-06-14 photo, where Johannesberg's reads 87, 91, 86: the same grey granite.
+   It takes the display colour Johannesberg's ground review chose for its own (ground-surface-review.json
+   `appearance.rock`). The painted palette's rock is a pale blue-grey, and the blind review of 14 December read
+   every traced outcrop drawn in it as standing water or ice with stones in it. */
 export const groundAppearance = Object.freeze({
-  palette: Object.freeze({ sand: 0xaa9d94 }),
+  palette: Object.freeze({ sand: 0xaa9d94, rock: 0x77776b }),
 });
 
 /* The reviewed vegetation supplies both height and crown radius. Keep the
