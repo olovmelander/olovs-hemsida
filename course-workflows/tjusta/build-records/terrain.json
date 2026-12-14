@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "terrain",
   "status": "passed",
-  "startedAt": "2026-12-13T15:29:22.304Z",
-  "finishedAt": "2026-12-13T15:29:27.698Z",
+  "startedAt": "2026-12-14T07:44:02.596Z",
+  "finishedAt": "2026-12-14T07:44:08.309Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -452,7 +452,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l5.f32": "b0638ba1420ad4f62c3275bf76361d0b2ace83be2d811c5c7fc480a34578192f",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l6.f32": "8dfcb4abd8f48e96da16bd56c9184b9e451747861f70040473e9001aad2fc948"
   },
-  "fingerprint": "8a11af595f053073dc5d9ed6c0beb9c79c0bac5217c631c302ae3b76ef59aee4",
+  "fingerprint": "7f977a5bc2031cf8358ceff13fb8d0bbb1b9e577d4fa7b292dbb23e82853207b",
   "outputs": {
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",

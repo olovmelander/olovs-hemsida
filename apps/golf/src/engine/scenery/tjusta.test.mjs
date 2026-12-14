@@ -16,6 +16,14 @@ describe('Tjusta\'s scenery', () => {
     expect(luminance(tjusta.groundAppearance.palette.sand)).toBeLessThan(GLOW.threshold * 0.6);
   });
 
+  it('draws its traced granite in the grey Johannesberg\'s review measured, never the palette\'s blue-grey', async () => {
+    const { groundAppearance: johannesberg } = await import('./johannesberg-ground-surfaces.mjs');
+    expect(tjusta.groundAppearance.palette.rock).toBe(johannesberg.palette.rock);
+    const rgb = hex => [hex >> 16, (hex >> 8) & 255, hex & 255];
+    const [r, g, b] = rgb(tjusta.groundAppearance.palette.rock);
+    expect(b).toBeLessThanOrEqual(Math.min(r, g));
+  });
+
   it('plants conifers in the woods and broadleaves round the farm', () => {
     const share = (x, z) => {
       let conifers = 0;

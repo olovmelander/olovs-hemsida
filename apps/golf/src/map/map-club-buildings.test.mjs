@@ -260,4 +260,28 @@ describe('the baked records', () => {
       }
     }
   });
+
+  it('are lit on the side the eye sees, so a model wound downward keeps an even roof', () => {
+    const gl = fs.readFileSync(path.join(__dirname, 'map-gl.mjs'), 'utf8');
+    const shader = gl.slice(gl.indexOf('const HOUSE_VERTEX'), gl.indexOf('const HOUSE_FRAGMENT'));
+    expect(shader).toContain('vec3 normal = dot(aNormal, uEye - world) < 0.0 ? -aNormal : aNormal;');
+    expect(shader).toContain('float sun = max(dot(normal, uSun), 0.0);');
+    expect(shader).not.toContain('dot(aNormal, uSun)');
+    /* Johannesberg's manor carries most of its roof wound downward (the blind look of 14 December read its pale
+       up-wound triangles as broken facets). From overhead, the shader's reading lights every roof face facing up. */
+    const manor = JSON.parse(read(index.grounds.johannesberg.file)).buildings.find(b => b.id === 'johannesberg-manor');
+    const [cx, cz] = manor.feet[4];
+    const eye = [cx, 300, cz];             /* overhead, where every roof face is in view */
+    let wornDown = 0, roofs = 0;
+    for (const v of vertices(raiseClubBuilding(manor, () => 0))) {
+      const normal = [v[4], v[5], v[6]], place = [v[0], v[3] + v[1], v[2]];
+      if (Math.abs(normal[1]) < 0.3 || place[1] < 6) continue;
+      roofs++;
+      if (normal[1] < 0) wornDown++;
+      const toEye = eye.map((e, k) => e - place[k]);
+      const seen = normal.reduce((sum, n, k) => sum + n * toEye[k], 0) < 0 ? normal.map(n => -n) : normal;
+      expect(seen[1]).toBeGreaterThan(0);
+    }
+    expect(wornDown / roofs).toBeGreaterThan(0.25);       /* 49% of its roof vertices; 598 of its 745 sloped roof square metres */
+  });
 });

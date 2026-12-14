@@ -300,6 +300,32 @@ land cover's WATER class is a colour verdict: never paint from it. See
   `water-decisions.json`, never into a result. Every pack takes it in `compile-pack.mjs`
   (`traced-water.mjs`), and `water-trace.node-test.mjs` fails when a pack does not draw it.
   The rebuild's `water` step runs it. See [the water tracing](docs/water-tracing-2026-12-05.md).
+- The rock beside play is traced from the photos and the laser (`tools/rock-trace.mjs`, owner request,
+  13-14 December: "Rock with boulders"), as the water is, whatever builder made the ground:
+  - beside play: within 110 m of a hole line or the practice ground;
+  - bare rock by the strict photo test, in every leaf-on year, and not green, tan or dark in the spring photo
+    (a meadow in a drought summer is as bare as rock; ground dug since the spring photo was green or shaded);
+  - lichen rock by the newest summer and the leaf-off spring together, and only where the laser's ground stands up
+    out of the ground round it (colour alone took gravel lots, courts and building shade);
+  - a slab only where it is rock as a whole: mottled as granite is, and grey in the spring photo (gravel yards are
+    even; bales are white, logs brown; a slab standing up in the laser, not shaped as a way, may be white), and
+    the more mottled where it lies flat in the laser;
+  - never a ditch's channel, nor a flat slab along it (its bank: the spoil of its cleaning);
+  - a long, narrow slab is a way only where it lies flat (a granite ridge stands; tested on shape alone the
+    tracer dropped most of Johannesberg's outcrops), and nothing is rock under a crown (the laser's highest
+    return 2.5 m over its ground: shade, a crown or slash) nor in a small gap in a wood (crowns over 60% within
+    10 m): only rock in the open is traced, since nobody can tell or see the rest;
+  - never on ground mapped as something else, nor within 2 m of a building, nor on the ground's own `notRock`
+    decisions (`rock/rock-decisions.json`: a yard's stacks or a burn heap the looks found; judgement goes there);
+  - stones measured from the photos and the laser, and in every rock area beside play a floor of one per 12 m²
+    placed by rule (`source: 'rule'`).
+
+  The record (`geo_data/course-v2/<ground>/rock/traced-rock.json`) is looked at and blind-reviewed as rings are
+  (the `ring-reviewer` agent; its doubts bind). Every pack takes it in `compile-pack.mjs` (`traced-rock.mjs`): its
+  areas as the vegetation's rock and its stones as `rock.stones`, appended last, so a pack it does not name is
+  compiled byte for byte as before. Both modes stand the stones from `engine/rock-stones.mjs` (Detaljerad 3D's
+  instances in `rock-stones-mesh.mjs`, Lätt 3D's faces in its houses' batch; `rock-stones.test.mjs` holds them
+  equal; `?rockstones=0`). The rebuild's `rock` step runs it. See [the rock tracing](docs/rock-tracing-2026-12-14.md).
 - `tools/gpu-pass.mjs` bakes
   prepared data and runs the GPU checks in one sitting (`--only <slugs>` for some courses);
   take pictures before it. Since 27 November each course's prepared data answers to its own

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "mapping",
   "status": "passed",
-  "startedAt": "2026-12-13T15:29:30.018Z",
-  "finishedAt": "2026-12-13T15:29:31.124Z",
+  "startedAt": "2026-12-14T07:44:10.792Z",
+  "finishedAt": "2026-12-14T07:44:11.943Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -14,6 +14,7 @@
   ],
   "inputsBefore": {
     "course-workflows/tjusta/production.json": "f42cc0f3d837514a670e1a98b75ca445a1fe3edcc8e68ee87d268bd7f9129c99",
+    "geo_data/course-v2/tjusta/rock/traced-rock.json": "beebcff3d50d7ad053133cb975501f08f81abfa59b7797ec01f951492b7ef7a1",
     "geo_data/course-v2/tjusta/source-manifest.json": "4d4979866932ff79499948fc541684969d14703de35820e066bbb43cf62e3ba5",
     "geo_data/course-v2/tjusta/water/traced-water.json": "56c872ac08d48c1c412a2f92605b478ab8a329755e4e8185223ee76b03d4a1dd",
     "output/course-workflow/tjusta/stages/sources/sources.json": "2fc62bc034d926652e517ce7f319ca53ec7258bc863b2cf576838668e96222f3",
@@ -514,13 +515,13 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "d989941e497a6905031147659122d8ff17a86e99ef2730fd6399a2065cd02742",
+  "fingerprint": "7a3a603f66198ab97b7193ab353b2f1277ed872778738914eb4e13c02db0691f",
   "outputs": {
-    "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "e2f66f214a109553cb965776f7e2029014944f64307d40f76e3d0eb63b04ac57",
+    "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "3e36d4c6bec5e9fe1af7a33b2b6d419c432ee113a79aeca0ed87a3fdf6591b97",
     "output/course-workflow/tjusta/stages/mapping/models/tjusta.epsg3006.json": "0584f36084ab45f0ae92f6940eba9954800367f3652a32d16dd33e5f8a195659",
-    "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "925b6d328d6145f87e49d19eeb780fee81ce727ef1ca29484216ffb33682c900",
+    "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "77f5fae36053833af1b7e9602bc436b45daf23140b056337addfc7f3cd145b9d",
     "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/landcover.json": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c",
-    "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/pack.bin": "6264ae4ba51daa1e257e2d59123d78a2c69dba24c1c030e0dad8c1b62a0e7809",
+    "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/pack.bin": "1c5b26183e25f36e2a6afcfe41fbc41ea95c9d2c0960fab74d3cbd7315d8ad37",
     "output/course-workflow/tjusta/stages/mapping/review/discrepancies.json": "6f115ed8ec625c367291cbedc50a24c46dfb21e0144be78599143b3ee8c83e28",
     "output/course-workflow/tjusta/stages/mapping/review/index.html": "31f3ccb46eb0ff7292fad6c50c1633533c77e2120b6cb046dad131a4fc02341c",
     "output/course-workflow/tjusta/stages/mapping/review/per-hole-coverage.json": "f241e17822038adc77de73a09c34f0bd7f866b8e03a364b4db3097d910f61362",

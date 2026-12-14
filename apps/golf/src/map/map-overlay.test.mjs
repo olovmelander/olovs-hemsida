@@ -123,6 +123,26 @@ describe('hazard pills', () => {
     expect(Math.abs(at.x - 360) < 42 && Math.abs(at.y - 0.5 - 138) < 30, 'on the flag').toBe(false);
   });
 
+  it("never stands a pill on another bunker's sand, so the other keeps its own pill", () => {
+    /* Tjusta 4 (the blind review, 14 December): the flag took the place above the front-left bunker, the screen's
+       edge the place to its left, and its pill crossed the line onto the second bunker, whose pill was then
+       crowded out. The pin is at (40, 150) and the line runs up to it from (200, 300). */
+    const pin = [40, 150];
+    const nearPin = { line: [[200, 300], pin], green: { c: pin, ring: [[30, 140], [50, 140], [50, 160], [30, 160]] }, pin };
+    const a = { kind: 'bunker', at: [60, 178], outline: sand(60, 178), front: 95, carry: 108, side: 'vänster' };
+    const b = { kind: 'bunker', at: [112, 178], outline: sand(112, 178), front: 100, carry: 112, side: 'höger' };
+    const { texts } = draw(null, { hole: nearPin, origin: [200, 300], hazards: [a, b] });
+    const pills = { '95–108 m': a, '100–112 m': b };
+    expect(texts.map(({ text }) => text).sort()).toEqual(Object.keys(pills).sort());
+    for (const { text, x, y } of texts) {
+      const half = text.length * 3.7 + 12;
+      for (const bunker of [a, b]) {
+        const [cx, cz] = bunker.at;
+        expect(Math.abs(x - cx) < 6 + half && Math.abs(y - 0.5 - cz) < 5 + 11, `${text} on the sand at ${cx}`).toBe(false);
+      }
+    }
+  });
+
   it('keeps a hazard without an outline on its middle', () => {
     const water = pillOf({ kind: 'water', at: [250, 240], front: 95, carry: 108, side: 'höger' });
     expect(water.x).toBe(250);

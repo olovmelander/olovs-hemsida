@@ -54,6 +54,7 @@ import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-prod
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
 import { nearPlayWaterProblems, readRecord as readTracedWater, readWaterSurvey, waterRecordProblems } from './water-trace.mjs';
+import { readRecord as readTracedRock, rockRecordProblems } from './rock-trace.mjs';
 import { hasModelledBuildings } from './bake-map-buildings.mjs';
 import { facilityReadiness } from './facility-pipeline/facility-stage.mjs';
 import { reachableInSimulator, shoreRuleHash } from './map-shores-bake.mjs';
@@ -233,6 +234,16 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       if (problems.length) say('broken', 'traced water', problems.slice(0, 3).join('; '), `node tools/water-trace.mjs --ground ${groundId} --check (see docs/water-tracing-2026-12-05.md)`);
       else say('ok', 'traced water', `${record.bodies.length} bodies traced and looked at twice, drawn by every layout; ${record.untraced.length} kept as their builder drew them`);
       for (const [id, doubt] of Object.entries(record.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced water', `${id}: ${doubt.fault}`);
+    }
+    // the rock beside play and its stones (tools/rock-trace.mjs, 14 December 2026)
+    const rock = readTracedRock(groundId);
+    if (!rock) say('todo', 'traced rock', "its rock is its builders' rings, and no stone stands: trace the rock beside play from the photos and the laser",
+      `node tools/rock-trace.mjs --ground ${groundId} (see docs/rock-tracing-2026-12-14.md)`);
+    else {
+      const problems = rockRecordProblems(groundId);
+      if (problems.length) say('broken', 'traced rock', problems.slice(0, 3).join('; '), `node tools/rock-trace.mjs --ground ${groundId} --check (see docs/rock-tracing-2026-12-14.md)`);
+      else say('ok', 'traced rock', `${rock.sheets.length} rock sheets looked at twice; ${Object.values(rock.byLayout ?? {})[0]?.stones?.length ?? 0} stones stood by every layout`);
+      for (const [id, doubt] of Object.entries(rock.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced rock', `${id}: ${doubt.fault}`);
     }
   }
 

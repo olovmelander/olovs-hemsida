@@ -157,6 +157,7 @@ import { createButterflies } from './engine/butterflies.mjs';
 import { createFallingLeaves } from './engine/falling-leaves.mjs';
 import { createRain } from './engine/rain.mjs';
 import { puffyBushGeometry, roundedStoneGeometry, woodlandShrubGeometry } from './engine/cover-shapes.mjs';
+import { rockStoneMeshes } from './engine/rock-stones-mesh.mjs';
 import { cirrusFor } from './engine/painted-sky.mjs';
 import { guardParallelCompile } from './engine/webgl-compile-guard.mjs';
 import { warmFramePipelines } from './engine/warm-pipelines.mjs';
@@ -7245,6 +7246,21 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
   stumpMat.colorNode = mix(color(PAINTED_SCENERY.wood), color(PAINTED_SCENERY.cutWood),
     smoothstep(0.3, 0.37, LOCAL_HEIGHT));              /* pale cut face on top */
   stats.stumps = place('stumps', stump, stumpMat, STU, false);
+}
+/* THE TRACED BOULDERS (14 December 2026, owner: "Rock with boulders"): the stones tools/rock-trace.mjs measured
+   beside play, or placed by rule inside a traced rock area, as Lätt 3D stands them (engine/rock-stones-mesh.mjs).
+   Drawn on every ground whose pack carries them: they are measured, never scattered. ?rockstones=0 is the before. */
+{
+  const ROCK_STONES_ON = new URLSearchParams(location.search).get('rockstones') !== '0';
+  stats.rockStones = { on: ROCK_STONES_ON, packed: M.rock?.stones?.length ?? 0, stones: 0, draws: 0, unseated: 0 };
+  if (ROCK_STONES_ON && M.rock?.stones?.length) {
+    const granite = new THREE.MeshStandardNodeMaterial({ roughness: 0.92, metalness: 0, flatShading: true });
+    /* each stone's own colour (its instance colour), mottled as lichen mottles granite */
+    granite.colorNode = mix(color(0xc9c7c0), color(0xffffff), texture(DETAIL, positionWorld.xz.mul(0.35)).g);
+    const { meshes, stones, unseated } = rockStoneMeshes(M.rock.stones, terrainH, granite);
+    for (const mesh of meshes) { scene.add(mesh); stats.draws++; }
+    Object.assign(stats.rockStones, { stones, draws: meshes.length, unseated });
+  }
 }
 
 lap('ground cover (tufts, bushes, stones, stumps)');

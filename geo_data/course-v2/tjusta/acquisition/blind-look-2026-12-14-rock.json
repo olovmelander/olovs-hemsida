@@ -1,0 +1,664 @@
+{
+ "schemaVersion": 1,
+ "ground": "tjusta",
+ "date": "2026-12-14",
+ "purpose": "The measurements behind the answers to Tjusta's blind look of 14 December at the traced-rock build: capture d27a99437618, after the traced granite was drawn grey (commit 4cef72eb) and the map's bunker pills were kept off other sand (commit 0e52b3c8).",
+ "capture": "tjustabuild/cache/visual-review/d27a99437618-MD5OPu",
+ "captureReportSha256": "b83e3c7826df53eaf60c535de803ea3286e828a50bb59fa45e458239e390ae3c",
+ "frame": "World metres: x east and z south of E 669130.5, N 6611250.5 (EPSG:3006); y is the RH2000 height. The ground manifest names its own height origin (21.75 m), but the player and its cameras stand on RH2000 heights. Pixels are from the top left of the named picture.",
+ "rockColour": {
+  "sheets": "The 13 detailed views where the look before the fix (capture ace4f78ab3bb) saw traced outcrops as pale blue water or ice, in the boxes that look named.",
+  "before": {
+   "capture": "tjustabuild/cache/visual-review/ace4f78ab3bb-kaXqnt",
+   "captureReportSha256": "4068580bfa99a564914f316bf92d7db7842407ae91ba4b415fc498688b1bc5e9"
+  },
+  "paleBlue": "a pixel whose blue exceeds its red by more than 15 and its green, with a mean level over 140",
+  "paint": {
+   "palette": "apps/golf/src/engine/painted-world-palette.mjs rock 0x889aaf, a pale blue-grey",
+   "tjusta": "apps/golf/src/engine/scenery/tjusta.js groundAppearance.palette.rock 0x77776b",
+   "measured": "the traced rock's median on the 2025-06-14 photo: 90, 90, 86 on Tjusta, 87, 91, 86 on Johannesberg"
+  },
+  "perSheet": {
+   "tjusta-site-clubhouse-detailed": {
+    "boxes": [
+     [
+      130,
+      200,
+      120,
+      135
+     ],
+     [
+      60,
+      150,
+      180,
+      260
+     ],
+     [
+      1180,
+      1280,
+      290,
+      390
+     ]
+    ],
+    "pixels": 18250,
+    "paleBlueBefore": 0.317,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-machine-hall-detailed": {
+    "boxes": [
+     [
+      1060,
+      1280,
+      470,
+      720
+     ]
+    ],
+    "pixels": 55000,
+    "paleBlueBefore": 0.4897,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-grey-hall-detailed": {
+    "boxes": [
+     [
+      50,
+      260,
+      115,
+      265
+     ],
+     [
+      260,
+      300,
+      670,
+      700
+     ]
+    ],
+    "pixels": 32700,
+    "paleBlueBefore": 0.1488,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-range-detailed": {
+    "boxes": [
+     [
+      330,
+      410,
+      515,
+      585
+     ],
+     [
+      590,
+      620,
+      225,
+      240
+     ],
+     [
+      690,
+      720,
+      255,
+      265
+     ],
+     [
+      770,
+      800,
+      265,
+      275
+     ],
+     [
+      1100,
+      1140,
+      355,
+      375
+     ]
+    ],
+    "pixels": 7450,
+    "paleBlueBefore": 0.2834,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-practice-green-range-detailed": {
+    "boxes": [
+     [
+      1040,
+      1280,
+      405,
+      620
+     ]
+    ],
+    "pixels": 51600,
+    "paleBlueBefore": 0.3946,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-practice-green-chipping-detailed": {
+    "boxes": [
+     [
+      30,
+      60,
+      35,
+      42
+     ],
+     [
+      200,
+      260,
+      30,
+      45
+     ]
+    ],
+    "pixels": 1110,
+    "paleBlueBefore": 0.2802,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-chipping-target-1-detailed": {
+    "boxes": [
+     [
+      590,
+      920,
+      15,
+      85
+     ],
+     [
+      1030,
+      1280,
+      50,
+      105
+     ]
+    ],
+    "pixels": 36850,
+    "paleBlueBefore": 0.1917,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-chipping-target-2-detailed": {
+    "boxes": [
+     [
+      210,
+      390,
+      10,
+      55
+     ],
+     [
+      1060,
+      1280,
+      60,
+      150
+     ]
+    ],
+    "pixels": 27900,
+    "paleBlueBefore": 0.2928,
+    "paleBlueNow": 0
+   },
+   "tjusta-site-chipping-target-3-detailed": {
+    "boxes": [
+     [
+      790,
+      1280,
+      70,
+      295
+     ]
+    ],
+    "pixels": 110250,
+    "paleBlueBefore": 0.2109,
+    "paleBlueNow": 0
+   },
+   "tjusta-h01-approach": {
+    "boxes": [
+     [
+      100,
+      290,
+      320,
+      345
+     ],
+     [
+      60,
+      100,
+      340,
+      350
+     ]
+    ],
+    "pixels": 5150,
+    "paleBlueBefore": 0.1992,
+    "paleBlueNow": 0
+   },
+   "tjusta-h04-approach": {
+    "boxes": [
+     [
+      960,
+      1100,
+      350,
+      375
+     ],
+     [
+      1240,
+      1280,
+      385,
+      395
+     ]
+    ],
+    "pixels": 3900,
+    "paleBlueBefore": 0.2182,
+    "paleBlueNow": 0
+   },
+   "tjusta-h06-approach": {
+    "boxes": [
+     [
+      135,
+      225,
+      240,
+      265
+     ],
+     [
+      290,
+      350,
+      220,
+      245
+     ]
+    ],
+    "pixels": 3750,
+    "paleBlueBefore": 0.344,
+    "paleBlueNow": 0
+   },
+   "tjusta-h15-approach": {
+    "boxes": [
+     [
+      20,
+      440,
+      385,
+      530
+     ]
+    ],
+    "pixels": 60900,
+    "paleBlueBefore": 0.1703,
+    "paleBlueNow": 0
+   }
+  },
+  "reading": "In every box the look named, 15 to 49 percent of the pixels were pale blue before the fix and none are now. The look on this capture raised no water doubt on any outcrop."
+ },
+ "sameAsTheNightLook": {
+  "method": "Each sheet against the picture the look of 13 December, night, saw (capture 3f391aca19ea, the one blind-look-2026-12-13c.json measured): the mean absolute difference in 8-bit grey levels, and the share of pixels differing by more than 10, over the box named or the whole picture. Every camera is the same.",
+  "earlierCapture": "3f391aca19ea-9xupvG",
+  "earlierCaptureReportSha256": "3fe4ad439a1145e686f2c43f54876c1d0471f4c51ffb0c99392ec60f967d5bef",
+  "sheets": {
+   "tjusta-winter-campus": {
+    "box": [
+     60,
+     220,
+     100,
+     280
+    ],
+    "meanLevels": 0.36,
+    "over10": 0
+   },
+   "tjusta-winter-play": {
+    "box": [
+     100,
+     340,
+     155,
+     360
+    ],
+    "meanLevels": 1.46,
+    "over10": 0.0027
+   },
+   "tjusta-winter-play#edge": {
+    "box": [
+     0,
+     315,
+     50,
+     335
+    ],
+    "meanLevels": 2.38,
+    "over10": 0.028
+   },
+   "tjusta-winter-play#rightEdge": {
+    "box": [
+     1235,
+     285,
+     1260,
+     345
+    ],
+    "meanLevels": 0.95,
+    "over10": 0.0013
+   },
+   "tjusta-site-clubhouse-map": {
+    "box": null,
+    "meanLevels": 9.74,
+    "over10": 0.2786
+   },
+   "tjusta-site-clubhouse-terrace-map": {
+    "box": null,
+    "meanLevels": 6.73,
+    "over10": 0.1695
+   },
+   "tjusta-site-clubhouse-detailed": {
+    "box": null,
+    "meanLevels": 2.57,
+    "over10": 0.0586
+   },
+   "tjusta-h03": {
+    "box": null,
+    "meanLevels": 0.73,
+    "over10": 0.0063
+   },
+   "tjusta-h08": {
+    "box": null,
+    "meanLevels": 1.1,
+    "over10": 0.0105
+   },
+   "tjusta-h15": {
+    "box": null,
+    "meanLevels": 0.83,
+    "over10": 0.0091
+   },
+   "tjusta-site-range-shelter-detailed": {
+    "box": null,
+    "meanLevels": 1.55,
+    "over10": 0.01
+   },
+   "tjusta-site-chipping-target-1-map": {
+    "box": null,
+    "meanLevels": 0.65,
+    "over10": 0.0064
+   },
+   "tjusta-site-practice-green-range-map": {
+    "box": null,
+    "meanLevels": 5.57,
+    "over10": 0.115
+   },
+   "tjusta-site-farm-silo-mast-detailed": {
+    "box": null,
+    "meanLevels": 1.1,
+    "over10": 0.0057
+   },
+   "tjusta-h10": {
+    "box": null,
+    "meanLevels": 1.04,
+    "over10": 0.0134
+   }
+  },
+  "reading": "The winter boxes, the 3rd, 8th and 15th holes are the night look's pictures within 2.4 levels, so its measurements stand. The range shelter, the silo, the 10th and the first chipping target's map view are within 1.6. The two clubhouse map views and the range-side practice green's differ more, in their side panel (wind and the suggested club change from day to day) and in the buildings' shading; the yard mound stands in the same place in both."
+ },
+ "winterPlayRightEdge": {
+  "sheet": "tjusta-winter-play",
+  "camera": {
+   "pos": [
+    -552.9,
+    13.9,
+    654
+   ],
+   "look": [
+    -337.3,
+    15.2,
+    754.5
+   ],
+   "verticalFovDeg": 48
+  },
+  "probe": "output/rock-proto/trees-in-view.mjs (private): every tree record of the ground the current pack names, projected with the capture's camera",
+  "groundManifest": {
+   "path": "apps/golf/public/grounds/tjusta/ground-v2-693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7.json",
+   "sha256": "693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7"
+  },
+  "trees": [
+   {
+    "id": "tree-tjusta-035629",
+    "distance": 87.3,
+    "foot": [
+     1247,
+     343.3
+    ],
+    "top": [
+     1246.9,
+     317.8
+    ],
+    "halfWidthPx": 3.7,
+    "height": 2.76,
+    "radius": 0.4,
+    "subtype": null,
+    "play": "near",
+    "review": "approved",
+    "method": "derived-lidar"
+   },
+   {
+    "id": "tree-tjusta-035764",
+    "distance": 95.6,
+    "foot": [
+     1250,
+     313.5
+    ],
+    "top": [
+     1249.9,
+     289.9
+    ],
+    "halfWidthPx": 2.4,
+    "height": 2.79,
+    "radius": 0.28,
+    "subtype": null,
+    "play": "near",
+    "review": "approved",
+    "method": "derived-lidar"
+   }
+  ],
+  "reading": "The two small upright objects at the right edge (x 1240-1255, y 290-340) are two young trees the laser measured beside play, both approved: tree-tjusta-035629, 2.76 m tall, 87 m from the camera, foot at (1247, 343) and top at (1247, 318), and tree-tjusta-035764, 2.79 m tall, 96 m away, foot at (1250, 314) and top at (1250, 290). Neither has a measured type, so each is drawn as the ground's rule chooses, fitted to its 0.3-0.4 m crown."
+ },
+ "practiceGreenRange": {
+  "sheet": "tjusta-site-practice-green-range-detailed",
+  "camera": {
+   "pos": [
+    -33.28,
+    31.45,
+    -379.66
+   ],
+   "look": [
+    -21.23,
+    18.47,
+    -357.64
+   ],
+   "verticalFovDeg": 48,
+   "pitchDownDeg": 27.3
+  },
+  "poles": {
+   "method": "For each pole the darkest pixel of each row in its window, a line fitted through them, and the lean an upright line at that place takes in this camera: looking down 27.3 degrees, verticals meet below the picture at y 1924.",
+   "measured": [
+    {
+     "at": [
+      1004,
+      165
+     ],
+     "drawnLeanDeg": 11.1,
+     "uprightLeanDeg": 11.7
+    },
+    {
+     "at": [
+      1129,
+      112
+     ],
+     "drawnLeanDeg": 15.6,
+     "uprightLeanDeg": 15.1
+    },
+    {
+     "at": [
+      1203,
+      80
+     ],
+     "drawnLeanDeg": 17.2,
+     "uprightLeanDeg": 17
+    }
+   ],
+   "reading": "Each pole leans as an upright pole does in this camera, within 0.6 degrees: their angles differ because they stand at different distances from the picture's centre."
+  },
+  "outcropShadow": {
+   "sun": "the Dag light the pictures use, apps/golf/src/engine/atmosphere-presets.mjs noon dir [-0.22, 0.68, 0.42]",
+   "probe": "output/rock-proto/shadow-in-view.mjs (private): a ring of each crown at 45, 70 and 95 percent of its height, cast along the sun onto the ground at the tree's foot",
+   "control": {
+    "id": "tree-tjusta-035105",
+    "height": 3.86,
+    "foot": [
+     983,
+     636.3
+    ],
+    "shadowScreenBox": [
+     820,
+     605,
+     1029,
+     764
+    ],
+    "seen": "the pine inside the picture, whose drawn shadow lies below and left of it, about x 890-980, y 630-690"
+   },
+   "casters": [
+    {
+     "id": "tree-tjusta-037152",
+     "height": 8.19,
+     "radius": 2.03,
+     "foot": [
+      1282.8,
+      464.2
+     ],
+     "shadowScreenBox": [
+      1073,
+      451,
+      1342,
+      610
+     ]
+    },
+    {
+     "id": "tree-tjusta-004148",
+     "height": 8.72,
+     "radius": 4.21,
+     "foot": [
+      1508.1,
+      533.7
+     ],
+     "shadowScreenBox": [
+      1138,
+      461,
+      1815,
+      902
+     ]
+    }
+   ],
+   "darkPatch": {
+    "box": [
+     1150,
+     480,
+     1280,
+     620
+    ],
+    "samples": {
+     "1230,540": [
+      76,
+      92,
+      91
+     ],
+     "1250,590": [
+      68,
+      86,
+      86
+     ],
+     "1270,640": [
+      40,
+      70,
+      32
+     ],
+     "1100,450 (lit rock)": [
+      122,
+      128,
+      116
+     ],
+     "900,600 (lit turf)": [
+      106,
+      128,
+      66
+     ]
+    }
+   },
+   "reading": "The dark patch over the outcrop's right half and the grass beyond it is the shadow of two measured trees standing just outside the right edge of the picture: tree-tjusta-037152, whose foot is a pixel past the edge beside the outcrop, and tree-tjusta-004148. Their crowns' shadows fall exactly there, as the pine inside the picture shows its own. Shade keeps a share of the sky's blue, which shows bluer on grey rock than on green turf."
+  }
+ },
+ "hole04Pills": {
+  "sheet": "tjusta-h04 (the map panel, 824 x 1830 device pixels)",
+  "beforeThisFix": "tjustabuild/cache/visual-review/884b5598ef72-0nPGiy",
+  "now": "tjustabuild/cache/visual-review/d27a99437618-MD5OPu",
+  "rules": {
+   "cream": "pill fill #f6ecd2: R>=240, G>=228, 200<=B<=220",
+   "sand": "R>175, G>160, B>120, R>B+15 and not pill cream"
+  },
+  "perBunker": {
+   "beforeThisFix": [
+    {
+     "bunker": "236-250 m, left on the screen",
+     "deviceBox": [
+      80,
+      330,
+      222,
+      388
+     ],
+     "devicePixels": 8236,
+     "pillCream": 86,
+     "sand": 1999
+    },
+    {
+     "bunker": "242-253 m, right on the screen",
+     "deviceBox": [
+      246,
+      326,
+      330,
+      372
+     ],
+     "devicePixels": 3864,
+     "pillCream": 1749,
+     "sand": 460
+    }
+   ],
+   "now": [
+    {
+     "bunker": "236-250 m, left on the screen",
+     "deviceBox": [
+      80,
+      330,
+      222,
+      388
+     ],
+     "devicePixels": 8236,
+     "pillCream": 86,
+     "sand": 2001
+    },
+    {
+     "bunker": "242-253 m, right on the screen",
+     "deviceBox": [
+      246,
+      326,
+      330,
+      372
+     ],
+     "devicePixels": 3864,
+     "pillCream": 62,
+     "sand": 1053
+    }
+   ]
+  },
+  "reading": "Before the fix the left bunker's pill \"236-250 m\" stood on the right bunker (1,749 cream pixels in its box, 460 of sand), and that bunker's own pill \"242-253 m\" was not drawn. Now each pill stands beside its own sand: 62 cream pixels and 1,053 of sand in the right bunker's box, and both pills are drawn."
+ },
+ "ditchCrossings": {
+  "record": {
+   "path": "tjustabuild/mapping/crossing-review.json",
+   "sha256": "c36905f0da6c55b3d0235b83772f6f83a874ed3c3639bdb261223b8ca88ae2be"
+  },
+  "hole08": {
+   "way": "tjusta-route-08",
+   "channel": "w293867826",
+   "at": [
+    669252.7,
+    6610687.1
+   ],
+   "disposition": "no-structure",
+   "reason": "Vegetated channel ends in short grass here, visible in both years. No crossing deck. A dry photograph does not establish year-round flow.",
+   "earlier": "blind-look-2026-12-13c.json hole08Ditch"
+  },
+  "hole15": {
+   "way": "tjusta-route-15",
+   "channel": "w293867846",
+   "at": [
+    669321.3,
+    6610805
+   ],
+   "disposition": "no-structure",
+   "reason": "Drought colour on the fairway in 2025 and continuous ground in May 2023. No deck visible at the mapped line. The below-ground condition is unknown.",
+   "earlier": "blind-look-2026-12-13.json hole15Crossing"
+  },
+  "reading": "Where the line of play crosses the 8th's and the 15th's ditches the photos show turf, with no deck and no open water, so both modes draw dry ground there and the ditch on either side. The pictures of both holes are the night look's within 1.1 levels."
+ }
+}

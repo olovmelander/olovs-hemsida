@@ -20,9 +20,24 @@ function baseline(slug) {
   const gravel = new Set(review.features.filter(f => f.material === 'gravel').map(f => f.id));
   model.surround.yard = structuredClone(review.baseline.yard);
   model.veg.rock = structuredClone(review.baseline.rock);
+  delete model.rock; // the traced stones came on 14 December, after the review
   const mapped = model.scenery.mappedFeatures.filter(f => !gravel.has(f.id));
   if (mapped.length) model.scenery.mappedFeatures = mapped; else delete model.scenery.mappedFeatures;
   return { model, geo };
+}
+// The published ground as the review left it, before the traced rock stood in for the review's rock.
+function reviewedOnly(slug) {
+  const { model } = pack(slug);
+  model.veg.rock = review.features.filter(f => f.material === 'rock').flatMap(f => structuredClone(f.rings));
+  delete model.rock;
+  return model;
+}
+// A pack's traced rock, as its areas (packages/course-pack/traced-rock.mjs).
+function inTracedRock(model, point) {
+  return model.veg.rock.some(a => {
+    const area = Array.isArray(a) ? { ring: a, innerRings: [] } : a;
+    return inRing(...point, area.ring) && !(area.innerRings ?? []).some(hole => inRing(...point, hole));
+  });
 }
 
 const CORE = { x0: -260, z0: -880, x1: 300, z1: 320 };
@@ -67,7 +82,25 @@ describe('Johannesberg source-reviewed ground surfaces', () => {
     expect(applyGroundSurfaceReview(model, geo).id).toBe(review.id);
     expect(JSON.stringify(model)).toBe(rendered);
     const { groundSurfaceReview, ...reviewed } = model;
-    expect(reviewed).toEqual(pack(slug).model);
+    expect(reviewed).toEqual(reviewedOnly(slug));
+  });
+
+  it.each(review.courseSlugs)('the traced rock on the %s pack holds the review\'s rock and its controls', slug => {
+    const { model } = pack(slug);
+    expect(model.rock.stones.length).toBeGreaterThan(0);
+    for (const feature of review.features.filter(f => f.material === 'rock')) for (const ring of feature.rings) {
+      const centre = ring.reduce((s, [x, z]) => [s[0] + x / ring.length, s[1] + z / ring.length], [0, 0]);
+      expect(inTracedRock(model, centre), feature.id).toBe(true);
+    }
+    for (const c of review.controls.filter(c => c.expectedMaterial !== 'gravel')) {
+      expect(inTracedRock(model, c.point), c.id).toBe(c.expectedMaterial === 'rock');
+    }
+  });
+
+  it('refuses a carried pack whose rock changed without the traced stones', () => {
+    const { model, geo } = pack('johannesberg');
+    delete model.rock;
+    expect(() => applyGroundSurfaceReview(model, geo)).toThrow('geometry changed');
   });
 
   it('preserves the unpaved island as an interior exclusion, including through the compiler feature path', () => {

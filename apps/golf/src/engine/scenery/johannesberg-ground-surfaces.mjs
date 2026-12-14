@@ -34,8 +34,12 @@ export function applyGroundSurfaceReview(model, geo) {
   // the reviewed surfaces but not the stamp, and is recognised by its gravel's ids.
   const carried = model.groundSurfaceReview?.id === review.id
     || (model.surround?.yard === null && gravel.some(f => model.scenery?.mappedFeatures?.some(g => g.id === f.id)));
+  // Since 14 December a pack may carry the ground's traced rock (packages/course-pack/traced-rock.mjs: its areas as
+  // the vegetation's rock, its stones as `rock.stones`). The trace took this review's rock as its seeds and stands
+  // in its place; johannesberg-ground-surfaces.test.mjs holds the review's rock and its controls on the traced areas.
+  const tracedRock = Array.isArray(model.rock?.stones);
   if (carried) {
-    if (model.surround?.yard !== null || !same(vegetation?.rock, rocks)
+    if (model.surround?.yard !== null || (!tracedRock && !same(vegetation?.rock, rocks))
       || !gravel.every(f => same(model.scenery?.mappedFeatures?.find(g => g.id === f.id), f))) {
       throw new Error('Johannesberg ground review: reviewed geometry changed');
     }

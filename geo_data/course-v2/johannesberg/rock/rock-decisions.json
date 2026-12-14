@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 1,
+  "groundId": "johannesberg",
+  "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it.",
+  "notRock": [
+    {
+      "id": "johannesberg-manor-southwest",
+      "ring": [
+        [
+          679286.4,
+          6626176
+        ],
+        [
+          679344,
+          6626176
+        ],
+        [
+          679344,
+          6626246
+        ],
+        [
+          679286.4,
+          6626246
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t679296_6626176): the manor's south-west corner, its car park, the fenced court, the lawn west of the long barn and the work yard south of it. Small outlines there lay on a dark patch of lawn, at a road's edge, along the parked cars and on the lawn beside the car park (a building site on the 2021 photo); no rock shows in this corner on either photo."
+    },
+    {
+      "id": "johannesberg-green-paths-11",
+      "ring": [
+        [
+          679825,
+          6625135
+        ],
+        [
+          679831,
+          6625137
+        ],
+        [
+          679847,
+          6625107
+        ],
+        [
+          679841,
+          6625104
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t679808_6625024): the white gravel path along the west side of the green complex, mapped by no way, traced as rock along its length (its tyre tracks and loose gravel are as mottled as granite)."
+    },
+    {
+      "id": "johannesberg-green-paths-11-east",
+      "ring": [
+        [
+          679842,
+          6625106
+        ],
+        [
+          679852,
+          6625104
+        ],
+        [
+          679862,
+          6625110
+        ],
+        [
+          679871,
+          6625132
+        ],
+        [
+          679877,
+          6625130
+        ],
+        [
+          679867,
+          6625102
+        ],
+        [
+          679852,
+          6625097
+        ],
+        [
+          679841,
+          6625100
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t679808_6625024): the white gravel path across the south of the same green complex and up its east side, mapped by no way, traced as rock along its length. The heap of stones between the two paths is outside both rings and stays rock."
+    },
+    {
+      "id": "johannesberg-white-path-north",
+      "ring": [
+        [
+          679377,
+          6625846
+        ],
+        [
+          679385,
+          6625847
+        ],
+        [
+          679396,
+          6625821
+        ],
+        [
+          679396,
+          6625804
+        ],
+        [
+          679388,
+          6625804
+        ],
+        [
+          679388,
+          6625819
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December and the blind look before it (sheet t679296_6625792): the white gravel path from the bridge south past the small green, traced as rock where its mapped line runs a few metres off it."
+    },
+    {
+      "id": "johannesberg-farm-yard",
+      "ring": [
+        [
+          679007,
+          6624812
+        ],
+        [
+          679040,
+          6624812
+        ],
+        [
+          679040,
+          6624768
+        ],
+        [
+          679007,
+          6624768
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December and the blind look before it (sheet t678912_6624768): the farm yard north of the red barn, its timber stacks, machinery, a white roofed structure and the gravel among them, traced as rock with boulders."
+    },
+    {
+      "id": "johannesberg-storage-yard",
+      "ring": [
+        [
+          679406,
+          6626178
+        ],
+        [
+          679440,
+          6626178
+        ],
+        [
+          679440,
+          6626146
+        ],
+        [
+          679406,
+          6626146
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December and the blind look before it (sheet t679296_6626048): the storage yard by the barn north-east of the green, its stacked white material and parked green machines, traced as rock. The outcrop beside the path west of it is outside this ring and stays rock."
+    },
+    {
+      "id": "johannesberg-footbridge",
+      "ring": [
+        [
+          679235,
+          6625939
+        ],
+        [
+          679244,
+          6625939
+        ],
+        [
+          679244,
+          6625928
+        ],
+        [
+          679235,
+          6625928
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t679168_6625920): the white footbridge between the two ponds, mapped as no bridge, traced as rock on its deck."
+    },
+    {
+      "id": "johannesberg-tee-shelter",
+      "ring": [
+        [
+          679641,
+          6625218
+        ],
+        [
+          679653,
+          6625218
+        ],
+        [
+          679653,
+          6625206
+        ],
+        [
+          679641,
+          6625206
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t679552_6625152): the white roof of the shelter beside the tee, a building no map marks, traced as rock."
+    },
+    {
+      "id": "johannesberg-clubhouse-beds",
+      "ring": [
+        [
+          679241,
+          6626212
+        ],
+        [
+          679268,
+          6626212
+        ],
+        [
+          679268,
+          6626170
+        ],
+        [
+          679241,
+          6626170
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t679168_6626176): the planted beds beside the paved paths south-west of the car park, traced as rock with boulders; no rock shows in them on either photo."
+    },
+    {
+      "id": "johannesberg-clubhouse-patio",
+      "ring": [
+        [
+          679209,
+          6626150
+        ],
+        [
+          679222,
+          6626150
+        ],
+        [
+          679222,
+          6626141
+        ],
+        [
+          679209,
+          6626141
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December and the blind look before it (sheet t679168_6626048): the white patio with its tables on the outcrop south of the clubhouse terrace. The granite round it is real and stays rock; the patio is not."
+    },
+    {
+      "id": "johannesberg-brush-pile",
+      "ring": [
+        [
+          679418,
+          6625474
+        ],
+        [
+          679444,
+          6625474
+        ],
+        [
+          679458,
+          6625460
+        ],
+        [
+          679458,
+          6625452
+        ],
+        [
+          679418,
+          6625456
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t679424_6625408, its years disagree): a long pile of pale brushwood along the forest edge, traced as rock with boulders."
+    },
+    {
+      "id": "johannesberg-meadow-shadow",
+      "decidedOn": "2026-12-14",
+      "why": "A tree's shadow on meadow grass at the clear-cut's edge: no rock on either photo (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          678869,
+          6626375.5
+        ],
+        [
+          678882.1,
+          6626375.5
+        ],
+        [
+          678882.1,
+          6626361.9
+        ],
+        [
+          678869,
+          6626361.9
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-new-material-ditch",
+      "decidedOn": "2026-12-14",
+      "why": "Grey-white lumpy material beside white blocks, dark shrubs in 2021: new since then, not rock (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679033.3,
+          6625961.9
+        ],
+        [
+          679041.5,
+          6625961.9
+        ],
+        [
+          679041.5,
+          6625950.6
+        ],
+        [
+          679033.3,
+          6625950.6
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-flowering-bush",
+      "decidedOn": "2026-12-14",
+      "why": "A white patch that is a dark shrub in 2021: a bush in flower (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679035.7,
+          6626370.7
+        ],
+        [
+          679045.7,
+          6626370.7
+        ],
+        [
+          679045.7,
+          6626361.3
+        ],
+        [
+          679035.7,
+          6626361.3
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-pond-spoil-east",
+      "decidedOn": "2026-12-14",
+      "why": "White lumpy material on the pond's north-east side, new since 2021 when the pond still held vegetation islands: its dredging spoil (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679139.5,
+          6625981.1
+        ],
+        [
+          679148.9,
+          6625981.1
+        ],
+        [
+          679148.9,
+          6625970.6
+        ],
+        [
+          679139.5,
+          6625970.6
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-track-end-heap",
+      "decidedOn": "2026-12-14",
+      "why": "A smooth pale tan heap at the end of a track, sand or soil (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679185.5,
+          6624686.9
+        ],
+        [
+          679193.7,
+          6624686.9
+        ],
+        [
+          679193.7,
+          6624677.1
+        ],
+        [
+          679185.5,
+          6624677.1
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-cart-path-shade",
+      "decidedOn": "2026-12-14",
+      "why": "The cart path where it runs through the trees in shadow (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679262.9,
+          6625477.9
+        ],
+        [
+          679271.5,
+          6625477.9
+        ],
+        [
+          679271.5,
+          6625463.5
+        ],
+        [
+          679262.9,
+          6625463.5
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-cart-path-sunlit",
+      "decidedOn": "2026-12-14",
+      "why": "The sunlit pale cart path itself (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679264.3,
+          6625452
+        ],
+        [
+          679277.9,
+          6625452
+        ],
+        [
+          679277.9,
+          6625437.5
+        ],
+        [
+          679264.3,
+          6625437.5
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-bridge-white-band",
+      "decidedOn": "2026-12-14",
+      "why": "A soft white band south of the path by the bridge, grass and tree shade in 2021 (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679262.3,
+          6625698.2
+        ],
+        [
+          679284.1,
+          6625698.2
+        ],
+        [
+          679284.1,
+          6625684.8
+        ],
+        [
+          679262.3,
+          6625684.8
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-pond-spoil-west",
+      "decidedOn": "2026-12-14",
+      "why": "The pond's west bank, a tan vegetated strip in 2021 and a white lumpy mass in 2025: its dredging spoil (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679181.3,
+          6625976
+        ],
+        [
+          679193.7,
+          6625976
+        ],
+        [
+          679193.7,
+          6625945.8
+        ],
+        [
+          679181.3,
+          6625945.8
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-clubhouse-grass-strip",
+      "decidedOn": "2026-12-14",
+      "why": "A grass strip at the clubhouse's east end (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679219.4,
+          6626171.8
+        ],
+        [
+          679226.2,
+          6626171.8
+        ],
+        [
+          679226.2,
+          6626158.4
+        ],
+        [
+          679219.4,
+          6626158.4
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-range-walkway",
+      "decidedOn": "2026-12-14",
+      "why": "The pink walkway behind the range bays, partly in a tree's shadow (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679206.9,
+          6626273.3
+        ],
+        [
+          679217.4,
+          6626273.3
+        ],
+        [
+          679217.4,
+          6626254.9
+        ],
+        [
+          679206.9,
+          6626254.9
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-dark-hollow",
+      "decidedOn": "2026-12-14",
+      "why": "A dark brown hollow, bare soil in 2021 (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679223.9,
+          6626206.1
+        ],
+        [
+          679230.4,
+          6626206.1
+        ],
+        [
+          679230.4,
+          6626197.9
+        ],
+        [
+          679223.9,
+          6626197.9
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-path-into-wood",
+      "decidedOn": "2026-12-14",
+      "why": "The gravel path where it enters the wood (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679349.5,
+          6625746.5
+        ],
+        [
+          679359.7,
+          6625746.5
+        ],
+        [
+          679359.7,
+          6625738.3
+        ],
+        [
+          679349.5,
+          6625738.3
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-cream-heap",
+      "decidedOn": "2026-12-14",
+      "why": "A smooth pale cream heap of sand or gravel, not on the 2021 photo (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679395.1,
+          6625948.6
+        ],
+        [
+          679404.1,
+          6625948.6
+        ],
+        [
+          679404.1,
+          6625936.2
+        ],
+        [
+          679395.1,
+          6625936.2
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-gravel-yard",
+      "decidedOn": "2026-12-14",
+      "why": "A yard of sand or gravel heaps, a work yard with a mast in 2021 (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679323.1,
+          6626173.1
+        ],
+        [
+          679332.9,
+          6626173.1
+        ],
+        [
+          679332.9,
+          6626163.1
+        ],
+        [
+          679323.1,
+          6626163.1
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-cart-path-by-green",
+      "decidedOn": "2026-12-14",
+      "why": "The cart path by the green (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679351.2,
+          6626066.4
+        ],
+        [
+          679358.9,
+          6626066.4
+        ],
+        [
+          679358.9,
+          6626055.2
+        ],
+        [
+          679351.2,
+          6626055.2
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-hotel-wall",
+      "decidedOn": "2026-12-14",
+      "why": "A building's white wall by the hotel (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679342.6,
+          6626244.1
+        ],
+        [
+          679352.8,
+          6626244.1
+        ],
+        [
+          679352.8,
+          6626231.1
+        ],
+        [
+          679342.6,
+          6626231.1
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-hotel-bank",
+      "decidedOn": "2026-12-14",
+      "why": "A grassed bank beside the hotel (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679342.6,
+          6626230.5
+        ],
+        [
+          679351.5,
+          6626230.5
+        ],
+        [
+          679351.5,
+          6626222.7
+        ],
+        [
+          679342.6,
+          6626222.7
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-soil-yard",
+      "decidedOn": "2026-12-14",
+      "why": "A yard of sand or soil heaps, a work yard with machines in 2021 (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679346.9,
+          6626183.2
+        ],
+        [
+          679378.4,
+          6626183.2
+        ],
+        [
+          679378.4,
+          6626167.1
+        ],
+        [
+          679346.9,
+          6626167.1
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-gravel-path-south",
+      "decidedOn": "2026-12-14",
+      "why": "The pale gravel path from the fairway's south edge into the trees (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679487.2,
+          6624914.9
+        ],
+        [
+          679505.3,
+          6624914.9
+        ],
+        [
+          679505.3,
+          6624898.7
+        ],
+        [
+          679487.2,
+          6624898.7
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-wood-edge-green",
+      "decidedOn": "2026-12-14",
+      "why": "Green vegetation at the wood's edge west of the fairway's stone island (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679581,
+          6624853.6
+        ],
+        [
+          679588.5,
+          6624853.6
+        ],
+        [
+          679588.5,
+          6624846.4
+        ],
+        [
+          679581,
+          6624846.4
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-forest-track-ruts",
+      "decidedOn": "2026-12-14",
+      "why": "A forest track with two parallel wheel ruts (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          679924.7,
+          6625134.4
+        ],
+        [
+          679937.5,
+          6625134.4
+        ],
+        [
+          679937.5,
+          6625115.1
+        ],
+        [
+          679924.7,
+          6625115.1
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-solar-row-west",
+      "decidedOn": "2026-12-14",
+      "why": "The west end of a row of solar panels north of the course, a bare field in 2021 (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          679080.5,
+          6626424.6
+        ],
+        [
+          679088.5,
+          6626424.6
+        ],
+        [
+          679088.5,
+          6626416.8
+        ],
+        [
+          679080.5,
+          6626416.8
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-solar-row-east",
+      "decidedOn": "2026-12-14",
+      "why": "A row of solar panels north of the course, a bare field in 2021 (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          679144.2,
+          6626433.5
+        ],
+        [
+          679155.8,
+          6626433.5
+        ],
+        [
+          679155.8,
+          6626428.3
+        ],
+        [
+          679144.2,
+          6626428.3
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-cart-path-by-green-north",
+      "decidedOn": "2026-12-14",
+      "why": "The cart path beside the green west of the barns (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          679344.2,
+          6626103
+        ],
+        [
+          679351.7,
+          6626103
+        ],
+        [
+          679351.7,
+          6626095.7
+        ],
+        [
+          679344.2,
+          6626095.7
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-gravel-path-by-stream",
+      "decidedOn": "2026-12-14",
+      "why": "The pale gravel cart path beside the stream north-east of the fairway, with stones drawn on it (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          679265.8,
+          6625464.5
+        ],
+        [
+          679281.7,
+          6625464.5
+        ],
+        [
+          679281.7,
+          6625449.1
+        ],
+        [
+          679265.8,
+          6625449.1
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-white-gable",
+      "decidedOn": "2026-12-14",
+      "why": "The white wall of a building's gable at the edge of the estate (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          679412,
+          6626182.5
+        ],
+        [
+          679421.6,
+          6626182.5
+        ],
+        [
+          679421.6,
+          6626176.5
+        ],
+        [
+          679412,
+          6626176.5
+        ]
+      ]
+    },
+    {
+      "id": "johannesberg-hotel-car-park-bed",
+      "decidedOn": "2026-12-14",
+      "why": "A pinkish bed beside the hotel's car park (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          679296.8,
+          6626253.9
+        ],
+        [
+          679307.2,
+          6626253.9
+        ],
+        [
+          679307.2,
+          6626244.5
+        ],
+        [
+          679296.8,
+          6626244.5
+        ]
+      ]
+    }
+  ]
+}
