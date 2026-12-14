@@ -29,6 +29,14 @@ is the newest summer photo with the traced rock outlined in cyan and the stones 
 the second is the same photo bare, so you can see what the marks cover; the third is the
 leaf-off spring photo, where rock reads grey or blue-grey against tan dormant grass.
 
+Hard ground (the gravel, asphalt and paving round a club's buildings: yards, car parks, terraces,
+roads and paths) is looked at the same way, from its own sheets
+(`output/hard-ground-trace/<ground>/blind/*.png`, since 14 December 2026): one 128 m tile a sheet,
+named by its tile id, north up. Its first panel is the newest summer photo with the traced hard
+ground filled magenta, the ways it moved in cyan, the car parks outlined in yellow, and the hard
+ground mapped before the trace outlined in orange (drawn as such already: no magenta is needed
+inside it); the second is the same photo bare. Black strips are outside the photo.
+
 ## What you must not do
 
 - Do not open any file other than the sheets you were pointed to. Not the decisions, not the
@@ -77,6 +85,15 @@ Look at every ring on every sheet, not at a sample. For each one ask:
   the trees), so do not doubt its absence there.
   Key a rock doubt by the sheet id, and say where on the sheet (north-west, centre, ...) and
   what is there, in one sentence; a sheet with several faults gets one sentence naming each.
+- **Hard ground:** does the magenta (and the ground outlined in orange) lie on bare, hard ground:
+  gravel, asphalt, paving, a yard, a car park or a terrace? Doubt either on lawn, rough, a meadow,
+  a bed, a field, a roof, a heap of soil or a shadow on grass, and doubt a clear gravel or paved
+  yard, car park or way beside the club's buildings that has neither magenta nor an orange outline.
+  Cars standing on hard ground are part of it; a car parked on grass is not. A cyan line should run
+  along a road or path the photo shows. A yellow outline should hold a car park's bays; a car park
+  beside the buildings with no outline is a doubt. Ways through woods and fields away from the
+  buildings are not traced as areas: do not doubt their absence. Key a hard-ground doubt by the
+  sheet id, as for rock.
 - **Both years:** if the two photos disagree (a deck on one and not the other, sand where the
   other shows turf, water where the other shows ground), record it as a doubt whose reason
   begins "Years disagree:". The tracing photo is the newer one and wins for outlines, but the
@@ -105,8 +122,8 @@ One JSON file, at the path you are told, and nothing else:
 
 Replace the example count with the number of labelled features you actually examined on each sheet.
 Count the same feature on two photo dates as one panel. Include every sheet you were assigned.
-For a water or rock review use the same format without the surface manifest digest; a rock
-review's `looked` is one number a sheet, the outlines and stone marks you examined together
+For a water, rock or hard-ground review use the same format without the surface manifest digest; a rock
+or hard-ground review's `looked` is one number a sheet, the outlines and stone marks you examined together
 (an estimate where marks crowd), and its doubts and cannot-tells are keyed by sheet id: a sheet
 with both gets one sentence in each.
 Report how many features you examined, how many you doubt and the clearest examples.

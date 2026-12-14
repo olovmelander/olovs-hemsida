@@ -55,6 +55,7 @@ import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
 import { nearPlayWaterProblems, readRecord as readTracedWater, readWaterSurvey, waterRecordProblems } from './water-trace.mjs';
 import { readRecord as readTracedRock, rockRecordProblems } from './rock-trace.mjs';
+import { readRecord as readTracedHardGround, hardGroundProblems } from './hard-ground-trace.mjs';
 import { hasModelledBuildings } from './bake-map-buildings.mjs';
 import { facilityReadiness } from './facility-pipeline/facility-stage.mjs';
 import { reachableInSimulator, shoreRuleHash } from './map-shores-bake.mjs';
@@ -244,6 +245,16 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       if (problems.length) say('broken', 'traced rock', problems.slice(0, 3).join('; '), `node tools/rock-trace.mjs --ground ${groundId} --check (see docs/rock-tracing-2026-12-14.md)`);
       else say('ok', 'traced rock', `${rock.sheets.length} rock sheets looked at twice; ${Object.values(rock.byLayout ?? {})[0]?.stones?.length ?? 0} stones stood by every layout`);
       for (const [id, doubt] of Object.entries(rock.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced rock', `${id}: ${doubt.fault}`);
+    }
+    // the hard ground round the club (tools/hard-ground-trace.mjs, 14 December 2026)
+    const hard = readTracedHardGround(groundId);
+    if (!hard) say('todo', 'traced hard ground', "its yards, car parks and the ways round the club are its builder's: trace them from the photos and the laser",
+      `node tools/hard-ground-trace.mjs --ground ${groundId} (see docs/hard-ground-tracing-2026-12-14.md)`);
+    else {
+      const problems = hardGroundProblems(groundId);
+      if (problems.length) say('broken', 'traced hard ground', problems.slice(0, 3).join('; '), `node tools/hard-ground-trace.mjs --ground ${groundId} --check (see docs/hard-ground-tracing-2026-12-14.md)`);
+      else say('ok', 'traced hard ground', `${hard.sheets.length} sheets looked at twice; ${hard.areas.length} hard areas and ${hard.lots.filter(l => l.found).length} car parks carried by every model and drawn by every pack`);
+      for (const [id, doubt] of Object.entries(hard.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced hard ground', `${id}: ${doubt.fault}`);
     }
   }
 

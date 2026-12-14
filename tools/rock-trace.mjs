@@ -36,7 +36,7 @@ import { mappedLineHalfWidth } from '../apps/golf/src/engine/surface-features.mj
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 import { compilePack } from '../packages/course-pack/compile-pack.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
-import { carrySecondLook, secondLook, secondLookErrors } from '../packages/course-geo/mapping/ring-review.mjs';
+import { carrySecondLook, keepUnnamedSheets, secondLook, secondLookErrors } from '../packages/course-geo/mapping/ring-review.mjs';
 import { tracedRockPath, tracedRockFor, packRockOf } from '../packages/course-pack/traced-rock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -176,7 +176,7 @@ export async function rockJob(groundId, { photosRoot, laserRoot, out }) {
 
 /* The laser's ground returns over the tiles, from the ground's tree cache (trees.json cacheDir/copc), written once
    to the output as float32 offsets from the tiles' south-west corner. None, and the stones keep their rule. */
-function readLaserGround(groundId, roots, tiles, out) {
+export function readLaserGround(groundId, roots, tiles, out) {
   const configFile = path.join(ROOT, 'course-workflows', groundId, 'trees.json');
   if (!fs.existsSync(configFile) || !tiles.length) return null;
   const config = json(configFile);
@@ -195,7 +195,7 @@ function readLaserGround(groundId, roots, tiles, out) {
 
 /* Always through pixi (Windows' application control refuses the environment's GDAL run bare). A worktree borrows
    the environment of the checkout whose caches it reads, or BANVY_MAPPING_ROOT's. */
-function mappingPython(photosRoot) {
+export function mappingPython(photosRoot) {
   const installed = root => root && fs.existsSync(path.join(root, 'packages/course-geo/toolchain/.pixi/envs/mapping/conda-meta'));
   const root = [ROOT, photosRoot, process.env.BANVY_MAPPING_ROOT].find(installed) ?? ROOT;
   return [PIXI, ['run', '--manifest-path', path.join(root, 'packages/course-geo/toolchain/pixi.toml'), '-e', 'mapping', '--frozen', 'python', '-I']];
@@ -306,7 +306,7 @@ function recordSecond(groundId, verdictsFile, out = outOf(groundId)) {
     if (verdicts.sheetSha256 && verdicts.sheetSha256[name] !== sha256(file)) throw new Error('blind rock sheet changed since the look: ' + name);
   }
   const ids = new Set(record.sheets.map(s => s.id));
-  const second = secondLook(verdicts, ids, record.second ?? null);
+  const second = keepUnnamedSheets(secondLook(verdicts, ids, record.second ?? null), record.second ?? null, new Set(named.map(name => name.replace(/\.png$/, ''))));
   const seen = { ...(record.second?.seen ?? {}) };
   for (const name of named) { const id = name.replace(/\.png$/, ''); const sheet = record.sheets.find(s => s.id === id); if (sheet) seen[id] = sheet.signature; }
   record.second = { ...second, seen, unseen: record.sheets.filter(s => seen[s.id] !== s.signature).map(s => s.id) };

@@ -21,13 +21,16 @@ function baseline(slug) {
   model.surround.yard = structuredClone(review.baseline.yard);
   model.veg.rock = structuredClone(review.baseline.rock);
   delete model.rock; // the traced stones came on 14 December, after the review
-  const mapped = model.scenery.mappedFeatures.filter(f => !gravel.has(f.id));
+  // and so did the traced hard ground (tools/hard-ground-trace.mjs): its yards, taken out here as the stones are
+  const mapped = model.scenery.mappedFeatures.filter(f => !gravel.has(f.id) && f.prov !== 'hard-ground-trace');
   if (mapped.length) model.scenery.mappedFeatures = mapped; else delete model.scenery.mappedFeatures;
   return { model, geo };
 }
-// The published ground as the review left it, before the traced rock stood in for the review's rock.
+// The published ground as the review left it, before the traced rock stood in for the review's rock, and without
+// the traced hard ground's yards, as the baseline is.
 function reviewedOnly(slug) {
   const { model } = pack(slug);
+  model.scenery.mappedFeatures = model.scenery.mappedFeatures.filter(f => f.prov !== 'hard-ground-trace');
   model.veg.rock = review.features.filter(f => f.material === 'rock').flatMap(f => structuredClone(f.rings));
   delete model.rock;
   return model;
@@ -94,6 +97,16 @@ describe('Johannesberg source-reviewed ground surfaces', () => {
     }
     for (const c of review.controls.filter(c => c.expectedMaterial !== 'gravel')) {
       expect(inTracedRock(model, c.point), c.id).toBe(c.expectedMaterial === 'rock');
+    }
+  });
+
+  it.each(review.courseSlugs)('the traced hard ground on the %s pack keeps every control the review measured', slug => {
+    const { model } = pack(slug);
+    expect(model.scenery.mappedFeatures.some(f => f.prov === 'hard-ground-trace')).toBe(true);
+    const { at } = atlas(model);
+    for (const c of review.controls) {
+      if (c.expectedMaterial === 'natural') expect([SURFACE.GRAVEL, SURFACE.ROCK, SURFACE.ASPHALT, SURFACE.SAND], c.id).not.toContain(at(...c.point));
+      else expect(at(...c.point), c.id).toBe(c.expectedMaterial === 'rock' ? SURFACE.ROCK : SURFACE.GRAVEL);
     }
   });
 

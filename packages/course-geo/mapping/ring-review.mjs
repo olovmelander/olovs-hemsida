@@ -484,6 +484,17 @@ export function secondLook(verdicts, ids, previous = null) {
   return { reviewer: verdicts.reviewer, reviewedOn: verdicts.reviewedOn, sheets: verdicts.sheets ?? null, looked: verdicts.looked ?? null, unseen: [], doubts, cannotTell };
 }
 
+/** A sheet-by-sheet second look (the rock's and the hard ground's) is shown the sheets that changed, not every sheet:
+ * what was said of the others stands, their open doubts and the answers to what could not be told there included.
+ * secondLook keeps only answered doubts, since a ring look is shown every ring it has not seen. */
+export function keepUnnamedSheets(second, previous, named) {
+  if (!previous) return second;
+  const doubts = { ...second.doubts };
+  for (const [id, doubt] of Object.entries(previous.doubts ?? {})) if (!named.has(id) && !(id in doubts)) doubts[id] = doubt;
+  const answers = Object.fromEntries(Object.entries(previous.cannotTellAnswers ?? {}).filter(([id]) => !named.has(id) && second.cannotTell?.[id]));
+  return { ...second, doubts, ...(Object.keys(answers).length ? { cannotTellAnswers: answers } : {}) };
+}
+
 /** A second look after the first look was taken again: the rings that moved are ones the second reviewer has not
  * seen, an open doubt on one of them went with the line it doubted, and what was said of a ring that is gone goes. */
 export function carrySecondLook(second, moved, ids) {

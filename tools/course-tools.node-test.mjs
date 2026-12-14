@@ -344,7 +344,7 @@ test('every published ground\'s decision files can be traced, and a broken one s
 test('a rebuild runs the ground\'s own steps in the one order, with the ring review as a gate before the layers', () => {
   const ids = plan => plan.map(step => step.id);
   const full = rebuildPlan('bro-hof');
-  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'rock', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough', 'pictures', 'look', 'verdict']);
+  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'rock', 'hard-ground', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough', 'pictures', 'look', 'verdict']);
   const satellite = full.find(step => step.id === 'woodland-change');
   assert.equal(satellite.gate, undefined);
   assert.equal(satellite.advisory, true);
@@ -382,7 +382,7 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.ok(!full.some(step => commandsOf(step).flat().some(part => /gpu-pass|bake-(water|ground-tints|vista)|make-posters|git/.test(part))), 'no GPU work, no bake, no push');
   assert.deepEqual(full.find(step => step.id === 'inventory').commands.at(-1).slice(1),
     ['packages/course-geo/check-manifests.mjs', '--ground', 'bro-hof']);
-  assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'rock', 'tests', 'inventory', 'pin']);
+  assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'rock', 'hard-ground', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);
   // built before the shared tracer: no trace and its own model inventory, but since 13 December its rings are looked
@@ -397,7 +397,7 @@ test('a rebuild serves a ground before it has a production profile, and an older
   // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack
   assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: false, hasCard: true, published: true });
   const own = ids(rebuildPlan('angso'));
-  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'rock', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough']);
+  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'rock', 'hard-ground', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough']);
   assert.ok(!own.includes('trace'), 'its outlines are an export of its model: the tracer must never run over them');
 
   // a new ground has its card and its decisions long before its profile: the outlines are traced from the card alone
@@ -673,6 +673,9 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   // every published ground is to have its rock traced (tools/rock-trace.mjs); until it has, the doctor says so
   const rock = fs.existsSync(path.join(ROOT, 'geo_data/course-v2/bro-hof/rock/traced-rock.json')) ? []
     : ["traced rock: its rock is its builders' rings, and no stone stands: trace the rock beside play from the photos and the laser"];
+  // and its hard ground round the club (tools/hard-ground-trace.mjs)
+  const hard = fs.existsSync(path.join(ROOT, 'geo_data/course-v2/bro-hof/hard-ground/traced-hard-ground.json')) ? []
+    : ["traced hard ground: its yards, car parks and the ways round the club are its builder's: trace them from the photos and the laser"];
   const quality = checkGroundQuality({ groundId: 'bro-hof' });
   assert.equal(broHof.find(f => f.about === 'quality gate').level, quality.ok ? 'ok' : 'broken',
     'the doctor must carry real canopy and crossing faults through to the ground status');
@@ -696,7 +699,7 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.equal(trees.history.acceptance, 'course-workflows/bro-hof/owner-acceptance.json');
   assert.match(trees.text, /0\.784.*0\.807.*166.*gate missed/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges, ...expectedPreparation, ...expectedIslands.map(item => 'land-use islands: ' + item), ...release, ...rock].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...expectedPreparation, ...expectedIslands.map(item => 'land-use islands: ' + item), ...release, ...rock, ...hard].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
