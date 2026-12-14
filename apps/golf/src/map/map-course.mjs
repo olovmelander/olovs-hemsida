@@ -18,6 +18,7 @@ import { clubRecord } from './map-club-buildings.mjs';
 import { rangeMowing } from '../engine/range-mowing.mjs';
 import { isTurfRangeTarget, mappedPathSurface } from '../engine/surface-features.mjs';
 import { measuredMatLine } from '../engine/range-mat-line.mjs';
+import { tracedTeeLine } from './map-range-bays.mjs';
 import { fittedTransportLine } from '../engine/transport-line.mjs';
 import { roadSurface, parkingSurface } from '../engine/road-surface.mjs';
 import { surveyedParkingSpots } from '../engine/surveyed-parking.mjs';
@@ -132,6 +133,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
 
   const { scenery = {}, veg = {}, infra = {}, surround = {} } = vectors;
   const photographedMats = measuredMatLine(scenery.rangeFacilities);
+  const tracedLine = photographedMats ? null : tracedTeeLine(scenery.rangeFacilities, (scenery.range ?? [])[0]);
   const lines = (items, { fit = false, surface = false } = {}) => (items ?? [])
     .filter(item => validRing(item?.line, 2))
     .map(item => ({ line: placeAll(fit ? fittedTransportLine(item.line) : item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
@@ -258,9 +260,9 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     pistes: rings(far?.pistes),
     rangeMarkers: rings(rangeMarkers),
     rangePoles: (scenery.rangeFacilities?.poles ?? []).map(({ id, c, height }) => ({ id, c: place(c), height })),
-    mats: rings([...traced.mats, ...(photographedMats?.mats ?? (scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) =>
+    mats: rings([...traced.mats, ...(photographedMats?.mats ?? tracedLine?.mats ?? (scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) =>
       [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]]))]),
-    paved: rings([...traced.paved, ...(photographedMats?.paving ?? [])]),
+    paved: rings([...traced.paved, ...(photographedMats?.paving ?? tracedLine?.paving ?? [])]),
     bareGround: rings(traced.bare),
     courts: rings(traced.courts),
     roofs: rings(traced.roofs),

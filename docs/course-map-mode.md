@@ -225,6 +225,19 @@ when a club's buildings are republished: `map-club-buildings.test.mjs` compares 
 record with its sources and its ground's frame. `?clubhouses=0` is the layout's houses
 alone.
 
+A model drawn from its own faces (Johannesberg's, the open shelters) keeps them wound as
+they were modelled, and a modeller's winding is not always outward: most of Johannesberg's
+manor roof faces downward. The detailed course draws these models two-sided and lights the
+side the eye sees, so the map's house shader does the same (14 December: the blind look
+read the manor's roof, dark with pale up-wound triangles, as broken facets). A closed house
+wound outward changes only on faces hidden behind it.
+
+A range's tee line traced as a line, not as measured mats (Johannesberg's two points and a
+bay every 5 m, Puttom's seven and 3 m), is laid out as the detailed course lays it out
+(`map-range-bays.mjs`): a mat every bay pitch on the pale strip toward the field. The map
+took each point of the line as a mat until 14 December, and drew a row of ten bays as one
+mat at each end.
+
 ## Houses and trees at every zoom
 
 Zoomed out, the houses went and the woods thinned to a scatter (owner, 27 November).

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "ground": "johannesberg",
+  "date": "2026-12-14",
+  "purpose": "What the blind look of 14 December on the traced-rock build (capture b686ce161b4b) found that the morning's look had not (blind-look-2026-12-14.json answers the rest): the range's hitting bays missing in the phone map, the manor's roof facets in the phone map, and a crown over the east Slottsvilla's roof. No finding of that look was about the rock.",
+  "method": {
+    "records": "Read off the published records only: the pack's range record (johannesbergbuild/course-model.json scenery.rangeFacilities), the map's copy of the club's buildings, and the measured tree records in the ground's object chunk. The photo crop is Lantmäteriet's 2021 and 2025 orthophoto, kept in ignored private output and named here by sha256.",
+    "privateProbes": "output/rock-proto/trees-near.mjs (trees whose crowns reach a building's plan); the crops were cut with Pillow from the private photo cache."
+  },
+  "rangeBays": {
+    "sheets": [
+      "johannesberg-site-johannesberg-range-hut-map",
+      "johannesberg-site-johannesberg-range-shelter-map",
+      "johannesberg-site-range-map"
+    ],
+    "source": {
+      "path": "johannesbergbuild/course-model.json",
+      "sha256": "7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7"
+    },
+    "reading": "The range's tee line is traced as a line, not as measured mats: two points 49.4 m apart, (-216.5, -941) to (-205, -893), and a bay every 5 m (rangeFacilities.bays and bayPitch, no placement). Detaljerad 3D lays it out as ten bays 4.94 m apart, a mat in each on a pale strip with dividers (main.js, 'The tee line, where a course has traced one'). The phone map took each point of the line as a mat, so it drew one 2.4 m square at each end and nothing between: the row of bays the look missed was not drawn. Puttom's tee line (seven points, 3 m) was drawn the same way.",
+    "fix": "The map now reads a traced tee line by the detailed course's rule (apps/golf/src/map/map-range-bays.mjs): ten mats of 1.8 m by 1.8 m every 4.94 m, on the 4 m strip from 1.6 m behind the line to 2.4 m in front of it, toward the field. map-range-bays.test.mjs holds the layout to the pack on Johannesberg and Puttom and to the numbers in main.js; measured mats (Tjusta, Bro Hof) are unchanged.",
+    "pictures": [
+      {
+        "path": "johannesbergbuild/cache/visual-review/b686ce161b4b-XSlt1K/johannesberg-site-johannesberg-range-hut-detailed.jpg",
+        "sha256": "43ed1de9da0a20b2ce891853a7196d29cb69174baf6406435c2c8f1566986411"
+      },
+      {
+        "path": "johannesbergbuild/cache/visual-review/b686ce161b4b-XSlt1K/johannesberg-site-johannesberg-range-hut-map.jpg",
+        "sha256": "656057ed7c83466b68f29d9c45f76e3873815236ebd8cb097093ce1d29e9568d"
+      }
+    ]
+  },
+  "manorRoof": {
+    "sheets": [
+      "johannesberg-site-johannesberg-manor-map"
+    ],
+    "source": {
+      "path": "apps/golf/public/models/map-buildings/johannesberg-f121743d733762fb.json",
+      "sha256": "f121743d733762fb42c86d89ea33cdb0a5d5254dfc5e85aa13c3aa99da0296fe"
+    },
+    "reading": "The map draws the manor from the club model's own faces, wound as modelled. Above 5 m its sloped roof faces are mostly wound downward: 598 square metres face down and 147 face up (by the faces' own winding, the roof's colour only). Detaljerad 3D draws the model two-sided and lights the side the eye sees, so its roof is even. The map lit each face by its winding, so the downward faces drew dark and the few faces wound upward drew as pale triangles across the front slope and on the annex: the facets the look saw. The grey sliver under the veranda is the hillside plinth already known (the morning's answer on this sheet).",
+    "fix": "The map's house shader lights the side of a face the eye sees, as the detailed course's two-sided materials do (apps/golf/src/map/map-gl.mjs HOUSE_VERTEX). A closed house wound outward changes only on faces hidden behind it. map-club-buildings.test.mjs holds the shader's rule and reads it on the manor: from overhead every roof face is lit facing up.",
+    "pictures": [
+      {
+        "path": "output/course-workflow/johannesberg/rock-look/manor-map-crop.png",
+        "sha256": "f59aae9f3a3cf217c2fe68d9a77a3d6fd36bdf305040fba09d6a72b67a552c6b"
+      }
+    ]
+  },
+  "eastSlottsvillaCrown": {
+    "sheets": [
+      "johannesberg-site-johannesberg-east-slottsvilla-detailed"
+    ],
+    "source": {
+      "path": "apps/golf/public/grounds/johannesberg/objects/063b7b8aa9a7dfcd432b70acf423f1a8f09fd9e34b65479bb574ce29f4da6ea8.bvch",
+      "sha256": "063b7b8aa9a7dfcd432b70acf423f1a8f09fd9e34b65479bb574ce29f4da6ea8"
+    },
+    "reading": "The crown is tree-johannesberg-021472, a broadleaf measured by the 2021 laser (approved, play woodland): its trunk stands 5.1 m east of the villa's east wall, its crown is 8.1 m in radius and its top stands at 41.2 m (RH2000), 5.9 m above the villa's ridge at 35.3 m. So its crown reaches about 3 m over the east part of the roof, above it. The 2025 photo shows the same: the dark leafy crown east of the villa covers the roof's east corner, and in the leafless 2021 photo its limbs spread over that corner. It is drawn where it stands, as a clear tree must be.",
+    "pictures": [
+      {
+        "path": "output/course-workflow/johannesberg/rock-look/villa-crown.png",
+        "sha256": "3f4836f0468b5fe70c71785c1da904416fe55ea202af443d298a655ae328a909"
+      }
+    ]
+  }
+}

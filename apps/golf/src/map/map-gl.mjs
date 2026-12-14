@@ -575,7 +575,12 @@ void main() {
   float grown = 1.0 - smoothstep(uFade.x, uFade.y, reach);
   float height = aPlace.y + (uExaggeration - 1.0) * aReliefOffset;
   vec3 world = vec3(aPlace.x, aGround * uExaggeration + height * grown, aPlace.z);
-  float sun = max(dot(aNormal, uSun), 0.0);
+  /* The side of a face the eye sees is the side that is lit, as the detailed course's two-sided materials light
+     it: a club's model carries its faces as modelled, and Johannesberg's manor has most of its roof wound
+     downward, so its roof drew dark with pale triangles where a face was wound up (the blind look of 14 December).
+     A closed house wound outward changes only on faces hidden behind it. */
+  vec3 normal = dot(aNormal, uEye - world) < 0.0 ? -aNormal : aNormal;
+  float sun = max(dot(normal, uSun), 0.0);
   /* A wall darkens at its foot, by the detailed course's rule (engine/building-paint.mjs
      wallFootAt): a share of its colour at the ground, all of it a little higher up. */
   vec2 rule = aModel > 0.5 ? uFoot.zw : uFoot.xy;
