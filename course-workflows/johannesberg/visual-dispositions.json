@@ -1,0 +1,363 @@
+{
+ "schemaVersion": 1,
+ "groundId": "johannesberg",
+ "items": [
+  {
+   "sheet": "johannesberg-9-h04",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Overhead detailed panel: the whole area north of the hole (left of the fairway in the rotated overhead, where hole 4 runs bottom-to-top) is rendered as bare brown ground with sparse small birches, whereas the dated photograph shows dense mature forest along the entire north side of the fairway and green."
+  },
+  {
+   "sheet": "johannesberg-9-h04-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Full-resolution approach: the slope left of the green is a brown, grassless hillside with a thin line of birches, which does not match the dense forest the dated photograph shows north of the green."
+  },
+  {
+   "sheet": "johannesberg-9-h01",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free laser flight after 2021 for the young stand, and the Yellow tee's position from the owner's rounds extract (tools/rounds-evidence.mjs) or the club's tee map for the nine.",
+   "observation": "Overhead detailed panel: the block north of the fairway (upper right of the overhead) is bare brown ground with scattered saplings, while the dated photograph shows dense forest immediately north of the fairway; the native phone map shows trees along that side. Tee panel: the camera stands in long rough with no tee surface or tee markers underfoot, and the red markers sit some 40 m ahead at the start of the fairway, so the detailed tee position appears to lie behind the traced tee at the east end of the fairway."
+  },
+  {
+   "sheet": "johannesberg-9-h01-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Full-resolution approach: the right side of the hole is a brown, bare hillside with sparse trees, where the dated photograph for this hole shows dense forest north of the fairway."
+  },
+  {
+   "sheet": "johannesberg-9-h02",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel: the camera stands in deep rough with no tee box or markers underfoot; the aim line starts in the rough and the red forward markers sit on a separate pad to the left, so the tee view does not appear to be taken from a tee."
+  },
+  {
+   "sheet": "johannesberg-9-h06",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel and native phone map: a bunker lies 10–16 m directly in front of the tee across the line of play and the camera stands on grass without tee markers. In the dated photograph the only sand near the traced tee (north-east end of the fairway) lies behind it relative to the line of play, so the tee appears to have been placed beyond that bunker."
+  },
+  {
+   "sheet": "johannesberg-site-range-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Lower right of the picture, east of the range: a large brown, bare patch with scattered small trees, the same sparse area seen in the nine-hole overhead views, where the dated photographs for nine-hole holes 1 and 4 show dense forest."
+  },
+  {
+   "sheet": "johannesberg-9-phone-low-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Right side behind the green: the hillside is brown and bare with a few birches, the same sparse treatment that disagrees with the dense forest in the nine-hole photographs."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-karolinerhuset-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Front façade on the downhill side: a grass mound with two boulders cuts diagonally across the lower part of the façade, so the terrain intersects the building, and a tall windowless wall extends below the ground-floor windows."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-karolinerhuset-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "The downhill side of the building has a pale wall extending roughly two storeys below the ground floor, giving the building a cliff-like plinth with the terrain meeting it partway down."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-east-wing-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Neighbouring building on the left (the Karolinerhuset): a grass mound with boulders covers the lower front façade, so the terrain cuts into the wall."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-johannesbergsflygeln-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Lower right corner of the main façade: the façade bottom steps down into a windowless wall section where the ground falls away, so the building looks stretched down the slope."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-johannesbergsflygeln-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "A large dark-grey wedge-shaped skirt hangs below the right half of the building down the slope, much taller than a normal foundation."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-west-wing-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Upper right: the large grey-roofed neighbour shows the same tall dark-grey wedge skirt hanging below its downhill side, and the blue annex at lower left also has a dark skirt below its walls."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-manor-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "The blue-roofed annex and the lower left wing show dark-grey wall skirts dropping below the walls on the downhill side."
+  },
+  {
+   "sheet": "johannesberg-h02-approach",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/ground-surface-review.json",
+   "next": "The rock step the owner asked for on 13 December: outcrops and boulders traced from the photos and the laser into a reviewed record, drawn in both modes.",
+   "observation": "Right foreground: the rock outcrop is a flat, smeared grey patch with no visible relief or edge definition."
+  },
+  {
+   "sheet": "johannesberg-h06-approach",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/ground-surface-review.json",
+   "next": "The rock step the owner asked for on 13 December: outcrops and boulders traced from the photos and the laser into a reviewed record, drawn in both modes.",
+   "observation": "Right foreground: the rock outcrop beside the green is a flat, smeared grey patch with no relief, while the dated photograph shows a vegetated rocky knoll there."
+  },
+  {
+   "sheet": "johannesberg-9-h06",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel: a thin white elliptical outline encloses the bunker directly in front of the tee; whether this is an intentional hazard highlight or a misplaced aim ellipse cannot be told from the picture."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-karolinerhuset-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Detailed view: the downhill wall of the dark-roofed target house continues below the building as an irregular panel with a diagonal bottom edge (about x560-770, y450-585), with boulders against it, so the house looks propped on a cut slope rather than seated on the terrain."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-karolinerhuset-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Phone map: the target house's left wall drops down a steep embankment as a tall pale sliver reaching about y1270, roughly twice the height of the building itself, so the house looks perched on a cliff edge. This is the same terrain or foundation fault seen in the detailed view."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-manor-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Phone map: the same manor junction shows a brightly lit peach triangular face (about x290-330, y800-840). The blue-roofed annex and the left wing have dark grey foundation skirts hanging below their walls down the slope (about x150-660, y960-1030)."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-west-wing-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Detailed view: on the east slope of the target wing, the dormers stick out past the roof edge (about x700-735, y300-390). The manor behind shows an exposed dark foundation wedge at its downhill right corner (about x790-860, y270-305)."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-west-wing-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Phone map: a large dark grey foundation wedge hangs below the right end of the manor (about x760-820, y820-900). A black stripe runs along the manor roof (about x460-700, y490). The manor windows are a mix of blank white panes and hatched textures."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-johannesbergsflygeln-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Detailed view: a dark rectangular strip lies along the roof near the ridge (about x540-735, y255). An exposed dark foundation step shows at the downhill right corner (about x770-835, y490-530)."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-johannesbergsflygeln-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Phone map: a black strip runs along the roof (about x300-545, y690). A large dark foundation wedge hangs below the right end of the building (about x540-660, y1000-1100). The windows mix dark glazing with blank white and scratched-looking panes."
+  },
+  {
+   "sheet": "johannesberg-9-h04",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Overhead and phone map panels, compared with the photograph: the photograph shows dense woodland along the whole north side of the hole, around and behind the green (traced half about x1020-1440, y40-280). In the detailed overhead, that area is brown open ground with only scattered small shrubs (left half of the panel). The phone map shows only a few trees along its left edge."
+  },
+  {
+   "sheet": "johannesberg-9-h04-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Approach: the left side of the green complex is a brown, open slope with a few scattered birches. The photograph shows dense woodland right up to the north edge of the fairway and green."
+  },
+  {
+   "sheet": "johannesberg-9-h01",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel (and native tee): the player position and the start of the aim line are in tall rough well behind the red tee markers (native tee markers at about x590-645, y435). No tee surface lies under the viewpoint."
+  },
+  {
+   "sheet": "johannesberg-9-h02",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel (and native tee): the viewpoint and the start of the aim line are on a rough-covered mound. The tee box with the red markers sits off to the left (native tee about x305-440, y420-430), so the tee position does not line up with the tee surface."
+  },
+  {
+   "sheet": "johannesberg-9-h06",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel (and native tee) and phone map: a large elongated sand bunker lies across the line of play 10-16 m in front of the tee (native tee about x330-815, y460-495; phone map about x230-290, y1425-1450). The photograph has no traced sand outline at the tee end of the hole, and the area there looks like mown grass."
+  },
+  {
+   "sheet": "johannesberg-h02",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/ground-surface-review.json",
+   "next": "The rock step the owner asked for on 13 December: outcrops and boulders traced from the photos and the laser into a reviewed record, drawn in both modes.",
+   "observation": "Phone map and approach: a large smooth grey patch with little texture lies right of the approach (map about x280-350, y760-820). The photograph's resolution cannot confirm whether bare rock really sits there, or whether this is a texture placeholder."
+  },
+  {
+   "sheet": "johannesberg-h06",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/ground-surface-review.json",
+   "next": "The rock step the owner asked for on 13 December: outcrops and boulders traced from the photos and the laser into a reviewed record, drawn in both modes.",
+   "observation": "Approach and phone map: a large flat grey patch right of the green (approach about x920-1280, y505-720; map about x285-360, y770-840) roughly matches a rocky area with trees in the photograph. Whether the flat grey surface is an intended rock appearance cannot be told from the photograph."
+  },
+  {
+   "sheet": "johannesberg-9-h01",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Approach and overhead: north of the fairway, the photograph shows a band of woodland. The render shows a brown slope with fairly sparse trees (approach right side; overhead top right). At this scale I cannot tell whether the tree density is truly too low, but it looks related to the 9-h04 woodland gap."
+  },
+  {
+   "sheet": "johannesberg-9-h06",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "next": "Where golfers really tee off on the nine's 1st, 2nd and 6th, from the owner's rounds extract (tools/rounds-evidence.mjs), the club's tee map for the nine, or a field visit.",
+   "observation": "Tee panel (confirmed in native tee) and phone map: a sand bunker inside a thin green/collar outline sits about 10-16 m directly in the line of play in front of the tee, and the map tee marker stands on a pale green-coloured oval; the dated photo shows the tee at the north-east tip of the fairway with no green or bunker ahead (the nearest bunker lies east of the tee, off the line toward the south-west)."
+  },
+  {
+   "sheet": "johannesberg-9-h04",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Overhead and approach panels: the ground north of the fairway and green (left when playing east) is rendered as open bare brown soil with scattered birches, while the dated photo shows dense forest immediately along the north edge of the fairway and green; the phone map also shows only open green rough with a few trees there, so neither renderer has the forest edge."
+  },
+  {
+   "sheet": "johannesberg-9-h04-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Left side of the approach: wide bare brown-soil slope with sparse birches beside the green, where the photo shows dense woodland bordering the green on the north."
+  },
+  {
+   "sheet": "johannesberg-9-h01",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Overhead panel (native top confirmed) and approach panel: the area north of the fairway (right when playing west) is rendered as bare brown soil with sparse trees; the photo shows dense dark woodland north of the green end and a striped mown grass field further east, not bare ground."
+  },
+  {
+   "sheet": "johannesberg-9-h01-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Right side of the approach: tan/brown bare-soil hillside with scattered trees beside the green, not matching the woodland and grass field visible in the photo north of the hole."
+  },
+  {
+   "sheet": "johannesberg-9-phone-low-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Low-quality phone approach: the same bare brown slope with sparse birches appears right of the green."
+  },
+  {
+   "sheet": "johannesberg-9-h03-approach",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Right-rear of the green: bare brown ground with sparse birches on a slope; the photo shows trees/woodland in that north-east corner rather than bare soil."
+  },
+  {
+   "sheet": "johannesberg-site-range-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Right half of the view east of the practice range: large bare brown-soil area with sparse trees, the same unexplained brown ground seen on the 9-hole loop's holes 1, 3 and 4."
+  },
+  {
+   "sheet": "johannesberg-site-range-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/johannesberg/acquisition/regrowth-2026-12-13.json",
+   "next": "A free height source flown after 2021 over the felled ground (Lantmäteriet's next laser flight), or an owner's rule that draws young regrowth from the June 2025 photo alone.",
+   "observation": "Right edge beside the tree group east of the range: a blurred dark rectangular patch with hard straight edges stands out from the surrounding grass texture."
+  },
+  {
+   "sheet": "johannesberg-h02-approach",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/ground-surface-review.json",
+   "next": "The rock step the owner asked for on 13 December: outcrops and boulders traced from the photos and the laser into a reviewed record, drawn in both modes.",
+   "observation": "Right foreground: the rock outcrop is rendered as a flat, blurred grey smear without relief or rock detail, reading as a texture fault rather than bedrock."
+  },
+  {
+   "sheet": "johannesberg-h06-approach",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/mapping/ground-surface-review.json",
+   "next": "The rock step the owner asked for on 13 December: outcrops and boulders traced from the photos and the laser into a reviewed record, drawn in both modes.",
+   "observation": "Right foreground: the rock outcrop is rendered as the same flat, blurred grey smear with soft edges and no relief."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-karolinerhuset-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Centre building: a grass mound rises over the lower right part of the front facade, so terrain cuts diagonally through the wall."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-karolinerhuset-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Centre building: the front wall continues far down the slope as a tall, bare grey wall wedge whose bottom lies well below the ground at the right corner, unlike the detailed view, where terrain covers the facade instead."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-east-wing-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Upper-left building on the hillside (the same building as Karolinerhuset): terrain rises over the lower right part of its front facade."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-johannesbergsflygeln-detailed",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Large grey-roofed building: the lower right corner of the front facade is notched by the terrain, and a dark foundation strip is exposed at the bottom edge."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-johannesbergsflygeln-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Large grey-roofed building: a big dark-grey foundation wedge hangs below the right end of the facade where the ground drops away."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-west-wing-map",
+   "kind": "needs-data",
+   "source": "johannesbergbuild/facilities/model-ground.json",
+   "next": "A dated photograph of each building's downhill side, or surveyed floor levels, to set where each floor stands and how its foot meets the slope.",
+   "observation": "Exposed grey foundation wedges stand below the large grey-roofed building at the upper right and below the blue-roofed annex at the lower left, where the ground slopes away."
+  },
+  {
+   "sheet": "johannesberg-site-johannesberg-east-slottsvilla-map",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/map-trees.json",
+   "next": "A slender forest-grown form of each species for the tree catalogue and the map's tree pictures, and a tree round for tree-johannesberg-046212 against the three photo years.",
+   "observation": "Tall trees in front of the right part of the building have vertically smeared, stretched crown textures."
+  }
+ ]
+}

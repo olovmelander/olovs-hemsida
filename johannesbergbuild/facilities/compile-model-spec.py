@@ -31,8 +31,14 @@ def main():
     sources=[]
     for name in paths:
         p=HERE/name;sources.append({'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+    # The review scene's ground grid is context only (build_architecture.py); its September cache is gone
+    # (14 December 2026), so where it is absent its September pin is carried forward unchanged.
+    before={s['path']:s['sha256'] for s in json.loads((HERE/'architecture-spec.json').read_text(encoding='utf-8'))['sources']}
     for p in [ROOT/docs['model-ground.json']['gridPath'],HERE/'model_geometry.py',HERE/'roof_clip.py']:
-        sources.append({'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+        name=p.relative_to(ROOT).as_posix()
+        if not p.exists() and name==docs['model-ground.json']['gridPath']:
+            sources.append({'path':name,'sha256':before[name]});continue
+        sources.append({'path':name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
     spec={'schemaVersion':1,'date':'2026-09-10','sources':sources,'clubhouse':docs['clubhouse-model-profile.json'],
           'estate':estate,'ground':docs['model-ground.json'],'inventory':docs['site-inventory.json'],
           'status':'Exterior appearance reconstruction; uncertain dimensions recorded in source profiles'}

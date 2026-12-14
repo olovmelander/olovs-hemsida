@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "ground": "johannesberg",
+  "observedOn": "2026-12-14",
+  "question": "Is the measured record at the middle of the long black barn's west gable a tree?",
+  "trigger": "Third blind look of 14 December: on the long barn's sheets (johannesberg-building-w296165907, detailed and map) a tree crown stands through the west gable. The record is tree-johannesberg-034648, which the reading of 13 December left drawn because the June 2025 photo alone could not tell the barn's shadow from a bush (roof-returns-2026-12-13.json, notExcluded).",
+  "method": "The record's place was read on Lantmäteriet's three 0.16 m photo years that cover the barn, each pinned with its own registration record: April 2021 (the day after the laser that measured the record), May 2023 and June 2025. A 40 m square round the point was drawn from each, with the point marked, and the record's top compared with the barn's measured roof (roof-height-evidence.json).",
+  "sources": [
+    {
+      "path": "geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/candidates.csv",
+      "sha256": "83ccf034a83ae8ac9d09e64aaa2bf5ff0cdd211ab17af710edb0208c4b033c92"
+    },
+    {
+      "path": "johannesbergbuild/facilities/site-inventory.json",
+      "sha256": "0c71d9fda0e9cde92066a79df593ad03be5a4a43e89432e6235a5f0e616a7aae"
+    },
+    {
+      "path": "johannesbergbuild/facilities/roof-height-evidence.json",
+      "sha256": "fc0da3f3d01426d43508defd47addc269f6a0aac8ac8bd4d55cc8222dd24f3f0"
+    },
+    {
+      "path": "geo_data/course-v2/johannesberg/acquisition/orthophoto-water-2021.json",
+      "sha256": "4305a79ba0e73c0ac0aae4f7c7ada52a1be695f32d13a9999dda5c92ab8b7356"
+    },
+    {
+      "path": "geo_data/course-v2/johannesberg/acquisition/orthophoto-water-2023.json",
+      "sha256": "99cc3fc12e0ff5e1a70d1100c53c6a61196aa51dbac2e8882157cb33bd609258"
+    },
+    {
+      "path": "geo_data/course-v2/johannesberg/acquisition/orthophoto-water-2025.json",
+      "sha256": "b922d172ee8ea0c744daa79b85b4aa12c8d8e70f392b78c4fa94c96b49bc6bb3"
+    }
+  ],
+  "photoWindows": [
+    {
+      "name": "water-3-2021",
+      "file": "johannesbergbuild/cache/ortho/2021/water-3-2021.tif",
+      "sha256": "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+      "captureDate": "2021-04-18",
+      "leafState": "leaf-off",
+      "metresPerPixel": 0.16
+    },
+    {
+      "name": "water-3-2023",
+      "file": "johannesbergbuild/cache/ortho/2023/water-3-2023.tif",
+      "sha256": "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa",
+      "captureDate": "2023-05-10",
+      "leafState": "leaf-out",
+      "metresPerPixel": 0.16
+    },
+    {
+      "name": "water-3-2025",
+      "file": "johannesbergbuild/cache/ortho/2025/water-3-2025.tif",
+      "sha256": "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491",
+      "captureDate": "2025-06-14",
+      "leafState": "leaf-out",
+      "metresPerPixel": 0.16
+    }
+  ],
+  "records": [
+    {
+      "id": "tree-johannesberg-034648",
+      "easting": 679483.1,
+      "northing": 6626107.44,
+      "objectHeightMetres": 9.18,
+      "radiusMetres": 2.02,
+      "facility": "johannesberg-building-w296165907",
+      "footprint": "0.25 m outside the west gable's wall line, 3.5 m north of the gable's middle",
+      "reading": "On all three photo years the point is the barn's red west gable wall and the barn's own shadow, with no crown at it, beside it or over the roof east of it, where a 9 m crown would be displaced on these photos. The April 2021 photo was taken the day after the laser that measured the record, so a tree there in the laser would stand in it. In June 2025 a low shrub about 2 m across has grown about 2 m west of the point, in the barn's shadow; it is not in the 2021 or 2023 photos and is not a 9 m tree. The record's top (9.18 m) is below the barn's measured roof there (about 11.5 m above the ground: ridge 12.4 m, slope 14 degrees): the canopy model's smoothing read the gable's roof edge as a crown, as it read the gable 6 m south (tree-johannesberg-040976).",
+      "verdict": "roof return"
+    }
+  ],
+  "decision": "Display exclusion only, as for the other roof returns: the record's place, 1 m round, is a vegetation exclusion of the barn (facilities-v1.json vegetationExclusionsLocal), so neither mode draws it, and a no-tree landmark holds the place open. The tree record itself is decided with the next tree round (r7), as roof-returns-2026-12-13.json said; this does not widen any footprint. The shrub of 2025 is below what the tree records hold and is not drawn."
+}

@@ -1,0 +1,820 @@
+{
+ "schemaVersion": 1,
+ "ground": "johannesberg",
+ "date": "2026-12-14",
+ "purpose": "Measurements behind the answers to the fourth blind look of 14 December 2026 (capture 36aa84303b7d): the club models rebuilt as v5, reeds kept off mapped fields and the phone map's bunker pill kept off the flag.",
+ "candidateDigest": "36aa84303b7d79012c0552ac24550b50df08f28e6e66d920a7989e8315ca3b12",
+ "captureReportSha256": "260f020e78e61c0107934a7eb8f7b10a54cbb9694e2633d54879abb7ce856a53",
+ "frame": "World metres of the player: x east, z south (the legacy frame). A world height is RH2000 + 5.6676 m (verticalDatumOffsetMetres, apps/golf/src/engine/v2-johannesberg-config.mjs). Pixels are from the top left of the named picture.",
+ "method": {
+  "player": "Detaljerad 3D at 1280 x 720 with the capture's own address (q=hi, det=1, aa=traa, ren=1) and cameras. The ground under a pixel is found by marching the pixel's ray to the drawn ground (V3D.probeH); V3D.pick ray-casts the meshes (the club's models and the trees), and passes through the terrain, which is placed in a shader. A before is a URL switch named in CLAUDE.md, one at a time.",
+  "privateProbes": "output/course-workflow/johannesberg/set-view-shot.mjs, villa-probe.mjs, view-shot.mjs and march.js; the pictures stay in ignored private output and are named here by sha256."
+ },
+ "butterfly17": {
+  "sheet": "johannesberg-h17",
+  "pictures": [
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/h17-tee.png",
+    "sha256": "8f5e15c14f6d37c2d2a63e5eeab630b0dc1dfa4b5accff11e4e012e944634fe5"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/h17-tee-nobirds.png",
+    "sha256": "e5c0bdf3b5bbd5d419c0c8b9891a64e268f0cbb53acc49e2b8ce88f767d38e5e"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/h17-noleaves.png",
+    "sha256": "1980ed2144a56af83416ed0a210353cd91f93e48b7f6ac6e0d26138be1baabb2"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/h17-nobutterflies.png",
+    "sha256": "3f8445ba030ceb58cab7f5cd386ef6ab732b6b7ffd292fb2dc2a5b1e3fb3426c"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/h17-compare2.png",
+    "sha256": "6dc58d995af68de0051c3f8a7fb77ab38ac3e0019d7af08237b7aaa8b3f8e7e1"
+   }
+  ],
+  "reading": "The white chevron over the right rough from the 17th tee is one of the butterflies (butterflies.mjs), held still by the pictures' fixed clock (det=1). Drawn again from the same tee, it is there with ?birds=0 and with ?leaves=0, and gone with ?butterflies=0."
+ },
+ "villa": {
+  "sheets": [
+   "johannesberg-site-johannesberg-johannesbergsvillan-detailed",
+   "johannesberg-site-johannesberg-johannesbergsvillan-map"
+  ],
+  "drawnBounds": [
+   {
+    "id": "johannesberg-johannesbergsflygeln",
+    "min": [
+     -112.07,
+     23.78,
+     -916.83
+    ],
+    "max": [
+     -76.43,
+     46.67,
+     -884.97
+    ]
+   },
+   {
+    "id": "johannesberg-johannesbergsvillan",
+    "min": [
+     -84.89,
+     25.35,
+     -898.54
+    ],
+    "max": [
+     -65.5,
+     36.37,
+     -878.92
+    ]
+   }
+  ],
+  "releaseCamera": {
+   "eye": [
+    -90.747,
+    47.233,
+    -917.134
+   ],
+   "at": [
+    -75.2,
+    30.719,
+    -888.73
+   ],
+   "picks": [
+    {
+     "ndc": [
+      0,
+      0
+     ],
+     "hit": {
+      "dist": 5.3,
+      "point": [
+       -88.5,
+       44.8,
+       -913
+      ],
+      "name": "johannesberg-johannesbergsflygeln_|_architecture_3",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      0,
+      0.3
+     ],
+     "hit": {
+      "dist": 5.3,
+      "point": [
+       -88.3,
+       45.5,
+       -912.7
+      ],
+      "name": "johannesberg-johannesbergsflygeln_|_architecture_3",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      0,
+      -0.3
+     ],
+     "hit": {
+      "dist": 5.3,
+      "point": [
+       -88.6,
+       44.2,
+       -913.3
+      ],
+      "name": "johannesberg-johannesbergsflygeln_|_architecture_3",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      -0.4,
+      0
+     ],
+     "hit": {
+      "dist": 8921.3,
+      "point": [
+       5909.3,
+       -3816.9,
+       4436.3
+      ],
+      "name": "atmospheric-sky",
+      "order": 0.5,
+      "tag": null,
+      "mat": "NodeMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      0.4,
+      0
+     ],
+     "hit": {
+      "dist": 5.6,
+      "point": [
+       -89.9,
+       44.8,
+       -912.2
+      ],
+      "name": "johannesberg-johannesbergsflygeln_|_architecture_3",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    }
+   ]
+  },
+  "southEastView": {
+   "eye": [
+    -35,
+    52,
+    -845
+   ],
+   "at": [
+    -75,
+    30,
+    -889
+   ],
+   "picks": [
+    {
+     "ndc": [
+      0,
+      0
+     ],
+     "hit": {
+      "dist": 55.8,
+      "point": [
+       -70.2,
+       32.7,
+       -883.7
+      ],
+      "name": "johannesberg-johannesbergsvillan_|_architecture_3",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      0,
+      0.3
+     ],
+     "hit": {
+      "dist": 72.3,
+      "point": [
+       -82.5,
+       36.1,
+       -897.2
+      ],
+      "name": "johannesberg-johannesbergsflygeln_|_architecture_2",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      0,
+      -0.3
+     ],
+     "hit": {
+      "dist": 9176.2,
+      "point": [
+       -5489.5,
+       -4243.3,
+       -6845
+      ],
+      "name": "atmospheric-sky",
+      "order": 0.5,
+      "tag": null,
+      "mat": "NodeMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      -0.4,
+      0
+     ],
+     "hit": {
+      "dist": 7274.5,
+      "point": [
+       -6035,
+       -2354.4,
+       -4180.8
+      ],
+      "name": "atmospheric-sky",
+      "order": 0.5,
+      "tag": null,
+      "mat": "NodeMaterial",
+      "inst": false
+     }
+    },
+    {
+     "ndc": [
+      0.4,
+      0
+     ],
+     "hit": {
+      "dist": 36.6,
+      "point": [
+       -48.8,
+       39.9,
+       -876.6
+      ],
+      "name": "johannesberg-west-slottsvilla_|_architecture_3",
+      "order": 0,
+      "tag": null,
+      "mat": "MeshStandardMaterial",
+      "inst": false
+     }
+    }
+   ]
+  },
+  "probe": {
+   "path": "output/course-workflow/johannesberg/blind-look-3/villa-probe.json",
+   "sha256": "e88bfee44c347ccdd0a04fa78326f5df7078d1ad9e92e11fda366ba4b7ad3428"
+  },
+  "pictures": [
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/villa-release.png",
+    "sha256": "83f39fb182414b360b7986470704086ffbad9751d7147a75a9ec8cac970cc05f"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/villa-southEast.png",
+    "sha256": "c58e1cd8d2064c54e7d1b4a8aaa78b96084ea405eca357361c19684ff52a4298"
+   }
+  ],
+  "footprints": "johannesbergbuild/facilities/roof-height-evidence.json: Johannesbergsvillan (w296165904) 181 m², Johannesbergsflygeln (w296165905) 547 m²; johannesbergbuild/facilities/model-ground.json: the villa's ground falls from 23.84 to 20.48 m RH2000, the flygeln's from 24.05 to 18.91 m.",
+  "reading": "Johannesbergsvillan is the red-roofed house of two storeys standing against the south-east corner of the much larger, grey-roofed Johannesbergsflygeln (drawn 23.0 m tall against the villa's 11.0 m). The release camera for the villa is set from the villa's own size and stands 0.5 m above the flygeln's drawn top (camera 47.23 m, flygeln to 46.67 m), so the centre of its view and four of its five picks fall on the flygeln's roof 5.3-5.6 m away: what fills that picture is the neighbour's roof from too near to show its texture. From the south-east the centre pick falls on the villa, which is drawn whole: walls, windows and its hipped red roof. The camera's code is shared by every review and is not changed in this release."
+ },
+ "winterRoof": {
+  "sheet": "johannesberg-winter-campus",
+  "sameCameraSummer": "johannesberg-site-johannesberg-building-w296165889-detailed",
+  "pictures": [
+   {
+    "path": "johannesbergbuild/cache/visual-review/36aa84303b7d-PuYxwi/johannesberg-winter-campus.jpg",
+    "sha256": "82667f0ba15a84c5a5710714d9f6b5ba1bae4bb40a8063c125a212fc8fe353f1"
+   },
+   {
+    "path": "johannesbergbuild/cache/visual-review/36aa84303b7d-PuYxwi/johannesberg-site-johannesberg-building-w296165889-detailed.jpg",
+    "sha256": "19ddb3e9be7e47cd5cba4aaff8d4d398d1b5c77c00c735718c79fb50e7f3d427"
+   }
+  ],
+  "meanRgb": {
+   "summer": {
+    "mainRoof": [
+     155,
+     164,
+     160
+    ],
+    "wingRoof": [
+     156,
+     163,
+     160
+    ],
+    "meadow": [
+     78,
+     112,
+     51
+    ]
+   },
+   "winter": {
+    "mainRoof": [
+     174,
+     185,
+     200
+    ],
+    "wingRoof": [
+     179,
+     189,
+     203
+    ],
+    "meadow": [
+     198,
+     204,
+     215
+    ]
+   }
+  },
+  "boxes": {
+   "mainRoof": [
+    560,
+    280,
+    840,
+    320
+   ],
+   "wingRoof": [
+    740,
+    400,
+    800,
+    500
+   ],
+   "meadow": [
+    150,
+    560,
+    400,
+    680
+   ]
+  },
+  "rule": "apps/golf/src/engine/snow.mjs: a roof takes 0.9 of full snow (roofShare), and its seams show through.",
+  "reading": "The two pictures share one camera. The L-shaped barn's roof turns from the summer's grey metal (155, 164, 160) to a snow white tinted blue like the snowed meadow (174, 185, 200 against the meadow's 198, 204, 215); it stays a little darker than the open snow, as the rule gives a roof 0.9 of full snow, and its standing seams show through."
+ },
+ "winterCrowns": {
+  "sheet": "johannesberg-winter-crowns",
+  "camera": "the capture's own winter-crowns camera (report.json), drawn again at the same address",
+  "patch": {
+   "box": [
+    1170,
+    380,
+    1260,
+    470
+   ],
+   "distanceMetres": [
+    67.3,
+    80.5
+   ]
+  },
+  "befores": "The patch stays with ?aa=msaa, ?leaves=0, ?neartree=0, ?birds=0, ?covershapes=0, ?neargrass=0, ?grass=rings, ?props=0 and ?reedlakes=0, and with every tree hidden (V3D.setMeshesVisible({tag: \"trees\"}, false)); no mesh is under it (V3D.pick returns the sky).",
+  "pictures": [
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/winter-crowns-replay.png",
+    "sha256": "7be831a209624f2752d5ff6279c616829b8aa5f160acae84101c9178d681e538"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/winter-crowns-notrees.png",
+    "sha256": "00490ef51eb03fe97b14aee7abe1d7dee0395ea9c4c625643dbeda444fdd0b4f"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/winter-crowns-befores.png",
+    "sha256": "e93858ac82e6af6efda16001c9528fd5a104786e61d8d38f2b65f92ed46f5d38"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/blind-look-3/winter-crowns-befores-2.png",
+    "sha256": "b0482b54f5e3214721b370d63879f40116fd62f05c4bf124e6ce6ba97ef49f88"
+   }
+  ],
+  "rule": "apps/golf/src/engine/snow.mjs SNOW.slope [0.6, 0.86]: snow lies fully where the ground's normal is within 31 degrees of upright and not at all past 53 degrees, with a blotch pattern between.",
+  "perPixel": {
+   "method": "every third pixel of the box: the ground the pixel shows (its ray marched to the drawn ground), that ground's slope in degrees and its distance in metres (the slopes file: [x, y, slope, distance] per pixel), and the pixel's colour in the picture drawn with every tree hidden, called bare where its turf shows through and snow where it is white",
+   "slopes": {
+    "path": "output/course-workflow/johannesberg/blind-look-3/winter-crowns-slopes.json",
+    "sha256": "7a878c9ab8c8047bf68ad49cc8765388a08af23a9669276ad013c131eb41d858"
+   },
+   "pixels": 961,
+   "bare": 663,
+   "snow": 298,
+   "bareSlopeMedian": 36,
+   "bareSlopeP10": 28.6,
+   "snowSlopeMedian": 21.1,
+   "snowSlopeP90": 30.8,
+   "bareSteeperThan31": 541,
+   "snowSteeperThan53": 0
+  },
+  "groundRound": "the drawn ground under the patch rises from 19.11 to 20.96 m within 1.5 m",
+  "reading": "The green patch is ground, not a branch or a rendering fault: a bank beside the pine at the frame's edge, steep enough to shed its snow by the winter rule, so its turf shows. Its bare pixels lie on ground of median slope 36 degrees, the snowed ones round it on 21 degrees. Seen 70-80 m away under the haze it is soft-edged."
+ },
+ "winterPlay": {
+  "sheet": "johannesberg-winter-play",
+  "rule": "apps/golf/src/engine/snow.mjs SNOW.settle: wild ground takes 0.97 of full snow, mown turf 0.86, sand and hard ground 0.92; the course reads under the snow only faintly, by design (the owner's winter of 6 November 2026, CLAUDE.md \"Vinter\").",
+  "reading": "The tee, fairways and greens are under snow as every other open ground is; mown turf keeps 14% of its own colour against wild ground's 3%, so the course shows only as a faint tone."
+ },
+ "sandHeap": {
+  "sheet": "johannesberg-site-johannesberg-building-w296165907-map",
+  "record": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json geometry.vegetation.sand[1] (E 679516-679543, N 6626079-6626094, 27 x 15 m): the topdressing heap beside the black-roofed barn w296165907 in the greenkeepers' yard, as the September trace names it (johannesbergbuild/sat-traces.json, the yard and sand notes). sand[0] (E 679462-679527, N 6625977-6626022, 65 x 45 m) is the other sand the trace names, the sand and gravel pit south of the works yard.",
+  "traces": {
+   "path": "johannesbergbuild/sat-traces.json",
+   "sha256": "db38ad03822c7d32567fd4c05056d7803f146bda6d76f3e8fadf14469571e41a"
+  },
+  "photos": {
+   "path": "output/course-workflow/johannesberg/blind-look-3/sandpit-photos.png",
+   "sha256": "06e87ac55374540ecbcbc01ed6ff5f68a6eada34b7788e98929900dbafd4966b"
+  },
+  "photoWindows": [
+   {
+    "path": "johannesbergbuild/cache/ortho/2021/water-3-2021.tif",
+    "sha256": "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f"
+   },
+   {
+    "path": "johannesbergbuild/cache/ortho/2023/water-3-2023.tif",
+    "sha256": "1526a503286c07e141adf6f8d59eba2722852aea905b34840086739ac50e26aa"
+   },
+   {
+    "path": "johannesbergbuild/cache/ortho/2025/water-3-2025.tif",
+    "sha256": "f6d679639dc73dd00077f782bcb40ac7e7d43824ceabe1dd3e75da7bb068d491"
+   }
+  ],
+  "reading": "Both modes draw the heap from the one record, as open sand in the bunkers' pale colour on the April 2021 laser ground (SURFACE.SAND in Detaljerad 3D, the open sand in Lätt 3D). Lätt 3D draws relief twice over (the Tjusta yard's record of 13 December), so its heaps stand taller and craggier; that is the map's way with all ground, not a fault of the heap. On the photographs the heaps are tan sand and dark soil, and they move from year to year: two heaps in April 2021, others in May 2023 and June 2025. A working heap drawn as sand is right; its shape is the laser's of 2021."
+ },
+ "nineSixthTee": {
+  "sheet": "johannesberg-9-h06",
+  "pictures": [
+   {
+    "path": "output/course-workflow/johannesberg/carried/n6-tee.png",
+    "sha256": "2daa88718f8c82fe35bd2be9d742de883120bb35e8d93c58ee9d454a8d41d6ee"
+   },
+   {
+    "path": "output/course-workflow/johannesberg/carried/n6d-tee.png",
+    "sha256": "7679b0f906743f6d74b8736f769e19dc5b144e49a1c523f047fa3e35d4a923b3"
+   }
+  ],
+  "teeRecord": "The nine's hole 6 (scorecard 319 and 284 m) has two tee marks. The 284 m mark stands on the traced pad johannesberg-9-hole-06-pad-01 (centre -305.4, -732.9). The 319 m mark is an unresolved guide reference (status unresolved-colour-platform, playingPosition retained-reference) kept at the inherited scorecard-fitted point (-258.3, -767); the review of 9 September 2026 does not snap unresolved marks to the nearest pad and draws no markers for them (johannesbergbuild/mapping/tee-placement-nine-review.json policy).",
+  "tee": {
+   "path": "johannesbergbuild/mapping/tee-placement-nine-review.json",
+   "sha256": "8938d9f2283e56650d5e2c609ae71b4a1f5f02dbf880a9de3bc3e7afe7e48ef7"
+  },
+  "guide": "The course guide's route starts at that mark (V3D.caddie().strategy.origin -258.3, -767); its two ovals stand at 209 m (landing, the driver) and 327 m (approach, the green), so the ring by the tee is not one of them.",
+  "ground": "Ground classes on a 2 m grid round the view (V3D.groundSample, in the nine's world frame): the mark and the camera (-253.1, -770.1) both stand on green class, hole 9's green; the sand in front is hole 9's greenside bunker (its ring x -272.9 to -264.5, z -764.5 to -754.2). Rays marched through the oval land 15-38 m out, at the edge of the ground whose first drawn class is that bunker's sand and whose lie is fairway.",
+  "reading": "The thin pale oval is drawn on the ground round the 9th green's bunker, seen from the 6th's 319 m tee mark, which the record keeps on the 9th green until its position is known. It is part of the nine's tee fault, not an aim ellipse."
+ },
+ "carried": {
+  "crops": {
+   "method": "For every carried observation, the picture it was made on (found by its sha256 in johannesbergbuild/cache/visual-review) beside the same sheet in capture 36aa84303b7d, cropped round the region it names (carried-crops.py); reed-rows.png and h09-pill.png are whole sheets.",
+   "pages": [
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-0.png",
+     "sha256": "bce03b596069bfcabac639b2e136ed7e11c35654dbbc028cfa2b204a479c7298"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-1.png",
+     "sha256": "4079be6c9e405798fe3e9a202d65584f959a8091356c0462f17d5776a42a5bce"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-10.png",
+     "sha256": "0432517549456093c2dc57c8fe918ced8c95cef05d4c012e79d95181eb8f1b5c"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-2.png",
+     "sha256": "62d92079da012e1ed69c046db0dd2f5398e31440fb6397aa29a48f5ebed98774"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-3.png",
+     "sha256": "e6dcf1b8d29203ecb25dc46a2ef57ab56d7c718bd10b28aecbe6cf74519769db"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-4.png",
+     "sha256": "9c62fbd285839382b57007b0f6fcbeb2909efce3c7985416cf8414a384068997"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-5.png",
+     "sha256": "46441370f458803ece731eda82495a63735465d9a727d36cd6658de9302e301a"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-6.png",
+     "sha256": "bc76f4f9e2b94d812657de2d350201d682c3be3f94c16aed302b54f4a267ed5e"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-7.png",
+     "sha256": "f92dcdffd272fae092281de6d1fc8d8afb8248040f0abd4d62dee20a1ff90802"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-8.png",
+     "sha256": "b4f1512e4a316b9be13918e65c4239e0a1a296837efc65e054350ae4e35934ce"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/repeated-9.png",
+     "sha256": "5155904ab1093b0fc32a850cc785ea2f286e1bf2ba6381ce79f469b37d23c032"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-0.png",
+     "sha256": "6c1c31fac0a2940b5d2848b06c0a71e818b9f6003415f76b73adad3a3ea280ea"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-1.png",
+     "sha256": "0c007537842d771fe5c557e81312d6d72724e7f9084d1f0d6a8093d22dae476c"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-10.png",
+     "sha256": "958edd7e6ea36b170039ef2bc06035037cee8f865cef75f6bcd467da5a4e5246"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-11.png",
+     "sha256": "4b6bbac9f43228652ad09fccf4aa1ee6813b392c57a4926b1d009d9b4c2b28ce"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-2.png",
+     "sha256": "23a422401c55c9ced8518f54d353eeb9d238fa7de77cf2029959163cb27edfcc"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-3.png",
+     "sha256": "c13f3e3430ab1687d276a712556524ef1abbdcabf8d94ecee3d1430305c4fbf3"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-4.png",
+     "sha256": "b3d4c133ac2705fcb4c1942ab8d4d5588a18b6b0efb987a09f7ed1994d54e0de"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-5.png",
+     "sha256": "b21de3acf9eb5f3a05fec37151b3af72b624a46e7727ed40dbb0e309e223ff83"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-6.png",
+     "sha256": "1987a00edb89e9582a6de2440f708c5650be47abb0af7389741f155baa2a55ed"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-7.png",
+     "sha256": "ec410aed47a80ca5eaa1e66fe275d6254919e99882aa0660a80066e88f5dd393"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-8.png",
+     "sha256": "eec2860202a36a144f1222538f6de18063735f4681532a0d5d7ebdcc09fedaba"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/unrepeated-9.png",
+     "sha256": "27ca8cf3b47ea9b912b4c120e18323a61b1d2a4099a9e5b6147a9545cdcfdc1c"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/reed-rows.png",
+     "sha256": "cb1d06f3d0e0cc8e7019c99367a803957959f922e73644e603b791810a494349"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/h09-pill.png",
+     "sha256": "ee303f3db8e6f4c1e684f6ebd32f883acc3baa555fc853cf39bf2594364cdfee"
+    }
+   ]
+  },
+  "clubModels": {
+   "source": {
+    "path": "johannesbergbuild/facilities/README.md",
+    "sha256": "e96aa16f89e616aade20b94e3af4243b21272ee0dba5490bd8c21634828a7f6b"
+   },
+   "closeUps": [
+    {
+     "path": "output/course-workflow/johannesberg/blind-look-3/v5-barn889-ne.png",
+     "sha256": "45a3f238fcffa8b55cdd48d8951a5bc1b8c899419849a52b09c6dd540635c1ee"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/blind-look-3/v5-barn889-nw.png",
+     "sha256": "4640f96e26e20500c8ec2a5c5bfedefeeb1719a6016f0909637648d9e7bc8bee"
+    }
+   ],
+   "reading": "The club's buildings were rebuilt on 14 December (README, \"The 14 December rebuild\"): each mansard dormer stands on the lower slope 0.3 m behind its wall, under the roof break, so none reaches past an eave; each curved facade gable has a body reaching back into the roof, so none is a white disc or slab; a roof cut by its plan mask is closed with wall-coloured faces (cap_cut), so the manor's wing junction shows no pale wedges or loose facets; the villas' and the manor's walls carry their windows. The barn w296165889's short wing ends in a red gable under white barge boards (the two close-ups)."
+  },
+  "mapBuildings": {
+   "source": {
+    "path": "apps/golf/public/models/map-buildings/johannesberg-f121743d733762fb.json",
+    "sha256": "f121743d733762fb42c86d89ea33cdb0a5d5254dfc5e85aa13c3aa99da0296fe"
+   },
+   "rule": {
+    "path": "tools/bake-map-buildings.mjs",
+    "sha256": "fcb6aad178fa058ab2a1bb6f5ebacaaa82d17f9cdc6e0e74a89e0eced56de3f5"
+   },
+   "reading": "Lätt 3D draws the club's buildings from the rebuilt models' own faces, with every separate piece smaller than mapDetailLeast left out (withoutDetail): the window frames that a quarter-metre grid turned into crosses, bars and white panes, and the dormers, gutters and boards that it turned into jagged slivers, seams, slabs and offset roof pieces. The map's other houses draw no windows either."
+  },
+  "roofReturns": {
+   "sources": [
+    {
+     "path": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14.json",
+     "sha256": "0815b7d150bc9379100646e320bde2eeb671bc73e0c107834cff625fc5837142"
+    },
+    {
+     "path": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14-gable.json",
+     "sha256": "7b462f23f651632423afc44d1d6fb075c3701fc0d6b22a6eadd37297142fbaaf"
+    },
+    {
+     "path": "geo_data/course-v2/johannesberg/vegetation/landmarks.json",
+     "sha256": "0039cdc7d9b9b92908d48b912a6e6da2749ce774e9d48cff3a334edb0932041b"
+    }
+   ],
+   "pictures": [
+    {
+     "path": "output/course-workflow/johannesberg/carried/barn907-gable.png",
+     "sha256": "40be0afbcff8f21a158acf8801328a1619e3162436390b1965339139ed49707a"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/barn907-map-gable.png",
+     "sha256": "4223789cd1be59691570948d7b7bc7cebb1e2be97596ca053a05245af9b2196d"
+    }
+   ],
+   "reading": "The trees that stood in the old stable's inner corner, through the range shelter and at the long barn's east gable were the laser's returns from those roofs, read as crowns: tree-johannesberg-035254 (old stable) and 045848 (range shelter) in the first record, 034648 (the barn w296165907) in the second. They are kept out of both modes as roofs (landmarks.json; johannesbergbuild/facilities/apply-roof-returns.mjs), and the barn's gable is clear in both (the two pictures)."
+  },
+  "solarArrays": {
+   "source": {
+    "path": "johannesbergbuild/facilities/estate-model-profiles.json",
+    "sha256": "b9739ba681ab30218c66b031b6671a6cc6bb40a0404c9fcdcb43f12f7c801bb8"
+   },
+   "reading": "The dark strips on the large grey roofs are the solar arrays the 2025 orthophoto shows: Johannesbergsflygeln's upper mansard fields (about 0.52 covered) and the east and west wings' shallow upper roof planes (about 0.6)."
+  },
+  "reedRows": {
+   "sheets": [
+    "johannesberg-9-h02-approach",
+    "johannesberg-9-h07-approach"
+   ],
+   "rule": {
+    "path": "docs/visual-reeds-islands-tees-2026-11-27.md",
+    "sha256": "995639a5f680bdb3d489c411ae0905748edccad0144362ba09026e583fef673b"
+   },
+   "reading": "The rows of small dark cones on the channel's far bank were reed clumps planted on the mapped field that is ploughed to the bank; reeds no longer stand inside a mapped field (REED_FIELDS_ON, main.js), and both approaches show the bank plain (reed-rows.png)."
+  },
+  "hole9Pill": {
+   "rule": {
+    "path": "docs/course-map-mode.md",
+    "sha256": "71943a783394db9167de73dec94602e97091a3cf8d0006de4c6093e02e2b50e1"
+   },
+   "reading": "On the phone map the greenside bunker's distances (145-154 m) now stand beside its sand: the place above it fell on the flag, which no longer counts (?pinpills=before is the before; h09-pill.png)."
+  },
+  "hole16Stakes": {
+   "source": {
+    "path": "johannesbergbuild/mapping/ob-placement-review.json",
+    "sha256": "be33101220f0a5696d11384cb6f64df94ea1e96706a84ec4093a3b57caa40c34"
+   },
+   "reading": "The white stakes on hole 16 are the out-of-bounds corridor drawn on the club's own plan of the hole (Bana-16, retrieved 9 September 2026): out of bounds on the right along the pasture, outside the mown fairway, placed within 5 m. The posts are illustrative, one every 12 m; the photograph shows the pasture edge, not the posts."
+  },
+  "hole1SandPit": {
+   "source": {
+    "path": "johannesbergbuild/sat-traces.json",
+    "sha256": "db38ad03822c7d32567fd4c05056d7803f146bda6d76f3e8fadf14469571e41a"
+   },
+   "reading": "The lone sand west of the road on hole 1's overhead is the sand and gravel pit south of the works yard (about 60 x 45 m, raw faces), traced in September from the photographs: course-model geometry.vegetation.sand[0]."
+  },
+  "hole7ForestFloor": {
+   "method": "V3D.groundSample every 5 m from the 7th pin (395.1, 611.6) on along the line of play (direction -0.291, 0.957), in the eighteen's world frame",
+   "classes": [
+    [
+     0,
+     "green"
+    ],
+    [
+     5,
+     "green"
+    ],
+    [
+     10,
+     "green"
+    ],
+    [
+     15,
+     "fringe"
+    ],
+    [
+     20,
+     "rough"
+    ],
+    [
+     25,
+     "rough"
+    ],
+    [
+     30,
+     "forest floor"
+    ],
+    [
+     35,
+     "forest floor"
+    ],
+    [
+     40,
+     "forest floor"
+    ],
+    [
+     45,
+     "forest floor"
+    ],
+    [
+     50,
+     "forest floor"
+    ],
+    [
+     55,
+     "forest floor"
+    ],
+    [
+     60,
+     "forest floor"
+    ]
+   ],
+   "reading": "From 30 m behind the 7th green the ground is mapped forest, drawn as the forest floor under the measured trees; the tan slope under the trees is that floor."
+  },
+  "hole10Edge": {
+   "pictures": [
+    {
+     "path": "output/course-workflow/johannesberg/carried/h10-top.png",
+     "sha256": "ae22a977a927cc5d7264dac797ad61c766037ddddd80eeb18193c3e1f6dbffa6"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/h10-bottom.png",
+     "sha256": "085401eecdae6c64829ad383a61ef848b3ce22d95980ef53a3d6bc202740a38b"
+    }
+   ],
+   "reading": "Hole 10 plays north-west. The overhead of the same capture draws dense forest all along the fairway's right (north-east) side, as the photograph shows; beyond the green on that side lies open ground where hole 11 runs, and that open ground is what the approach looks across."
+  },
+  "rangeBays": {
+   "sheet": "johannesberg-site-johannesberg-range-shelter-detailed",
+   "pick": "The light slab at the bottom edge is a flat mesh at ground height, (-206.1, 18.3, -893.6) in the eighteen's world frame (V3D.pick through the capture's own camera).",
+   "source": {
+    "path": "johannesbergbuild/course-model.json",
+    "sha256": "7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7"
+   },
+   "reading": "That point lies 0.8 m from the south end of the range's line of hitting bays (scenery.rangeFacilities.bays from (-216.5, -941) to (-205, -893), a bay every 5 m), 8 m south-west of the shelter: it is the range tee's paving and mats, seen in part."
+  },
+  "traceTower": {
+   "source": {
+    "path": "johannesbergbuild/facilities/roof-height-evidence.json",
+    "sha256": "fc0da3f3d01426d43508defd47addc269f6a0aac8ac8bd4d55cc8222dd24f3f0"
+   },
+   "reading": "The laser inside the tower's 30 m² footprint reads ground from 23.39 m and roof to at most 30.98 m RH2000 (p95 30.85): the building stands about 7.5 m, a small gabled house with nothing taller over it."
+  },
+  "mapTreeSqueeze": {
+   "sheet": "johannesberg-site-johannesberg-east-slottsvilla-map",
+   "pictures": [
+    {
+     "path": "output/course-workflow/johannesberg/carried/eslott-map-ab.png",
+     "sha256": "a5411ba403bf9c4d6d705f063b086c4a8f852c57dac836f9389ff63354c0bafd"
+    },
+    {
+     "path": "output/course-workflow/johannesberg/carried/t046212-photos.png",
+     "sha256": "1143c2e7a24559a34b028433bc8fbbba63ca2f63908b579d54f207286586cbb8"
+    }
+   ],
+   "records": {
+    "path": "geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/candidates.csv",
+    "sha256": "83ccf034a83ae8ac9d09e64aaa2bf5ff0cdd211ab17af710edb0208c4b033c92"
+   },
+   "trees": {
+    "tree-johannesberg-046212": {
+     "heightMetres": 19.6,
+     "radiusMetres": 0.63,
+     "type": "unknown",
+     "radiusToHeight": 0.032
+    },
+    "tree-johannesberg-045783": {
+     "heightMetres": 20.79,
+     "radiusMetres": 2.57,
+     "type": "conifer",
+     "radiusToHeight": 0.124
+    }
+   },
+   "catalogue": {
+    "source": {
+     "path": "apps/golf/public/models/map-trees.json",
+     "sha256": "9465567fcb5e3a38b406a699eabf5ae2534b1c73253edce04467f82c88e00349"
+    },
+    "templateRadiusToHeight": [
+     0.357,
+     0.576,
+     0.366,
+     0.387,
+     0.58
+    ]
+   },
+   "ground": "Of the 32,915 placed trees (decisions adjust, retain and add) the median crown radius is 0.182 of the height and the 5th percentile 0.090; 657 are taller than 5 m with a radius under 1 m.",
+   "reading": "Lätt 3D draws each tree as its species' picture, an open-grown crown 0.36-0.58 as wide as it is tall, narrowed to the measured width. Most measured crowns are half as wide as that, and a pole-like one far narrower: tree 046212 (a crown fragment inside broadleaf canopy on all three photo years) is narrowed 11 to 18 times, so its leaves draw as vertical streaks. Detaljerad 3D narrows a modelled tree, which keeps its leaves round. A slender, forest-grown form of each species is needed for the map's pictures and the catalogue alike."
+  }
+ }
+}

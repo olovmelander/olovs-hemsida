@@ -49,6 +49,10 @@ export function validateJohannesbergFacilitiesManifest(manifest, { courseSlug, b
     assert(facility.excludeVegetation === undefined || typeof facility.excludeVegetation === 'boolean', 'Invalid facility vegetation policy');
     assert(!facility.excludeVegetation || (Array.isArray(facility.footprintLocal) && facility.footprintLocal.length >= 3
       && facility.footprintLocal.every(finitePair)), 'Facility vegetation footprint is unavailable');
+    /* a measured record beside the walls that the photo shows to be the roof (an evidence record names it) */
+    assert(facility.vegetationExclusionsLocal === undefined || (facility.excludeVegetation && Array.isArray(facility.vegetationExclusionsLocal)
+      && facility.vegetationExclusionsLocal.every(e => typeof e?.record === 'string' && e.record.length > 0 && typeof e.evidence === 'string'
+        && Array.isArray(e.ring) && e.ring.length >= 3 && e.ring.every(finitePair))), 'Invalid facility vegetation exclusion');
     ids.add(facility.id); names.add(facility.nodeName); sources.add(facility.sourceBuildingId);
   }
   return manifest;
@@ -202,17 +206,23 @@ export async function loadJohannesbergFacilities({ THREE, scene, courseSlug, bui
     root.userData = { ...root.userData, groundId: 'johannesberg', assetSha256: hash, facilityCount: manifest.facilities.length };
     scene.add(root);
     root.updateMatrixWorld(true);
-    const facilityFootprints = [];
+    const facilityFootprints = [], withheldRecords = new Set();
     for (const facility of manifest.facilities) {
       replacedBuildingIds.add(facility.sourceBuildingId);
-      if (facility.excludeVegetation) facilityFootprints.push({ id: facility.id,
+      if (!facility.excludeVegetation) continue;
+      facilityFootprints.push({ id: facility.id,
         ring: facility.footprintLocal.map(point => [...point]), bounds: ringBounds(facility.footprintLocal) });
+      for (const exclusion of facility.vegetationExclusionsLocal ?? []) {
+        facilityFootprints.push({ id: `${facility.id} ${exclusion.record}`,
+          ring: exclusion.ring.map(point => [...point]), bounds: ringBounds(exclusion.ring) });
+        withheldRecords.add(exclusion.record);
+      }
     }
     report.status = 'loaded';
     report.assetSha256 = hash;
     report.replacedBuildingIds = [...replacedBuildingIds];
     report.vegetationExclusionIds = facilityFootprints.map(facility => facility.id);
-    return { report, replacedBuildingIds, facilityFootprints, root, dispose };
+    return { report, replacedBuildingIds, facilityFootprints, withheldRecords, root, dispose };
   } catch (error) {
     dispose();
     report.status = 'fallback';
@@ -221,7 +231,7 @@ export async function loadJohannesbergFacilities({ THREE, scene, courseSlug, bui
     report.facilities = [];
     report.meshes = 0;
     report.triangles = 0;
-    return { report, replacedBuildingIds, facilityFootprints: [], root: null, dispose };
+    return { report, replacedBuildingIds, facilityFootprints: [], withheldRecords: new Set(), root: null, dispose };
   } finally {
     clearTimeout(timeout);
     signal?.removeEventListener('abort', abort);

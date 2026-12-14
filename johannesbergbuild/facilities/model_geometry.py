@@ -17,6 +17,7 @@ PALETTE = {
     'glass-light': '#547482', 'wood': '#806949', 'dark-metal': '#303636',
     'grey-metal': '#969b96', 'concrete': '#ada994', 'grass': '#637444',
     'black': '#202522', 'gold': '#b18e47', 'door': '#594f40',
+    'solar': '#2b3648',
 }
 
 
@@ -48,6 +49,22 @@ def frame(center, angle):
         return (center[0]-ORIGIN[0]+u[0]*x+v[0]*y,
                 center[1]-ORIGIN[1]+u[1]*x+v[1]*y, h-ORIGIN[2])
     return point
+
+
+def lower_slope(length, width, eave, ridge, kind, overhang=.25, break_ratio=None, break_h=None):
+    """A hipped or mansard roof's lower slope as roof() draws it: the eave edge's distance from the axis, how far
+    in the slope reaches, and the height it reaches there."""
+    L, W = length+overhang*2, width+overhang*2
+    rise = max(.25, ridge-eave)
+    if 'mansard' in kind:
+        return W/2, min(W*(1-(break_ratio or .65))/2, L*.18), (break_h or eave+rise*.68)
+    return W/2, min(W*.42, L*.25), eave+rise*.78
+
+
+def slope_height(slope, eave, v):
+    """The lower slope's height at distance v from the roof's axis (beyond its reach, the height it reaches)."""
+    edge, inset, top = slope
+    return eave+(top-eave)*min(1, max(0, (edge-abs(v))/inset))
 
 
 class Architecture:
@@ -124,11 +141,16 @@ class Architecture:
                           (i,2*k+i,2*k+i+1,i+1),(k+i,k+i+1,3*k+i+1,3*k+i)])
         self.mesh(part,points,faces,color)
 
-    def curved_gable(self, part, P, u, v, base, width, height):
+    def curved_gable(self, part, P, u, v, base, width, height, depth=.26, cap='white'):
+        # depth runs from the facade into the roof: a frontispiece's body, where a thin plate stood free of the
+        # sloping roof behind it and read from the side as a floating disc (the second blind look, 13 December).
+        # Its face is painted and its body capped as the roof is: all white, the body read as a cylinder lying on
+        # the roof (the third blind look, 14 December).
         outline=[(-width/2,base),(width/2,base)]
         outline += [(width/2*math.cos(i*math.pi/16),base+.4+height*math.sin(i*math.pi/16)) for i in range(17)]
-        n=len(outline);points=[P(u+x,v+d,z) for d in (-.13,.13) for x,z in outline]
-        self.mesh(part,points,[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],'white')
+        n=len(outline);points=[P(u+x,v+d,z) for d in (-.13,depth-.13) for x,z in outline]
+        self.mesh(part,points,[tuple(reversed(range(n)))],'white')
+        self.mesh(part+' cap',points,[tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],cap)
         # A restrained round/oval upper window in the curved frontispiece.
         pts=[P(u+.45*math.cos(i*math.tau/20),v-.15,base+.9+.6*math.sin(i*math.tau/20)) for i in range(20)]
         self.mesh(part+' oval window',pts,[tuple(range(20))],'glass')
@@ -143,9 +165,7 @@ class Architecture:
                   (L/2,-W/2,eave-.15),(L/2,W/2,hi-.15),(-L/2,W/2,hi-.15)]]
             self.mesh(part,pts,[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],roof)
         elif 'hip' in kind or 'mansard' in kind:
-            mansard = 'mansard' in kind
-            inset = min(W*(1-(break_ratio or .65))/2, L*.18) if mansard else min(W*.42,L*.25)
-            mid_h = (break_h or eave+rise*.68) if mansard else eave+rise*.78
+            _, inset, mid_h = lower_slope(length, width, eave, ridge, kind, overhang, break_ratio, break_h)
             rings = [[P(u,v,eave) for u,v in [(-L/2,-W/2),(L/2,-W/2),(L/2,W/2),(-L/2,W/2)]],
                      [P(u,v,mid_h) for u,v in [(-L/2+inset,-W/2+inset),(L/2-inset,-W/2+inset),
                                               (L/2-inset,W/2-inset),(-L/2+inset,W/2-inset)]]]
@@ -198,19 +218,28 @@ class Architecture:
             self.door(part+' entrance',P,0,front_side*(width/2+.06),floor+.04,normal=front_side)
         return P
 
-    def prism(self, part, ring_epsg, bottom, top, color):
+    def prism(self, part, ring_epsg, bottom, top, color, top_color=None):
         ring = ring_epsg[:-1] if ring_epsg[0] == ring_epsg[-1] else ring_epsg
         n=len(ring)
         points=[(p[0]-ORIGIN[0],p[1]-ORIGIN[1],z-ORIGIN[2]) for z in (bottom,top) for p in ring]
-        self.mesh(part,points,[tuple(reversed(range(n))),tuple(range(n,n*2))]+
-                  [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],color)
+        sides=[tuple(reversed(range(n)))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+        if top_color is None:self.mesh(part,points,sides+[tuple(range(n,n*2))],color)
+        else:
+            # A wall ring that reaches past its pitched roof shows its top: in the wall's colour it read as a box
+            # without a roof (the manor's link to its north-east wing, the third blind look, 14 December).
+            self.mesh(part,points,sides,color)
+            self.mesh(part+' flat roof',points,[tuple(range(n,n*2))],top_color)
 
-    def dormer(self, part, center, angle, base, width=1.35, depth=1.7, height=1.5, wall='white', roof='tile-red'):
+    def dormer(self, part, center, angle, base, width=1.35, depth=1.7, height=1.5, wall='white', roof='tile-red', rise=.55, cheek=None):
         P=frame(center,angle)
-        self.box(part+' body',P,0,0,base+height/2,width,depth,height,wall)
+        # The face is painted and the cheeks are clad as the roof is: painted all round, the dormers read as white
+        # boxes standing out of the roof (the third blind look, 14 December).
+        points=[P(x*width/2,y*depth/2,base+height/2+h*height/2) for h in (-1,1) for x,y in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+        self.mesh(part+' face',points,[(0,1,5,4)],wall)
+        self.mesh(part+' cheeks',points,[(0,3,2,1),(4,5,6,7),(1,2,6,5),(2,3,7,6),(3,0,4,7)],cheek or roof)
         # Dormer ridge runs across the building roof towards its facade.
         R=frame(center,angle+90)
-        self.roof(part+' roof',R,depth,width,base+height,base+height+.55,'gable',roof,wall,.1,False)
+        self.roof(part+' roof',R,depth,width,base+height,base+height+rise,'gable',roof,wall,.1,False)
         self.window(part+' window',P,0,-depth/2-.04,base+.16,width*.70,height*.72,-1,False)
 
     def finish(self, collection, root, extras):

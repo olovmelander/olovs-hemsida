@@ -6,6 +6,16 @@
     "path": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-13.json",
     "sha256": "5196b46e4e698bcd9bf62d284adf0fc483eefec6405fc882e7b80fd444fd0084"
   },
+  "additionalSources": [
+    {
+      "path": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14.json",
+      "sha256": "0815b7d150bc9379100646e320bde2eeb671bc73e0c107834cff625fc5837142"
+    },
+    {
+      "path": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14-gable.json",
+      "sha256": "7b462f23f651632423afc44d1d6fb075c3701fc0d6b22a6eadd37297142fbaaf"
+    }
+  ],
   "controls": [
     {
       "id": "old-stable-roof-031414",
@@ -24,6 +34,24 @@
       "expect": "no-tree",
       "easting": 679484.9,
       "northing": 6626101.46
+    },
+    {
+      "id": "old-stable-valley-035254",
+      "expect": "no-tree",
+      "easting": 679334.54,
+      "northing": 6626152
+    },
+    {
+      "id": "range-shelter-roof-045848",
+      "expect": "no-tree",
+      "easting": 679219.15,
+      "northing": 6626244.9
+    },
+    {
+      "id": "black-barn-gable-034648",
+      "expect": "no-tree",
+      "easting": 679483.1,
+      "northing": 6626107.44
     }
   ]
 }

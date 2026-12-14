@@ -58,8 +58,18 @@ export const clubhouse = {
    inside an installed model's footprint is left out, as on the other campus grounds; the map's draw
    proof reads the same footprints from the facilities receipt. */
 let installedFacilities = null;
+/* The campus is installed before the trees are planted (14 December), as on the other campus grounds: installed
+   after them, as it was, isFacilityInterior answered nothing while main.js planted, and the roof returns of
+   13 and 14 December stood in the buildings in Detaljerad 3D while the map, which reads the receipt, left them out. */
+export const loadFacilitiesBeforeSurfaces = true;
 export const isFacilityInterior = (x, z, margin = .2) =>
   installedFacilities?.facilityFootprints.some(({ ring }) => withinRing(x, z, ring, margin)) ?? false;
+/* A roof return the club's model names (vegetationExclusionsLocal) is left out by its record, wherever the planter
+   stands its trunk (14 December): a measured trunk off open ground is seated on the open ground beside it, out of
+   the place its record was named at, and the old stable's corner tree and the range shelter's pine stood over their
+   roofs again from the courtyard and from under the shelter. The draw proof withholds the same records. */
+export const isFacilityTreeObstruction = tree => isFacilityInterior(tree.x, tree.z)
+  || Boolean(tree.id && installedFacilities?.withheldRecords?.has(tree.id));
 
 export async function loadFacilities(context) {
   const { loadJohannesbergFacilities } = await import('./johannesberg-facilities.mjs');

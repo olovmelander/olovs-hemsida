@@ -17,6 +17,8 @@ CACHE = ROOT / 'johannesbergbuild/cache/facilities-model'
 TRANSFORM = Transformer.from_crs(3006, 4326, always_xy=True)
 FRAME = {'kind': 'legacy-local-rh2000', 'originWgs84': {'lat':59.72733,'lon':18.19202},
          'mPerLat':111320,'mPerLon':56118.16}
+# Roofs on posts with no walls: the map keeps their posts and rails (mapDetailLeast below).
+OPEN_STRUCTURES = {'johannesberg-clubhouse-shed', 'johannesberg-range-shelter'}
 
 
 def sha(data):
@@ -104,11 +106,16 @@ def main():
                            'groundAnchorRh2000M':a['groundAnchorRh2000M'],
                            'placement':'absolute-rh2000' if 678403.5<=e<=680451.5 and 6624276.5<=n<=6626324.5 else 'terrain-anchor',
                            'appearance':'evidence-led-model-with-estimated-dimensions',
-                           # The map draws these models' own faces, gathered onto a quarter-metre grid
-                           # (13 December 2026): read as a roof height grid, the manor's and villas' hipped
-                           # roofs stood in stair steps, the dormers as holes, the open pavilion and range
-                           # shelter as solid boxes, and slope-side walls hung down the hill as skirts.
-                           'mapSourceMesh':True,'mapSourceMeshCell':0.25,
+                           # The map draws these models' own faces (13 December 2026): read as a roof height
+                           # grid, the manor's and villas' hipped roofs stood in stair steps, the dormers as
+                           # holes, the open pavilion and range shelter as solid boxes, and slope-side walls
+                           # hung down the hill as skirts. Its closed buildings leave out every part under
+                           # 3 m (windows, panes, sills, dormers, chimneys): gathered onto a quarter-metre
+                           # grid they drew as crosses, bars and slivers (the second blind look). The two open
+                           # structures, the pavilion by the clubhouse and the range shelter, stand on posts of
+                           # 2-2.3 m and keep every part. Then the apply-roof-returns.mjs step adds each roof
+                           # return beside a wall.
+                           'mapSourceMesh':True,**({} if f['id'] in OPEN_STRUCTURES else {'mapDetailLeast':3}),
                            # No tree grows inside a building (13 December 2026): the 2021 laser's returns
                            # off the old stable's roof end, the long barn's west gable and the grey hall
                            # were planted as trees standing in them. Both modes keep a trunk out of this

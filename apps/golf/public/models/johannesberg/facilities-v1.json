@@ -15,9 +15,9 @@
     "mPerLon": 56118.16
   },
   "asset": {
-    "url": "models/johannesberg/facilities-ec6112a80362db78051bc7fd05056f710e09f77d6d66c0f69cdca149409f21bf.glb",
-    "bytes": 3668672,
-    "sha256": "ec6112a80362db78051bc7fd05056f710e09f77d6d66c0f69cdca149409f21bf"
+    "url": "models/johannesberg/facilities-73ca2af17a72fbdee370b66845975fb5fe8ad72d3965802151ae661620d340af.glb",
+    "bytes": 4107672,
+    "sha256": "73ca2af17a72fbdee370b66845975fb5fe8ad72d3965802151ae661620d340af"
   },
   "facilities": [
     {
@@ -32,7 +32,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -59,6 +59,46 @@
           141.9,
           -680.8
         ]
+      ],
+      "vegetationExclusionsLocal": [
+        {
+          "record": "tree-johannesberg-037318",
+          "evidence": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-13.json",
+          "ring": [
+            [
+              133.775,
+              -697.646
+            ],
+            [
+              133.234,
+              -697.105
+            ],
+            [
+              132.468,
+              -697.105
+            ],
+            [
+              131.927,
+              -697.646
+            ],
+            [
+              131.927,
+              -698.411
+            ],
+            [
+              132.468,
+              -698.953
+            ],
+            [
+              133.234,
+              -698.953
+            ],
+            [
+              133.775,
+              -698.411
+            ]
+          ]
+        }
       ]
     },
     {
@@ -73,7 +113,7 @@
       "placement": "terrain-anchor",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -130,7 +170,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -165,6 +205,84 @@
           -87.1,
           -791.5
         ]
+      ],
+      "vegetationExclusionsLocal": [
+        {
+          "record": "tree-johannesberg-031414",
+          "evidence": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-13.json",
+          "ring": [
+            [
+              -64.498,
+              -805.079
+            ],
+            [
+              -65.039,
+              -804.538
+            ],
+            [
+              -65.805,
+              -804.538
+            ],
+            [
+              -66.346,
+              -805.079
+            ],
+            [
+              -66.346,
+              -805.844
+            ],
+            [
+              -65.805,
+              -806.386
+            ],
+            [
+              -65.039,
+              -806.386
+            ],
+            [
+              -64.498,
+              -805.844
+            ]
+          ]
+        },
+        {
+          "record": "tree-johannesberg-035254",
+          "evidence": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14.json",
+          "ring": [
+            [
+              -87.149,
+              -791.976
+            ],
+            [
+              -87.69,
+              -791.435
+            ],
+            [
+              -88.455,
+              -791.435
+            ],
+            [
+              -88.996,
+              -791.976
+            ],
+            [
+              -88.996,
+              -792.742
+            ],
+            [
+              -88.455,
+              -793.283
+            ],
+            [
+              -87.69,
+              -793.283
+            ],
+            [
+              -87.149,
+              -792.742
+            ]
+          ]
+        }
       ]
     },
     {
@@ -179,7 +297,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -212,7 +330,7 @@
       "placement": "terrain-anchor",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -245,7 +363,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -286,7 +404,6 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -319,7 +436,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -352,7 +469,7 @@
       "placement": "terrain-anchor",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -385,7 +502,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -426,7 +543,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -459,7 +576,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -492,7 +609,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -525,7 +642,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -558,7 +675,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -591,7 +708,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -610,6 +727,84 @@
           57.3,
           -744.4
         ]
+      ],
+      "vegetationExclusionsLocal": [
+        {
+          "record": "tree-johannesberg-040976",
+          "evidence": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-13.json",
+          "ring": [
+            [
+              60.238,
+              -734.306
+            ],
+            [
+              59.697,
+              -733.765
+            ],
+            [
+              58.931,
+              -733.765
+            ],
+            [
+              58.39,
+              -734.306
+            ],
+            [
+              58.39,
+              -735.072
+            ],
+            [
+              58.931,
+              -735.613
+            ],
+            [
+              59.697,
+              -735.613
+            ],
+            [
+              60.238,
+              -735.072
+            ]
+          ]
+        },
+        {
+          "record": "tree-johannesberg-034648",
+          "evidence": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14-gable.json",
+          "ring": [
+            [
+              58.732,
+              -740.361
+            ],
+            [
+              58.19,
+              -739.82
+            ],
+            [
+              57.425,
+              -739.82
+            ],
+            [
+              56.884,
+              -740.361
+            ],
+            [
+              56.884,
+              -741.127
+            ],
+            [
+              57.425,
+              -741.668
+            ],
+            [
+              58.19,
+              -741.668
+            ],
+            [
+              58.732,
+              -741.127
+            ]
+          ]
+        }
       ]
     },
     {
@@ -624,7 +819,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -657,7 +852,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -690,7 +885,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -723,7 +918,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -756,7 +951,7 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
+      "mapDetailLeast": 3,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -789,7 +984,6 @@
       "placement": "absolute-rh2000",
       "appearance": "evidence-led-model-with-estimated-dimensions",
       "mapSourceMesh": true,
-      "mapSourceMeshCell": 0.25,
       "excludeVegetation": true,
       "footprintLocal": [
         [
@@ -808,6 +1002,46 @@
           -201.61,
           -887.46
         ]
+      ],
+      "vegetationExclusionsLocal": [
+        {
+          "record": "tree-johannesberg-045848",
+          "evidence": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-14.json",
+          "ring": [
+            [
+              -197.66,
+              -890.243
+            ],
+            [
+              -198.201,
+              -889.702
+            ],
+            [
+              -198.966,
+              -889.702
+            ],
+            [
+              -199.508,
+              -890.243
+            ],
+            [
+              -199.508,
+              -891.009
+            ],
+            [
+              -198.966,
+              -891.55
+            ],
+            [
+              -198.201,
+              -891.55
+            ],
+            [
+              -197.66,
+              -891.009
+            ]
+          ]
+        }
       ]
     }
   ],
