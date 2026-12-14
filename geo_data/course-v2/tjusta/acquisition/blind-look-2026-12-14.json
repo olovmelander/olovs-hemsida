@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "ground": "tjusta",
+ "date": "2026-12-14",
+ "purpose": "Measurements behind the answers to Tjusta's blind look of 14 December 2026 (capture 9040c63cf4be-wDceM7), drawn as the reference course for the shared changes released with Johannesberg (reeds off mapped fields, the phone map's bunker pills off the flag, the map buildings' own faces). Tjusta's ground, pack and cameras are those of its look of 13 December, night (capture 3f391aca19ea).",
+ "captureReportSha256": "85c3410b935c8130559625a36a1b825341e44d9a336af3dec2ed05180313b151",
+ "frame": "Local metres: x east and z south of E 669130.5, N 6611250.5 (EPSG:3006); heights RH2000. Pixels are from the top left of the named picture.",
+ "sameAsTheNightLook": {
+  "method": "Each open sheet against the picture the look of 13 December, night, saw (found by its sha256 in that capture, 3f391aca19ea): the mean absolute difference over the picture in 8-bit levels, and the share of pixels differing by more than 10; for the winter sheets also inside the box the earlier record measured. Every camera is the same (report.json camera).",
+  "sheets": {
+   "tjusta-winter-campus": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 1.56,
+    "over10": 0.0335,
+    "box": [
+     60,
+     220,
+     100,
+     280
+    ],
+    "boxMean": 0.47,
+    "boxOver10": 0
+   },
+   "tjusta-winter-play": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.68,
+    "over10": 0.0081,
+    "box": [
+     100,
+     340,
+     155,
+     360
+    ],
+    "boxMean": 1.67,
+    "boxOver10": 0.0018
+   },
+   "tjusta-site-clubhouse-map": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.06,
+    "over10": 0.0005
+   },
+   "tjusta-site-clubhouse-terrace-map": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.06,
+    "over10": 0.0005
+   },
+   "tjusta-site-farm-silo-mast-detailed": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.98,
+    "over10": 0.0011
+   },
+   "tjusta-site-farm-silo-mast-map": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 9.96,
+    "over10": 0.3373
+   },
+   "tjusta-h03": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.72,
+    "over10": 0.005
+   },
+   "tjusta-h06": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.68,
+    "over10": 0.0035
+   },
+   "tjusta-h17": {
+    "earlierCapture": "3f391aca19ea-9xupvG",
+    "whole": 0.63,
+    "over10": 0.0032
+   }
+  },
+  "reading": "Eight of the nine pictures are the night look's within 1.6 levels on average (0.47 and 1.67 inside the winter boxes), so the measurements recorded then still read them: blind-look-2026-12-13c.json yardRise and winter, blind-look-2026-12-13.json hole03Green and hole17Green. The farm silo mast's phone map differs by 10 levels: it is drawn turned a little and with the wind at 3 m/s against 2, the silo, mast and ladder are the same.",
+  "earlier": [
+   {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+    "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+   },
+   {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json",
+    "sha256": "eb220d27b37460edefdd7cab6198ccd8dfa25e00f8f2036ddcfdd8c433478707"
+   }
+  ]
+ },
+ "siloMast": {
+  "sheets": [
+   "tjusta-site-farm-silo-mast-detailed",
+   "tjusta-site-farm-silo-mast-map"
+  ],
+  "record": {
+   "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
+  },
+  "centresEN": {
+   "silo": [
+    669164.5,
+    6611305.3
+   ],
+   "mast": [
+    669160.07,
+    6611310.93
+   ]
+  },
+  "centreDistanceMetres": 7.16,
+  "siloRadiusMetres": 2.3,
+  "reading": "The mast is its own shaft 7.2 m from the silo's centre, about 4.7 m clear of its wall: the record finds the shaft and the silo apart in the four orthophotos and the two April and laser observations, and the farm's own photograph shows the guard and the narrow rails on that shaft (farmMast.interpretation). Both modes draw the ladder on the mast, apart from the silo, as the record has it."
+ },
+ "hole06Store": {
+  "sheet": "tjusta-h06",
+  "point": {
+   "localXZ": [
+    203,
+    -10
+   ],
+   "en": [
+    669333.5,
+    6611260.5
+   ],
+   "fromGreen6": "about 40 m west-north-west of the green, beyond the path"
+  },
+  "photos": {
+   "path": "output/course-workflow/tjusta/blind-look-2026-12-14/h06-west-photos.png",
+   "sha256": "38299a169212627a5e534e72bc1d42c92f5ee74a758b4eefa684f883cf648201"
+  },
+  "photoCache": "private and ignored (the Tjusta source worktree), not redistributed",
+  "photoSources": [
+   {
+    "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+    "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+   },
+   {
+    "path": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+    "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+   },
+   {
+    "path": "tjustabuild/cache/ortho/2023/course-2023.tif",
+    "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+   },
+   {
+    "path": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+    "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+   }
+  ],
+  "modelWithin90m": "tjustabuild/course-model.json, every feature with a point within 90 m of the point: hole lines (3), greens (2), bunkers (2), tee pads (2) and roads (4); no building, no scenery, no yard.",
+  "model": {
+   "path": "tjustabuild/course-model.json",
+   "sha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211"
+  },
+  "reading": "What the photograph shows west of the 6th green is not a building: it is a heap of grey crushed stone with tan sand on a bare yard, a material store whose heaps change in every photo year (2019, 2021, 2023, 2025). No building stands there in any year, and the model maps none."
+ }
+}
