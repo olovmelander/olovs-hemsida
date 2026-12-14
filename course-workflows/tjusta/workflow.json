@@ -995,6 +995,7 @@
       ],
       "inputs": [
         "course-workflows/tjusta/production.json",
+        "geo_data/course-v2/tjusta/rock/traced-rock.json",
         "geo_data/course-v2/tjusta/source-manifest.json",
         "geo_data/course-v2/tjusta/water/traced-water.json",
         "output/course-workflow/tjusta/stages/sources",
