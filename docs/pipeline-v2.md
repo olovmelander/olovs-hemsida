@@ -709,7 +709,7 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `angso` | 18 | own builder | recorded | automatic | 0 errors, 1 warnings | [yes](courses/angso-walkthrough.md) | advisory, 3 open |
 | `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 18 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again) |
-| `johannesberg` | 18 + 9 | own builder | recorded | one by one (review-2026-11-08) | 0 errors, 0 warnings | [yes](courses/johannesberg-walkthrough.md) | admitted on the blind review of 2026-12-14 |
+| `johannesberg` | 18 + 9 | own builder | recorded | one by one (review-2026-11-08) | 0 errors, 0 warnings | [yes](courses/johannesberg-walkthrough.md) | blind review blocked (capture belongs to another served candidate, renderer or view specification) |
 | `lidingo` | 18 | own builder | no record | automatic | 4 errors, 1 warnings | [yes](courses/lidingo-walkthrough.md) | advisory, 4 open |
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
