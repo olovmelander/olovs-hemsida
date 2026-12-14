@@ -185,3 +185,16 @@ Worth a look later, not in this release:
   Johannesberg's long, narrow fairway island (14 m by under 3 m, standing up in the laser).
 - **Tile edges.** On Tjusta an outcrop's outlines stop at a tile's edge. A slab across an edge may be judged
   differently on each side.
+
+**The rock's colour, before the next ground.**
+- **What went wrong.** The painted palette's rock (`painted-world-palette.mjs`) is a pale blue-grey. Under the sky's
+  light, Tjusta's blind course review of 14 December read every traced outcrop drawn in it as standing water or ice
+  with stones in it.
+- **What fixed it.** Johannesberg draws its granite in the grey its ground review measured. Tjusta now takes the
+  same grey: its traced rock reads a median of 90, 90, 86 on the 2025 photo, against Johannesberg's 87, 91, 86
+  (`output/rock-proto/rock-colour.py`, the median inside the outlines).
+- **Still open.** Ängsö's, Bro Hof's and Upsala's mapped rock and every course's steep-slope rock are still drawn
+  in the blue-grey.
+- **Before the next ground's rock is released,** do one of two things:
+  - set the palette's rock to a measured granite grey (a shared change, with a full bake);
+  - or give that ground its measured colour in its scenery module, as Tjusta has it.
