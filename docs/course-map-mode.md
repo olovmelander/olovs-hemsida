@@ -281,7 +281,9 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   were hidden under it). Where that would not fit whole on the screen it takes the top or
   the other side, and any hazard pill whose middle is on the screen is moved in from its
   edge, never cut off (Stadium 11, 13 and 16, Castle 12). `?hazardpills=before` is the pill
-  on the group's middle.
+  on the group's middle. A place on the flag does not count, and below the sand is the last
+  place tried before its middle: a greenside bunker whose place above fell on the flag was
+  drawn under its own pill (Tjusta 4, Johannesberg 9, 14 December). `?pinpills=before`.
 - **An island in a lake is land.** The pack keeps each water's islands (`innerRings`) and
   the map paints them as holes in the lake, with their own shores and shallows (Mälaren's
   1.2 ha island off Stadium 15 stood its trees in open water). `?waterislands=0` is the lake

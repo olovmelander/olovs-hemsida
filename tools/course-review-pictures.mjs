@@ -115,11 +115,7 @@ export function ensureOverlays(groundId, root = ROOT, run = runMapping, prepared
       return report.reviewSha256===reviewSha && report.acquisitionSha256===acquisitionSha && report.rendererSha256===rendererSha;
     });
   if (drawn) return { status: 'current', out: path.dirname(drawn), review };
-  const named = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}-${acquisitionSha.slice(0, 12)}-${rendererSha.slice(0, 12)}` : base;
-  // A draw that was stopped leaves its folder without a report: no evidence, but the renderer will not write into
-  // it, so the next run took the same name and stopped (Johannesberg, 13 December). Draw beside it instead.
-  let out = named;
-  for (let n = 2; fs.existsSync(out); n++) out = `${named}-${n}`;
+  const out = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}-${acquisitionSha.slice(0, 12)}-${rendererSha.slice(0, 12)}` : base;
   const command = [renderer, '--review', review,
     '--acquisition', path.join(planRoot, option('--acquisition')), '--acquisition-sha256', option('--acquisition-sha256'),
     '--source-dir', path.join(source, plan.sourceDirectory), '--out', out];

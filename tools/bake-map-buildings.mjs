@@ -129,13 +129,11 @@ function ownAxes(points) {
 
 // A roof height grid closes every side down to the ground. Small open structures
 // retain their source faces instead. Shared centimetre vertices keep the map record compact.
-// A detailed model may be simplified for the map by gathering its vertices onto a coarser
-// grid (`mapSourceMeshCell`, metres): window frames and trims fold away while the roof
-// planes, eaves and walls keep their shape, and folded or repeated faces are left out.
-function recordSourceMesh(id, triangles, referenceLevel, cell = 0.01) {
+// A detailed model's small parts may be left out (`mapDetailLeast`, below).
+function recordSourceMesh(id, triangles, referenceLevel, detailLeast = 0) {
+  if (detailLeast > 0) triangles = withoutDetail(triangles, detailLeast);
   const vertices = [], faces = [], palette = [];
-  const vertexIndices = new Map(), colourIndices = new Map(), seen = new Set();
-  const step = Math.max(1, Math.round(cell * 100));
+  const vertexIndices = new Map(), colourIndices = new Map();
   const indexOf = (array, indices, values) => {
     const key = values.join(',');
     if (!indices.has(key)) { indices.set(key, array.length); array.push(values); }
@@ -143,20 +141,43 @@ function recordSourceMesh(id, triangles, referenceLevel, cell = 0.01) {
   };
   for (const {a,b,c,colour} of triangles) {
     const corners = [a,b,c].map(([x,y,z]) => indexOf(vertices,vertexIndices,
-      [x,y-referenceLevel,z].map(m => Math.round(m*100/step)*step)));
+      [x,y-referenceLevel,z].map(m => Math.round(m*100))));
     const tint = indexOf(palette,colourIndices,colour.map(v => Math.round(v*255)));
-    if (new Set(corners).size !== 3) continue;
-    if (step > 1) {
-      const first = corners.indexOf(Math.min(...corners)), turn = [0,1,2].map(k => corners[(first+k)%3]).join(',');
-      if (seen.has(turn)) continue;
-      seen.add(turn);
-    }
-    faces.push([...corners,tint]);
+    if (new Set(corners).size === 3) faces.push([...corners,tint]);
   }
   const xs=vertices.map(v=>v[0]/100), zs=vertices.map(v=>v[2]/100);
   const x0=Math.min(...xs), x1=Math.max(...xs), z0=Math.min(...zs), z1=Math.max(...zs);
   return {id, cells:0, palette, feet:[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[(x0+x1)/2,(z0+z1)/2]],
     openMesh:{referenceLevel,vertices,faces}};
+}
+
+/* A modelled building's own faces without its small parts (`mapDetailLeast`, metres): each separate piece of the
+   mesh (faces sharing corners to the millimetre) whose farthest two corners are nearer than that is left out. On
+   Johannesberg's campus every window is a frame box with a 9 cm pane box inside, and gathered onto a quarter-metre
+   grid they turned into crosses, bars and white slabs on the walls, and dormers, gutters and boards into jagged
+   slivers (the second blind look of 13 December). Without them the walls, roofs, eaves and foundations keep their
+   exact faces, as the map's other houses draw no windows. A roof on thin posts (a pavilion, a range shelter) must
+   not take it: it would float. */
+export function withoutDetail(triangles, least) {
+  const key = p => p.map(v => Math.round(v * 1000)).join(','), parent = new Map();
+  const find = k => { while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); } return k; };
+  for (const t of triangles) for (const p of [t.a, t.b, t.c]) { const k = key(p); if (!parent.has(k)) parent.set(k, k); }
+  for (const t of triangles) { const [a, b, c] = [t.a, t.b, t.c].map(key); parent.set(find(b), find(a)); parent.set(find(c), find(a)); }
+  const corners = new Map();
+  for (const t of triangles) {
+    const root = find(key(t.a));
+    if (!corners.has(root)) corners.set(root, new Map());
+    for (const p of [t.a, t.b, t.c]) corners.get(root).set(key(p), p);
+  }
+  const keep = new Set();
+  for (const [root, points] of corners) {
+    const list = [...points.values()];
+    let far = 0;
+    for (let i = 0; i < list.length && far < least; i++) for (let j = i + 1; j < list.length; j++)
+      far = Math.max(far, Math.hypot(list[i][0] - list[j][0], list[i][1] - list[j][1], list[i][2] - list[j][2]));
+    if (far >= least) keep.add(root);
+  }
+  return triangles.filter(t => keep.has(find(key(t.a))));
 }
 
 export function recordBuilding(id, triangles) {
@@ -359,7 +380,7 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
     if (index === undefined) throw new Error(`${groundId}: the GLB has no node ${facility.nodeName}`);
     const triangles = nodeTriangles(glb, index, place, facility.mapFacades);
     const record = useSourceMesh
-      ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M, facility.mapSourceMeshCell)
+      ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M, facility.mapDetailLeast)
       : recordBuilding(facility.id, triangles);
     if (record) buildings.push(record);
   }

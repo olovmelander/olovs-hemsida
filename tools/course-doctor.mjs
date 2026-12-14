@@ -49,6 +49,7 @@ import { loadGround } from '../packages/course-workflow/audit.mjs';
 import { loadGroundConfig } from './tree-pipeline/config.mjs';
 import { surveyedPopulationGate } from './tree-pipeline/benchmark.mjs';
 import { landmarkFile, treeLandmarks } from './tree-pipeline/landmarks.mjs';
+import { heldLandmark, withheldTrees } from './tree-pipeline/withheld.mjs';
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
@@ -453,12 +454,16 @@ function treeLandmarkFindings(groundId) {
       staged = new Map(treeLandmarks(ROOT, groundId, stage + '/public').checks.map(row => [row.id, row]));
     }
     const describe = row => row.treeId ? row.treeId + ' at ' + row.distanceMetres.toFixed(2) + ' m' : 'no individual tree within ' + result.radiusMetres + ' m';
+    // A roof return the club's model withholds from both players by name is known, not broken (withheld.mjs).
+    const withheld = withheldTrees(ROOT, groundId);
     const findings = result.checks.map(row => {
       const candidate = staged?.get(row.id);
-      return { ...common, level: row.ok && (!candidate || candidate.ok) ? 'ok' : 'broken', feature: row.id,
+      const held = heldLandmark(row, withheld);
+      return { ...common, level: row.ok && (!candidate || candidate.ok) ? 'ok' : held && (!candidate || candidate.ok) ? 'known' : 'broken', feature: row.id,
         observed: candidate ? { ...row, staged: candidate } : row,
         expected: row.expect === 'tree' ? 'An individual at the measured crown.' : 'Clear ground at the measured location.',
         text: `${row.id} (E${row.easting}, N${row.northing}). Registered: ${describe(row)}. ` +
+          (held ? `Withheld from both players by ${held.facility} (${held.evidence}). ` : '') +
           (candidate ? `Validated candidate: ${describe(candidate)}. ` : '') + `Expected ${row.expect}.` };
     });
     const profile = 'course-workflows/' + groundId + '/production.json';

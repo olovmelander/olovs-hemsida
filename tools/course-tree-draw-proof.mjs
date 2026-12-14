@@ -59,7 +59,13 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   const aprons = vectors.holes.flatMap(h => [{ ring: h.green.ring, pad: 13, inside: 3, weight: 0.85 },
     ...h.tees.pads.filter(t => owners.has(t)).map(t => ({ ring: t.ring, pad: 7, inside: 1, weight: 0.7 }))]);
   for (const a of aprons) a.box = bbox(a.ring);
-  const feet = (facility?.facilities ?? []).filter(f => f.excludeVegetation).map(f => ({ ...f, box: bbox(f.footprintLocal) }));
+  // A facility keeps vegetation out of its footprint, and out of each place beside its walls that an evidence
+  // record shows to be its roof (vegetationExclusionsLocal), as the ground's scenery module does at boot.
+  const feet = (facility?.facilities ?? []).filter(f => f.excludeVegetation).flatMap(f => [{ ...f, box: bbox(f.footprintLocal) },
+    ...(f.vegetationExclusionsLocal ?? []).map(e => ({ id: `${f.id} ${e.record}`, footprintLocal: e.ring, box: bbox(e.ring) }))]);
+  // A record named so is left out wherever its trunk would be seated, as the ground's scenery module leaves it out.
+  const withheld = new Set((facility?.facilities ?? []).filter(f => f.excludeVegetation)
+    .flatMap(f => (f.vegetationExclusionsLocal ?? []).map(e => e.record)));
   const points = [...vectors.holes.flatMap(h => [...h.line, ...h.green.ring]), ...vectors.scenery.greens.flat(), ...vectors.scenery.range.flat()];
   const bounds = bbox(points), snap = n => Math.round(n / 36) * 36;
   const CORE = { x0: snap(bounds[0] - 150), z0: snap(bounds[1] - 150), x1: snap(bounds[2] + 150), z1: snap(bounds[3] + 150) };
@@ -154,8 +160,8 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
       // falls back to its analytic classifier there), so it seats nothing there.
       if (!isMeasuredTree(record) || exclude(x, z, record) === 'outside detailed atlas') return null;
       const seat = measuredTrunkSpot(x, z, trunkSeatReach(record), groundOf);
-      // main.js cuts a tree that stands in a facility's footprint after planting it
-      if (!seat || footAt(...map.frame.toPack(...seat))) return null;
+      // main.js cuts a tree that stands in a facility's footprint after planting it, and one its facility names
+      if (!seat || footAt(...map.frame.toPack(...seat)) || withheld.has(record.id)) return null;
       tileSeats.set(key(x, z), { id: record.id, tile: t.id, at: [Math.fround(x), Math.fround(z)], seat });
       return seat;
     };

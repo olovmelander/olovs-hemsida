@@ -18,6 +18,8 @@ function along(line, step) {
 
 /* ?hazardpills=before stands a bunker's pill on its middle, as it was. */
 const pillsOnSand = typeof location !== 'undefined' && new URLSearchParams(location.search).get('hazardpills') === 'before';
+/* ?pinpills=before lets the flag push a greenside bunker's pill down onto its sand, as it was. */
+const pillsUnderPin = typeof location !== 'undefined' && new URLSearchParams(location.search).get('pinpills') === 'before';
 
 export function createOverlay(canvas) {
   const ctx = canvas.getContext('2d');
@@ -28,14 +30,17 @@ export function createOverlay(canvas) {
      of play as the screen shows it (the map turns), a pill's half-width clear of it; above a bunker on the
      line. `from` and `to` are the line's ends on screen. A pill that would not fit whole on the screen there
      stands above the sand, then on the line's side of it, then on its middle: by a screen's edge the first rule cut the
-     pill off (the blind review, Bro Hof Stadium 11, 13 and 16 and Castle 12, 27 November). */
+     pill off (the blind review, Bro Hof Stadium 11, 13 and 16 and Castle 12, 27 November). A place on the flag
+     does not fit either, and below the sand is the last place before its middle: the flag moved a greenside
+     bunker's pill from above it down onto its sand (Tjusta 4, Johannesberg 9, the blind reviews of 13 and 14
+     December). */
   function besideSand(hazard, middle, words, at, from, to, fits = () => true) {
     const points = hazard.outline.map(([x, z]) => at(x, z)).filter(p => Number.isFinite(p.x));
     if (!points.length) return middle;
     const xs = points.map(p => p.x), ys = points.map(p => p.y);
-    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), y = (top + Math.max(...ys)) / 2;
+    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys), y = (top + bottom) / 2;
     const half = (words.length * 3.7 + 12) * emphasis, gap = 6 * emphasis;
-    const above = { x: middle.x, y: top - gap - 12 * emphasis };
+    const above = { x: middle.x, y: top - gap - 12 * emphasis }, below = { x: middle.x, y: bottom + gap + 12 * emphasis };
     const toRight = { x: right + gap + half, y }, toLeft = { x: left - gap - half, y };
     const along = Number.isFinite(from?.x) && Number.isFinite(to?.x) && Math.abs(to.y - from.y) > 1;
     let order = [above, toRight, toLeft];
@@ -43,6 +48,7 @@ export function createOverlay(canvas) {
       const lineX = from.x + (to.x - from.x) * (y - from.y) / (to.y - from.y);
       order = (left + right) / 2 >= lineX ? [toRight, above, toLeft] : [toLeft, above, toRight];
     }
+    if (!pillsUnderPin) order.push(below);
     return order.find(spot => fits(spot, half)) ?? middle;
   }
 
@@ -355,7 +361,8 @@ export function createOverlay(canvas) {
           /* A bunker's distances stand beside its sand, away from the line of play, never on it: on the
              group's middle the pill hid a small greenside bunker (Bro Hof Castle 2, the blind review,
              27 November). ?hazardpills=before is the pill on the middle. */
-          const whole = (p, half) => inside({ x: p.x - half, y: p.y }) && inside({ x: p.x + half, y: p.y });
+          const whole = (p, half) => inside({ x: p.x - half, y: p.y }) && inside({ x: p.x + half, y: p.y })
+            && (pillsUnderPin || !onPin(p));
           if (hazard.kind === 'bunker' && hazard.outline?.length && !pillsOnSand) s = besideSand(hazard, s, words, at, origin && at(origin[0], origin[1]), pin, whole);
           if (onPin(s)) s = { x: s.x, y: s.y + 30 * emphasis };
           /* A pill whose middle is on the screen is shown whole, moved in from the edge. */
