@@ -107,6 +107,15 @@ The 7 December candidate `26c51e2cf8f8` completed all 780 steps in four local Wo
   477 of them beside play, and holds another 1,394 back. No free source says which survive, so the ground is
   marked uncertain and its trees are not counted one by one until a newer laser scan exists (owner,
   7 December). [Map of the woods and the uncertain ground](images/tjusta-woods-rule-map.jpg)
+- **Some rock beside play is not drawn, and a few small outlines are not on rock.** The rock and its boulders
+  are traced from the photos and the 2021 laser ([the rock tracing](../rock-tracing-2026-12-14.md)): 248 areas
+  and 840 stones within 110 m of play. The last blind look left 15 known faults
+  (`geo_data/course-v2/tjusta/rock/traced-rock.json`):
+  - Rock left out, drawn as rough: the boulder edging round two ponds (one touches a green), and parts of
+    outcrops in the rough by several fairways and greens. One outcrop's outlines stop at a tile's edge.
+  - A few outlines that miss their rock by a few metres, one of them over a flowering shrub at a path's end.
+  - In two stands felled before 2021, grey slash may be drawn as rock. One outline lies where young conifers
+    have closed since the scan.
 
 The H4 round shows a red cup on a lower terrace and a yellow cup at the upper striking mat. The camera lacks fixed surveyed corners for the proposed 04-2. At H11 the golfer plays beside a yellow marker with a mat just ahead, pine bank on the left and field on the right. At H12 both coloured cups stand together on one mat in the season-ending video. Another view shows a taped-off turf area ahead. These observations locate historical playing setups. The concealed permanent tee edges still need independent measurements. [H4 at 06:52](https://www.youtube.com/watch?v=urEq4xGfWoE&t=412s) [H11 at 03:59](https://www.youtube.com/watch?v=2H3m1FarwVI&t=239s) [H12 at 06:40](https://www.youtube.com/watch?v=2H3m1FarwVI&t=400s) [H12 forward turf at 01:45](https://www.youtube.com/watch?v=U1EApJQVjgQ&t=105s)
 

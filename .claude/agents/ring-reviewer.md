@@ -72,8 +72,9 @@ Look at every ring on every sheet, not at a sample. For each one ask:
   A red stone mark should lie on a visible stone or inside an outline on rock; marks placed
   evenly inside an outline are boulders placed by rule and are fine where the outline is rock.
   A heap of field stones, a boulder edging and a bank of broken stone are rock; gravel, crushed
-  stone on a way or a yard, and timber, bales or slash are not. Rock under a tree's crown is not
-  traced (it is not seen from above), so do not doubt its absence there.
+  stone on a way or a yard, and timber, bales or slash are not. Rock under a tree's crown or in a
+  small gap in a wood is not traced (it is not seen from above, and a golfer does not see it past
+  the trees), so do not doubt its absence there.
   Key a rock doubt by the sheet id, and say where on the sheet (north-west, centre, ...) and
   what is there, in one sentence; a sheet with several faults gets one sentence naming each.
 - **Both years:** if the two photos disagree (a deck on one and not the other, sand where the

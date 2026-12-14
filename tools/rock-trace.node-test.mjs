@@ -71,9 +71,8 @@ test('a record is drawn only once both looks have seen every sheet as it is', t 
 
 test("every ground's traced rock is looked at, its doubts answered, and stood by every layout's pack", () => {
   const dir = path.join(ROOT, TRACED_ROCK_DIR);
-  for (const ground of fs.readdirSync(dir).filter(g => fs.existsSync(path.join(ROOT, tracedRockPath(g))))) {
-    assert.deepEqual(rockRecordProblems(ground), [], ground);
-  }
+  const grounds = fs.readdirSync(dir).filter(g => fs.existsSync(path.join(ROOT, tracedRockPath(g))));
+  assert.deepEqual(grounds.flatMap(ground => rockRecordProblems(ground)), [], 'every ground at once');
 });
 
 test("every ground's rock decisions say what they rule out and why, and its record traced with them", () => {

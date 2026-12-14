@@ -39,6 +39,10 @@ The photo and laser work is `packages/course-geo/mapping/trace-rock.py`; it need
 - **Bare rock** is grey, cool and bare in summer. Each leaf-on photo is calibrated on itself, on the ground's own
   mapped turf against its own mapped paths, roads and car parks. A pixel is rock where its vegetation index lies
   well below the turf's, it is as bright and as grey as the paths and no warmer, and it is so in every leaf-on year.
+  Bare rock is rock in spring too: not green, not tan and not dark in the leaf-off photo, however bright. Tjusta's
+  2025 summer was a drought, and its hay meadow beside a ditch was as bare and grey as rock in 2025 and 2023 (the
+  blind look's largest outline there, 550 m² running 20 m into the meadow); it is tan in spring. Ground dug after the
+  spring photo was green or in shade then: a ditch's fresh spoil, a gravel road cut through a wood since 2021.
 - **Lichen rock**, most of an outcrop and never as bright as a path, is read from two seasons together: bare and
   lit in the newest summer photo, grey and not green in the leaf-off spring photo (dormant grass is tan there; turf
   has greened; rock has done neither), neither in shade nor far brighter than the rough. Colour alone took an
@@ -48,7 +52,11 @@ The photo and laser work is `packages/course-geo/mapping/trace-rock.py`; it need
 - **A slab is rock as a whole.** A gravel lot or yard, a court or a farm yard's stacks are as bright and grey as a
   slab, so every slab must be mottled across as granite is with its cracks and lichen (the spread of the summer
   photo's brightness over 1.1 m: granite 0.07-0.14, a gravel yard 0.02-0.035, grass 0.04), and grey in the spring
-  photo over 40% of itself (granite 54-96%; Tjusta's white silage bales 7-23%, its brown logs low). A slab that lies
+  photo over 40% of itself (granite 54-96%; Tjusta's white silage bales 7-23%, its brown logs low). A slab the
+  laser's ground stands up under over half of itself may be bright in spring, unless it is shaped as a way: a
+  white-topped boulder in its own mown ring on Johannesberg's fairway and a stone island in another were dropped as
+  too bright, while the laser's ground model never rises under a stack of bales, and a white gravel path over a rise
+  is a way's shape. A slab that lies
   flat in the laser must be the more mottled (0.075; a fenced court 0.06): the big flush slabs above Johannesberg's
   11th green lie as flat as a lot. `slabs.json` beside the sheets lists every slab judged, with its measures and why.
 - **The ground's judgement** is `geo_data/course-v2/<ground>/rock/rock-decisions.json`: `notRock` rings in
@@ -56,13 +64,30 @@ The photo and laser work is `packages/course-geo/mapping/trace-rock.py`; it need
   clutter (a farm yard's machinery rows and log piles, a burn heap) can pass every test; where no map marks the yard
   the looks do, here. Judgement goes in the decisions, never into a result.
 - **Never on ground mapped as something else** (bridges and piers among it), and never within 2 m of a building.
-- **A way lies flat.** An unmapped gravel way is long and thin, and a slab of that shape is dropped only where it
-  lies flat in the laser (stands up over less than a quarter of itself). A glacier-scoured granite ridge is as long
-  and as narrow, and stands: tested on shape alone, 6,100 m² of Johannesberg's outcrops beside play were dropped as
-  ways (55% of what was kept), and the blind look named them as misses on 13 of its 41 doubted sheets.
+- **Never a ditch's bank.** A ditch's or a stream's channel is never rock, and a slab lying over half within 6 m of
+  the channel is the bank: the spoil of the ditch's cleaning, pale and lumpy as broken stone, and fresh (Tjusta's
+  drains, cleaned since 2021: the blind looks could not tell spoil from stone on a dozen sheets). Spoil heaped along a
+  bank is a ridge and stands up in part, so only a slab the laser's ground stands up under over three quarters of
+  itself is kept there: an outcrop stands as a whole. A pond's boulder edging is not a ditch's bank.
+- **A way lies flat, or is even.** An unmapped gravel way is long and thin, and a slab of that shape is dropped only
+  where it lies flat in the laser (stands up over less than a quarter of itself). A glacier-scoured granite ridge is
+  as long and as narrow, and stands: tested on shape alone, 6,100 m² of Johannesberg's outcrops beside play were
+  dropped as ways (55% of what was kept), and the blind look named them as misses on 13 of its 41 doubted sheets.
+  A way among knolls stands too (Tjusta's clubhouse paths), so before the slabs are judged the even bare ground is
+  taken out as a way at any height: a long, narrow band of it (asphalt and gravel are even, under 0.04, where
+  granite is mottled), and any of it that runs on from a mapped way (a way mapped a few metres off its gravel left
+  pieces of Johannesberg's white paths outside its margin), grown by 2 m. A dappled forest track over a rise is as
+  mottled as a ridge, as long, as narrow and as rough in the laser (at 1-3 ground returns a square metre its relief
+  overlaps the granite's), so no measure here parts the two: those go in the ground's decisions.
 - **Never under a crown.** Rock is seen from above only where the laser's highest return over the square metre
   stands less than 2.5 m over its ground (`rock-trace-laser.mjs` writes both). Under a crown the photo's grey is
   shade, a crown's own or a felled stand's slash, and the blind looks could tell none of it.
+- **Only in the open.** Not where crowns stand over 60% of the ground within 10 m (a gap in a wood under some 12 m
+  across), each metre read with the highest return within 3 m, a crown's width: at 1-3 returns a square metre many a
+  metre under a crown has only its ground return, and Tjusta's dense spruce read half open metre by metre. In such a gap the ground is in shade in every photo: the second round of blind looks answered "cannot
+  tell" some 100 times on four batches, most of them there, and a golfer does not see it past the trees. The owner,
+  14 December: are we making this too complex? A rule that leaves out what nobody can see is simpler than a look at
+  each patch.
 - **Areas**: the slabs closed over their cracks and grown a little; a builder's seed is kept where the photos
   confirm it (5% of it bare, or three stones in it), and else kept as the builder drew it, so no reviewed rock is lost.
 - **Stones**: an exposure the size of a stone (0.12 to 4 m²) on or beside rock, its length, width and heading
@@ -85,6 +110,13 @@ Every pack is compiled through `compile-pack.mjs`, whatever builder made its mod
 - the stones are carried as `rock.stones`, the last key, so a pack the record does not name is byte for byte as before;
 - a record is used only once both looks have seen every sheet as it is.
 
+A sheet asks for a look again only where its rock or stones changed, so an area no change touches must come out
+byte for byte as before. The tiles' pieces are joined in one union, which starts each ring wherever the whole
+ground's pieces lead it, and the 12 cm simplification follows the start: on 14 December eight small decisions on
+Tjusta moved the outlines of 41 of its 66 sheets by a few tenths of a metre, and six on Johannesberg 53 of 79. Every
+area is now put in normal form before it is simplified (`normalize()` in `trace-rock.py`); on blobs cut into tiles
+as the trace cuts them, removing three blobs left 151 of 151 others identical (94 of 138 before).
+
 `check-pack.mjs` declares the change as a migration. `MAP_KNOWS.rock` holds the phone map to the stones.
 
 ## Both modes
@@ -103,8 +135,53 @@ the rock in cyan and the stones in red as the packs draw them, the builder's roc
 photo bare, and the leaf-off photo); the second is the `ring-reviewer` agent on the blind sheets, the same pictures
 without the trace's counts, in batches of about 40 (`blind-list.txt`). Its doubts bind: answer each with `--resolve`
 (evidence that the sheet is right) or `--fault` (what is wrong, kept as a known fault in the walkthrough). A sheet
-whose rock or stones change asks for a look again; the others keep theirs.
+whose rock or stones change asks for a look again; the others keep theirs. One call may answer several sheets,
+with `--resolve` and `--fault` mixed.
 
-## Johannesberg, the first ground
+How far the looks go (the owner asked on 14 December whether this was getting too complex): the rules decide, the
+looks check. A decision (`rock-decisions.json` `notRock`) is written only for ground a golfer walks over or a built
+thing (a path, a yard, a road's shoulder, a bench, a roof, solar panels, bales or timber in a yard), never to trim a
+natural patch the rules read; what the last blind look still doubts is answered once, by evidence or as a known
+fault, and starts no further round.
 
-RESULTS
+## Johannesberg and Tjusta, the first grounds
+
+Both grounds have the same evidence: a leaf-off spring photo of 2021, summer photos of 2023 and 2025, and
+Lantmäteriet's laser scan of 2021.
+
+| | Johannesberg | Tjusta |
+|---|---|---|
+| Rock areas | 311 | 248 |
+| Rock | 15,707 m² | 12,682 m² |
+| Stones (from the laser) | 1,004 (59) | 840 (29) |
+| Sheets | 79 | 66 |
+| Decisions (`notRock`) | 39 | 47 |
+| Last blind look: doubts, cannot-tells | 20, 36 | 13, 32 |
+| Known faults | 19 | 15 |
+
+Four rounds of the blind look were run in all. Each was answered by a rule, not by a patch:
+- staying out of small gaps in a wood and from under crowns;
+- reading ditch banks with the laser;
+- leaving out ways, yards and built things;
+- the normal form.
+
+The last round (four batches, every sheet as it is, 14 December) was answered once:
+- **Resolved (evidence).** Rock in shade is answered by the laser, which saw no crown there in 2021. Colour the photos
+  cannot settle is answered by the photo tests. Outcrops past the 110 m reach are left out by rule (two sheets).
+  Stones on a ditch bank are answered by the bank test, and verges by the road margin.
+- **Known faults.** What a golfer may notice, most first:
+  - Rock left out beside play. On Johannesberg this is a stone island in the middle of a fairway, the outcrops by
+    the cart paths, between the clubhouse and the car park, and by several tees and greens. On Tjusta it is the
+    boulder edging round two ponds (one touches a green) and several outcrops in the rough. These are drawn as rough.
+  - Stone banks and blocks laid by Johannesberg's ponds since 2021. The spring photo shows rough there, so the
+    trace cannot read them.
+  - A few outlines that are not on rock: a wedge over a road verge, a likely gravel heap by a pond path, a shrub
+    at a path's end, a wet hollow. Each is a few metres.
+  - In stands felled before 2021, grey slash can pass the tests (one clearing on Johannesberg, two stands on Tjusta).
+  - One Tjusta outline where young conifers have closed since the scan.
+
+Worth a look later, not in this release:
+- **The way-shape guard.** It keeps a white gravel path over a rise out of the rock, and it also keeps out
+  Johannesberg's long, narrow fairway island (14 m by under 3 m, standing up in the laser).
+- **Tile edges.** On Tjusta an outcrop's outlines stop at a tile's edge. A slab across an edge may be judged
+  differently on each side.

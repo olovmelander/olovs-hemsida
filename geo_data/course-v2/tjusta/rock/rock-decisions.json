@@ -1,31 +1,1168 @@
 {
- "schemaVersion": 1,
- "groundId": "tjusta",
- "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it. Man-made clutter can pass every rock test; no map marks these yards.",
- "notRock": [
-  {
-   "id": "tjusta-farmyard-west",
-   "ring": [[669067.2, 6611328], [669184, 6611328], [669184, 6611252.2], [669139.2, 6611252.2], [669126.4, 6611231.4], [669096, 6611231.4], [669096, 6611260.2], [669067.2, 6611279.4]],
-   "decidedOn": "2026-12-14",
-   "why": "The first look of 14 December (sheet t669056_6611200): the farm yard round the long black barn north of the green, its rows of machinery and scrap, stacked silage bales and a log pile, traced as rock where they stand grey and mottled. The outcrop west of it (the sheet's west edge, continuing from t668928_6611200) is left out of this ring and stays rock."
-  },
-  {
-   "id": "tjusta-farmyard-east",
-   "ring": [[669184, 6611328], [669230.4, 6611328], [669230.4, 6611300.2], [669232, 6611289], [669278.4, 6611252.2], [669280, 6611233], [669259.2, 6611233], [669216, 6611271.4], [669218.4, 6611245.8], [669184, 6611245.8]],
-   "decidedOn": "2026-12-14",
-   "why": "The first look of 14 December (sheet t669184_6611200): the yard east of the barn with its trailers and containers, the stacks of white silage bales and the two rows of logs along the farm road, traced as rock in pieces. The outcrops in the rough north and east of the log rows are outside this ring and stay rock."
-  },
-  {
-   "id": "tjusta-sawmill-yard",
-   "ring": [[669392, 6611183.4], [669401.6, 6611183.4], [669440, 6611143.4], [669440, 6611105], [669425.6, 6611072], [669425.6, 6611044.2], [669380.8, 6611044.2], [669380.8, 6611130.6], [669392, 6611133.8]],
-   "decidedOn": "2026-12-14",
-   "why": "The first look of 14 December (sheets t669312_6611072 and t669312_6610944): the gravel yard by the road with its timber stacks, pallets and white bags, and the strip south of it where brush is piled and burnt (a dark burn heap on the 2021 photo), traced as rock with boulders."
-  },
-  {
-   "id": "tjusta-material-dump",
-   "ring": [[669320, 6611229.8], [669352, 6611229.8], [669352, 6611328], [669379.2, 6611328], [669379.2, 6611365.8], [669328, 6611365.8], [669320, 6611348.2]],
-   "decidedOn": "2026-12-14",
-   "why": "The first look of 14 December (sheets t669312_6611200 and t669312_6611328): the material depot west of the green, a heap of dark crushed stone, a pile of sand and rubble beside the cart path, traced as rock. Crushed stone in a heap is not an outcrop or its boulders."
-  }
- ]
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it. Man-made clutter can pass every rock test; no map marks these yards.",
+  "notRock": [
+    {
+      "id": "tjusta-farmyard-west",
+      "ring": [
+        [
+          669067.2,
+          6611328
+        ],
+        [
+          669184,
+          6611328
+        ],
+        [
+          669184,
+          6611252.2
+        ],
+        [
+          669139.2,
+          6611252.2
+        ],
+        [
+          669126.4,
+          6611231.4
+        ],
+        [
+          669096,
+          6611231.4
+        ],
+        [
+          669096,
+          6611260.2
+        ],
+        [
+          669067.2,
+          6611279.4
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t669056_6611200): the farm yard round the long black barn north of the green, its rows of machinery and scrap, stacked silage bales and a log pile, traced as rock where they stand grey and mottled. The outcrop west of it (the sheet's west edge, continuing from t668928_6611200) is left out of this ring and stays rock."
+    },
+    {
+      "id": "tjusta-farmyard-east",
+      "ring": [
+        [
+          669184,
+          6611328
+        ],
+        [
+          669230.4,
+          6611328
+        ],
+        [
+          669230.4,
+          6611300.2
+        ],
+        [
+          669232,
+          6611289
+        ],
+        [
+          669278.4,
+          6611252.2
+        ],
+        [
+          669280,
+          6611233
+        ],
+        [
+          669259.2,
+          6611233
+        ],
+        [
+          669216,
+          6611271.4
+        ],
+        [
+          669218.4,
+          6611245.8
+        ],
+        [
+          669184,
+          6611245.8
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t669184_6611200): the yard east of the barn with its trailers and containers, the stacks of white silage bales and the two rows of logs along the farm road, traced as rock in pieces. The outcrops in the rough north and east of the log rows are outside this ring and stay rock."
+    },
+    {
+      "id": "tjusta-sawmill-yard",
+      "ring": [
+        [
+          669392,
+          6611183.4
+        ],
+        [
+          669401.6,
+          6611183.4
+        ],
+        [
+          669440,
+          6611143.4
+        ],
+        [
+          669440,
+          6611105
+        ],
+        [
+          669425.6,
+          6611072
+        ],
+        [
+          669425.6,
+          6611044.2
+        ],
+        [
+          669380.8,
+          6611044.2
+        ],
+        [
+          669380.8,
+          6611130.6
+        ],
+        [
+          669392,
+          6611133.8
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheets t669312_6611072 and t669312_6610944): the gravel yard by the road with its timber stacks, pallets and white bags, and the strip south of it where brush is piled and burnt (a dark burn heap on the 2021 photo), traced as rock with boulders."
+    },
+    {
+      "id": "tjusta-material-dump",
+      "ring": [
+        [
+          669320,
+          6611229.8
+        ],
+        [
+          669352,
+          6611229.8
+        ],
+        [
+          669352,
+          6611328
+        ],
+        [
+          669379.2,
+          6611328
+        ],
+        [
+          669379.2,
+          6611365.8
+        ],
+        [
+          669328,
+          6611365.8
+        ],
+        [
+          669320,
+          6611348.2
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheets t669312_6611200 and t669312_6611328): the material depot west of the green, a heap of dark crushed stone, a pile of sand and rubble beside the cart path, traced as rock. Crushed stone in a heap is not an outcrop or its boulders."
+    },
+    {
+      "id": "tjusta-courtyard",
+      "ring": [
+        [
+          669090,
+          6611345
+        ],
+        [
+          669116,
+          6611345
+        ],
+        [
+          669116,
+          6611372
+        ],
+        [
+          669090,
+          6611372
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t669056_6611328): the gravel courtyard between the buildings north-west of the clubhouse, where a parked white car and the shade beside it were traced as a flat slab (mottled only by the car against its shadow)."
+    },
+    {
+      "id": "tjusta-chip-heap",
+      "ring": [
+        [
+          669198,
+          6611326
+        ],
+        [
+          669222,
+          6611326
+        ],
+        [
+          669222,
+          6611342
+        ],
+        [
+          669198,
+          6611342
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t669184_6611328): a pale heap of wood chips at the north corner of the farm yard, traced as rock."
+    },
+    {
+      "id": "tjusta-pond-hut",
+      "ring": [
+        [
+          669480,
+          6611284
+        ],
+        [
+          669489,
+          6611284
+        ],
+        [
+          669489,
+          6611295
+        ],
+        [
+          669480,
+          6611295
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t669440_6611200): the small grey-roofed hut on the pond's south bank, a building no map marks, traced as rock on its roof."
+    },
+    {
+      "id": "tjusta-woodland-track",
+      "ring": [
+        [
+          668700,
+          6611168
+        ],
+        [
+          668714,
+          6611168
+        ],
+        [
+          668714,
+          6611194
+        ],
+        [
+          668700,
+          6611194
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look of 14 December (sheet t668672_6611072): a bare-earth woodland track, mapped by no way, traced as a slab where it crosses a rise (the laser cannot tell a track on a rise from a ridge of rock: both stand, and both are mottled in dappled light)."
+    },
+    {
+      "id": "tjusta-shaded-cart-path",
+      "ring": [
+        [
+          669097,
+          6610860
+        ],
+        [
+          669107,
+          6610860
+        ],
+        [
+          669127,
+          6610816
+        ],
+        [
+          669119,
+          6610784
+        ],
+        [
+          669109,
+          6610784
+        ],
+        [
+          669115,
+          6610816
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheets t669056_6610816 and t669056_6610688): the asphalt cart path south from the junction to the tee, mapped by no way, traced as rock along its length where it runs in the trees' shade (in shade it is not even enough to read as a way). The outcrop north-east of it is outside this ring and stays rock."
+    },
+    {
+      "id": "tjusta-clubhouse-path",
+      "ring": [
+        [
+          668945,
+          6611269
+        ],
+        [
+          668953,
+          6611269
+        ],
+        [
+          668961,
+          6611250
+        ],
+        [
+          668953,
+          6611247
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The blind look and the first look of 14 December (sheet t668928_6611200): the asphalt path south of the clubhouse where it runs down into the wood in the trees' shade, mapped by no way and traced as rock along its length. The outcrops either side of it are outside this ring and stay rock."
+    },
+    {
+      "id": "tjusta-new-heap",
+      "ring": [
+        [
+          668876,
+          6611774
+        ],
+        [
+          668914,
+          6611774
+        ],
+        [
+          668914,
+          6611712
+        ],
+        [
+          668876,
+          6611712
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t668800_6611712): a large pale heap of dumped material south of the road, absent on the 2021 photo, and the track round it, traced as rock along their edges."
+    },
+    {
+      "id": "tjusta-house-garden",
+      "ring": [
+        [
+          668958,
+          6611510
+        ],
+        [
+          669024,
+          6611510
+        ],
+        [
+          669024,
+          6611456
+        ],
+        [
+          668958,
+          6611456
+        ]
+      ],
+      "decidedOn": "2026-12-14",
+      "why": "The first look of 14 December (sheet t668928_6611456): the garden round the house south of the field, its white garden objects, a fenced plot and the rough at its edge, traced as rock. The outcrops along the field's edge north of it are outside this ring and stay rock."
+    },
+    {
+      "id": "tjusta-cart-path-verge-west",
+      "decidedOn": "2026-12-14",
+      "why": "A cart path's verge in a tree's shadow, not rock (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          668843.9,
+          6611261.7
+        ],
+        [
+          668857.4,
+          6611261.7
+        ],
+        [
+          668857.4,
+          6611255.4
+        ],
+        [
+          668843.9,
+          6611255.4
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-hayfield-ditch-edge",
+      "decidedOn": "2026-12-14",
+      "why": "The edge of a mown hay field by a drain: no stone on either photo (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          668866.9,
+          6611679
+        ],
+        [
+          668875.7,
+          6611679
+        ],
+        [
+          668875.7,
+          6611667.4
+        ],
+        [
+          668866.9,
+          6611667.4
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-road-bend-verge",
+      "decidedOn": "2026-12-14",
+      "why": "The public road's grass verge at its bend, in shadow (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          668838.7,
+          6611780.3
+        ],
+        [
+          668852.8,
+          6611780.3
+        ],
+        [
+          668852.8,
+          6611771.9
+        ],
+        [
+          668838.7,
+          6611771.9
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-white-box",
+      "decidedOn": "2026-12-14",
+      "why": "A white rectangular box or small structure by the field, not rock (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          668922.6,
+          6611773.6
+        ],
+        [
+          668929.5,
+          6611773.6
+        ],
+        [
+          668929.5,
+          6611765.9
+        ],
+        [
+          668922.6,
+          6611765.9
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-pond-bank-reeds",
+      "decidedOn": "2026-12-14",
+      "why": "Grass and reeds on a pond's bank: no stone on either photo (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          668614.7,
+          6610700
+        ],
+        [
+          668624.9,
+          6610700
+        ],
+        [
+          668624.9,
+          6610691.5
+        ],
+        [
+          668614.7,
+          6610691.5
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-track-across-rough",
+      "decidedOn": "2026-12-14",
+      "why": "Green grass on the line of a track across the rough (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669068.8,
+          6611234.7
+        ],
+        [
+          669077.1,
+          6611234.7
+        ],
+        [
+          669077.1,
+          6611227.7
+        ],
+        [
+          669068.8,
+          6611227.7
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-road-verge-junction",
+      "decidedOn": "2026-12-14",
+      "why": "The road's grass verge before the junction (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669129.8,
+          6611668.6
+        ],
+        [
+          669138.9,
+          6611668.6
+        ],
+        [
+          669138.9,
+          6611660.8
+        ],
+        [
+          669129.8,
+          6611660.8
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-pond-northeast",
+      "decidedOn": "2026-12-14",
+      "why": "The north-east of a small pond: open water in 2021, reed and mud in 2025 (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669252.2,
+          6610762.4
+        ],
+        [
+          669267.5,
+          6610762.4
+        ],
+        [
+          669267.5,
+          6610749.1
+        ],
+        [
+          669252.2,
+          6610749.1
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-gravel-road-north",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, unmapped, across its width at the tile's north edge (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669221.3,
+          6610945.5
+        ],
+        [
+          669230.2,
+          6610945.5
+        ],
+        [
+          669230.2,
+          6610933.1
+        ],
+        [
+          669221.3,
+          6610933.1
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-1",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, cut since 2021 and unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669252.5,
+          6611063.7
+        ],
+        [
+          669260.8,
+          6611063.7
+        ],
+        [
+          669260.8,
+          6611055.1
+        ],
+        [
+          669252.5,
+          6611055.1
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-2",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, cut since 2021 and unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669245.6,
+          6611051
+        ],
+        [
+          669255.8,
+          6611051
+        ],
+        [
+          669255.8,
+          6611042.7
+        ],
+        [
+          669245.6,
+          6611042.7
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-3",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, cut since 2021 and unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669223.7,
+          6611035.8
+        ],
+        [
+          669237.3,
+          6611035.8
+        ],
+        [
+          669237.3,
+          6611025.1
+        ],
+        [
+          669223.7,
+          6611025.1
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-4",
+      "decidedOn": "2026-12-14",
+      "why": "The west edge of a gravel road through the wood, cut since 2021 and unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669214.4,
+          6611023.5
+        ],
+        [
+          669221.9,
+          6611023.5
+        ],
+        [
+          669221.9,
+          6611010.4
+        ],
+        [
+          669214.4,
+          6611010.4
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-5",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669273.5,
+          6611192.9
+        ],
+        [
+          669285.6,
+          6611192.9
+        ],
+        [
+          669285.6,
+          6611174.3
+        ],
+        [
+          669273.5,
+          6611174.3
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-6",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, unmapped, along its bend (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669243.1,
+          6611170.9
+        ],
+        [
+          669270.5,
+          6611170.9
+        ],
+        [
+          669270.5,
+          6611136.5
+        ],
+        [
+          669243.1,
+          6611136.5
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-road-7",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel road through the wood, unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669252.3,
+          6611128.8
+        ],
+        [
+          669266.5,
+          6611128.8
+        ],
+        [
+          669266.5,
+          6611102.7
+        ],
+        [
+          669252.3,
+          6611102.7
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-timber-stack",
+      "decidedOn": "2026-12-14",
+      "why": "A stack of poles or timber beside a track, stacked on both photos (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669287.5,
+          6611278.9
+        ],
+        [
+          669305.3,
+          6611278.9
+        ],
+        [
+          669305.3,
+          6611264.5
+        ],
+        [
+          669287.5,
+          6611264.5
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-wood-chips",
+      "decidedOn": "2026-12-14",
+      "why": "A heap of wood chips in the yard (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669220.5,
+          6611342.5
+        ],
+        [
+          669227.7,
+          6611342.5
+        ],
+        [
+          669227.7,
+          6611335.2
+        ],
+        [
+          669220.5,
+          6611335.2
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-pond-path-west",
+      "decidedOn": "2026-12-14",
+      "why": "The cart path down the pond's west side, unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669379.5,
+          6610677.9
+        ],
+        [
+          669388,
+          6610677.9
+        ],
+        [
+          669388,
+          6610649.8
+        ],
+        [
+          669379.5,
+          6610649.8
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-track-north-of-fairway",
+      "decidedOn": "2026-12-14",
+      "why": "A track running north from the fairway, a surfaced path in 2021 (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669373.8,
+          6611068.3
+        ],
+        [
+          669382.4,
+          6611068.3
+        ],
+        [
+          669382.4,
+          6611048.5
+        ],
+        [
+          669373.8,
+          6611048.5
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-cart-path-by-tee",
+      "decidedOn": "2026-12-14",
+      "why": "The narrow cart path beside the tee and fairway, unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669333,
+          6611128
+        ],
+        [
+          669339.7,
+          6611128
+        ],
+        [
+          669339.7,
+          6611103.2
+        ],
+        [
+          669333,
+          6611103.2
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-brown-patch-north-of-green",
+      "decidedOn": "2026-12-14",
+      "why": "A brown patch round a dark object north of the green, not rock (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669364.2,
+          6611279.5
+        ],
+        [
+          669373.9,
+          6611279.5
+        ],
+        [
+          669373.9,
+          6611269.3
+        ],
+        [
+          669364.2,
+          6611269.3
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-ditch-object",
+      "decidedOn": "2026-12-14",
+      "why": "A pale straight-edged object by the ditch, a plank or a culvert (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669509.6,
+          6611269.4
+        ],
+        [
+          669518.2,
+          6611269.4
+        ],
+        [
+          669518.2,
+          6611259.1
+        ],
+        [
+          669509.6,
+          6611259.1
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-cart-path-to-tee",
+      "decidedOn": "2026-12-14",
+      "why": "The cart path where it leaves the fairway toward the tee, unmapped (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669464.7,
+          6611749.1
+        ],
+        [
+          669475.3,
+          6611749.1
+        ],
+        [
+          669475.3,
+          6611731.2
+        ],
+        [
+          669464.7,
+          6611731.2
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-pasture-north-of-road",
+      "decidedOn": "2026-12-14",
+      "why": "Pasture grass north of the road: no stone in 2025 or in the 2021 dormant grass (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669616.7,
+          6611706.7
+        ],
+        [
+          669623.8,
+          6611706.7
+        ],
+        [
+          669623.8,
+          6611699.4
+        ],
+        [
+          669616.7,
+          6611699.4
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-grass-beside-heap",
+      "decidedOn": "2026-12-14",
+      "why": "Grass just north of a heap of blocks east of the road (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669665.8,
+          6611742.7
+        ],
+        [
+          669675.5,
+          6611742.7
+        ],
+        [
+          669675.5,
+          6611732.3
+        ],
+        [
+          669665.8,
+          6611732.3
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-timber-landing",
+      "decidedOn": "2026-12-14",
+      "why": "Slash and bark at a timber landing beside the road (logs stood there in 2021) (the blind look of 14 December (round 2)).",
+      "ring": [
+        [
+          669767.5,
+          6611955.8
+        ],
+        [
+          669776.1,
+          6611955.8
+        ],
+        [
+          669776.1,
+          6611946.3
+        ],
+        [
+          669767.5,
+          6611946.3
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-yard-bales-north",
+      "decidedOn": "2026-12-14",
+      "why": "Wrapped bales stacked in the farm yard north of the road, white and rounded on both photos (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669243.1,
+          6611328
+        ],
+        [
+          669250.2,
+          6611328
+        ],
+        [
+          669250.2,
+          6611320.8
+        ],
+        [
+          669243.1,
+          6611320.8
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-path-verge-northeast",
+      "decidedOn": "2026-12-14",
+      "why": "The gravel path running north-east from the road junction by the green, and its verge (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669277,
+          6611268.1
+        ],
+        [
+          669291,
+          6611268.1
+        ],
+        [
+          669291,
+          6611247.2
+        ],
+        [
+          669277,
+          6611247.2
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-log-pile-by-track",
+      "decidedOn": "2026-12-14",
+      "why": "A pile of logs beside the track south-east of the yard, pale and striped lengthwise on both photos (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669291.4,
+          6611224.3
+        ],
+        [
+          669301.9,
+          6611224.3
+        ],
+        [
+          669301.9,
+          6611209.5
+        ],
+        [
+          669291.4,
+          6611209.5
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-yard-bales-south",
+      "decidedOn": "2026-12-14",
+      "why": "Wrapped bales at the south edge of the farm yard, beside the green's approach (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669260.3,
+          6611207.7
+        ],
+        [
+          669267.7,
+          6611207.7
+        ],
+        [
+          669267.7,
+          6611200.5
+        ],
+        [
+          669260.3,
+          6611200.5
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-path-head-south",
+      "decidedOn": "2026-12-14",
+      "why": "The head of the gravel path that runs south from the road between the two greens (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669497,
+          6611646.5
+        ],
+        [
+          669505.1,
+          6611646.5
+        ],
+        [
+          669505.1,
+          6611638.3
+        ],
+        [
+          669497,
+          6611638.3
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-road-pulloff",
+      "decidedOn": "2026-12-14",
+      "why": "A gravel pull-off on the road's east shoulder, smooth and pale in 2025 and dormant grass in 2021 (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669673.3,
+          6611754.1
+        ],
+        [
+          669684.1,
+          6611754.1
+        ],
+        [
+          669684.1,
+          6611742.7
+        ],
+        [
+          669673.3,
+          6611742.7
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-clubhouse-lawn-bench",
+      "decidedOn": "2026-12-14",
+      "why": "A rectangular built object (two straight-edged slabs) on the lawn by the drive west of the green beside the clubhouse (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669099.1,
+          6611395.2
+        ],
+        [
+          669111.2,
+          6611395.2
+        ],
+        [
+          669111.2,
+          6611384.8
+        ],
+        [
+          669099.1,
+          6611384.8
+        ]
+      ]
+    },
+    {
+      "id": "tjusta-clubhouse-drive-bed",
+      "decidedOn": "2026-12-14",
+      "why": "A brown bed of soil or bark beside the clubhouse drive, in the yard by the building (the last blind look of 14 December: a way, a yard or a built thing).",
+      "ring": [
+        [
+          669091.5,
+          6611346.5
+        ],
+        [
+          669106.1,
+          6611346.5
+        ],
+        [
+          669106.1,
+          6611334.3
+        ],
+        [
+          669091.5,
+          6611334.3
+        ]
+      ]
+    }
+  ]
 }

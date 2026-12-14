@@ -13,7 +13,10 @@ it, the laser's ground returns. This tool decides where bare rock shows and wher
   is rock where its vegetation index lies well below the turf's, it is as bright as the paths, as grey, and no
   warmer than they are (red over blue: bare soil, sand and dry grass are warm, granite and its lichen are not; a
   fallow field's bare soil passed every other test); and it must be so in every leaf-on year the ground has (a mown
-  patch, a dry summer or a heap is one year's; rock is every year's).
+  patch, a dry summer or a heap is one year's; rock is every year's). And it is rock in spring too where the leaf-off
+  photo covers it (`bareSpring`): not green, not warm and not dark, however bright. Tjusta's hay meadow in the 2025
+  drought was as bare and grey as rock in 2025 and 2023 and is tan in spring; a ditch's fresh spoil and a gravel road
+  cut through a wood since were green or in shade in the spring photo.
 - LICHEN ROCK, which is most of an outcrop and never as bright as a path, is read from two seasons together: in the
   newest leaf-on photo it bears no more green than `outcropIndexShare` of the way from the paths to the turf and is
   out of shadow (`outcropShadeShare` of the tile's median brightness); in the leaf-off photo it is grey where the
@@ -31,15 +34,26 @@ it, the laser's ground returns. This tool decides where bare rock shows and wher
   a slab, so a slab of either kind must be mottled as granite is with its cracks and lichen (`slabMottle`), where a
   lot or a yard is even, and rock in the leaf-off photo over `slabSpringShare` of itself, where a stack of bales is
   white and logs are brown; a slab that lies flat in the laser must be the more mottled (a flush granite slab above
-  Johannesberg's 11th green lies as flat as a lot). What is still taken (a yard's log piles, a burn heap) is the
+  Johannesberg's 11th green lies as flat as a lot). A slab the laser's ground stands up under over
+  `slabBrightSpringStands` of itself, and not shaped as a way, may be bright in spring: a white-topped boulder in its
+  own mown ring on Johannesberg's fairway was dropped as a bale, and the ground model never rises under a bale.
+  A DITCH'S BANK IS NOT ROCK: its channel is water, and a slab lying over `ditchBankShare` of itself within
+  `ditchBankMetres` of the channel is the spoil of its cleaning (Tjusta's drains), unless the laser's ground stands up
+  under `ditchBankStands` of it (spoil heaped on a bank is a ridge, and stands in part). What is still taken (a yard's log piles, a burn heap) is the
   ground's judgement: its `notRock` decisions are ground mapped as something else. Every slab judged, and why, is
   written to slabs.json beside the sheets.
-- A WAY LIES FLAT. An exposure long and narrow (`wayShape`) is an unmapped track only where it lies flat in the
-  laser: a glacier-scoured granite ridge is as long and as narrow, and stands (the shape test alone dropped 6,100 m²
-  of Johannesberg's outcrops beside play, the blind look of 14 December).
+- A WAY LIES FLAT, OR IS EVEN. An exposure long and narrow (`wayShape`) is an unmapped track only where it lies flat
+  in the laser: a glacier-scoured granite ridge is as long and as narrow, and stands (the shape test alone dropped
+  6,100 m² of Johannesberg's outcrops beside play, the blind look of 14 December). Before that, the even bare ground
+  (`wayEvenMottle`: asphalt and gravel) is taken out at any height where it is long and narrow or runs on from a
+  mapped way, grown by `wayMarginMetres`; and a mapped road keeps a wider margin than a path (`dryRoadMarginMetres`:
+  its shoulder, and a road mapped a metre or two off its asphalt). A gravel path rutted by carts, or one in shade,
+  is as mottled as granite; those are the ground's decisions.
 - NEVER UNDER A CROWN: rock is seen from above only where the laser's highest return stands less than `canopyMetres`
   over its ground. Under a crown the photo's grey is shade, a crown's own or a felled stand's slash (the blind looks
-  could not tell most rings under crowns).
+  could not tell most rings under crowns). And ONLY IN THE OPEN: not where crowns stand over `woodShare` of the
+  ground `woodReachMetres` round it, a small gap in a wood, shaded in every photo (some 100 "cannot tell"s on the
+  blind looks of 14 December) and hidden from a golfer by the trees round it.
 - NEVER ON GROUND MAPPED AS SOMETHING ELSE: greens, tees, fairways, bunkers, paths, roads, car parks, buildings,
   bridges and piers, sand, farmland and water (an island a fairway or a green leaves out is not its ground, and is
   read). The builder's own rock (a seed) is rock evidence, and it is kept where the photos agree.
@@ -113,6 +127,10 @@ ROCK = {
     'slabStandsShare': 0.25,      # a slab lies flat unless it stands up over this share of itself
     'slabSpringShare': 0.4,       # and a slab is rock in the leaf-off photo over this share of itself (granite 0.54-0.96;
                                   # a stack of white bales 0.07-0.23)
+    'slabBrightSpringStands': 0.5,  # a slab standing up over this share of itself may be bright in spring
+    'ditchBankMetres': 6.0,       # a flat slab lying over half within this of a ditch's channel is its bank: the spoil
+    'ditchBankShare': 0.5,        # of its cleaning (Tjusta's drains, fresh since 2021), not an outcrop
+    'ditchBankStands': 0.75,      # unless it stands up over this share of itself: spoil heaped on a bank stands in part
     'buildingMarginMetres': 2.0,
     'stoneSquareMetres': [0.12, 4.0],   # an exposure this size is a stone; a larger one is a slab
     'closeMetres': 1.5,           # an area closes over cracks and stones this wide
@@ -121,10 +139,19 @@ ROCK = {
     'seedConfirmShare': 0.05,     # a seed the photos show this share of as bare rock ...
     'seedConfirmStones': 3,       # ... or this many stones in, is kept
     'dryWayMarginMetres': 1.5,    # past a mapped way's own half width (a gravel way's verge is as bare as the way)
+    'dryRoadMarginMetres': 3.0,   # and past a road's, whatever its tagged width: its shoulder and edge line, and a road mapped a
+                                  # metre or two off its asphalt (Tjusta's public roads were traced along their shoulders)
     'wayShape': [5.0, 5.0],       # a flat exposure this many times longer than wide, and narrower than this, is a way
                                   # (a way lies flat; a scoured granite ridge is as long and narrow, and stands)
+    'wayEvenMottle': 0.04,        # and a band of that shape this even is a way at any height (asphalt and gravel
+    'wayLeastSquareMetres': 4.0,  # 0.02-0.035), at least this large, grown by its verge
+    'wayMarginMetres': 2.0,
     'canopyMetres': 2.5,          # rock is seen from above only where the laser's highest return stands less than this
                                   # over its ground: under a crown, the photo's grey is shade, slash or a crown's own
+    'woodReachMetres': 10.0,      # and rock is traced only in the open: not where crowns stand over more than
+    'woodShare': 0.6,             # this share of the square this far round it (a gap in a wood under 12 m across)
+    'crownCells': 3,              # read with the highest return within this many laser cells (a crown's width)
+    'bareSpring': True,           # bare rock is not green, warm or dark in the leaf-off photo either
     'stoneReachMetres': 1.5,      # a stone stands on a rock area or a seed, or this close to one
     'waterMarginMetres': 1.0,
     # stones
@@ -211,6 +238,19 @@ def spring_rock_like(spring, c_spring):
     dark = ROCK['springDarkShare']
     return (valid_b & (nd_b < share_cut(c_spring, ROCK['springIndexShare'])) & (wa_b < ROCK['springWarmCut'])
             & (br_b > dark[0] * median_b) & (br_b < dark[1] * median_b))
+
+
+def spring_bare_like(spring, c_spring):
+    """Bare rock in the leaf-off photo: not green, not warm and not dark, however bright (bare granite may be brighter
+    than the rough). A meadow dried in a drought summer is as bare and grey as rock in every leaf-on photo, and tan in
+    spring; ground dug after the spring photo (a ditch's spoil) was dark or green then. Rock is neither."""
+    b, valid_b = spring
+    if not valid_b.any():
+        return np.zeros(valid_b.shape, bool)
+    nd_b, br_b, _, wa_b = indices(b)
+    median_b = float(np.median(br_b[valid_b]))
+    return (valid_b & (nd_b < share_cut(c_spring, ROCK['springIndexShare'])) & (wa_b < ROCK['springWarmCut'])
+            & (br_b > ROCK['springDarkShare'][0] * median_b))
 
 
 def outcrop_like(summer, spring_rock, c_summer):
@@ -321,6 +361,30 @@ def laser_knobs(ground, box, res):
     return g - opened, g - ndimage.grey_opening(g, size=(side, side)), g
 
 
+def unmapped_ways(exposure, mottle, mapped_ways, res):
+    """The long, narrow bands of even exposure (an unmapped path, track or road: asphalt and gravel are even where
+    granite is mottled), and the even exposure that runs on from a mapped way (a way mapped a few metres off its
+    gravel leaves pieces of it outside its margin: Johannesberg's white paths), grown by `wayMarginMetres`."""
+    even = exposure & (mottle < ROCK['wayEvenMottle'])
+    lab, n = ndimage.label(even)
+    found = np.zeros(exposure.shape, bool)
+    beside_way = ndimage.binary_dilation(mapped_ways, iterations=2) if mapped_ways is not None else None
+    for k, sl in enumerate(ndimage.find_objects(lab) if n else [], 1):
+        own = lab[sl] == k
+        size = float(own.sum()) * res * res
+        if beside_way is not None and size >= ROCK['stoneSquareMetres'][0] and beside_way[sl][own].any():
+            found[sl] |= own
+            continue
+        if size < ROCK['wayLeastSquareMetres']:
+            continue
+        inside = ndimage.distance_transform_edt(np.pad(own, 1))[1:-1, 1:-1][own] * res
+        wide = 2 * float(np.percentile(inside, 90))
+        long_ = size / max(wide, res)
+        if long_ / max(wide, res) > ROCK['wayShape'][0] and wide < ROCK['wayShape'][1]:
+            found[sl] |= own
+    return ndimage.binary_dilation(found, structure=disc(ROCK['wayMarginMetres'] / res)) if found.any() else found
+
+
 def laser_top(job):
     """The laser's highest return over every square metre (rock-trace-laser.mjs), or None."""
     t = (job.get('laser') or {}).get('top')
@@ -331,7 +395,8 @@ def laser_top(job):
 
 
 def covered(top, ground_g, box, cell, shp):
-    """Where a crown stands over the ground: the highest return more than `canopyMetres` over the laser's ground."""
+    """Where a crown stands over the ground (the highest return more than `canopyMetres` over the laser's ground),
+    and where the ground lies in a wood: crowns over more than `woodShare` of the square `woodReachMetres` round it."""
     w, s, e, n = box
     rows, cols = ground_g.shape
     ys = ((top['n'] - (n - (np.arange(rows) + 0.5) * cell)) / top['cell']).astype(int)
@@ -341,7 +406,12 @@ def covered(top, ground_g, box, cell, shp):
     hi = np.full(ground_g.shape, np.nan, np.float32)
     hi[np.ix_(ok_y, ok_x)] = top['grid'][np.ix_(ys[ok_y], xs[ok_x])]
     over = np.where(np.isfinite(hi), hi - ground_g, 0) > ROCK['canopyMetres']
-    return upsample(over, shp)
+    # a wood is read from the highest return within a crown's width: at 1-3 returns a square metre many a metre
+    # under a crown has only its ground return (Tjusta's dense spruce read half open metre by metre)
+    crowned = ndimage.maximum_filter(np.where(np.isfinite(hi), hi - ground_g, 0), size=ROCK['crownCells']) > ROCK['canopyMetres']
+    reach = 2 * int(round(ROCK['woodReachMetres'] / cell)) + 1
+    wood = ndimage.uniform_filter(crowned.astype(np.float32), reach, mode='nearest') > ROCK['woodShare']
+    return upsample(over, shp), upsample(wood, shp)
 
 
 def trace(job):
@@ -370,8 +440,14 @@ def trace(job):
         spring_year = None
     seeds = [{'id': s['id'], 'poly': polygon_of(s['ring'])} for s in job['seeds']]
     dry = [polygon_of(r, h) for r, h in ((a['ring'], a.get('holes', [])) for a in job['dry']['areas'])]
-    dry += [shapely_line(l['line']).buffer(l['half'] + ROCK['dryWayMarginMetres']) for l in job['dry']['lines']]
+    way_polys = [shapely_line(l['line']).buffer(l['half'] + ROCK['dryRoadMarginMetres' if l.get('road') else 'dryWayMarginMetres'])
+                 for l in job['dry']['lines']]
+    dry += way_polys
     dry += [polygon_of(r).buffer(ROCK['waterMarginMetres']) for r in job['water'] if polygon_of(r) is not None]
+    # a ditch's channel is water, and flat bare ground along it is its bank
+    ditches = [(shapely_line(d['line']), d['half']) for d in job.get('ditches', [])]
+    dry += [line.buffer(half) for line, half in ditches]
+    banks = [line.buffer(half + ROCK['ditchBankMetres']) for line, half in ditches]
     buildings = [p.buffer(ROCK['buildingMarginMetres']) for p in (polygon_of(r) for r in job['dry'].get('buildings', [])) if p is not None]
     seed_union = unary_union([s['poly'] for s in seeds if s['poly'] is not None]) if seeds else None
     lines = [shapely_line(l) for l in job['near']['lines']]
@@ -405,7 +481,13 @@ def trace(job):
         stands = None
         if knoll is not None:
             stands = ndimage.binary_dilation(upsample(knoll, shp) > ROCK['knollMetres'], structure=disc(ROCK['knollReachMetres'] / res))
-        spring_rock = spring_rock_like(read_tile(by_year[spring_year], box, res), spring_cal) if spring_year else None
+        spring_tile = read_tile(by_year[spring_year], box, res) if spring_year else None
+        spring_rock = spring_rock_like(spring_tile, spring_cal) if spring_tile is not None else None
+        # bare rock is rock in spring as well, where the spring photo covers it (Tjusta's hay meadow in the 2025
+        # drought and its ditches' fresh spoil were bare and grey in every leaf-on photo)
+        spring_bare = spring_bare_like(spring_tile, spring_cal) if spring_tile is not None else None
+        if spring_bare is not None and ROCK['bareSpring']:
+            exposure &= spring_bare | ~spring_tile[1]
         if spring_rock is not None and stands is not None:
             exposure |= outcrop_like(years[newest], spring_rock, calibration[newest]) & stands
         seed_px = raster_of([s['poly'] for s in seeds], box, res, shp)
@@ -414,17 +496,29 @@ def trace(job):
         exposure &= ~dry_px & near_px
         # under a crown the photo's grey is shade, a crown's own or a felled stand's slash, never rock seen from above
         # (the blind looks of 14 December could not tell most rings under crowns, and none was rock they could see)
-        under_crown = covered(crown_top, ground_g, box, ROCK['laserCellMetres'], shp) if (crown_top is not None and ground_g is not None) else None
-        if under_crown is not None:
-            exposure &= ~under_crown
+        crowns = covered(crown_top, ground_g, box, ROCK['laserCellMetres'], shp) if (crown_top is not None and ground_g is not None) else None
+        if crowns is not None:
+            under_crown, in_wood = crowns
+            # and only in the open: in a small gap in a wood the photo's ground is in shade in every year, and the
+            # blind looks of 14 December could tell none of it (some 100 "cannot tell"s on four batches); a golfer
+            # does not see it past the trees
+            exposure &= ~under_crown & ~in_wood
         exposure = ndimage.binary_opening(exposure, structure=np.ones((2, 2)))
         # how mottled the newest photo is: granite's cracks and lichen against a gravel lot's or a court's evenness
         br_new = indices(a_new)[1]
         win = ROCK['slabTextureWindow']
         mean = ndimage.uniform_filter(br_new, win)
         mottle = np.sqrt(np.maximum(ndimage.uniform_filter(br_new * br_new, win) - mean * mean, 0)) / np.maximum(mean, 1)
+        # an unmapped way is even where rock is mottled: a long, narrow band of even bare ground is a way however the
+        # laser's ground lies (Tjusta's clubhouse paths run among knolls and were taken with the rock beside them)
+        ways = unmapped_ways(exposure, mottle, raster_of(way_polys, box, res, shp), res)
+        if ways.any():
+            exposure &= ~ways
+            dry_px |= ways
         # A slab is judged closed over its cracks: a cracked, lichen-mottled slab is many thin fragments, each as long
         # and narrow as a path, and the way test dropped them one by one (the granite above Johannesberg's 11th green)
+        knob_px = None if knob is None else upsample(knob, shp)
+        bank_px = raster_of(banks, box, res, shp) if banks else None
         closed = ndimage.binary_closing(exposure, structure=disc(ROCK['closeMetres'] / res)) & ~dry_px
         clab, cn = ndimage.label(closed)
         csizes = ndimage.sum(closed, clab, range(1, cn + 1)) * res * res if cn else np.zeros(0)
@@ -444,16 +538,34 @@ def trace(job):
             standing = None if stands is None else float(stands[sl][own].mean())
             mottled = float(np.median(mottle[sl][own]))
             spring_share = None if spring_rock is None else float(spring_rock[sl][own].mean())
+            # a slab the laser's ground stands up under is rock in spring however bright: a white-topped boulder in
+            # its own mown ring on Johannesberg's fairway and a stone island in another were dropped as too bright
+            # (the bales the bright limit is for stand on the ground; the laser's ground model does not rise under them).
+            # Not a band shaped as a way: a white gravel path over a rise stands as well, and is as bright in spring.
+            way_shaped = long_ / max(wide, res) > ROCK['wayShape'][0] and wide < ROCK['wayShape'][1]
+            if (spring_bare is not None and standing is not None and standing >= ROCK['slabBrightSpringStands']
+                    and not way_shaped):
+                spring_share = max(spring_share or 0.0, float(spring_bare[sl][own].mean()))
             flat = standing is not None and standing < ROCK['slabStandsShare']
             unlike = (mottled < ROCK['slabMottle'][1 if flat else 0]
                       or (spring_share is not None and spring_share < ROCK['slabSpringShare']))
-            way = (stands is None or flat) and long_ / max(wide, res) > ROCK['wayShape'][0] and wide < ROCK['wayShape'][1]
+            way = (stands is None or flat) and way_shaped
+            # a ditch's bank lies flat beside it: its spoil, as pale and as lumpy as broken stone, and fresh where the
+            # spring photo shows the bank green (the blind looks could not tell spoil from stone; the laser can)
+            bank_share = float(bank_px[sl][own].mean()) if bank_px is not None else 0.0
+            # (spoil heaped along a bank is a ridge and stands in part; an outcrop by a ditch stands as a whole)
+            bank = (bank_share > ROCK['ditchBankShare']
+                    and standing is not None and standing < ROCK['ditchBankStands'])
             cy, cx = [float(v.mean()) for v in np.nonzero(own)]
             slab_log.append({'tile': tile['id'], 'e': round(box[0] + (sl[1].start + cx) * res, 1), 'n': round(box[3] - (sl[0].start + cy) * res, 1),
-                             'squareMetres': round(float(csizes[k - 1]), 1), 'standing': None if standing is None else round(standing, 2),
+                             'squareMetres': round(float(csizes[k - 1]), 1), 'wide': round(wide, 2), 'long': round(long_, 1),
+                             'relief': None if knob_px is None else round(float(np.mean(knob_px[sl][own] > 0.1)), 2),
+                             'reliefP90': None if knob_px is None else round(float(np.percentile(knob_px[sl][own], 90)), 2),
+                             'standing': None if standing is None else round(standing, 2),
                              'mottled': round(mottled, 3), 'spring': None if spring_share is None else round(spring_share, 2),
-                             'way': bool(way), 'kept': not (unlike or way)})
-            if unlike or way:
+                             'way': bool(way), 'bankShare': round(bank_share, 2), 'bank': bool(bank),
+                             'kept': not (unlike or way or bank)})
+            if unlike or way or bank:
                 exposure[sl][own] = False
                 closed[sl][own] = False
                 csizes[k - 1] = 0
@@ -561,7 +673,11 @@ def trace(job):
     if merged is not None and not merged.is_empty:
         geoms = [merged] if merged.geom_type == 'Polygon' else list(merged.geoms)
         for g in sorted(geoms, key=lambda g: (-g.centroid.y, g.centroid.x)):
-            g = g.simplify(0.12, preserve_topology=True)
+            # normalised first: the union starts each ring wherever the whole ground's pieces lead it, and the simplified
+            # ring follows its start, so a decision anywhere moved every sheet's outlines by a few tenths of a metre
+            # (14 December: 8 small decisions moved 41 of Tjusta's 66 sheets); in normal form an area no decision
+            # touches comes out byte for byte as before, and a look is owed only where the rock changed
+            g = g.normalize().simplify(0.12, preserve_topology=True)
             if g.is_empty or g.area < ROCK['leastAreaSquareMetres']:
                 continue
             ring = [[round(x, 2), round(y, 2)] for x, y in list(g.exterior.coords)[:-1]]

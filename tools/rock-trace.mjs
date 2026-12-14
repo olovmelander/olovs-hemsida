@@ -83,7 +83,7 @@ const lineDist = (x, y, line) => { let best = Infinity; for (let i = 1; i < line
 export async function rockJob(groundId, { photosRoot, laserRoot, out }) {
   const { ground, frames, layouts } = groundLayouts(groundId);
   const en = ring => ring.map(([x, z]) => frames.toEN(x, z).map(r2));
-  const lines = [], practice = [], dryAreas = [], dryLines = [], buildings = [], water = [], turf = [], bareAreas = [], bareLines = [], seeds = [];
+  const lines = [], practice = [], dryAreas = [], dryLines = [], buildings = [], water = [], ditches = [], turf = [], bareAreas = [], bareLines = [], seeds = [];
   /* each list once over the layouts: a ring two layouts share is one ring (and a way is both dry and a bare reference) */
   const seen = new Map();
   const once = (list, value) => {
@@ -111,7 +111,10 @@ export async function rockJob(groundId, { photosRoot, laserRoot, out }) {
       const ring = ringOf(item);
       if (ring?.length >= 3 && /farmland|farmyard|allotments|construction/.test(item.kind ?? item.landuse ?? '')) once(dryAreas, { ring: en(ring) });
     }
-    for (const { line, half } of dry.lines) once(dryLines, { line: en(line), half });
+    /* a road keeps a wider margin than a path, whatever width it is tagged with (its shoulder; Tjusta's public road,
+       tagged 4 m wide and mapped 1.5 m off its asphalt, was traced along its shoulder) */
+    const roadLines = new Set((vectors.infra?.roads ?? []).map(road => JSON.stringify(road.line)));
+    for (const { line, half } of dry.lines) once(dryLines, { line: en(line), half, ...(roadLines.has(JSON.stringify(line)) ? { road: true } : {}) });
     /* a bridge's or a pier's deck is as grey as rock (the white footbridge between Johannesberg's ponds) */
     for (const item of [...(vectors.infra?.bridges ?? []), ...(vectors.infra?.piers ?? [])]) {
       const ring = ringOf(item);
@@ -125,6 +128,9 @@ export async function rockJob(groundId, { photosRoot, laserRoot, out }) {
       once(bareLines, { line: en(road.line), half });
     }
     for (const w of vectors.water ?? []) if (!w.stream && w.ring?.length >= 3) once(water, en(w.ring));
+    /* a ditch's or a stream's line: its channel is never rock, and flat bare ground along it is its bank (the spoil of
+       its cleaning, Tjusta 14 December), not an outcrop */
+    for (const stream of vectors.streams ?? []) if (stream?.line?.length >= 2) once(ditches, { line: en(stream.line), half: Math.max(0.5, (Number.isFinite(stream.w) ? stream.w : 1) / 2) });
     for (const hole of vectors.holes ?? []) {
       if (hole.green?.ring?.length >= 3) once(turf, en(hole.green.ring));
       for (const ring of hole.fairway?.rings ?? []) if (ring?.length >= 3) once(turf, en(ring));
@@ -162,7 +168,7 @@ export async function rockJob(groundId, { photosRoot, laserRoot, out }) {
   const laser = readLaserGround(groundId, [laserRoot, photosRoot, ROOT].filter(Boolean), tiles, out);
   return {
     job: { groundId, out, photos: photos.map(p => ({ id: p.id, year: String(p.year), leafState: p.leafState, file: p.file, bounds: p.bounds, resolution: p.resolution, sha256: p.sha256 })),
-      tiles, near: { lines, practice, rockMetres: R, stoneMetres: ROCK_TRACE.stoneMetres }, dry: { areas: dryAreas, lines: dryLines, buildings }, water,
+      tiles, near: { lines, practice, rockMetres: R, stoneMetres: ROCK_TRACE.stoneMetres }, dry: { areas: dryAreas, lines: dryLines, buildings }, water, ditches,
       reference: { turf, bareAreas, bareLines }, seeds, notRock, laser },
     ground, frames, layouts,
   };
@@ -313,9 +319,10 @@ function answer(groundId, id, kind, text) {
   if (!(typeof text === 'string' && text.length >= 20)) throw new Error('an answer needs 20 characters or more of evidence');
   const doubt = record?.second?.doubts?.[id];
   const cannot = record?.second?.cannotTell?.[id];
+  if (!doubt && !cannot) throw new Error(`the second look has no doubt on ${id}`);
+  /* a rock look keys both by sheet: one answer, which must speak to both, answers a sheet's doubt and its cannot-tell */
   if (doubt) Object.assign(doubt, { resolution: null, fault: null, [kind]: text });
-  else if (cannot) { record.second.cannotTellAnswers ??= {}; record.second.cannotTellAnswers[id] = { resolution: null, fault: null, [kind]: text }; }
-  else throw new Error(`the second look has no doubt on ${id}`);
+  if (cannot) { record.second.cannotTellAnswers ??= {}; record.second.cannotTellAnswers[id] = { resolution: null, fault: null, [kind]: text }; }
   writeRecord(groundId, record);
 }
 
@@ -356,13 +363,14 @@ async function main() {
   const out = path.resolve(arg('out') ?? outOf(groundId));
   if (argv.includes('--record')) return recordLook(groundId, arg('reviewer'), out);
   if (arg('second')) return recordSecond(groundId, arg('second'), out);
-  for (const kind of ['resolve', 'fault']) {
-    for (let i = 0; i < argv.length; i++) if (argv[i] === `--${kind}`) {
-      const [id, ...rest] = argv[i + 1].split('=');
-      answer(groundId, id, kind === 'resolve' ? 'resolution' : 'fault', rest.join('=').replace(/^"|"$/g, ''));
-    }
-    if (argv.includes(`--${kind}`)) return console.log(`${groundId}: answered`);
+  /* one call may carry both kinds: every --resolve and every --fault is written before it returns */
+  let answered = 0;
+  for (let i = 0; i < argv.length; i++) if (argv[i] === '--resolve' || argv[i] === '--fault') {
+    const [id, ...rest] = argv[i + 1].split('=');
+    answer(groundId, id, argv[i] === '--resolve' ? 'resolution' : 'fault', rest.join('=').replace(/^"|"$/g, ''));
+    answered++;
   }
+  if (answered) return console.log(`${groundId}: answered ${answered}`);
   if (argv.includes('--check')) {
     const errors = rockRecordProblems(groundId, { packs: !argv.includes('--looked') });
     console.log(errors.length ? errors.join('\n') : `${groundId}: the traced rock holds`);

@@ -303,14 +303,18 @@ land cover's WATER class is a colour verdict: never paint from it. See
 - The rock beside play is traced from the photos and the laser (`tools/rock-trace.mjs`, owner request,
   13-14 December: "Rock with boulders"), as the water is, whatever builder made the ground:
   - beside play: within 110 m of a hole line or the practice ground;
-  - bare rock by the strict photo test, in every leaf-on year;
+  - bare rock by the strict photo test, in every leaf-on year, and not green, tan or dark in the spring photo
+    (a meadow in a drought summer is as bare as rock; ground dug since the spring photo was green or shaded);
   - lichen rock by the newest summer and the leaf-off spring together, and only where the laser's ground stands up
     out of the ground round it (colour alone took gravel lots, courts and building shade);
   - a slab only where it is rock as a whole: mottled as granite is, and grey in the spring photo (gravel yards are
-    even; bales are white, logs brown), and the more mottled where it lies flat in the laser;
+    even; bales are white, logs brown; a slab standing up in the laser, not shaped as a way, may be white), and
+    the more mottled where it lies flat in the laser;
+  - never a ditch's channel, nor a flat slab along it (its bank: the spoil of its cleaning);
   - a long, narrow slab is a way only where it lies flat (a granite ridge stands; tested on shape alone the
     tracer dropped most of Johannesberg's outcrops), and nothing is rock under a crown (the laser's highest
-    return 2.5 m over its ground: shade, a crown or slash);
+    return 2.5 m over its ground: shade, a crown or slash) nor in a small gap in a wood (crowns over 60% within
+    10 m): only rock in the open is traced, since nobody can tell or see the rest;
   - never on ground mapped as something else, nor within 2 m of a building, nor on the ground's own `notRock`
     decisions (`rock/rock-decisions.json`: a yard's stacks or a burn heap the looks found; judgement goes there);
   - stones measured from the photos and the laser, and in every rock area beside play a floor of one per 12 m²
