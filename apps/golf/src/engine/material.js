@@ -3,7 +3,7 @@ import { float, vec3, texture, mix, smoothstep, saturate, normalWorld, oneMinus 
 import { windSheenAt, WIND_SHEEN } from './one-wind.mjs';
 import { paintedDirect, paintedSeason, paintedTurfStrength, paintedGrassSheen, paintedWet } from './painted-world-lighting.mjs';
 import { makeGround as makeGroundCore, createV2GroundMaterialDecorator as createV2DecoratorCore } from './ground-material-core.mjs';
-import { snowOnGround } from './snow.mjs';
+import { snowOnGround, snowHidesLay } from './snow.mjs';
 export { groundSurfaceAlbedo, classStyle, surfaceDebugColour, createGroundStyleData, SURFACE_PAIR_GUARD, surfacePairGuardMetres, surfacePairWeight } from './ground-material-core.mjs';
 
 /* A fairway's gloss in SHADE: the sheen every turf took before surfaces had their own */
@@ -99,6 +99,8 @@ export const PAINTED_SHADING = {
   vertexLinearShare: 1, atlasLinearShare: 1, requiresSun: true,
   /* how wet the ground lies in this light: its hollows damp (storm, mist) */
   wetness: paintedWet,
+  /* how much of the mown passes' and the rake's tilt of the light winter's snow hides (snow.mjs) */
+  snowHidesLay,
   vertexAlbedo: colour => colour,
   finishGround({ material, col, wp, DETAIL, uSun, gls, strength, band, sandWeight, hardWeight, surfaceGloss = false }) {
     Object.assign(material, paintedGround({ base: col, wp, DETAIL, uSun,

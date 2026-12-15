@@ -59,6 +59,19 @@ export function snowOnGround({ colour, normal, turf = float(1), gloss = null, bl
   return mix(colour, snow, amount);
 }
 
+/**
+ * How much of the ground's own lay the snow hides: the tilt a mown pass or a
+ * bunker's rake gives the light (ground-material-core.mjs `materialSlope`). The
+ * snow lies over the blades, so where it lies whole they tilt nothing; a bank too
+ * steep to hold it keeps its grass's lay. Without this, a low winter sun lit the
+ * snow on a fairway in the passes' stripes (Ängsö 1, 15 December: `?mow=0` took
+ * the fan away). The colour under the snow is snowOnGround's, and unchanged.
+ */
+export function snowHidesLay(normal) {
+  if (!SNOW_ON) return float(0);
+  return saturate(paintedSnow.mul(smoothstep(SNOW.slope[0], SNOW.slope[1], normal.y)));
+}
+
 /** Snow on the faces of a conifer's crown that look up, over its lit colour; `light` is what lights the crown. */
 export function snowOnCrown({ colour, normal, light, key, dabs = float(0) }) {
   if (!SNOW_ON || isBroadleaf(key)) return colour;
