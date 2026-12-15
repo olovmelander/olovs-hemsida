@@ -128,32 +128,43 @@ export function traceShore(lake, { clip, tolerance = 2, keyholeHectares = 1, for
   const c0 = Math.max(0, Math.ceil((clip.x0 - x0) / spacing)), c1 = Math.min(width - 1, Math.floor((clip.x1 - x0) / spacing));
   const r0 = Math.max(0, Math.ceil((clip.z0 - z0) / spacing)), r1 = Math.min(height - 1, Math.floor((clip.z1 - z0) / spacing));
   const inside = (c, r) => c >= c0 && c <= c1 && r >= r0 && r <= r1 && cells[r * width + c] === 1;
-  /* directed boundary edges with the water on the left, keyed by start corner */
+  /* directed boundary edges with the water on the left, listed by start corner
+     (dir 0 north, 1 east, 2 south, 3 west). Where two cells meet only at a
+     corner, two edges leave it: kept in one slot, the second overwrote the
+     first, the loop met the corner again and closed with a straight chord
+     (Ängsö's farmland w520133398 drew 5.6 ha of field across the 2nd's and
+     3rd's rough on one 484 m chord). */
   const key = (c, r) => r * (width + 1) + c;
-  const next = new Map();
+  const out = new Map();
+  const edge = (from, to, dir) => { const list = out.get(from); if (list) list.push({ to, dir }); else out.set(from, [{ to, dir }]); };
   for (let r = r0; r <= r1; r++) {
     for (let c = c0; c <= c1; c++) {
       if (!inside(c, r)) continue;
-      if (!inside(c, r - 1)) next.set(key(c, r), key(c + 1, r));         /* north side: west -> east */
-      if (!inside(c + 1, r)) next.set(key(c + 1, r), key(c + 1, r + 1)); /* east side: north -> south */
-      if (!inside(c, r + 1)) next.set(key(c + 1, r + 1), key(c, r + 1)); /* south side: east -> west */
-      if (!inside(c - 1, r)) next.set(key(c, r + 1), key(c, r));         /* west side: south -> north */
+      if (!inside(c, r - 1)) edge(key(c, r), key(c + 1, r), 1);         /* north side: west -> east */
+      if (!inside(c + 1, r)) edge(key(c + 1, r), key(c + 1, r + 1), 2); /* east side: north -> south */
+      if (!inside(c, r + 1)) edge(key(c + 1, r + 1), key(c, r + 1), 3); /* south side: east -> west */
+      if (!inside(c - 1, r)) edge(key(c, r + 1), key(c, r), 0);         /* west side: south -> north */
     }
   }
   const loops = [];
-  const seen = new Set();
-  for (const start of next.keys()) {
-    if (seen.has(start)) continue;
-    const loop = [];
-    let k = start;
-    while (!seen.has(k)) {
-      seen.add(k);
-      const c = k % (width + 1), r = (k - c) / (width + 1);
-      loop.push([x0 + (c - 0.5) * spacing, z0 + (r - 0.5) * spacing]);
-      k = next.get(k);
-      if (k === undefined) break;
+  const used = new Set();
+  for (const [start, first] of out) {
+    for (let e of first) {
+      if (used.has(e)) continue;
+      const loop = [];
+      let k = start;
+      while (e && !used.has(e)) {
+        used.add(e);
+        const c = k % (width + 1), r = (k - c) / (width + 1);
+        loop.push([x0 + (c - 0.5) * spacing, z0 + (r - 0.5) * spacing]);
+        k = e.to;
+        /* at a corner two cells share only diagonally, turn right: each loop
+           keeps round its own cell, so the two cells stay apart */
+        const leaving = out.get(k) || [];
+        e = leaving.length > 1 ? leaving.find(l => l.dir === (e.dir + 1) % 4) || leaving[0] : leaving[0];
+      }
+      if (loop.length >= 4) loops.push(loop);
     }
-    if (loop.length >= 4) loops.push(loop);
   }
   const area = ring => { let a = 0; for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
   /* outer or hole by CONTAINMENT, not by winding -- a loop inside an odd number

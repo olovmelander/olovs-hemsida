@@ -57,7 +57,26 @@ for (const feature of (osm.landuse || [])) {
     }
   }
   if (cells < 25 || removed / cells < 0.03) continue;
-  const pieces = traceShore(lake, { clip: { x0: box.x0 - 8, x1: box.x1 + 8, z0: box.z0 - 8, z1: box.z1 + 8 }, tolerance: 2, keyholeHectares: Infinity, mask, label: `${feature.kind} ${feature.id}` })
+  /* Traced on the lake's 4 m cells, the whole ring came out as a staircase, its straight OSM edges far from any water
+     too (95% of w520133398's edges ran along the grid: the phone map drew a stepped field edge right of the 2nd's
+     fairway, 15 December). So the field is traced on a 1 m grid whose cell edges include the lake's: its own edges
+     are the OSM ring's, straight once simplified, and only the cut along the lake and the reeds keeps their 4 m
+     cells, which is where the reed belt's and the shore's own rings run. */
+  const FINE = 1, fx0 = box.x0 - 8, fz0 = box.z0 - 8;
+  const fine = { width: Math.ceil((box.x1 - box.x0 + 16) / FINE) + 1, height: Math.ceil((box.z1 - box.z0 + 16) / FINE) + 1, spacing: FINE };
+  /* fine cell centres sit half a fine cell inside a lake cell's edge, so every lake cell edge is a fine cell edge */
+  fine.x0 = rx0 - spacing / 2 + FINE / 2 + Math.floor((fx0 - (rx0 - spacing / 2)) / FINE) * FINE;
+  fine.z0 = rz0 - spacing / 2 + FINE / 2 + Math.floor((fz0 - (rz0 - spacing / 2)) / FINE) * FINE;
+  const fineMask = new Uint8Array(fine.width * fine.height);
+  for (let r = 0; r < fine.height; r++) for (let c = 0; c < fine.width; c++) {
+    const x = fine.x0 + c * FINE, z = fine.z0 + r * FINE;
+    const lc = Math.round((x - rx0) / spacing), lr = Math.round((z - rz0) / spacing);
+    if (lc < 0 || lr < 0 || lc >= width || lr >= height) continue;
+    const i = lr * width + lc;
+    if (lake.mask[i] || reedMask.mask[i] || !pointInPoly(x, z, feature.ring)) continue;
+    fineMask[r * fine.width + c] = 1;
+  }
+  const pieces = traceShore({ raster: fine }, { clip: { x0: box.x0 - 8, x1: box.x1 + 8, z0: box.z0 - 8, z1: box.z1 + 8 }, tolerance: FINE, keyholeHectares: Infinity, mask: fineMask, label: `${feature.kind} ${feature.id}` })
     .filter(p => p.area >= 1000);
   landuse.push({ id: feature.id, kind: feature.kind, removedFraction: +(removed / cells).toFixed(3), rings: pieces.map(p => p.ring) });
   console.log(`  ${feature.kind} ${feature.id}: ${(removed / cells * 100).toFixed(0)}% under the lake or the reeds -> ${pieces.length} piece(s)`);

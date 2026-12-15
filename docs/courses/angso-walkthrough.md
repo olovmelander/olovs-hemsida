@@ -22,13 +22,13 @@ the laser under every deck, a blind second look, and a decision file for every t
 | Tee decks on level ground in the terrain | 40 of 52 measured |
 | Posters, prepared data, scorecard | 5, 4 of 4, yes |
 
-- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2020-02-24 to 2021-04-10, photo 2025-04-24, laser 2021-03-20), 14 lakes and ponds, 17 creeks and ditches, 0 bridges. Generation `0327367adaf0`.
+- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2020-02-24 to 2021-04-10, photo 2025-04-24, laser 2021-03-20), 17 lakes and ponds, 17 creeks and ditches, 0 bridges. Generation `0327367adaf0`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tee decks only: Ängsö 1 (1), Ängsö 2 (1), Ängsö 6 (1), Ängsö 7 (2), Ängsö 8 (2), Ängsö 11 (1), Ängsö 13 (1), Ängsö 14 (1), Ängsö 15 (1), Ängsö 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-04-24 photo was read round every hole against the model's 33 bunkers and waste areas: 3 of them hold little sand or have sand outside their line, and 69 areas of bright sand are not in the model, 69 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
-- **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning.; benchmark unavailable for r1. Its review has written no summary yet.
-- **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,653 triangles.
-- **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84653 exceeds advisory budget 80000.
-- **Release:** blind review blocked (capture belongs to another served candidate, renderer or view specification).
+- **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning. r1, 127 unseen crowns, precision 0.959, recall 0.740. The 90% gate is **missed**. Released on the tree check of 2026-12-15; 1,598 doubtful trees held back. [Review](../../geo_data/course-v2/angso/vegetation/review-2026-12-14/README.md).
+- **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,539 triangles.
+- **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84539 exceeds advisory budget 80000.
+- **Release:** admitted on the blind review of 2026-12-15.
 - **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
   - `angso-mark-08-1`: Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
@@ -169,6 +169,40 @@ the laser under every deck, a blind second look, and a decision file for every t
   annex lean-to's single-pitch roofs (`roof_infill` in `model_clubhouse.py`; the blind look of 15 December, s06 and b01).
 - **One gable face by the courtyard canopies drew black in shade** (earlier looks): the third look of 15 December placed
   it where a small dormer's dark cheek meets the restaurant's roof (b05); the cheeks are red since then.
+- **Dark wedges across the rough between the 2nd, the 3rd and the 5th from above** (the fourth blind look of 15
+  December, h01-h03): the builder clips a farmland ring that reaches the lake or its reeds to them, and its tracer kept
+  one edge per cell corner, so where two cells met only at a corner it lost its way and closed the ring with a straight
+  chord. Farmland w520133398 drew 5.6 ha of field over the rough between the 2nd and the 3rd on one 484 m chord, and the
+  farm-field rule showed it as field past 48-56 m from the holes' lines. The same fault cut chords of up to 1.7 km
+  through the reed belts and 336 m² off Mälaren's eastern ring. Fixed on 15 December: the tracer takes a right turn at
+  such a corner (`traceShore` in `laser-water.mjs`), so the field follows the map's outline less the lake (5.4 ha) and the
+  belts follow the shore. The bands that remain north-east of the 3rd and between the 2nd and the 5th are real fields,
+  and the long dark band the fifth look saw left of the 1st is a cloud's shadow over the pale field between the 2nd, 3rd
+  and 5th (gone with `?cloudshadows=0`; its straight edges are the field's and a hedge row's).
+- **A stepped field edge beside the 2nd on the phone map** (the fifth blind look, h02): the same re-trace ran on the
+  lake's 4 m cells, so the whole field came out as a staircase, its straight edges far from any water too (95% of its
+  edges on the grid). Fixed on 15 December: a field is re-traced on a 1 m grid whose cell edges include the lake's
+  (`build-laser-water.mjs`), so its own edges are the map's straight outline and only the cut along the reed belt keeps
+  the 4 m cells, where the belt's own ring runs.
+- **The creek short of the 7th's green stops at the fairway's edges:** right, not a fault. The laser's channel is
+  0.44-0.80 m deep either side and 0.07-0.13 m across the fairway's 48 m; the creek runs piped under the fairway.
+- **The review cannot see B11 or B05** (every look): the site camera stands at one fixed bearing from each building, so
+  for the shed under the birches (B11) it stands inside the crown, and for the courtyard's canopy (B05) on its roof.
+  Both are drawn as modelled. Next: let the site camera turn round its subject to a view clear of crowns and the club's
+  other buildings (`course-review-pictures.mjs`), for every course.
+- **On the phone map, the motorhome lot stands empty** (the fourth blind look, b07): the detailed course stands
+  motorhomes on a lot marked for them, every second bay, by a rule in `main.js`; the map draws only cars observed one by
+  one, and has no motorhome rule. Puttom's ställplats is the same. Next: restate the rule for the map's parked vehicles,
+  held equal to the detailed one by a test.
+- **On the phone map, the campus's benches, bins and charging posts are missing** (the fourth blind look, b09): they
+  are parts of the site records S01 and S02, which also hold the draped ground the map leaves to its own layers. Next:
+  build the raised pieces as records of their own, flagged for the map (`RAISED_SITE` in `render-export-models.py`).
+  The hard-edged rectangle beside each building on the map is its sun shadow, cast from its footprint, as on every course.
+- **Two objects at the service hall (B13) that only the phone map draws** (the fourth and fifth blind looks): a dark
+  peaked shape behind the east gable, drawn by the club-building layer (gone with `?clubhouses=0`), and a grey mound on
+  the service yard north of the hall (S07), which stays without the club buildings and is no rock, no footprint and no
+  club piece. Next: draw B13's map record alone, and the map's trees and vehicles on the yard (the map's tree record
+  copies only the trunk half of the detailed course's campus rule), then correct that layer.
 - **One rock outline may not be rock:** 36 m² on a reddish-brown mound in a grazed meadow (rock sheet t605312_6605952),
   perhaps a heather-covered knoll or a clearance cairn.
 - **The trees are automatic,** the campus model is about 87,000 triangles against an advisory 80,000, and the release is advisory
@@ -219,7 +253,7 @@ an empty cell is no promise that the hole is right.
 | 1 | Lätt öppning | 4 | 10 | 386 m | 3 | 4 | creek | 9.6 m | Blå tee +9.6 m against the card; Vit deck not on level ground in the terrain (4.4% slope, 0.22 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&karta=1) |
 | 2 | Fint golfhål | 4 | 6 | 348 m | 3 | 2 | water, creek | 0.2 m | Vit/Gul deck not on level ground in the terrain (3.1% slope, 0.13 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=2&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=2&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=2&karta=1) |
 | 3 | Två klubbor i motvind | 3 | 8 | 179 m | 2 | 1 | water | 0.2 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=3&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=3&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=3&karta=1) |
-| 4 | Vattnet vid green | 4 | 2 | 337 m | 2 | 1 | creek | 0.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&karta=1) |
+| 4 | Vattnet vid green | 4 | 2 | 337 m | 2 | 1 | water, creek | 0.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&karta=1) |
 | 5 | Det röda huset | 5 | 18 | 493 m | 3 | 0 |  | 16.4 m | Röd tee +16.4 m against the card | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=5&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=5&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=5&karta=1) |
 | 6 | Dammen i kröken | 4 | 16 | 337 m | 3 | 3 | water | 6.3 m | Röd tee +6.3 m against the card; Röd deck not on level ground in the terrain (9.9% slope, 0.11 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&karta=1) |
 | 7 | Banans längsta | 5 | 4 | 545 m | 4 | 2 | creek | 3.6 m | Gul deck not on level ground in the terrain (15.6% slope); Vit deck not on level ground in the terrain (5.8% slope) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=7&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=7&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=7&karta=1) |

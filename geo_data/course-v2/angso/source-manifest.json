@@ -319,7 +319,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "angsobuild/course-model.json",
-      "sha256": "5e61f7eee3fcfcc755f4e60b49db55c3248fc732d8cbd7ee56b4edbc0d083a14",
+      "sha256": "8d02a4b9142861c6fa31ef7db2dc28ee11b3caa8c4e2ffaecd42c6c55a72ae1a",
       "derivedFrom": [
         "terrain-lm-1m",
         "osm-legacy",
@@ -345,7 +345,7 @@
       "id": "legacy-laser-water",
       "kind": "composite",
       "path": "angsobuild/laser-water.json",
-      "sha256": "dbe19c665c63dec2da5ab803892d51be4859ab5d932cc8787d18be9c8ec1342d",
+      "sha256": "f5937a4842b871e39c82ab08c7d14745ee89bfa4be0da3100eae5d03f8daf1e3",
       "derivedFrom": [
         "terrain-lm-1m"
       ],
@@ -368,7 +368,7 @@
       "id": "legacy-marking",
       "kind": "composite",
       "path": "angsobuild/marking.json",
-      "sha256": "5198e83b60f9f5ca2a26da6bbb9819b6b2e67ddb6df86ed67f5855de2e588829",
+      "sha256": "11ea903a1ead3af1d5f251400dd8d955976f09a38809d1c63c3f1cdf043dc0dc",
       "derivedFrom": [
         "club-guide-legacy",
         "esri-imagery-legacy",
@@ -417,7 +417,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/angso/migration/course-model.epsg3006.json",
-      "sha256": "e04458155f5cff5ff37dc55e54737d9f75ccc5b3c05adc8ea5e6955a3bd309f4",
+      "sha256": "1f0a399bf1f7d29db02d59f36afdcdf4bdd0ad829faaa135965ee3eedaff439d",
       "derivedFrom": [
         "terrain-lm-1m",
         "osm-legacy",
@@ -446,7 +446,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/angso/migration/residual-report.json",
-      "sha256": "54f257919c22719fe5e40e021c7d75258c035a205b4f6f6bbfed914a16e3dcff",
+      "sha256": "d4515db2a212efff410f2c25ca5a1939b8916958f6668b14534a5676013a6ce6",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -689,7 +689,7 @@
       "path": "angsobuild/mapping/tee-coordinate-audit.json",
       "use": "discovery-evidence",
       "notes": "Independent native-pixel, PROJ, pack, camera and routing checks for all colour references; checks actual rendered marker pairs against the assigned mown surface. Explicit unresolved identities remain documented.",
-      "sha256": "9dff07741b2ad97c6d4a8ddd33a0e41f744d888c78a41bef00808215ac295dde",
+      "sha256": "43e4b65b9b96e3d76268372f517572902822d2ff47781d0799547d6d1be206fd",
       "derivedFrom": [
         "imagery-lm-ortho",
         "club-guide-legacy"
