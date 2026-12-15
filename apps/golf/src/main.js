@@ -2754,8 +2754,10 @@ stats.cover = { light: COVER_LIGHT_ON, shadow: COVER_SHADOW_ON, colour: COVER_CO
   mownBanks: { on: MOWN_BANK_ON, named: SCENERY?.mownBanks?.length ?? 0, marked: MOWN_BANKS?.marked.size ?? 0, missed: MOWN_BANKS?.missed ?? [] },
   populations: {} };
 const coverDrawn = (name, im, extra = {}) => {
-  /* the tussocks and the bushes lie under the snow: green bushes dotted it (6 November) */
-  if (name === 'tufts' || name === 'edgeTufts' || name === 'bushes') { WINTER.cover.push(im); im.visible = !WINTER.snow; }
+  /* the tussocks and the bushes lie under the snow: green bushes dotted it (6 November); and the stones scattered by
+     rule, low lumps whose steep sides hold no snow, which lay on it as small dark ellipses (Ängsö's first look and
+     Tjusta's winter, 15 December). The traced stones stand: they are measured, and take a cap (rock-stones-mesh.mjs) */
+  if (name === 'tufts' || name === 'edgeTufts' || name === 'bushes' || name === 'stones') { WINTER.cover.push(im); im.visible = !WINTER.snow; }
   stats.cover.populations[name] = { count: im.count, castShadow: im.castShadow, receiveShadow: im.receiveShadow,
     bladeNormal: !!im.material.normalNode, ...extra };
 };
@@ -7264,7 +7266,7 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
   const ROCK_STONES_ON = new URLSearchParams(location.search).get('rockstones') !== '0';
   stats.rockStones = { on: ROCK_STONES_ON, packed: M.rock?.stones?.length ?? 0, stones: 0, draws: 0, unseated: 0 };
   if (ROCK_STONES_ON && M.rock?.stones?.length) {
-    const granite = createNordicGraniteMaterial(DETAIL, { baseColor: 0xffffff, flatShading: true });
+    const granite = createNordicGraniteMaterial(DETAIL, { baseColor: 0xffffff, flatShading: true, instanceTint: true });
     const { meshes, stones, unseated } = rockStoneMeshes(M.rock.stones, terrainH, granite);
     for (const mesh of meshes) { scene.add(mesh); stats.draws++; }
     Object.assign(stats.rockStones, { stones, draws: meshes.length, unseated });
