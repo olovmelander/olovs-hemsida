@@ -127,6 +127,14 @@ function ownAxes(points) {
   return best.angle;
 }
 
+/* A record leaves the bake as its own copy. Under load, V8 (Node 24.20 and 24.22) let a building record made
+   later overwrite the decimal fields of one made before it: Bro Hof's castle took the pavilion's or the halfway
+   house's angle and cell after it was made, while every other field stayed its own. That is outside what
+   JavaScript allows, and it failed the doctor's and the walkthrough's draw proof on GitHub about one run in five
+   (December 2026; reproduced here at ten test processes at once). A copy through JSON keeps every field, and
+   nothing made afterwards reaches it. */
+const ownCopy = record => JSON.parse(JSON.stringify(record));
+
 // A roof height grid closes every side down to the ground. Small open structures
 // retain their source faces instead. Shared centimetre vertices keep the map record compact.
 // A detailed model's small parts may be left out (`mapDetailLeast`, below).
@@ -147,8 +155,8 @@ function recordSourceMesh(id, triangles, referenceLevel, detailLeast = 0) {
   }
   const xs=vertices.map(v=>v[0]/100), zs=vertices.map(v=>v[2]/100);
   const x0=Math.min(...xs), x1=Math.max(...xs), z0=Math.min(...zs), z1=Math.max(...zs);
-  return {id, cells:0, palette, feet:[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[(x0+x1)/2,(z0+z1)/2]],
-    openMesh:{referenceLevel,vertices,faces}};
+  return ownCopy({id, cells:0, palette, feet:[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[(x0+x1)/2,(z0+z1)/2]],
+    openMesh:{referenceLevel,vertices,faces}});
 }
 
 /* A modelled building's own faces without its small parts (`mapDetailLeast`, metres): each separate piece of the
@@ -319,7 +327,7 @@ export function recordBuilding(id, triangles) {
       facades.push([colourIndex(colour), nu, nv, ...corners]);
     }
   }
-  return {
+  return ownCopy({
     id,
     origin: world(minU, minV),
     angle: Math.round(angle * 1e6) / 1e6,
@@ -332,7 +340,7 @@ export function recordBuilding(id, triangles) {
     feet,
     ...(facades.length ? {facades} : {}),
     cells: kept,
-  };
+  });
 }
 
 /* ------------------------------------------------------------------ sources */
