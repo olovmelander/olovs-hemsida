@@ -25,7 +25,9 @@ jobs:
     name: ${{ github.event_name == 'pull_request' && 'release journeys' || 'deploy' }}
     # The browser pinned by playwright-core 1.65 supports Ubuntu 24.04.
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    # The browser journeys take 40-55 minutes on the software renderer. At 75 the limit cut a deploy's checks of
+    # its changed courses on the live site three times in two days (14-15 December 2026), after the release.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
