@@ -515,7 +515,15 @@ await shot(page, 'green');
 await page.click('[data-green]');
 await settled(page);
 expect(await page.evaluate(() => !V3DMap.state.greenView && V3DMap.state.greenGrid === null), 'and take it away again');
-const afterGrid = (await page.evaluate(() => V3DMap.stats().frames));
+/* On a slow renderer (GitHub's software one) the frame that takes the grid away can land after the click has
+   settled: let a last frame land, up to 5 s, then hold the map to its idle. A map that never stops still fails. */
+let afterGrid = await page.evaluate(() => V3DMap.stats().frames);
+for (let tries = 0; tries < 25; tries++) {
+  await page.waitForTimeout(200);
+  const now = await page.evaluate(() => V3DMap.stats().frames);
+  if (now === afterGrid) break;
+  afterGrid = now;
+}
 await page.waitForTimeout(800);
 expect((await page.evaluate(() => V3DMap.stats().frames)) === afterGrid, 'and the map goes back to drawing nothing');
 
