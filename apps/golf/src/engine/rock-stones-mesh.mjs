@@ -7,7 +7,7 @@
    shadows, and they are drawn on every ground whose pack carries them, whatever its vegetation policy: they are
    measured, or placed by rule inside a traced rock area, never scattered. `?rockstones=0` is the before. */
 import * as THREE from 'three/webgpu';
-import { color, float, mix, normalView, normalWorld, oneMinus, positionGeometry, positionView, positionWorld, smoothstep, texture, vec2, vec3 } from 'three/tsl';
+import { color, float, mix, normalView, normalWorld, oneMinus, positionGeometry, positionView, positionWorld, smoothstep, texture, varyingProperty, vec2, vec3 } from 'three/tsl';
 import { ROCK_STONES, stoneColour, stoneLump, stoneOf, stoneSeat, stoneVariant } from './rock-stones.mjs';
 import { paintedWet } from './painted-world-lighting.mjs';
 import { snowOnGround } from './snow.mjs';
@@ -22,8 +22,10 @@ function rockReliefNormal(height) {
 
 /** Shared weathered Nordic granite material for traced boulders and scattered stones:
  *  multi-scale granite mineral grain, micro-normal relief, moss/lichen on upper faces,
- *  earthy ground-contact base shading, wet storm darkening, and winter snow caps. */
-export function createNordicGraniteMaterial(detail, { baseColor = 0xffffff, flatShading = true } = {}) {
+ *  earthy ground-contact base shading, wet storm darkening, and winter snow caps.
+ *  `instanceTint`: the meshes carry each stone's own colour as their instance colour (rockStoneMeshes), which three
+ *  multiplies into whatever the material makes, its snow included. */
+export function createNordicGraniteMaterial(detail, { baseColor = 0xffffff, flatShading = true, instanceTint = false } = {}) {
   const material = new THREE.MeshStandardNodeMaterial({
     color: new THREE.Color(baseColor), roughness: 0.90, metalness: 0, flatShading,
   });
@@ -51,8 +53,16 @@ export function createNordicGraniteMaterial(detail, { baseColor = 0xffffff, flat
   albedo = albedo.mul(footAO);
   /* Wet storm/mist darkening */
   albedo = albedo.mul(float(1).sub(paintedWet.mul(0.18)));
-  /* Winter snow cap on upward rock tops */
-  albedo = snowOnGround({ colour: albedo, normal: normalWorld, turf: float(0), blotch: coarse.b.sub(0.5), fine: fine.r.sub(0.5) });
+  /* Winter snow cap on upward rock tops. Three multiplies an instanced mesh's colour by each instance's own
+     (NodeMaterial setupDiffuseColor), so a traced stone's snow came out in its grey: about 0.3 linear, and every
+     boulder stood dark and bare on the snow (Ängsö's first look and Tjusta's winter, 15 December). The snow is laid
+     over the stone in its own colour and divided by it again, so after three's multiplication the stone keeps its
+     grey and its cap is the ground's snow. */
+  const snowCap = { normal: normalWorld, turf: float(0), blotch: coarse.b.sub(0.5), fine: fine.r.sub(0.5) };
+  if (instanceTint) {
+    const tint = varyingProperty('vec3', 'vInstanceColor').max(0.04);
+    albedo = snowOnGround({ colour: albedo.mul(tint), ...snowCap }).div(tint);
+  } else albedo = snowOnGround({ colour: albedo, ...snowCap });
   material.colorNode = albedo;
   material.roughnessNode = float(0.90).add(fine.r.sub(0.5).mul(0.14)).sub(paintedWet.mul(0.22)).clamp(0.58, 0.98);
   const footprint = wp.xz.fwidth().length();

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { ROCK_STONES, stoneColour, stoneFaces, stoneLump, stoneOf, stoneSeat, stoneVariant } from './rock-stones.mjs';
@@ -73,5 +75,17 @@ describe('the traced stones', () => {
       }
       expect(outward / faces.length).toBeGreaterThan(0.95);
     }
+  });
+
+  /* 15 December: three multiplies an instanced mesh's colour by each instance's own, so the boulders' snow came out
+     in their grey (about 0.3 linear) and they stood dark and bare on the snow; and the stones the ground cover
+     scatters by rule, low lumps whose sides hold no snow, lay on it as dark ellipses (Ängsö and Tjusta in winter). */
+  it('keep their snow white over each stone\'s own colour, and the scattered stones lie under the snow', () => {
+    const read = file => readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
+    const mesh = read('./rock-stones-mesh.mjs'), main = read('../main.js');
+    expect(mesh).toMatch(/varyingProperty\('vec3', 'vInstanceColor'\)/);
+    expect(mesh).toMatch(/snowOnGround\(\{ colour: albedo\.mul\(tint\), \.\.\.snowCap \}\)\.div\(tint\)/);
+    expect(main).toMatch(/createNordicGraniteMaterial\(DETAIL, \{ baseColor: 0xffffff, flatShading: true, instanceTint: true \}\)/);
+    expect(main).toMatch(/name === 'bushes' \|\| name === 'stones'\) \{ WINTER\.cover\.push\(im\)/);
   });
 });
