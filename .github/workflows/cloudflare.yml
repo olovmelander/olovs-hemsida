@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: read
+  # to find the pull request's passed release journeys (tools/release-journeys-evidence.mjs)
+  actions: read
 
 concurrency:
   # Deploys queue in order; a pull request's newer push replaces its own older run.
@@ -71,10 +73,33 @@ jobs:
           pnpm exec playwright-core install --with-deps chromium
           node --input-type=module -e "import { chromium } from 'playwright-core'; console.log('BANVY_CHROME_PATH=' + chromium.executablePath())" >> "$GITHUB_ENV"
 
-      - name: Test real browser journeys against local D1 and the release assets
+      - name: Choose the courses this change touches
+        id: change
         env:
           FIELD_BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash tools/field-course-selection.sh
+
+      # A merge that changes no file after its pull request's run deploys the files that run's journeys passed on:
+      # the same tree and the same chosen courses. The checks on the live site after the deploy still run.
+      - name: Find the pull request's passed journeys on these exact files
+        id: passed
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/release-journeys-evidence.mjs --find "release-journeys-${{ steps.change.outputs.tree }}-${{ steps.change.outputs.base }}"
+
+      - name: Test real browser journeys against local D1 and the release assets
+        if: steps.passed.outputs.run == ''
         run: bash tools/check-release-journeys.sh
+
+      - name: Keep the passed journeys for the merge
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-journeys-${{ steps.change.outputs.tree }}-${{ steps.change.outputs.base }}
+          path: ${{ runner.temp }}/field-courses.json
+          retention-days: 14
+          overwrite: true
 
       - name: Recheck course evidence if the live release moved during browser tests
         if: github.event_name != 'pull_request'

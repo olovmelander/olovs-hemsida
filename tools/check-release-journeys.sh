@@ -51,10 +51,8 @@ node tools/check-map-hud.mjs --manual-card --far-card --url "$origin/" --quality
 echo '::endgroup::'
 
 if [ -n "${RUNNER_TEMP:-}" ]; then
-  base="${FIELD_BASE_COMMIT:-$(git rev-parse HEAD^)}"
-  if [[ "$base" =~ ^0+$ ]]; then base=$(git rev-parse HEAD^); fi
-  if ! git cat-file -e "$base^{commit}" 2>/dev/null; then git fetch --depth 1 --no-tags origin "$base"; fi
-  node tools/course-field-evidence.mjs --changed-from "$base" > "$RUNNER_TEMP/field-courses.json"
+  # cloudflare.yml chooses the changed courses before this script; the deploy checks the same ones on the live site
+  [ -f "$RUNNER_TEMP/field-courses.json" ] || bash tools/field-course-selection.sh
   while read -r slug; do
     echo "::group::Full round and offline field tour on $slug"
     node tools/check-map-field.mjs --url "$origin/" --slug "$slug"
