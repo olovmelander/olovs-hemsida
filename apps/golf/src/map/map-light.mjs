@@ -29,13 +29,13 @@ const hue = colour => colour.map(n => n / Math.max(colour[1], 0.001));
 const LIGHT_TABLE = Object.freeze([
   { key: 'sommar', preset: 'summer', label: 'Sommar', direct: 1, exposure: 1 },
   { key: 'dag', preset: 'noon', label: 'Dag', direct: 0.92, exposure: 0.98 },
-  { key: 'kvall', preset: 'golden', label: 'Kväll', direct: 0.88, exposure: 0.95 },
-  { key: 'gryning', preset: 'dawn', label: 'Gryning', direct: 0.62, exposure: 0.88 },
+  { key: 'kvall', preset: 'golden', label: 'Kväll', direct: 0.88, exposure: 0.95, night: 0.18 },
+  { key: 'gryning', preset: 'dawn', label: 'Gryning', direct: 0.62, exposure: 0.88, night: 0.20 },
   { key: 'midnatt', preset: 'midnight', label: 'Midnattssol', direct: 0.74, exposure: 0.9 },
   { key: 'host', preset: 'host', label: 'Höst', direct: 0.86, exposure: 0.98, autumn: 1 },
-  { key: 'dis', preset: 'mist', label: 'Dis', direct: 0.16, exposure: 0.98, saturation: 0.82 },
-  { key: 'ovader', preset: 'storm', label: 'Oväder', direct: 0.12, exposure: 0.74, saturation: 0.8 },
-  { key: 'bla', preset: 'bluehour', label: 'Blå timmen', direct: 0.06, exposure: 0.56, saturation: 0.86 },
+  { key: 'dis', preset: 'mist', label: 'Dis', direct: 0.16, exposure: 0.98, saturation: 0.82, wet: 0.15 },
+  { key: 'ovader', preset: 'storm', label: 'Oväder', direct: 0.12, exposure: 0.74, saturation: 0.8, wet: 0.78 },
+  { key: 'bla', preset: 'bluehour', label: 'Blå timmen', direct: 0.06, exposure: 0.56, saturation: 0.86, night: 0.95 },
 ]);
 
 /* Low suns light the ground from their true height, but a shadow that long would
@@ -91,6 +91,8 @@ function buildLight(entry) {
     dormant: 0,
     bare: 0,
     snow: 0,
+    wet: entry.wet ?? 0,
+    night: entry.night ?? 0,
   };
 }
 

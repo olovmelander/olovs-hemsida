@@ -1,9 +1,10 @@
 import {Color,MeshBasicNodeMaterial,MeshStandardNodeMaterial,DoubleSide} from 'three/webgpu';
-import {abs,attribute,cameraPosition,color,dot,float,fract,mix,mx_noise_float,normalize,normalWorldGeometry,positionLocal,positionWorld,pow,saturate,smoothstep,texture,uniform,uv,vec2,vec3,vertexColor} from 'three/tsl';
+import {abs,attribute,cameraPosition,color,dot,float,fract,mix,mx_noise_float,normalize,normalWorld,normalWorldGeometry,positionLocal,positionWorld,pow,saturate,smoothstep,texture,uniform,uv,vec2,vec3,vec4,vertexColor} from 'three/tsl';
 import {CROWN_DEPTH,CROWN_SUN} from './crown-depth.mjs';
 import {FOLIAGE_PALETTES,AUTUMN_FOLIAGE} from './painted-world-palette.mjs';
 import {coverOpaqueBackdrop,centredCoverageCut} from './msaa-coverage.mjs';
-import {snowOnCrown} from './snow.mjs';
+import {paintedWet} from './painted-world-lighting.mjs';
+import {snowOnCrown,snowOnRoof,snowDrawn} from './snow.mjs';
 export {FOLIAGE_PALETTES} from './painted-world-palette.mjs';
 
 export const foliageLight=uniform(new Color(0xffffff));
@@ -82,14 +83,13 @@ export const IMPOSTOR_BACK_EDGE=.34;
 // Reflectance in shade, diffuse daylight and on exposed shoots. The modelled
 // sprigs supply the finer pigment, independently of the light and season.
 const REALISTIC_FOLIAGE = {
-  tall: [0x213b31, 0x526d47, 0x91a16a],
-  martall: [0x21352f, 0x4c6052, 0x849378],
-  gran: [0x142a22, 0x365b41, 0x708d62],
-  // the silver birch a fresh, vivid green with deeper cool-forest interior shadow and crisp sunlit leaf tips
-  // (references 1-3: rich sunlit-leaf-against-deep-shadow volume without pale chartreuse washout)
-  bjork: [0x1c351d, 0x48792f, 0x8db951],
-  al: [0x183423, 0x3d663f, 0x789c60],
-  ek: [0x1c321a, 0x42682d, 0x7c974a],
+  tall: [0x233e32, 0x56724a, 0x95a56d],
+  martall: [0x20352e, 0x4b6052, 0x849378],
+  gran: [0x11251e, 0x30533b, 0x668359],
+  // Rich natural Nordic silver birch: deep forest shadow interior and crisp sunlit green without neon lime washout.
+  bjork: [0x183119, 0x42702c, 0x82ab48],
+  al: [0x163020, 0x38603a, 0x72955a],
+  ek: [0x192f17, 0x3e632b, 0x769146],
 };
 
 // The two noise terms are broad (3.3 m and 1.4 m wavelengths) and small, so
@@ -152,7 +152,7 @@ export function paintedFoliageColour({key,normal,sunDirection,position=null,tint
     // sun. The atlas masks wood; the baked crown occlusion attenuates the
     // interior, and the existing view-dependent rim handles low backlight.
     const needles=key==='tall'||key==='martall'||key==='gran';
-    const transmitted=alignment.negate().max(0).mul(direct).mul(needles ? .105 : .19);
+    const transmitted=alignment.negate().max(0).mul(direct).mul(needles ? .13 : .24);
     body=body.add(shades[1].mul(transmitted).mul(throughScale ?? 1));
     // A tree's seed is shared by every mesh tier and its distant billboard.
     const warmth=family.sub(.5);
@@ -201,20 +201,20 @@ export function paintedFoliageColour({key,normal,sunDirection,position=null,tint
 /* THE MODELLED BARK (bark_atlas.py): the trunk's per-height tone (its vertex colour) times the bark's own near-neutral
    colour over its mean, and the trunk's normal tilted by the bark's relief in the uv's frame, as the leaves' are */
 /* relief: the tilt the bark's normals give the light; reliefBy, the dark even barks, whose colour shows less of it */
-export const REALISTIC_BARK=Object.freeze({share:.9,relief:1,reliefBy:Object.freeze({ek:1.75,al:1.45})});
+export const REALISTIC_BARK=Object.freeze({share:.92,relief:1.25,reliefBy:Object.freeze({ek:2.0,al:1.65,tall:1.45,gran:1.35})});
 /* A bark's foot (owner request, 30 November 2026: much better birch bark, "striking", its black foot not "too tall and
    too even"): a second bark, the silver birch's rugged black plates (bark_pbr.py, CC0 PBR sets), drawn wherever the
    trunk's own colour is dark -- its foot with its lobes, tongues and white islands, the black bands across the white,
    the diamonds under the branches (woodland_trees.py birch_bark) -- so a phone, which draws no bark maps, sees the same
    black parts. `footMask` is that colour's lightness; the edge sits at `edge` of it, made ragged by the foot's own relief
    (`ragged`) and kept crisp (`blend`). */
-export const BARK_FOOT=Object.freeze({edge:.32,ragged:.34,blend:.05,relief:1.6});
+export const BARK_FOOT=Object.freeze({edge:.32,ragged:.34,blend:.05,relief:1.75});
 export function barkSurface({bark,key=null,footMask=null}){
   const t=texture(bark.normals);
   const reflectance=texture(bark.map).rgb.div(vec3(...(bark.mean??[.8,.8,.8])));
   let pigment=mix(vec3(1),reflectance,REALISTIC_BARK.share);
   // Pale bark plates catch a broad highlight; recessed fissures stay matte.
-  let roughness=mix(float(.98),float(key==='bjork' ? .67 : .78),smoothstep(.70,1.25,reflectance.g));
+  let roughness=mix(float(.98),float(key==='bjork' ? .64 : .76),smoothstep(.70,1.25,reflectance.g));
   let normal=leafNormal({normals:bark.normals,texel:t,strength:REALISTIC_BARK.reliefBy[key]??REALISTIC_BARK.relief});
   const foot=bark.foot;
   if(foot?.map&&foot.normals&&footMask){
@@ -226,6 +226,12 @@ export function barkSurface({bark,key=null,footMask=null}){
     roughness=mix(roughness,float(.97),w);
     normal=normalize(mix(normal,leafNormal({normals:foot.normals,texel:ft,strength:BARK_FOOT.relief}),w));
   }
+  // Root-flare ground contact AO, subtle mossy trunk base, and rain-wet darkening/sheen.
+  const rootHeight=positionLocal.y;
+  const rootAO=mix(float(.58),float(1),smoothstep(0,1.35,rootHeight));
+  const mossBand=float(1).sub(smoothstep(0,.95,rootHeight)).mul(smoothstep(.35,.95,reflectance.g)).mul(.24);
+  pigment=mix(pigment,pigment.mul(vec3(.56,.78,.42)),mossBand).mul(rootAO).mul(mix(float(1),float(.76),paintedWet));
+  roughness=mix(roughness,roughness.mul(.58),paintedWet);
   return {pigment,roughness,normal};
 }
 export function foliageSurfacePigment(texel,realistic=false,mean=null){
@@ -246,9 +252,11 @@ export function realisticLeafPigment(texel,mean=null){
 // The undergrowth shares the broadleaf sprigs already resident for the trees.
 // Its standard material receives the same sun and canopy shadows as the turf.
 export function shadeShrubSprigs(material,{map,mean},coverage){
-  const texel=texture(map);
+  const texel=texture(map).bias(-.45);
   material.side=DoubleSide;
-  material.colorNode=material.colorNode.mul(realisticLeafPigment(texel,mean));
+  const shaded=material.colorNode.mul(realisticLeafPigment(texel,mean)).mul(mix(float(1),float(.84),paintedWet));
+  material.colorNode=snowDrawn()?snowOnRoof(vec4(shaded,1),normalWorld).rgb:shaded;
+  material.roughnessNode=mix(float(.84),float(.46),paintedWet);
   material.opacityNode=texel.a;
   material.alphaTest=.42;
   if(coverage){
@@ -336,7 +344,8 @@ export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn
       const halfVector=normalize(normalize(eye).add(sunDirection).add(vec3(0,.0001,0)));
       const shine=pow(saturate(lightNormal.dot(halfVector)),key==='bjork'||key==='al'?17:11)
         .mul(saturate(lightNormal.dot(sunDirection))).mul(nTexel.b).mul(near).mul(.045);
-      m.colorNode=m.colorNode.add(foliageSun.mul(shine).mul(foliageDirect).mul(sunlit??1).mul(vertexColor().g));
+      const wetSky=saturate(lightNormal.y).mul(nTexel.b).mul(near).mul(paintedWet).mul(key==='gran'||key==='tall'||key==='martall'?.006:.014);
+      m.colorNode=m.colorNode.mul(mix(float(1),float(.92),paintedWet)).add(foliageSun.mul(shine).mul(foliageDirect).mul(sunlit??1).add(foliageShadow.mul(wetSky)).mul(vertexColor().g));
     }
     m.alphaTest=.5;
     if(coverage){coverOpaqueBackdrop(m);m.alphaTestNode=centredCoverageCut(texel.a,m.alphaTest);}

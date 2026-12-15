@@ -572,14 +572,12 @@ const BARE_MOTTLE = Object.freeze({ [SURFACE.ROCK]: 0.55, [SURFACE.DIRT]: 0.5, [
 const BARE_RAGGED_METRES = 0.6;
 /* the detail texture's clump channel (G) averages this, both variants within 0.001 (ground-detail-texture.mjs) */
 export const DETAIL_CLUMP_MEAN = 0.5136;
-/* WEAR AND WET (groundWear). A tee's divots: the clump crests that scar (about
-   1% of its middle), how much of a scar is soil rather than grass, and how much
-   of that soil is the sand-and-seed mix */
-const DIVOT_CREST = [0.8, 0.86], DIVOT_SAND = 0.3, DIVOT_SHARE = 0.7;
+/* WEAR AND WET (groundWear). A tee's divots: subtle fine sand-and-seed scars
+   in the tee's middle rather than broad grey patches. */
+const DIVOT_CREST = [0.8, 0.86], DIVOT_SAND = 0.34, DIVOT_SHARE = 0.20;
 /* the walk on and off a green: a band this far out from its edge (and a tee's),
-   worn paler and yellower in patches where the clumps are thinnest (a patch's
-   heart about 7% brighter at display) */
-const WEAR_BAND_METRES = [0.4, 1.2, 2.6, 4.6], WEAR_TINT = Object.freeze([0.12, 0.07, -0.05]), WEAR_THIN = [0.02, 0.22];
+   worn slightly paler and warmer in patches where the clumps are thinnest */
+const WEAR_BAND_METRES = [0.4, 1.2, 2.6, 4.6], WEAR_TINT = Object.freeze([0.10, 0.06, -0.04]), WEAR_THIN = [0.02, 0.22];
 /* damp hollows: from this much shelter (the baked relief) to full, darker and a
    little cooler, at each light's wetness (storm 1, mist 0.6) */
 const DAMP_SHELTER = [0.45, 0.9], DAMP_SHADE = 0.12, DAMP_COOL = Object.freeze([-0.03, 0, 0.03]);
@@ -587,20 +585,20 @@ const DAMP_SHELTER = [0.45, 0.9], DAMP_SHADE = 0.12, DAMP_COOL = Object.freeze([
 export const GROUND_DETAIL = Object.freeze({ TURF_GRAIN, TURF_BROAD_LIFT, NEAR_TAP_TURN, BARE_MOTTLE, BARE_RAGGED_METRES,
   DIVOT_CREST, DIVOT_SAND, DIVOT_SHARE, WEAR_BAND_METRES, WEAR_TINT, WEAR_THIN, DAMP_SHELTER, DAMP_SHADE, DAMP_COOL, ROUGH_CLUMP_AMPLITUDE });
 /* how dark the bank is at the waterline, and how far up the bank it reaches */
-const BANK_SHADE = 0.24, BANK_FALLOFF_METRES = 0.9;
+const BANK_SHADE = 0.38, BANK_FALLOFF_METRES = 1.25;
 /* The measured terrain owns the bunker faces. The distance field locates only
-   the cut edge and its short contact shadow. */
+   the cut edge and its crisp turf-overhang contact shadow. */
 export const SAND_BOWL = Object.freeze({ step: 0.6,
-  lipHeight: 0.10, lipShade: 0.34, lipShadowMax: 0.9, fade: Object.freeze([0.25, 1.2]),
+  lipHeight: 0.14, lipShade: 0.45, lipShadowMax: 0.95, fade: Object.freeze([0.25, 1.2]),
   /* the lip's band (BUNKER_LIP_SHADE) on the lit far face and under the sunward lip */
-  farLip: 0.45, sunLip: 1.25,
-  /* the sand's colour, warmed toward cream and a little less bright */
-  warm: Object.freeze([0.93, 0.855, 0.73]) });
-/* the bunker lip's band at its edge: darker, and warmest where blue falls most */
-const BUNKER_LIP_SHADE = [0.10, 0.16, 0.26];
+  farLip: 0.52, sunLip: 1.48,
+  /* natural warm cream-gold Nordic bunker sand, never chalky or pinkish-grey */
+  warm: Object.freeze([1.02, 0.93, 0.77]) });
+/* the bunker lip's band at its edge: darker, warm turf-root & damp sand shade */
+const BUNKER_LIP_SHADE = [0.16, 0.22, 0.32];
 /* a path's edges take up to this share of the ground beside it; its middle is this much paler */
 const GROWN_EDGE_SURFACES = [SURFACE.PATH, SURFACE.GRAVEL, SURFACE.DIRT];
-const PATH_EDGE_GRASS = 0.6, PATH_WORN_LIFT = 0.08;
+const PATH_EDGE_GRASS = 0.68, PATH_WORN_LIFT = 0.09;
 const CONTACT_CASTERS = new Set([SURFACE.GREEN, SURFACE.TEE, SURFACE.FRINGE, SURFACE.FAIRWAY, SURFACE.SEMI, SURFACE.SAND]);
 
 function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = null, graphicsPolish, surfaceRelief, uSun = null, cutTone = 0, mowStrength = 0, mowFade = 'across', surfaceGloss = false, surfaceEdges = false, groundRelief = false, acrossEdges = false, stripeReach = false, hardGround = false, turfGrain = false, groundWear = false, bareGround = false, sandBowl = false, turf = null, turfBump = true, surfaceMaterials = null }, shading) {
@@ -1072,21 +1070,34 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
         const bearing = vec2(.8, .6), tangent = vec2(-.6, .8);
         const turn = wp.dot(tangent).mul(.39);
         const across = wp.dot(bearing).add(sin(turn).mul(.38));
-        const phase = across.mul(2 * Math.PI / .058);
-        const resolved = oneMinus(smoothstep(.65, 2.5, fwidth(phase)));
-        const rake = resolved.mul(weights[sandIndex]).mul(cutTone);
+        /* Tour-raked bunker sand: concentric rim pass along the bunker contour (inSand)
+           blending smoothly into sweeping interior rake strokes with crisp normal furrows. */
+        const rimWeight = oneMinus(smoothstep(.65, 2.1, inSand)).mul(smoothstep(.08, .24, inSand));
+        const sweepPhase = across.mul(2 * Math.PI / .068);
+        const rimPhase = inSand.mul(2 * Math.PI / .072);
+        const sweepResolved = oneMinus(smoothstep(.65, 2.5, fwidth(sweepPhase)));
+        const rimResolved = oneMinus(smoothstep(.65, 2.5, fwidth(rimPhase)));
+        const grooveTone = mix(cos(sweepPhase).mul(sweepResolved), cos(rimPhase).mul(rimResolved), rimWeight);
+        const grooveWave = mix(sin(sweepPhase).mul(sweepResolved), sin(rimPhase).mul(rimResolved), rimWeight);
+        const rakeWeight = weights[sandIndex].mul(cutTone);
         if (surfaceMaterials) {
-          // A rake head leaves a broad zone of packed grains between strokes.
-          // Keep this small contrast visible after the fine grooves disappear.
-          const strokePhase = across.mul(2 * Math.PI / .56).add(cos(turn.mul(.48)).mul(1.4));
-          const stroke = cos(strokePhase).mul(oneMinus(smoothstep(.55, 2.4, fwidth(strokePhase))));
-          const compaction = stroke.mul(.034).add(clumpAt().mul(.13));
+          // Broad rake-head lanes (concentric around the lip, sweeping across the bowl)
+          // remain subtly readable from approach distance after individual teeth mip out.
+          const sweepStroke = across.mul(2 * Math.PI / .58).add(cos(turn.mul(.48)).mul(1.4));
+          const rimStroke = inSand.mul(2 * Math.PI / .52);
+          const strokeVal = mix(
+            cos(sweepStroke).mul(oneMinus(smoothstep(.55, 2.4, fwidth(sweepStroke)))),
+            cos(rimStroke).mul(oneMinus(smoothstep(.55, 2.4, fwidth(rimStroke)))),
+            rimWeight,
+          );
+          const bowlDamp = smoothstep(.6, 2.4, inSand).mul(-.035);
+          const compaction = strokeVal.mul(.056).add(clumpAt().mul(.15)).add(bowlDamp);
           litBase = litBase.mul(float(1).add(compaction.mul(weights[sandIndex])));
         }
-        litBase = litBase.mul(float(1).add(cos(phase).mul(.038 * display).mul(rake)));
+        litBase = litBase.mul(float(1).add(grooveTone.mul(.062 * display).mul(rakeWeight)));
         if (turf && material.normalNode) {
           const rakeSlope = bearing.add(tangent.mul(cos(turn).mul(.38 * .39)))
-            .mul(sin(phase).mul(.115).mul(rake));
+            .mul(grooveWave.mul(.24).mul(rakeWeight));
           materialSlope = materialSlope ? materialSlope.add(rakeSlope) : rakeSlope;
         }
         if (sandBowl && uSun) {
@@ -1130,10 +1141,10 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
           if (surfaceMaterials) {
             // Root fibres and exposed soil sit directly under the cut edge.
             // Use only the inside of the surveyed lip; the grass stays intact.
-            const edge = oneMinus(smoothstep(.02, .125, sdfs[sandIndex].max(0)));
-            const roots = edge.mul(weights[sandIndex]).mul(oneMinus(smoothstep(.07, .38, sandPixel)))
-              .mul(nearTap().g.mul(.42).add(.48)).mul(cutTone);
-            litBase = mix(litBase, vec3(...(C.soil || C.rough)).mul(.64), roots);
+            const edge = oneMinus(smoothstep(.02, .16, sdfs[sandIndex].max(0)));
+            const roots = edge.mul(weights[sandIndex]).mul(oneMinus(smoothstep(.07, .42, sandPixel)))
+              .mul(nearTap().g.mul(.42).add(.52)).mul(cutTone);
+            litBase = mix(litBase, vec3(...(C.soil || C.rough)).mul(.52), roots);
           }
         }
         /* A PATH IS WORN IN ITS MIDDLE AND GROWN IN AT ITS EDGES. Feet and carts
@@ -1209,9 +1220,9 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
       const tour = tourTurf({ classes, weights, wp, dir, detail: turf, normal: material.normalNode, display: shading.toneExponent });
       if (fineFinish) {
         // The baked swatch owns the surface inside its mapped footprint.
-        // Retain legacy hard-ground detail where a class has no swatch.
+        // Retain legacy hard-ground detail and bump where a class has no swatch.
         litBase = litBase.mul(mix(tour.lit, fineFinish.pigment, fineFinish.share));
-        material.normalNode = fineFinish.normal;
+        material.normalNode = turfBump ? normalize(mix(tour.normal, fineFinish.normal, fineFinish.share)) : fineFinish.normal;
       } else {
         litBase = litBase.mul(tour.lit);
         if (turfBump) material.normalNode = tour.normal;

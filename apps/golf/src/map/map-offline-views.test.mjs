@@ -199,7 +199,7 @@ describe('a saved course with no signal', () => {
       'const points = course.holes.flatMap(each => [each.line[0], each.green.c]);',
       `exaggeration: ${VIEW_FRAMING.relief},`,
       `Object.freeze({ perDistance: ${treeReach.perDistance}, most: ${treeReach.most}, eye: 9000 })`,
-      `{ trees: 160000, reach: 1, pixelRatio: ${VIEW_FRAMING.pixelRatio} },`,
+      `{ trees: 48000, crowns: 320000, shadows: 220000, reach: 1, pixelRatio: ${VIEW_FRAMING.pixelRatio} },`,
       'pixelRatio: 1.6 },',
       'pixelRatio: 1.3 },',
     ]) expect(session, text).toContain(text);

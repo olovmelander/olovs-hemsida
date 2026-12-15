@@ -66,7 +66,7 @@ export function addFootContacts(group, entries, radius, heightAt, depthSign) {
     color: 0x11190f, fog: false, transparent: true, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: depthSign, polygonOffsetUnits: depthSign * 2,
   });
-  material.opacityNode = oneMinus(smoothstep(0.12, 1, uv().length())).mul(0.29);
+  material.opacityNode = oneMinus(smoothstep(0.10, 1, uv().length())).mul(0.42);
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'Furniture contact shadows';
   group.add(mesh);

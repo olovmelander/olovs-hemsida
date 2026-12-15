@@ -1,0 +1,564 @@
+{
+ "schemaVersion": 1,
+ "ground": "tjusta",
+ "date": "2026-12-15",
+ "purpose": "The measurements behind the answers to Tjusta's blind look of 14-15 December at the graphics build (branch graphics/overhaul-2026-12-14): a change to the look every course shares (colours, grade, grass, water, tree models and shaders, the map mode's trees and lights), with no change to any ground record. Capture 0a8aecce9a8e.",
+ "capture": "tjustabuild/cache/visual-review/0a8aecce9a8e-VjIbPm",
+ "captureReportSha256": "ccba69ef6c0cfc1c2a30516fa9b8d215bef4699cae30034cf0995a27ec603ee8",
+ "frame": "World metres: x east and z south of E 669130.5, N 6611250.5 (EPSG:3006); y is the RH2000 height. Pixels are from the top left of the named picture.",
+ "sameCamerasAsTheAdmittedLook": {
+  "earlierCapture": "tjustabuild/cache/visual-review/d27a99437618-MD5OPu (the look of 14 December at the traced-rock build, admitted)",
+  "earlierCaptureReportSha256": "b83e3c7826df53eaf60c535de803ea3286e828a50bb59fa45e458239e390ae3c",
+  "sheets": [
+   "tjusta-h06",
+   "tjusta-h07",
+   "tjusta-h08",
+   "tjusta-h10",
+   "tjusta-site-clubhouse-map",
+   "tjusta-site-range-shelter-detailed",
+   "tjusta-site-practice-green-range-detailed",
+   "tjusta-winter-campus",
+   "tjusta-winter-play",
+   "tjusta-site-chipping-target-1-map",
+   "tjusta-site-farm-silo-detailed"
+  ],
+  "reading": "Every doubted sheet has the same plan as the admitted look, and every detailed panel the same camera. No ground record changed: the build changes no file under geo_data, tjustabuild's course model or apps/golf/public/grounds, and the snow's rules (apps/golf/src/engine/snow.mjs SNOW.slope [0.6, 0.86], SNOW.roof [0.4, 0.7]) are as they were. So what was measured of the ground, the water, the trees, the buildings and the cameras in the earlier records stands; only the paint changed."
+ },
+ "hole07Road": {
+  "sheets": [
+   "tjusta-h07",
+   "tjusta-h06"
+  ],
+  "roads": {
+   "hole07": "w48232851 (unclassified, surface not mapped, 5 m, 724 m: along the 7th's east side, south from the junction at local (323, 145))",
+   "hole06Lane": "w189731703 (unclassified, surface not mapped: north-east from the same junction, the lane at the lower right of the 6th's photograph)"
+  },
+  "method": "Each road's centreline and two lines a quarter of its width either side, every 2 m, on the 2019, 2023 and 2025 orthophotos (tjustabuild/cache/ortho). A sample counts as sunlit where both verges, 3 m beyond the road's edges, are at least as bright as the median verge of all the ground's roads that year. Luma 0.299 R + 0.587 G + 0.114 B; warmth R minus B.",
+  "hole07Sunlit": {
+   "2019": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 18,
+    "of": 367,
+    "medianRGB": [
+     158,
+     162,
+     160
+    ],
+    "luma": 160.4,
+    "warmth": -1
+   },
+   "2023": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 55,
+    "of": 367,
+    "medianRGB": [
+     172,
+     178,
+     177
+    ],
+    "luma": 176.1,
+    "warmth": -5
+   },
+   "2025": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 41,
+    "of": 367,
+    "medianRGB": [
+     173,
+     170,
+     166
+    ],
+    "luma": 170.4,
+    "warmth": 7
+   }
+  },
+  "hole06LaneSunlit": {
+   "2019": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 106,
+    "of": 214,
+    "medianRGB": [
+     120,
+     120,
+     124
+    ],
+    "luma": 120.3,
+    "warmth": -4.5
+   },
+   "2023": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 168,
+    "of": 214,
+    "medianRGB": [
+     129,
+     134,
+     136
+    ],
+    "luma": 132.5,
+    "warmth": -7.5
+   },
+   "2025": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 151,
+    "of": 214,
+    "medianRGB": [
+     117,
+     118,
+     116
+    ],
+    "luma": 117.5,
+    "warmth": 1
+   }
+  },
+  "gravelFarmRoadSunlit": {
+   "2019": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 222,
+    "of": 309,
+    "medianRGB": [
+     157,
+     159,
+     158
+    ],
+    "luma": 158.3,
+    "warmth": -1
+   },
+   "2023": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 131,
+    "of": 309,
+    "medianRGB": [
+     162,
+     161,
+     160
+    ],
+    "luma": 161.2,
+    "warmth": 2
+   },
+   "2025": {
+    "kind": "unclassified",
+    "surface": "unknown",
+    "sunlit": 242,
+    "of": 309,
+    "medianRGB": [
+     154,
+     148,
+     144
+    ],
+    "luma": 149.8,
+    "warmth": 10.5
+   }
+  },
+  "groundsRoadsSunlit": {
+   "2019": {
+    "tertiary/asphalt": {
+     "roads": 4,
+     "lumaMedian": 167.2,
+     "lumaMin": 121.3,
+     "lumaMax": 171.5
+    },
+    "unclassified/unknown": {
+     "roads": 19,
+     "lumaMedian": 120.3,
+     "lumaMin": 88.1,
+     "lumaMax": 164.2
+    }
+   },
+   "2023": {
+    "tertiary/asphalt": {
+     "roads": 4,
+     "lumaMedian": 179.1,
+     "lumaMin": 140.6,
+     "lumaMax": 180.9
+    },
+    "unclassified/unknown": {
+     "roads": 20,
+     "lumaMedian": 148.1,
+     "lumaMin": 103.9,
+     "lumaMax": 176.1
+    }
+   },
+   "2025": {
+    "tertiary/asphalt": {
+     "roads": 4,
+     "lumaMedian": 155.4,
+     "lumaMin": 113.3,
+     "lumaMax": 166.1
+    },
+    "unclassified/unknown": {
+     "roads": 28,
+     "lumaMedian": 128.7,
+     "lumaMin": 79.2,
+     "lumaMax": 170.4
+    }
+   }
+  },
+  "allSamplesLuma": {
+   "note": "every sample, sunlit or not",
+   "hole07": {
+    "2019": {
+     "kind": "unclassified",
+     "surface": "unknown",
+     "sunlitSamples": 16,
+     "of": 367,
+     "lumaSunlitMedian": 160.9
+    },
+    "2021": {
+     "kind": "unclassified",
+     "surface": "unknown",
+     "sunlitSamples": 320,
+     "of": 367,
+     "lumaSunlitMedian": 106.9
+    },
+    "2023": {
+     "kind": "unclassified",
+     "surface": "unknown",
+     "sunlitSamples": 47,
+     "of": 367,
+     "lumaSunlitMedian": 175.5
+    },
+    "2025": {
+     "kind": "unclassified",
+     "surface": "unknown",
+     "sunlitSamples": 41,
+     "of": 367,
+     "lumaSunlitMedian": 171.3
+    }
+   }
+  },
+  "reading": "Where the sun reaches it, the 7th's road is a light, neutral grey: luma 160, 176 and 170 on the 2019, 2023 and 2025 flights, as light as the ground's asphalt public roads (145, 175 and 154) and its gravel farm road (158, 161 and 150). Only 5 to 15% of it is in the sun on those flights: a wood stands along its east side, and on those flights most of the road lies in its shade, which is the dark band the photograph shows. The 6th's lane reads 118 to 133 in sun, the median of the ground's other unsurfaced roads (120 to 148). The map names neither road's surface, and both modes draw every unsurfaced road in the one gravel paint, so neither is drawn lighter than the photographs show it in sun."
+ },
+ "rangePoles": {
+  "sheets": [
+   "tjusta-site-range-shelter-detailed",
+   "tjusta-site-practice-green-range-detailed"
+  ],
+  "survey": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json#rangePoleSurvey (three poles, 5.5 to 6 m)",
+  "method": "Each surveyed pole stood exactly upright on ground at 17.16 m RH2000, projected with the capture's own camera; the focal length is taken from the capture's projected corners, which it reproduces to 0 px.",
+  "projections": {
+   "tjusta-site-range-shelter-detailed": {
+    "focalPx": 808.6,
+    "cornerErrorPx": 0,
+    "poles": [
+     {
+      "id": "range-pole-south",
+      "localXZ": [
+       -41.5,
+       -284.5
+      ],
+      "height": 5.5,
+      "foot": [
+       242.3,
+       413
+      ],
+      "top": [
+       194,
+       227.4
+      ],
+      "distance": 23.1,
+      "screenLeanDeg": -14.6,
+      "inView": true
+     },
+     {
+      "id": "range-pole-middle",
+      "localXZ": [
+       -35.5,
+       -307.5
+      ],
+      "height": 6,
+      "foot": [
+       -2257.5,
+       1343.1
+      ],
+      "top": [
+       -3843.8,
+       1015.9
+      ],
+      "distance": 7.7,
+      "screenLeanDeg": -78.3,
+      "inView": false
+     },
+     {
+      "id": "range-pole-north",
+      "localXZ": [
+       -29.5,
+       -330.5
+      ],
+      "height": 5.5,
+      "foot": [
+       5274.6,
+       -1459.4
+      ],
+      "top": [
+       4134.1,
+       -622.7
+      ],
+      "distance": -7.7,
+      "screenLeanDeg": -126.3,
+      "inView": false
+     }
+    ]
+   },
+   "tjusta-site-practice-green-range-detailed": {
+    "focalPx": 808.6,
+    "cornerErrorPx": 0,
+    "poles": [
+     {
+      "id": "range-pole-south",
+      "localXZ": [
+       -41.5,
+       -284.5
+      ],
+      "height": 5.5,
+      "foot": [
+       1194,
+       110.4
+      ],
+      "top": [
+       1212.8,
+       49
+      ],
+      "distance": 77.2,
+      "screenLeanDeg": 17,
+      "inView": true
+     },
+     {
+      "id": "range-pole-middle",
+      "localXZ": [
+       -35.5,
+       -307.5
+      ],
+      "height": 6,
+      "foot": [
+       1118.4,
+       152.2
+      ],
+      "top": [
+       1140.8,
+       69.6
+      ],
+      "distance": 61.8,
+      "screenLeanDeg": 15.1,
+      "inView": true
+     },
+     {
+      "id": "range-pole-north",
+      "localXZ": [
+       -29.5,
+       -330.5
+      ],
+      "height": 5.5,
+      "foot": [
+       992.9,
+       221.8
+      ],
+      "top": [
+       1013.2,
+       123.9
+      ],
+      "distance": 46.5,
+      "screenLeanDeg": 11.7,
+      "inView": true
+     }
+    ]
+   }
+  },
+  "pictureShows": {
+   "tjusta-site-practice-green-range-detailed": {
+    "range-pole-north": {
+     "foot": [
+      995,
+      214
+     ],
+     "top": [
+      1014,
+      117
+     ]
+    },
+    "range-pole-middle": {
+     "foot": [
+      1118,
+      152
+     ],
+     "top": [
+      1140,
+      71
+     ]
+    },
+    "range-pole-south": {
+     "foot": [
+      1195,
+      110
+     ],
+     "top": [
+      1212,
+      50
+     ]
+    }
+   }
+  },
+  "reading": "The leaning poles at the upper right of the practice-green view are the range's three surveyed poles. Each stands upright and projects to within 8 px of where the picture shows it, leaning 12 to 17 degrees outward because the camera looks down from the side: verticals right of the picture's centre lean right, as the shelter view's pole left of centre leans left (14.6 degrees, measured again here). Nothing is attached to them in the survey, and none is drawn."
+ },
+ "winterCampus": {
+  "sheet": "tjusta-winter-campus",
+  "siloCap": {
+   "model": "apps/golf/public/models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb, mesh Tjusta-FarmSilo-facade_silo_cap: 96 vertices from 33.65 to 33.85 m, every normal straight up",
+   "method": "the cap's measured ring (facilities-v1.json farm-silo footprintLocal) at the wall top, 33.65 m, projected with the capture's camera; every pixel inside it read",
+   "reading": "No pixel of the cap is red: its 148 pixels average (162, 162, 175), the light blue-grey of snow on a roof under this sky. Seen from 137 m away and 34 m above it, the 4.6 m cap is a sliver 8 px tall above the red wall, so the red the reviewer saw at the top is the wall's upper edge. The cap rises 0.2 m over its 2.3 m radius, a 5 degree slope, where the roof rule lays snow in full.",
+   "capEllipseBox": [
+    513,
+    541,
+    171,
+    179
+   ],
+   "capCentre": [
+    527.3,
+    173.4
+   ],
+   "capPixels": 148,
+   "meanRGB": [
+    162,
+    162,
+    175
+   ],
+   "redPixels": 0,
+   "snowWhitePixels": 7,
+   "capRadiusMetres": 2.3,
+   "capRiseMetres": 0.2,
+   "capSlopeDeg": 5
+  },
+  "narrowConifer": {
+   "tree": "tree-tjusta-035785",
+   "probe": "output/rock-proto/trees-in-view.mjs (private): every tree of the ground manifest projected with the capture's camera",
+   "groundManifest": "apps/golf/public/grounds/tjusta/ground-v2-693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7.json",
+   "distance": 84.3,
+   "foot": [
+    1005.1,
+    435.1
+   ],
+   "top": [
+    1012.2,
+    405.9
+   ],
+   "heightMetres": 3.52,
+   "crownRadiusMetres": 0.28,
+   "subtype": "conifer",
+   "play": "woodland",
+   "method": "derived-lidar",
+   "review": "approved",
+   "reading": "The green column right of the main barn is a young conifer the April 2021 laser measured, 3.52 m tall with a crown 0.56 m across; its foot and top fall on the column in the picture. A conifer takes snow on the faces of its crown that look up (snow.mjs snowOnCrown), as every conifer does; a crown this narrow is nearly all side, so it holds little. It is drawn the same in the admitted look."
+  },
+  "bankBoxes": {
+   "tjusta-winter-campus#60,220,100,280": {
+    "box": [
+     60,
+     220,
+     100,
+     280
+    ],
+    "meanLevels": 27.44,
+    "over10": 1,
+    "meanRGBNow": [
+     115,
+     144,
+     182
+    ],
+    "meanRGBAdmitted": [
+     156,
+     174,
+     193
+    ]
+   },
+   "tjusta-winter-campus#990,395,1030,445": {
+    "box": [
+     990,
+     395,
+     1030,
+     445
+    ],
+    "meanLevels": 10.07,
+    "over10": 0.177,
+    "meanRGBNow": [
+     177,
+     183,
+     195
+    ],
+    "meanRGBAdmitted": [
+     188,
+     194,
+     202
+    ]
+   },
+   "tjusta-winter-play#100,340,155,360": {
+    "box": [
+     100,
+     340,
+     155,
+     360
+    ],
+    "meanLevels": 24.62,
+    "over10": 0.7655,
+    "meanRGBNow": [
+     113,
+     125,
+     114
+    ],
+    "meanRGBAdmitted": [
+     136,
+     153,
+     136
+    ]
+   },
+   "tjusta-winter-play#0,315,50,335": {
+    "box": [
+     0,
+     315,
+     50,
+     335
+    ],
+    "meanLevels": 23.4,
+    "over10": 0.815,
+    "meanRGBNow": [
+     129,
+     143,
+     145
+    ],
+    "meanRGBAdmitted": [
+     154,
+     169,
+     164
+    ]
+   }
+  }
+ },
+ "winterGrade": {
+  "method": "Mean grey-level change of every pixel against the admitted look, by the admitted pixel's brightness",
+  "tjusta-winter-campus": {
+   "meanChange": -16.29,
+   "byBand": {
+    "0-100": -9.9,
+    "100-140": -15.4,
+    "140-180": -16.6,
+    "180-220": -17.3
+   }
+  },
+  "tjusta-winter-play": {
+   "meanChange": -9.59,
+   "byBand": {
+    "0-100": -5,
+    "100-140": -12.1,
+    "140-180": -7.3,
+    "180-220": -10.7
+   }
+  },
+  "reading": "The new grade and deeper shade darken both winter pictures as a whole, by 10 to 16 levels, and the bare turf most, since its paint is about a fifth darker (PAINTED_GROUND rough 0x567c2a to 0x416821). The banks' boxes are 23 to 27 levels darker, the same ground in the same place: the bare-bank measurements of 13 December (blind-look-2026-12-13c.json winter: bare pixels on median 53 and 31 degree slopes against 36 and 16 under the snowed ones, unchanged with every tree hidden) are of the ground, the camera and the snow rule, none of which changed."
+ }
+}

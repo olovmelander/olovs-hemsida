@@ -46,13 +46,16 @@ export const snowDrawn = () => SNOW_ON;
  * the finish has it; `blotch` the finish's broad blotch, about 0, which breaks
  * the snow's edge on slopes and the tone of a field of it.
  */
-export function snowOnGround({ colour, normal, turf = float(1), gloss = null, blotch = float(0) }) {
+export function snowOnGround({ colour, normal, turf = float(1), gloss = null, blotch = float(0), fine = float(0) }) {
   if (!SNOW_ON) return colour;
   const mown = gloss ? smoothstep(0.1, 0.38, gloss) : float(0);
   const settle = mix(float(SNOW.settle.bare), mix(float(SNOW.settle.wild), float(SNOW.settle.mown), mown), turf);
   const holds = smoothstep(SNOW.slope[0], SNOW.slope[1], normal.y.add(blotch.mul(0.4)));
   const amount = saturate(paintedSnow.mul(settle).mul(holds));
-  const snow = vec3(...SNOW.albedo).mul(float(1).add(blotch.mul(0.12)));
+  /* wind-sculpted drifts + fine granular snow sparkle so winter snow reads crisp rather than flat putty */
+  const drift = blotch.mul(0.14).add(fine.mul(0.06));
+  const coolHollow = mix(vec3(0.95, 0.98, 1.04), vec3(1.02, 1.01, 0.99), smoothstep(-0.35, 0.35, blotch));
+  const snow = vec3(...SNOW.albedo).mul(coolHollow).mul(float(1).add(drift));
   return mix(colour, snow, amount);
 }
 

@@ -33,7 +33,7 @@ import { SEA_SHORE } from './coastal-water.mjs';
 import { bodySunlit, bodyCloudShade, waterRoughness, waterLanes } from './water-above.mjs';
 
 /* the bank's reflection and shade inside the waterline (waterShading's `bank`) */
-export const WATER_BANK = Object.freeze({ reach: Object.freeze([0.3, 3.2]), share: 0.62, tint: Object.freeze([0.5, 0.72, 0.46]) });
+export const WATER_BANK = Object.freeze({ reach: Object.freeze([0.3, 3.2]), share: 0.62, tint: Object.freeze([0.46, 0.68, 0.48]) });
 
 /* THE WATERLINE, SOFT (7 November, owner request: no sharp lines where the water meets
    the ground). The sheet stood at 62-97% opacity right up to its edge, so wherever it
@@ -88,12 +88,12 @@ export function waterShading({ WATERN, DETAIL, sun, waterLighting, glint, chop, 
   const patchChop = wind ? waterPatchChop({ p: wp, distance: cd }) : null;
   const rippleAmp = wind ? mix(float(0.38), float(1), aFoam).mul(waterChop).mul(patchChop)
     : mix(float(0.38), float(1), aFoam);
-  const fineWeight = near.mul(0.45).add(0.30).mul(uWaterChop), finestWeight = near.mul(0.30).add(0.16).mul(uWaterChop);
-  const ripple = n1.mul(near.mul(0.45).add(0.30)).add(n3.mul(near.mul(0.30).add(0.16))).mul(uWaterChop)
+  const fineWeight = near.mul(0.38).add(0.24).mul(uWaterChop), finestWeight = near.mul(0.20).add(0.10).mul(uWaterChop);
+  const ripple = n1.mul(near.mul(0.38).add(0.24)).add(n3.mul(near.mul(0.20).add(0.10))).mul(uWaterChop)
                    .add(n2.mul(0.7)).add(n4.mul(0.9)).mul(rippleAmp);
-  // The four packed slope layers add together. Keep the resulting surface
-  // calm enough for reflected clouds and banks to remain identifiable.
-  const waveSlope = ocean || sea ? .25 : .17;
+  // The four packed slope layers add together. Keep inland ponds calm enough
+  // for reflected clouds, trees and banks to read cleanly without speckle noise.
+  const waveSlope = ocean || sea ? .25 : .145;
   // Sheltered pond margins reflect a calmer sky and bank than open water.
   const bankChop = bank && !sea && !ocean
     ? mix(float(.48), float(1), max(smoothstep(.12, 2.7, aSh), aFoam)) : float(1);
@@ -153,7 +153,8 @@ export function waterShading({ WATERN, DETAIL, sun, waterLighting, glint, chop, 
   // A surface-only DTM supplies no bed observation. Keep its water shader
   // independent of the coplanar terrain instead of displaying invented silt.
   const bed = showBed ? oneMinus(smoothstep(0.12, 1.1, aDp)).mul(aFoam) : float(0);
-  const bedCol = mix(color(0x8a7a5c), color(0x2e4a35), smoothstep(0.18, 0.6, aDp));
+  const siltGrain = texture(DETAIL, wp.mul(0.24)).g.sub(0.5).mul(0.26).add(1);
+  const bedCol = mix(color(0x6e5f44), color(0x233827), smoothstep(0.18, 0.6, aDp)).mul(siltGrain);
 
   /* the share of the sun past the clouds, read per pixel here, where a pond's few large triangles would blur
      the cloud's edge per vertex: the sparkle's, and with `cloudShade` the body's (water-above.mjs) */
@@ -176,6 +177,12 @@ export function waterShading({ WATERN, DETAIL, sun, waterLighting, glint, chop, 
     body = mix(body, transmitted, .7);
   }
   body = mix(body, bedCol, bed.mul(0.6));
+  /* Subtle sunlit shallow-water caustics using existing wave taps (zero extra texture reads) */
+  const causticWave = pow(saturate(float(1).sub(n1.x.sub(n2.y).abs().mul(2.6))), 3.0)
+    .mul(pow(saturate(float(1).sub(n2.x.add(n1.y).abs().mul(2.4))), 2.0));
+  const shallowMask = oneMinus(smoothstep(0.15, 2.8, aSh)).max(bed).mul(oneMinus(smoothstep(55, 160, cd)));
+  const causticLight = smoothstep(0.14, 0.45, sunUp).mul(sunlit ?? float(1)).mul(paintedWaterSparkle.mul(2.2).clamp(0, 1));
+  body = body.add(waterSun.mul(causticWave).mul(shallowMask).mul(causticLight).mul(0.22));
   /* THE BANK IN THE WATER (2 November). A pond's body ran in one flat colour up
      to its waterline, and from the course's high views every pond read as a
      sticker. The water a stride or two inside the bank holds the bank's own
@@ -193,9 +200,18 @@ export function waterShading({ WATERN, DETAIL, sun, waterLighting, glint, chop, 
   /* from above: the body in a cloud's shade as level ground is, and ruffled water a little lighter (water-above.mjs) */
   if (shade) body = body.mul(shade);
   if (rough) body = body.mul(waterLanes({ chop: patchChop, V }));
+  /* Keep grazing inland reflections crisp sky-blue rather than flat pale beige haze,
+     without darkening narrow sunlit ditches or streams into bank mud. */
+  if (!ocean && !sea) {
+    const lowHorizonDamp = oneMinus(smoothstep(0.02, 0.28, up)).mul(oneMinus(aFoam.mul(0.5)));
+    skyC = mix(skyC, skyC.mul(vec3(0.66, 0.84, 1.0)), lowHorizonDamp.mul(0.34));
+  }
+  const grazingDamp = !ocean && !sea
+    ? float(1).sub(smoothstep(0.45, 0.92, fres).mul(oneMinus(aFoam.mul(0.5))).mul(0.26))
+    : float(1);
   /* toward a low sun the water mirrors more of its glowing sky (water-road.mjs) */
-  const skyShare = mirror && glowShare
-    ? fres.add(oneMinus(fres).mul(mirrorShare({ fres, glow: glowShare })).mul(glowShare).mul(.22)) : fres;
+  const skyShare = (mirror && glowShare
+    ? fres.add(oneMinus(fres).mul(mirrorShare({ fres, glow: glowShare })).mul(glowShare).mul(.22)) : fres).mul(grazingDamp);
   let c = mix(body, skyC, skyShare);
   /* the sun's own reflection -- the single thing that says a surface is moving */
   const H = normalize(V.add(uSun));

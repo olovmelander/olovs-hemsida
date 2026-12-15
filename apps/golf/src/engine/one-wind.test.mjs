@@ -125,6 +125,13 @@ describe('the one wind', () => {
     expect(main).toMatch(/swayOnWind\(\{ p: wp, weight, rate: 2\.2, scale: 2, swing: reedSwing/);
     expect(main).toMatch(/drift: ONE_WIND_ON \? skyDrift : null/);
   });
+  it('sways on det=1\'s pinned clock, so a frame and its repeat draw every plant at one point of its swing', () => {
+    const main = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
+    const wind = fs.readFileSync(new URL('./one-wind.mjs', import.meta.url), 'utf8');
+    expect(main).toMatch(/const time = DET \? float\(3\.25\) : __liveTime;\n[^\n]*\nif \(DET\) pinSwayClock\(time\);/);
+    expect(wind).toMatch(/const phase = swayClock\.mul\(rate\)/);
+    expect(wind).not.toMatch(/\btime\.mul\(/);
+  });
 });
 
 describe('a light\'s own wind', () => {
