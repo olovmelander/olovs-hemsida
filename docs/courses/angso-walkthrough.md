@@ -20,14 +20,14 @@ the laser under every deck, a blind second look, and a decision file for every t
 | Outlines looked at ring by ring | 2026-12-14: 144 rings, 0 redrawn |
 | A second, blind look at them | 2026-12-14: 7 doubts, 4 stand, 3 kept as faults; 5 it could not judge |
 | Tee decks on level ground in the terrain | 40 of 52 measured |
-| Posters, prepared data, scorecard | 5, 0 of 4, yes |
+| Posters, prepared data, scorecard | 5, 4 of 4, yes |
 
 - **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2020-02-24 to 2021-04-10, photo 2025-04-24, laser 2021-03-20), 14 lakes and ponds, 17 creeks and ditches, 0 bridges. Generation `0327367adaf0`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tee decks only: Ängsö 1 (1), Ängsö 2 (1), Ängsö 6 (1), Ängsö 7 (2), Ängsö 8 (2), Ängsö 11 (1), Ängsö 13 (1), Ängsö 14 (1), Ängsö 15 (1), Ängsö 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-04-24 photo was read round every hole against the model's 33 bunkers and waste areas: 3 of them hold little sand or have sand outside their line, and 69 areas of bright sand are not in the model, 69 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
 - **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning.; benchmark unavailable for r1. Its review has written no summary yet.
 - **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,653 triangles.
-- **Quality gate:** 1 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: angso: published detailed water preparation missing (error); facilities-v1: triangle count 84653 exceeds advisory budget 80000.
+- **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84653 exceeds advisory budget 80000.
 - **Release:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
   - `angso-mark-08-1`: Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
