@@ -140,3 +140,11 @@ Known faults (the doctor lists them):
 A look that is shown only the sheets that changed keeps what was said of the others: their open doubts and the
 answers to what could not be told there (`keepUnnamedSheets` in `ring-review.mjs`, for the rock's looks as well).
 Before it, the fourth look dropped the third's two open doubts on the farm yard.
+
+The republish moved both packs, and with them the pin of the phone map's tree record
+(`models/map-tree-placement/<slug>.json`). A record whose pin has moved is not used, so the map planted without
+its omissions and seats, and the blind course review found a pine through the range shelter's roof (the laser's
+return from that roof, which both modes keep out). The rebuild baked that record only on grounds with layer
+decisions; it now bakes it on every ground that has one. Run the rebuild's whole `quality` step after an apply,
+never a hand list of its commands: its gate (`check-course-quality.mjs --phase before-bake`) named every tree the
+stale record let through.
