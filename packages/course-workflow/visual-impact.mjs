@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { courseRevisionParts } from '../../tools/course-source-revision.mjs';
+import { sharedLandFiles } from '../../tools/map-land-inputs.mjs';
 import { importClosure, safePath, digest } from './io.mjs';
 import { identity, readVectors, groundTreeSet, visualPlayerEntry } from './visual-candidate.mjs';
 
@@ -64,7 +65,15 @@ const landPictures = (land) => {
   const { rules, ...shores } = land.shores;
   return { ...land, shores };
 };
-
+/* What a map-land record was baked from on its own ground: the ground's tiles, its packs, its frame and dry
+   ground. Everything but the pictures and the rule stamp. */
+const landSources = (land) => {
+  if (!land) return null;
+  const { water, forest, shores, ...rest } = land;
+  if (!shores) return rest;
+  const { picture, lakes, rules, ...from } = shores;
+  return { ...rest, shores: from };
+};
 /**
  * Every ground a change may have altered the look of: its own, or through the code every course runs.
  * `visualChanges` says which of the two.
@@ -126,6 +135,14 @@ export function visualChanges(root, base, current, player, oldPlayer) {
       return true;
     return Object.values(source).some(referencesChanged);
   }
+  /* A ground's map pictures baked again from its unchanged sources, because the bake's code every ground runs
+     changed, follow from what every course shares, as its prepared pictures do (owner, 13 December 2026). */
+  const landBefore = changes.includes(models + 'map-land.json') ? baseFile(models + 'map-land.json') : null,
+    landAfter = landBefore && read(models + 'map-land.json');
+  const sharedLandRule = landBefore && fs.existsSync(safePath(root, 'tools/bake-map-land.mjs'))
+    && sharedLandFiles(root).some((file) => changes.includes(file));
+  const landByRule = (g) => Boolean(sharedLandRule && landBefore?.grounds?.[g] && landAfter?.grounds?.[g])
+    && identity(landSources(landBefore.grounds[g])) === identity(landSources(landAfter.grounds[g]));
   if (activeChanges.size) {
     const lands = read(models + 'map-land.json'),
       buildings = read(models + 'map-buildings.json'),
@@ -154,7 +171,7 @@ export function visualChanges(root, base, current, player, oldPlayer) {
       if (
         graphChanged ||
         referencesChanged(facility) ||
-        referencesChanged(lands?.grounds?.[ground]) ||
+        (referencesChanged(lands?.grounds?.[ground]) && !landByRule(ground)) ||
         referencesChanged(buildings?.grounds?.[ground])
       )
         own.add(ground);
@@ -170,7 +187,8 @@ export function visualChanges(root, base, current, player, oldPlayer) {
         if (identity(select(before, g)) === identity(select(after, g))) continue;
         /* the tree catalogue is every ground's; a land record restamped by a rule edit holds the same pictures */
         const derived = file === 'map-trees.json'
-          || (file === 'map-land.json' && identity(landPictures(select(before, g))) === identity(landPictures(select(after, g))));
+          || (file === 'map-land.json' && (landByRule(g)
+            || identity(landPictures(select(before, g))) === identity(landPictures(select(after, g)))));
         (derived ? shared : own).add(g);
       }
     }
