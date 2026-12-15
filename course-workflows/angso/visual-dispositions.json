@@ -428,6 +428,55 @@
    "source": "tools/course-review-pictures.mjs",
    "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views.",
    "observation": "Detailed view: the camera is pressed against an orange standing-seam hip roof that fills the lower left of the frame, with a tiled roof along the bottom edge. The walls and footprint of the target building are not visible, so its full shape cannot be compared with the phone map, which shows these roofs from farther back."
+  },
+  {
+   "sheet": "angso-site-b11-detailed",
+   "kind": "needs-data",
+   "source": "tools/course-review-pictures.mjs",
+   "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views.",
+   "observation": "The detailed camera sits inside a birch crown, so leaves and trunks fill the frame and only a small patch of the red wall and orange tile roof of the building shows through near the centre; the facility is effectively not visible."
+  },
+  {
+   "sheet": "angso-site-b11-map",
+   "kind": "needs-data",
+   "source": "tools/course-review-pictures.mjs",
+   "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views.",
+   "observation": "In the phone map a large, blurred, smeared green tree crown covers the building almost entirely; only fragments of red wall and orange roof are visible left of and above the trunk, so the facility is not visible and the crown looks like a low-detail blob rather than foliage."
+  },
+  {
+   "sheet": "angso-site-b05-detailed",
+   "kind": "needs-data",
+   "source": "tools/course-review-pictures.mjs",
+   "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views.",
+   "observation": "The detailed camera is so close to the hipped orange roof that the roof fills the left two thirds of the frame; no walls or footprint of the building can be seen, so the facility cannot be judged as a whole."
+  },
+  {
+   "sheet": "angso-site-b05-map",
+   "kind": "needs-data",
+   "source": "tools/course-review-pictures.mjs",
+   "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views.",
+   "observation": "In the phone map the dark clubhouse roof with its dormer fills the lower half of the frame and hides most of the hipped orange-roofed building behind it; only the roof top is visible."
+  },
+  {
+   "sheet": "angso-site-b13-map",
+   "kind": "needs-data",
+   "source": "apps/golf/src/map/map-club-buildings.mjs",
+   "next": "Identify the two map-only objects at B13: draw the phone map's club record for B13 alone (map-club-buildings.mjs) to find the faces behind the east gable, and the map's trees and parked vehicles on the S07 yard (the tree record copies only the trunk half of isFacilityTreeObstruction, so a tree the detailed course removes from the campus paving may still stand there); correct that layer and bake the map.",
+   "observation": "At the right gable end of the large hall a dark grey rock or terrain mass pokes through the corner of the end wall (lower right of the building), so the geometry appears to intersect. The hall roof is light blue here but silver-grey in the detailed view."
+  },
+  {
+   "sheet": "angso-site-b07-map",
+   "kind": "needs-data",
+   "source": "apps/golf/src/map/map-course.mjs",
+   "next": "Restate the detailed course's motorhome rule (a lot with vehicles 'motorhome': bays every 3.6 m across its long axis, two rows past 8 m deep, every second hashed) for the phone map's parked vehicles (map-course.mjs parkedCars, map-houses.mjs), held equal to the detailed one by a test, and bake the map.",
+   "observation": "The two white motorhomes parked on the gravel to the right of the open shelter in the detailed view are absent from the same gravel area in the phone map."
+  },
+  {
+   "sheet": "angso-h09-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "The creek crossing in front of the green is drawn as an angular zigzag ribbon with sharp polygonal kinks across the left half of the frame, unlike the smooth creek in the phone map and the photograph."
   }
  ]
 }

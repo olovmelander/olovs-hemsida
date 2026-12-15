@@ -5,10 +5,10 @@
   "candidate": {
    "ground": "angso",
    "indexEntries": {
-    "angso": "bbcd00cb2ed79f2a8f49cb3343fb72c5d01d60eb353c2c571bd16d98ce6f15c7"
+    "angso": "d93cd2973be587a79e805876803362963ae7926686f31a05d236eff5ad3f11bd"
    },
    "packs": {
-    "angso": "a2eaecb770959d53310fd3f6ba59336fd39b9ecc78fecfefbac22ab15ac77036"
+    "angso": "309d449e76649f58e712b79be3e2afc6211c0a69dab1ae500afddc1f043345e3"
    },
    "groundSha256": "0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec",
    "routes": [
@@ -18,10 +18,10 @@
     }
    ],
    "player": {
-    "angso": "782e478fb4a1fcafb092a97c0a5e4f7ca21eb0e92122de543f1fbb3d2d317bd6"
+    "angso": "451c610e6d5d6ba061fd1e1139a9e8ac82b57ea9de521f9dd06026b38359822f"
    },
    "revisions": {
-    "angso": "69e661c6f7e13f7d1ce706c081b8ac8d5d2a2b01dfc954f2276156d249e6697a"
+    "angso": "2bb33724ebea3d36ee11a449ae4c88b2c27f21b8256f003e3f62990428fded54"
    },
    "mapRevision": "053b74eaee3bfa7ab8074c62fe5c8728307b53e274ac5a5b10bf7c67d78b2d77",
    "photo": {
@@ -48,19 +48,19 @@
     "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69"
    },
    "mapTrees": "b70236d927c86495cbaa970be96423f9aefdab342d0fb9c35ea5dfe3651a3302",
-   "mapLand": "16c9cb5afcd2a5c146fb7ceeea750ad42f61f318316213cd40b67cf15e1288a2",
+   "mapLand": "7f8c2b785d0c36f160f1b97be8680c3a639a93bb31b9cf29d692602d049073a0",
    "mapBuilding": "996d8ae06869f50c81f602da917d84667d6fdc7c9b1775037a087ffbcb936d22",
    "assets": {
-    "courses/angso/pack.bin": "a2eaecb770959d53310fd3f6ba59336fd39b9ecc78fecfefbac22ab15ac77036",
-    "courses/angso/course-v2-540a9e145be720da8f7914a7cddcc1fbd761299824af1c4fc1c9b608e3f290ce.json": "540a9e145be720da8f7914a7cddcc1fbd761299824af1c4fc1c9b608e3f290ce",
+    "courses/angso/pack.bin": "309d449e76649f58e712b79be3e2afc6211c0a69dab1ae500afddc1f043345e3",
+    "courses/angso/course-v2-b7062a9b0795dbb88435efc36a2ed8d1a891a2ddbeb8f9f12a3c1c262459269c.json": "b7062a9b0795dbb88435efc36a2ed8d1a891a2ddbeb8f9f12a3c1c262459269c",
     "grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json": "0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec",
-    "courses/angso/scorecard-30072d0599595e563a704d911c06b6c4e7aa97350319cfa81dbcc51606a1d5c7.json": "30072d0599595e563a704d911c06b6c4e7aa97350319cfa81dbcc51606a1d5c7",
+    "courses/angso/scorecard-6e60864d8c5b13547247b8be86100e08a35b0b581bb8578e4e8782f59d32de86.json": "6e60864d8c5b13547247b8be86100e08a35b0b581bb8578e4e8782f59d32de86",
     "courses/angso/landcover.json": "4880286142f66befa3bbb344564f5441f65e9f057e472d15108b06c2919ef360",
     "grounds/angso/startup/manifest-b16d53c9c4de48017a1b9fe8201d842c59e65f7058a22158d0e2520ab7db0c46.json": "b16d53c9c4de48017a1b9fe8201d842c59e65f7058a22158d0e2520ab7db0c46",
-    "courses/angso/prepared/water-6a027297ea6ba9cb5f047316d4c2f2ad804a6fd50cba0c0d470709cd4b3f812e.bin": "6a027297ea6ba9cb5f047316d4c2f2ad804a6fd50cba0c0d470709cd4b3f812e",
+    "courses/angso/prepared/water-7b03ea06cff1063aa8d39a83437a844e16debbf9ff043e427bacd05db8af6c1f.bin": "7b03ea06cff1063aa8d39a83437a844e16debbf9ff043e427bacd05db8af6c1f",
     "courses/angso/prepared/tint-a9e055a4ee2bb804d0a291137dd7512267c9f4ee899c14c0d60310ea25042020.bin": "a9e055a4ee2bb804d0a291137dd7512267c9f4ee899c14c0d60310ea25042020",
-    "courses/angso/prepared/vista-c7ada0347713b50044946899b74fcb2cf40def26d19ec2adc1b1c3c0cc5fd689.bin": "c7ada0347713b50044946899b74fcb2cf40def26d19ec2adc1b1c3c0cc5fd689",
-    "courses/angso/prepared/vista-b155aadabadad673151ef328e6a2727fe65522e5a9771f883324426f7339855c.bin": "b155aadabadad673151ef328e6a2727fe65522e5a9771f883324426f7339855c",
+    "courses/angso/prepared/vista-cdfe34971b82327670f10928f079a17b08011f2acc5984db348ec417877445a1.bin": "cdfe34971b82327670f10928f079a17b08011f2acc5984db348ec417877445a1",
+    "courses/angso/prepared/vista-388f336fbf891f8bdbf2092c60d60e1d96654957ace9664e601f153924adc1a2.bin": "388f336fbf891f8bdbf2092c60d60e1d96654957ace9664e601f153924adc1a2",
     "courses/angso/prepared/scatter-99694a3f6ee1baaf8ecfe73e89a474789e2113b0afea9f1fa5fb75d65da96827.bin": "99694a3f6ee1baaf8ecfe73e89a474789e2113b0afea9f1fa5fb75d65da96827",
     "courses/angso/prepared/scatter-5462ce9c0e8bd17db409c21edd85266cdd574b142034c966c36a56c90ead686e.bin": "5462ce9c0e8bd17db409c21edd85266cdd574b142034c966c36a56c90ead686e",
     "grounds/angso/terrain/416ffc9d3fb6f1b6e25e0d600e6519287800b1b143fccaa331ffa7f43c54cbaf.bvch": "416ffc9d3fb6f1b6e25e0d600e6519287800b1b143fccaa331ffa7f43c54cbaf",
@@ -1045,12 +1045,12 @@
    "viewSpecification": "84fc11aedfd6ca76c6aa0be865c6c73b9ad9338f3ae4bb25d078a0f8401a76ec"
   },
   "served": {
-   "candidateDigest": "d4989bc8d8f4d7d1c94c8433b2ca9c3d26f70940963b061ad775d885e2945d8f",
-   "rendererBuild": "da8af3e1a4d0f8a1722d869fe606a9cff3a4ca01bef558c936d4ac7b3ec6380f",
-   "base": "http://127.0.0.1:53312/"
+   "candidateDigest": "7b604ff1f04366c6d6957edf903c36c1aa6db3cbb4e6fed3416f6cfe1c846887",
+   "rendererBuild": "f73b24d51394f30adb7fd1470661ba2fda7d3e7cd9c28950589026246972ab49",
+   "base": "http://127.0.0.1:49161/"
   },
   "cases": {
-   "candidateDigest": "d4989bc8d8f4d7d1c94c8433b2ca9c3d26f70940963b061ad775d885e2945d8f",
+   "candidateDigest": "7b604ff1f04366c6d6957edf903c36c1aa6db3cbb4e6fed3416f6cfe1c846887",
    "groups": {}
   },
   "groundId": "angso",
@@ -1100,20 +1100,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b01-detailed.jpg",
-    "sha256": "917948a9c2573e125e3c91aa8d659c83169c04bed79b6a69ef3c0df06c36fa19",
+    "sha256": "23b24e481882d6039f0a4a6c889ddd7a6b3851e10b935f0c9d9ee9e879e1d147",
     "width": 1280,
     "height": 720,
-    "colours": 361,
-    "lumaDeviation": 31.54,
+    "colours": 369,
+    "lumaDeviation": 31.55,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b01-detailed.jpg",
-      "sha256": "917948a9c2573e125e3c91aa8d659c83169c04bed79b6a69ef3c0df06c36fa19",
+      "sha256": "23b24e481882d6039f0a4a6c889ddd7a6b3851e10b935f0c9d9ee9e879e1d147",
       "width": 1280,
       "height": 720,
-      "colours": 361,
-      "lumaDeviation": 31.54
+      "colours": 369,
+      "lumaDeviation": 31.55
      }
     ],
     "camera": {
@@ -1281,20 +1281,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b03-detailed.jpg",
-    "sha256": "b1a81b0f8aa85f74a2938e67f916967a32e8e1d0d3070325256a8f248d58cbad",
+    "sha256": "d77ca3c10d3a8df75b12a951f5473883a045021fa68a6fd5a37047cf5ba026be",
     "width": 1280,
     "height": 720,
-    "colours": 427,
-    "lumaDeviation": 35.92,
+    "colours": 434,
+    "lumaDeviation": 35.85,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b03-detailed.jpg",
-      "sha256": "b1a81b0f8aa85f74a2938e67f916967a32e8e1d0d3070325256a8f248d58cbad",
+      "sha256": "d77ca3c10d3a8df75b12a951f5473883a045021fa68a6fd5a37047cf5ba026be",
       "width": 1280,
       "height": 720,
-      "colours": 427,
-      "lumaDeviation": 35.92
+      "colours": 434,
+      "lumaDeviation": 35.85
      }
     ],
     "camera": {
@@ -1462,20 +1462,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b04-detailed.jpg",
-    "sha256": "9e059488f6699b392b8de7e783d85d26be0c94a059472043ea4c69ff168d5cdd",
+    "sha256": "4c15f1f5da1e4f3ebb6261bb3cdab052c708634b4b66f6a07abcd4951b89eeed",
     "width": 1280,
     "height": 720,
-    "colours": 438,
-    "lumaDeviation": 36.08,
+    "colours": 436,
+    "lumaDeviation": 36.19,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b04-detailed.jpg",
-      "sha256": "9e059488f6699b392b8de7e783d85d26be0c94a059472043ea4c69ff168d5cdd",
+      "sha256": "4c15f1f5da1e4f3ebb6261bb3cdab052c708634b4b66f6a07abcd4951b89eeed",
       "width": 1280,
       "height": 720,
-      "colours": 438,
-      "lumaDeviation": 36.08
+      "colours": 436,
+      "lumaDeviation": 36.19
      }
     ],
     "camera": {
@@ -1643,20 +1643,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b04a-detailed.jpg",
-    "sha256": "e67f484f90ad8337540b3c516da041e227d702806aca7913dc89c23265df304c",
+    "sha256": "3e1922655f8393533dacf851d12894354b6bd92d2e55a60453a38af87989f758",
     "width": 1280,
     "height": 720,
-    "colours": 324,
-    "lumaDeviation": 38.67,
+    "colours": 326,
+    "lumaDeviation": 38.7,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b04a-detailed.jpg",
-      "sha256": "e67f484f90ad8337540b3c516da041e227d702806aca7913dc89c23265df304c",
+      "sha256": "3e1922655f8393533dacf851d12894354b6bd92d2e55a60453a38af87989f758",
       "width": 1280,
       "height": 720,
-      "colours": 324,
-      "lumaDeviation": 38.67
+      "colours": 326,
+      "lumaDeviation": 38.7
      }
     ],
     "camera": {
@@ -1824,20 +1824,20 @@
     },
     "role": "detailed",
     "file": "angso-site-s06-detailed.jpg",
-    "sha256": "03e30c36d1d83a6a140b9549878771a95e56795056021ad521fbaf0812432963",
+    "sha256": "812492eec781afefff2b876491794d7bf14bc2ba413158ca0270795153fa8960",
     "width": 1280,
     "height": 720,
-    "colours": 310,
-    "lumaDeviation": 35.96,
+    "colours": 308,
+    "lumaDeviation": 36.01,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-s06-detailed.jpg",
-      "sha256": "03e30c36d1d83a6a140b9549878771a95e56795056021ad521fbaf0812432963",
+      "sha256": "812492eec781afefff2b876491794d7bf14bc2ba413158ca0270795153fa8960",
       "width": 1280,
       "height": 720,
-      "colours": 310,
-      "lumaDeviation": 35.96
+      "colours": 308,
+      "lumaDeviation": 36.01
      }
     ],
     "camera": {
@@ -2005,20 +2005,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b05-detailed.jpg",
-    "sha256": "7bf6c316ae6afeab0a8d1017e68d5d751e63a652c6ce94f2b6385cb5b8281b03",
+    "sha256": "3685500d8fcaab4df6305b48ee5e94c0d81d76789a50b5a61479c3c862c57c3e",
     "width": 1280,
     "height": 720,
-    "colours": 407,
-    "lumaDeviation": 45.35,
+    "colours": 413,
+    "lumaDeviation": 45.33,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b05-detailed.jpg",
-      "sha256": "7bf6c316ae6afeab0a8d1017e68d5d751e63a652c6ce94f2b6385cb5b8281b03",
+      "sha256": "3685500d8fcaab4df6305b48ee5e94c0d81d76789a50b5a61479c3c862c57c3e",
       "width": 1280,
       "height": 720,
-      "colours": 407,
-      "lumaDeviation": 45.35
+      "colours": 413,
+      "lumaDeviation": 45.33
      }
     ],
     "camera": {
@@ -2186,20 +2186,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b06-detailed.jpg",
-    "sha256": "b13e1d1dffe77ea49c476fef4fe51ab65eff9237add3e560057089c068506d2e",
+    "sha256": "4c25b47f8830f6129133db790b3720b4bd9201998940c31a842a35db88870500",
     "width": 1280,
     "height": 720,
     "colours": 446,
-    "lumaDeviation": 45.17,
+    "lumaDeviation": 45.33,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b06-detailed.jpg",
-      "sha256": "b13e1d1dffe77ea49c476fef4fe51ab65eff9237add3e560057089c068506d2e",
+      "sha256": "4c25b47f8830f6129133db790b3720b4bd9201998940c31a842a35db88870500",
       "width": 1280,
       "height": 720,
       "colours": 446,
-      "lumaDeviation": 45.17
+      "lumaDeviation": 45.33
      }
     ],
     "camera": {
@@ -2367,20 +2367,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b07-detailed.jpg",
-    "sha256": "273b01f993633ee5a52923f3048df7480d4bbe9ba92779083ec11dbb23153ad2",
+    "sha256": "99efc772740dec09b99e54aba32f422e18a56c3ea342e0fe0f56e4272aaa9042",
     "width": 1280,
     "height": 720,
-    "colours": 388,
-    "lumaDeviation": 47.09,
+    "colours": 383,
+    "lumaDeviation": 47.18,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b07-detailed.jpg",
-      "sha256": "273b01f993633ee5a52923f3048df7480d4bbe9ba92779083ec11dbb23153ad2",
+      "sha256": "99efc772740dec09b99e54aba32f422e18a56c3ea342e0fe0f56e4272aaa9042",
       "width": 1280,
       "height": 720,
-      "colours": 388,
-      "lumaDeviation": 47.09
+      "colours": 383,
+      "lumaDeviation": 47.18
      }
     ],
     "camera": {
@@ -2548,20 +2548,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b08-detailed.jpg",
-    "sha256": "c25cf096e6c4b8324a7070f3997083ca1e7ddc79b24cad98dd13ab11e6e9f213",
+    "sha256": "4e51455913e81c6dd15c0b70da06f32d991bad0986fb572b6759438f776f320c",
     "width": 1280,
     "height": 720,
-    "colours": 262,
-    "lumaDeviation": 32.49,
+    "colours": 275,
+    "lumaDeviation": 32.53,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b08-detailed.jpg",
-      "sha256": "c25cf096e6c4b8324a7070f3997083ca1e7ddc79b24cad98dd13ab11e6e9f213",
+      "sha256": "4e51455913e81c6dd15c0b70da06f32d991bad0986fb572b6759438f776f320c",
       "width": 1280,
       "height": 720,
-      "colours": 262,
-      "lumaDeviation": 32.49
+      "colours": 275,
+      "lumaDeviation": 32.53
      }
     ],
     "camera": {
@@ -2729,20 +2729,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b09-detailed.jpg",
-    "sha256": "0bf048f2a78970c0c05c9f166c8bdae4adcd3c68332d9e76d2fe7bdf603b30e6",
+    "sha256": "b5a5f1bff93f484b832d2f38e0021f20766a9a1f2e16f7ff8ae821b4ac9846ca",
     "width": 1280,
     "height": 720,
-    "colours": 226,
-    "lumaDeviation": 33.03,
+    "colours": 227,
+    "lumaDeviation": 33.05,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b09-detailed.jpg",
-      "sha256": "0bf048f2a78970c0c05c9f166c8bdae4adcd3c68332d9e76d2fe7bdf603b30e6",
+      "sha256": "b5a5f1bff93f484b832d2f38e0021f20766a9a1f2e16f7ff8ae821b4ac9846ca",
       "width": 1280,
       "height": 720,
-      "colours": 226,
-      "lumaDeviation": 33.03
+      "colours": 227,
+      "lumaDeviation": 33.05
      }
     ],
     "camera": {
@@ -2910,19 +2910,19 @@
     },
     "role": "detailed",
     "file": "angso-site-b10-detailed.jpg",
-    "sha256": "040db340ee955c83cbd99a70b3e17ebc87b2d94081db65e2f5b3de3cc224e1b3",
+    "sha256": "ac11c738a4a3fd8f6340d9731115bf814fa86e2fdf2d9c4841eb0406759b7fef",
     "width": 1280,
     "height": 720,
-    "colours": 218,
+    "colours": 219,
     "lumaDeviation": 28.63,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b10-detailed.jpg",
-      "sha256": "040db340ee955c83cbd99a70b3e17ebc87b2d94081db65e2f5b3de3cc224e1b3",
+      "sha256": "ac11c738a4a3fd8f6340d9731115bf814fa86e2fdf2d9c4841eb0406759b7fef",
       "width": 1280,
       "height": 720,
-      "colours": 218,
+      "colours": 219,
       "lumaDeviation": 28.63
      }
     ],
@@ -3091,20 +3091,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b11-detailed.jpg",
-    "sha256": "f7e3bf3da6b74a515037114bb96cb08003eea406a76ca8bae187f925dfc10011",
+    "sha256": "24652fc2d6e6974810a5e7dd1fe15d7384ff09f82e1a3786d5fbcf084bb21a75",
     "width": 1280,
     "height": 720,
-    "colours": 156,
-    "lumaDeviation": 28.6,
+    "colours": 164,
+    "lumaDeviation": 28.59,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b11-detailed.jpg",
-      "sha256": "f7e3bf3da6b74a515037114bb96cb08003eea406a76ca8bae187f925dfc10011",
+      "sha256": "24652fc2d6e6974810a5e7dd1fe15d7384ff09f82e1a3786d5fbcf084bb21a75",
       "width": 1280,
       "height": 720,
-      "colours": 156,
-      "lumaDeviation": 28.6
+      "colours": 164,
+      "lumaDeviation": 28.59
      }
     ],
     "camera": {
@@ -3272,20 +3272,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b12-detailed.jpg",
-    "sha256": "eff4fb9a0b5b41071830da85255b30e380c92d50cfb8cb173f5c36aff60c58bd",
+    "sha256": "22f297934bab11096c56968bc29e9e12f68ac0ac5b39384b24a4e0c6dcb18944",
     "width": 1280,
     "height": 720,
-    "colours": 255,
-    "lumaDeviation": 24.16,
+    "colours": 270,
+    "lumaDeviation": 24.47,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b12-detailed.jpg",
-      "sha256": "eff4fb9a0b5b41071830da85255b30e380c92d50cfb8cb173f5c36aff60c58bd",
+      "sha256": "22f297934bab11096c56968bc29e9e12f68ac0ac5b39384b24a4e0c6dcb18944",
       "width": 1280,
       "height": 720,
-      "colours": 255,
-      "lumaDeviation": 24.16
+      "colours": 270,
+      "lumaDeviation": 24.47
      }
     ],
     "camera": {
@@ -3453,20 +3453,20 @@
     },
     "role": "detailed",
     "file": "angso-site-b13-detailed.jpg",
-    "sha256": "c79638ebc76420e3522fe8e2c267692ef1685674b5393f69230bc2696a1964df",
+    "sha256": "c0ae70941b0c0d77618b819f44c787b4054856bdd848826bd4ac5845e9a3857c",
     "width": 1280,
     "height": 720,
-    "colours": 271,
-    "lumaDeviation": 46.4,
+    "colours": 280,
+    "lumaDeviation": 46.42,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-b13-detailed.jpg",
-      "sha256": "c79638ebc76420e3522fe8e2c267692ef1685674b5393f69230bc2696a1964df",
+      "sha256": "c0ae70941b0c0d77618b819f44c787b4054856bdd848826bd4ac5845e9a3857c",
       "width": 1280,
       "height": 720,
-      "colours": 271,
-      "lumaDeviation": 46.4
+      "colours": 280,
+      "lumaDeviation": 46.42
      }
     ],
     "camera": {
@@ -3634,20 +3634,20 @@
     },
     "role": "detailed",
     "file": "angso-site-s05-detailed.jpg",
-    "sha256": "4e2f14ea46e1c96c91e8d0a736c6993d3e007d151f23f59a9ee93723b0b9fa9d",
+    "sha256": "4cd05f997a4b693ce3f33f4be28af8268bb04ea130f6c18f928b685afdba61fc",
     "width": 1280,
     "height": 720,
-    "colours": 254,
-    "lumaDeviation": 29.92,
+    "colours": 252,
+    "lumaDeviation": 29.85,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-s05-detailed.jpg",
-      "sha256": "4e2f14ea46e1c96c91e8d0a736c6993d3e007d151f23f59a9ee93723b0b9fa9d",
+      "sha256": "4cd05f997a4b693ce3f33f4be28af8268bb04ea130f6c18f928b685afdba61fc",
       "width": 1280,
       "height": 720,
-      "colours": 254,
-      "lumaDeviation": 29.92
+      "colours": 252,
+      "lumaDeviation": 29.85
      }
     ],
     "camera": {
@@ -3812,19 +3812,19 @@
     },
     "role": "detailed",
     "file": "angso-site-range-detailed.jpg",
-    "sha256": "461ccf228f655b5fe0190990228f32121922265618d6c6f2138b003ac1c0dea9",
+    "sha256": "e2ca30bc60947d84e559cc373be0c71c10ed880e76b1207d516e77c86c639e52",
     "width": 1280,
     "height": 720,
-    "colours": 348,
+    "colours": 350,
     "lumaDeviation": 26.88,
     "panels": [
      {
       "role": "detailed",
       "file": "angso-site-range-detailed.jpg",
-      "sha256": "461ccf228f655b5fe0190990228f32121922265618d6c6f2138b003ac1c0dea9",
+      "sha256": "e2ca30bc60947d84e559cc373be0c71c10ed880e76b1207d516e77c86c639e52",
       "width": 1280,
       "height": 720,
-      "colours": 348,
+      "colours": 350,
       "lumaDeviation": 26.88
      }
     ],
@@ -3942,20 +3942,20 @@
     },
     "role": "winter-campus",
     "file": "angso-winter-campus.jpg",
-    "sha256": "1cfdbf4abc9a8a47fa5eaeaf3e86b74b884da6e5afed7adb8c1e663fc9b40d6c",
+    "sha256": "51dd881f34aa4cef5acd31a4873a34438a03d9ff8484ebcb5502b53e64a1d323",
     "width": 1280,
     "height": 720,
     "colours": 281,
-    "lumaDeviation": 40.32,
+    "lumaDeviation": 40.25,
     "panels": [
      {
       "role": "winter-campus",
       "file": "angso-winter-campus.jpg",
-      "sha256": "1cfdbf4abc9a8a47fa5eaeaf3e86b74b884da6e5afed7adb8c1e663fc9b40d6c",
+      "sha256": "51dd881f34aa4cef5acd31a4873a34438a03d9ff8484ebcb5502b53e64a1d323",
       "width": 1280,
       "height": 720,
       "colours": 281,
-      "lumaDeviation": 40.32
+      "lumaDeviation": 40.25
      }
     ],
     "camera": {
@@ -4101,20 +4101,20 @@
     },
     "role": "winter-crowns",
     "file": "angso-winter-crowns.jpg",
-    "sha256": "ccd1239249b91c55ccb7627aa5ceea6548e6af9cc0aa34581cda63e93aff4d6d",
+    "sha256": "d1bc92a4404d4758af15c3a92c41173d186671c76d632ca05e4f3826d811f9bd",
     "width": 1280,
     "height": 720,
-    "colours": 135,
-    "lumaDeviation": 30.85,
+    "colours": 134,
+    "lumaDeviation": 30.91,
     "panels": [
      {
       "role": "winter-crowns",
       "file": "angso-winter-crowns.jpg",
-      "sha256": "ccd1239249b91c55ccb7627aa5ceea6548e6af9cc0aa34581cda63e93aff4d6d",
+      "sha256": "d1bc92a4404d4758af15c3a92c41173d186671c76d632ca05e4f3826d811f9bd",
       "width": 1280,
       "height": 720,
-      "colours": 135,
-      "lumaDeviation": 30.85
+      "colours": 134,
+      "lumaDeviation": 30.91
      }
     ],
     "camera": {
@@ -4150,20 +4150,20 @@
     },
     "role": "winter-play",
     "file": "angso-winter-play.jpg",
-    "sha256": "97e0ff8f6fe99134d39b90b002383aac332de7bfdd4f453ad180de5aefd3bc1c",
+    "sha256": "3cb26b6e7811cd43395cfba936d8332bf73b879470f40b8c44c0468ef573c220",
     "width": 1280,
     "height": 720,
-    "colours": 168,
-    "lumaDeviation": 28.89,
+    "colours": 162,
+    "lumaDeviation": 28.83,
     "panels": [
      {
       "role": "winter-play",
       "file": "angso-winter-play.jpg",
-      "sha256": "97e0ff8f6fe99134d39b90b002383aac332de7bfdd4f453ad180de5aefd3bc1c",
+      "sha256": "3cb26b6e7811cd43395cfba936d8332bf73b879470f40b8c44c0468ef573c220",
       "width": 1280,
       "height": 720,
-      "colours": 168,
-      "lumaDeviation": 28.89
+      "colours": 162,
+      "lumaDeviation": 28.83
      }
     ],
     "camera": {
@@ -4201,20 +4201,20 @@
     },
     "role": "detailed-mobile-emulation",
     "file": "angso-phone-low.jpg",
-    "sha256": "ed10a169cff5293c80f62d884adbb06857861897c774e211f910b2e607af3dfc",
+    "sha256": "4a92fed791d71de6745b1bebf7d25187d7310578e662427df78db6937994d4cd",
     "width": 412,
     "height": 915,
-    "colours": 164,
-    "lumaDeviation": 60.28,
+    "colours": 163,
+    "lumaDeviation": 60.26,
     "panels": [
      {
       "role": "detailed-mobile-emulation",
       "file": "angso-phone-low.jpg",
-      "sha256": "ed10a169cff5293c80f62d884adbb06857861897c774e211f910b2e607af3dfc",
+      "sha256": "4a92fed791d71de6745b1bebf7d25187d7310578e662427df78db6937994d4cd",
       "width": 412,
       "height": 915,
-      "colours": 164,
-      "lumaDeviation": 60.28
+      "colours": 163,
+      "lumaDeviation": 60.26
      }
     ],
     "device": "browser-emulation",
@@ -4236,20 +4236,20 @@
     },
     "role": "detailed-mobile-emulation",
     "file": "angso-phone-low-approach.jpg",
-    "sha256": "acd2495eceaa7052e1d72365584793baafe9f73b433c61c8f2daed0519525b06",
+    "sha256": "465301d4afbc93641ec438848315ba553b116330c79eca1253f25fe82e49081f",
     "width": 412,
     "height": 915,
     "colours": 146,
-    "lumaDeviation": 61.45,
+    "lumaDeviation": 61.44,
     "panels": [
      {
       "role": "detailed-mobile-emulation",
       "file": "angso-phone-low-approach.jpg",
-      "sha256": "acd2495eceaa7052e1d72365584793baafe9f73b433c61c8f2daed0519525b06",
+      "sha256": "465301d4afbc93641ec438848315ba553b116330c79eca1253f25fe82e49081f",
       "width": 412,
       "height": 915,
       "colours": 146,
-      "lumaDeviation": 61.45
+      "lumaDeviation": 61.44
      }
     ],
     "device": "browser-emulation",
@@ -4323,7 +4323,7 @@
     },
     "role": "map",
     "file": "angso-site-b01-map.jpg",
-    "sha256": "4a9f493be8fa93a7957e4dbd08f656efa4ef2a967cb213df933c0d64b85cde0c",
+    "sha256": "49cc13df065e2b74d0f15858f35e4377ec5a9c3b36f16c0bf740b16dbc5b927b",
     "width": 824,
     "height": 1830,
     "colours": 519,
@@ -4332,7 +4332,7 @@
      {
       "role": "map",
       "file": "angso-site-b01-map.jpg",
-      "sha256": "4a9f493be8fa93a7957e4dbd08f656efa4ef2a967cb213df933c0d64b85cde0c",
+      "sha256": "49cc13df065e2b74d0f15858f35e4377ec5a9c3b36f16c0bf740b16dbc5b927b",
       "width": 824,
       "height": 1830,
       "colours": 519,
@@ -4350,16 +4350,16 @@
       388.00005642114235,
       589.9734376308182
      ],
-     "distance": 217.20994024772367,
+     "distance": 217.20994024772364,
      "pos": [
       -266.32192907791523,
       121.9936156463032,
-      122.9586641015418
+      122.95866410154163
      ],
      "look": [
       -173.5852292492364,
       22.954014720798444,
-      292.3814810962431
+      292.38148109624285
      ]
     }
    },
@@ -4402,20 +4402,20 @@
     },
     "role": "map",
     "file": "angso-site-b03-map.jpg",
-    "sha256": "500ac0529fab7c2f20783145a412a7ae107699759c7b99370de60eb269af4efa",
+    "sha256": "1a467ef60a5f46f7b5d129842b3d2e5ee29499e037ea5543103a335e8e9b8abc",
     "width": 824,
     "height": 1830,
-    "colours": 459,
-    "lumaDeviation": 44.67,
+    "colours": 457,
+    "lumaDeviation": 44.66,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b03-map.jpg",
-      "sha256": "500ac0529fab7c2f20783145a412a7ae107699759c7b99370de60eb269af4efa",
+      "sha256": "1a467ef60a5f46f7b5d129842b3d2e5ee29499e037ea5543103a335e8e9b8abc",
       "width": 824,
       "height": 1830,
-      "colours": 459,
-      "lumaDeviation": 44.67
+      "colours": 457,
+      "lumaDeviation": 44.66
      }
     ],
     "camera": {
@@ -4429,10 +4429,10 @@
       387.99977825646215,
       620.1099366593157
      ],
-     "distance": 106.9012883190114,
+     "distance": 106.90128831901139,
      "pos": [
-      -216.00359621115584,
-      71.78797163087026,
+      -216.0035962111558,
+      71.78797163087025,
       232.31297530532444
      ],
      "look": [
@@ -4481,20 +4481,20 @@
     },
     "role": "map",
     "file": "angso-site-b04-map.jpg",
-    "sha256": "3fc06585644c01540f6d10b0bf04d96ff36105bffcc338a84a8b429cd88dd9f8",
+    "sha256": "35247c040c0c280a6362f8c7d2306b6f3f985a7a393b3cfad624b18deeb62f72",
     "width": 824,
     "height": 1830,
-    "colours": 526,
-    "lumaDeviation": 44.01,
+    "colours": 525,
+    "lumaDeviation": 44.02,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b04-map.jpg",
-      "sha256": "3fc06585644c01540f6d10b0bf04d96ff36105bffcc338a84a8b429cd88dd9f8",
+      "sha256": "35247c040c0c280a6362f8c7d2306b6f3f985a7a393b3cfad624b18deeb62f72",
       "width": 824,
       "height": 1830,
-      "colours": 526,
-      "lumaDeviation": 44.01
+      "colours": 525,
+      "lumaDeviation": 44.02
      }
     ],
     "camera": {
@@ -4508,16 +4508,16 @@
       387.99994172872465,
       612.3780802073038
      ],
-     "distance": 135.72834881269387,
+     "distance": 135.72834881269384,
      "pos": [
-      -203.0568411835083,
-      85.80714074963065,
-      194.2219388400541
+      -203.05684118350828,
+      85.80714074963063,
+      194.22193884005392
      ],
      "look": [
-      -145.09560318016906,
+      -145.0956031801691,
       23.9717849617053,
-      300.1126621153853
+      300.1126621153851
      ]
     }
    },
@@ -4560,7 +4560,7 @@
     },
     "role": "map",
     "file": "angso-site-b04a-map.jpg",
-    "sha256": "b153e1d6cc5228b8dbe6e451486797639c54c28d330ceb6fd5ff19d81bf366b0",
+    "sha256": "44ab845d7f3f9f5785e8b3ccc79f58b2f6768f7bcd035bb66c551287801f9994",
     "width": 824,
     "height": 1830,
     "colours": 360,
@@ -4569,7 +4569,7 @@
      {
       "role": "map",
       "file": "angso-site-b04a-map.jpg",
-      "sha256": "b153e1d6cc5228b8dbe6e451486797639c54c28d330ceb6fd5ff19d81bf366b0",
+      "sha256": "44ab845d7f3f9f5785e8b3ccc79f58b2f6768f7bcd035bb66c551287801f9994",
       "width": 824,
       "height": 1830,
       "colours": 360,
@@ -4639,20 +4639,20 @@
     },
     "role": "map",
     "file": "angso-site-s06-map.jpg",
-    "sha256": "945fe7347f5dec79448e3daf6650cedbe116508eb1b24ab4f2f309944c26945f",
+    "sha256": "4a388837fe1fd6c3f96c637424ca0c4a79d5c2dad94c9f6a731911980d9d1ef3",
     "width": 824,
     "height": 1830,
-    "colours": 419,
-    "lumaDeviation": 46.97,
+    "colours": 427,
+    "lumaDeviation": 46.92,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-s06-map.jpg",
-      "sha256": "945fe7347f5dec79448e3daf6650cedbe116508eb1b24ab4f2f309944c26945f",
+      "sha256": "4a388837fe1fd6c3f96c637424ca0c4a79d5c2dad94c9f6a731911980d9d1ef3",
       "width": 824,
       "height": 1830,
-      "colours": 419,
-      "lumaDeviation": 46.97
+      "colours": 427,
+      "lumaDeviation": 46.92
      }
     ],
     "camera": {
@@ -4718,20 +4718,20 @@
     },
     "role": "map",
     "file": "angso-site-b05-map.jpg",
-    "sha256": "7c411e40f9a7f06839b20aae362ec3e63274b159d6cbd29dd192ec1980ed394e",
+    "sha256": "5dd6da5b0bcba9709de9d83816f023bb6930180bc249f4e39529eb6524a19af1",
     "width": 824,
     "height": 1830,
-    "colours": 392,
-    "lumaDeviation": 47.36,
+    "colours": 395,
+    "lumaDeviation": 47.53,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b05-map.jpg",
-      "sha256": "7c411e40f9a7f06839b20aae362ec3e63274b159d6cbd29dd192ec1980ed394e",
+      "sha256": "5dd6da5b0bcba9709de9d83816f023bb6930180bc249f4e39529eb6524a19af1",
       "width": 824,
       "height": 1830,
-      "colours": 392,
-      "lumaDeviation": 47.36
+      "colours": 395,
+      "lumaDeviation": 47.53
      }
     ],
     "camera": {
@@ -4797,19 +4797,19 @@
     },
     "role": "map",
     "file": "angso-site-b06-map.jpg",
-    "sha256": "c193b50621e48768c63781742c11d5673167ba0496ae7088f3027fff7b5e332b",
+    "sha256": "55a52330ef3a374ab2529af0081804b629d37928c25279ca76267ff34123c650",
     "width": 824,
     "height": 1830,
-    "colours": 406,
+    "colours": 405,
     "lumaDeviation": 45.24,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b06-map.jpg",
-      "sha256": "c193b50621e48768c63781742c11d5673167ba0496ae7088f3027fff7b5e332b",
+      "sha256": "55a52330ef3a374ab2529af0081804b629d37928c25279ca76267ff34123c650",
       "width": 824,
       "height": 1830,
-      "colours": 406,
+      "colours": 405,
       "lumaDeviation": 45.24
      }
     ],
@@ -4876,20 +4876,20 @@
     },
     "role": "map",
     "file": "angso-site-b07-map.jpg",
-    "sha256": "e842d08558fee35debe684de074df8789103486626a80332a7833534b6925512",
+    "sha256": "2282a704511e1f134210841c8f25a79c3562759ae853748a276ed989e705cdc9",
     "width": 824,
     "height": 1830,
-    "colours": 392,
-    "lumaDeviation": 49.85,
+    "colours": 388,
+    "lumaDeviation": 49.81,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b07-map.jpg",
-      "sha256": "e842d08558fee35debe684de074df8789103486626a80332a7833534b6925512",
+      "sha256": "2282a704511e1f134210841c8f25a79c3562759ae853748a276ed989e705cdc9",
       "width": 824,
       "height": 1830,
-      "colours": 392,
-      "lumaDeviation": 49.85
+      "colours": 388,
+      "lumaDeviation": 49.81
      }
     ],
     "camera": {
@@ -4955,20 +4955,20 @@
     },
     "role": "map",
     "file": "angso-site-b08-map.jpg",
-    "sha256": "aae9b2ce422be6f58e73f934944a35796925990f0334ba6b7ff65e3a8777d64d",
+    "sha256": "a7d83fded99c5468b22d5cf23718b78503c78f75eb6f927fad11b34c18df1dad",
     "width": 824,
     "height": 1830,
-    "colours": 335,
-    "lumaDeviation": 43.81,
+    "colours": 338,
+    "lumaDeviation": 43.85,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b08-map.jpg",
-      "sha256": "aae9b2ce422be6f58e73f934944a35796925990f0334ba6b7ff65e3a8777d64d",
+      "sha256": "a7d83fded99c5468b22d5cf23718b78503c78f75eb6f927fad11b34c18df1dad",
       "width": 824,
       "height": 1830,
-      "colours": 335,
-      "lumaDeviation": 43.81
+      "colours": 338,
+      "lumaDeviation": 43.85
      }
     ],
     "camera": {
@@ -5034,19 +5034,19 @@
     },
     "role": "map",
     "file": "angso-site-b09-map.jpg",
-    "sha256": "72a73d8a2f3497ad97e67fdb5f9c120d3782f7188c45949dccd2703419633009",
+    "sha256": "f759ff907f5a50dbd07b5a5da47c2099dbb5cf2a2e6e17a3cd5b498d77427071",
     "width": 824,
     "height": 1830,
-    "colours": 345,
+    "colours": 346,
     "lumaDeviation": 49.44,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b09-map.jpg",
-      "sha256": "72a73d8a2f3497ad97e67fdb5f9c120d3782f7188c45949dccd2703419633009",
+      "sha256": "f759ff907f5a50dbd07b5a5da47c2099dbb5cf2a2e6e17a3cd5b498d77427071",
       "width": 824,
       "height": 1830,
-      "colours": 345,
+      "colours": 346,
       "lumaDeviation": 49.44
      }
     ],
@@ -5113,20 +5113,20 @@
     },
     "role": "map",
     "file": "angso-site-b10-map.jpg",
-    "sha256": "2846fc9cf86e2d4ed93929ef47011673a3e18f6a38f758847c6e5d6be40bf418",
+    "sha256": "12fcbe86f048fdcaca43e504f892af98daf9d6562bbe64b692351bb46caa28a6",
     "width": 824,
     "height": 1830,
-    "colours": 445,
-    "lumaDeviation": 35.17,
+    "colours": 447,
+    "lumaDeviation": 35.21,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b10-map.jpg",
-      "sha256": "2846fc9cf86e2d4ed93929ef47011673a3e18f6a38f758847c6e5d6be40bf418",
+      "sha256": "12fcbe86f048fdcaca43e504f892af98daf9d6562bbe64b692351bb46caa28a6",
       "width": 824,
       "height": 1830,
-      "colours": 445,
-      "lumaDeviation": 35.17
+      "colours": 447,
+      "lumaDeviation": 35.21
      }
     ],
     "camera": {
@@ -5192,19 +5192,19 @@
     },
     "role": "map",
     "file": "angso-site-b11-map.jpg",
-    "sha256": "aad3602b6e94dc00fe6b4e18c29420a16e16f8bb269a259b4f7552aca3575f55",
+    "sha256": "82f813afb10f05c02f1fd1c5c6fd47fbd01376980aff7433be4e95da57a55424",
     "width": 824,
     "height": 1830,
-    "colours": 290,
+    "colours": 289,
     "lumaDeviation": 31.66,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b11-map.jpg",
-      "sha256": "aad3602b6e94dc00fe6b4e18c29420a16e16f8bb269a259b4f7552aca3575f55",
+      "sha256": "82f813afb10f05c02f1fd1c5c6fd47fbd01376980aff7433be4e95da57a55424",
       "width": 824,
       "height": 1830,
-      "colours": 290,
+      "colours": 289,
       "lumaDeviation": 31.66
      }
     ],
@@ -5271,20 +5271,20 @@
     },
     "role": "map",
     "file": "angso-site-b12-map.jpg",
-    "sha256": "71453cab54767006a963a52862686f7790b46e114929f4c4b8177aad83b1c7b0",
+    "sha256": "146268b4aa061383ba67a1d17af86af1b2ddd5da4fb676c312d54a7b5e770d6b",
     "width": 824,
     "height": 1830,
-    "colours": 406,
-    "lumaDeviation": 42.51,
+    "colours": 405,
+    "lumaDeviation": 42.47,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b12-map.jpg",
-      "sha256": "71453cab54767006a963a52862686f7790b46e114929f4c4b8177aad83b1c7b0",
+      "sha256": "146268b4aa061383ba67a1d17af86af1b2ddd5da4fb676c312d54a7b5e770d6b",
       "width": 824,
       "height": 1830,
-      "colours": 406,
-      "lumaDeviation": 42.51
+      "colours": 405,
+      "lumaDeviation": 42.47
      }
     ],
     "camera": {
@@ -5350,20 +5350,20 @@
     },
     "role": "map",
     "file": "angso-site-b13-map.jpg",
-    "sha256": "08fad9ea10810cd9a2c4465bc19290b11cfb12c25e34ea622d4df755fcdb1802",
+    "sha256": "167578cda4097dae0bb6c74507dbdcc654c7ff1358c347871a967fe0f0260608",
     "width": 824,
     "height": 1830,
-    "colours": 408,
-    "lumaDeviation": 49.94,
+    "colours": 386,
+    "lumaDeviation": 49.82,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-b13-map.jpg",
-      "sha256": "08fad9ea10810cd9a2c4465bc19290b11cfb12c25e34ea622d4df755fcdb1802",
+      "sha256": "167578cda4097dae0bb6c74507dbdcc654c7ff1358c347871a967fe0f0260608",
       "width": 824,
       "height": 1830,
-      "colours": 408,
-      "lumaDeviation": 49.94
+      "colours": 386,
+      "lumaDeviation": 49.82
      }
     ],
     "camera": {
@@ -5429,20 +5429,20 @@
     },
     "role": "map",
     "file": "angso-site-s05-map.jpg",
-    "sha256": "d20e64c983abb92a6709d829b7c2ab2d8ae64799180755e2eb577ade84e812d0",
+    "sha256": "e3c97a26e23769561c5892c6ed426b683a780e1caca8fa6275b7a9d2293eac91",
     "width": 824,
     "height": 1830,
-    "colours": 328,
-    "lumaDeviation": 43.94,
+    "colours": 348,
+    "lumaDeviation": 44.08,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-s05-map.jpg",
-      "sha256": "d20e64c983abb92a6709d829b7c2ab2d8ae64799180755e2eb577ade84e812d0",
+      "sha256": "e3c97a26e23769561c5892c6ed426b683a780e1caca8fa6275b7a9d2293eac91",
       "width": 824,
       "height": 1830,
-      "colours": 328,
-      "lumaDeviation": 43.94
+      "colours": 348,
+      "lumaDeviation": 44.08
      }
     ],
     "camera": {
@@ -5505,20 +5505,20 @@
     },
     "role": "map",
     "file": "angso-site-range-map.jpg",
-    "sha256": "138b125eda35e7161fabc4eea88fc59aee4e72f6190ba754876e151d92c98a7a",
+    "sha256": "6cd10a401739380b6b6828d782fc8215236c6bf925af0905c18a304749b2a196",
     "width": 824,
     "height": 1830,
-    "colours": 448,
-    "lumaDeviation": 37.47,
+    "colours": 444,
+    "lumaDeviation": 37.48,
     "panels": [
      {
       "role": "map",
       "file": "angso-site-range-map.jpg",
-      "sha256": "138b125eda35e7161fabc4eea88fc59aee4e72f6190ba754876e151d92c98a7a",
+      "sha256": "6cd10a401739380b6b6828d782fc8215236c6bf925af0905c18a304749b2a196",
       "width": 824,
       "height": 1830,
-      "colours": 448,
-      "lumaDeviation": 37.47
+      "colours": 444,
+      "lumaDeviation": 37.48
      }
     ],
     "camera": {
@@ -5562,20 +5562,20 @@
     },
     "role": "summary",
     "file": "angso-h01.jpg",
-    "sha256": "7d0b8f41718ce4c97f5c55c1310fa43ee6d1fed16223f9e28fa0712e364120f1",
+    "sha256": "e59bc63033bfb77065007be8701841929e10e68f8cf5aa9336602daec2162435",
     "width": 1560,
     "height": 1560,
-    "colours": 526,
-    "lumaDeviation": 51.65,
+    "colours": 528,
+    "lumaDeviation": 51.66,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h01-tee.jpg",
-      "sha256": "e8b92f21710dd0bd5999841bf1be9c2011c979f7a122528c2cc89f5fbfe66c38",
+      "sha256": "0c413ca1cc14f49f45a2b61a1f53396aa87ef3c90c886ed9b668b0f25dd0ad6b",
       "width": 1280,
       "height": 720,
-      "colours": 210,
-      "lumaDeviation": 60.96,
+      "colours": 217,
+      "lumaDeviation": 60.97,
       "onSheet": {
        "bounds": [
         10,
@@ -5586,18 +5586,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.73,
+       "meanChannelError": 0.68,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h01-top.jpg",
-      "sha256": "7b855240389fbf9528a58018905d965cb35deeba8dddd0d6c4b9354812ad6776",
+      "sha256": "f0bb748e2c1aa9afe980239db21437758a4e00073355938609f191fbdcecd333",
       "width": 1280,
       "height": 720,
-      "colours": 265,
-      "lumaDeviation": 21.07,
+      "colours": 268,
+      "lumaDeviation": 21.09,
       "onSheet": {
        "bounds": [
         785,
@@ -5607,18 +5607,18 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.995,
-       "meanChannelError": 0.95,
+       "correlation": 0.996,
+       "meanChannelError": 0.97,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h01-map.jpg",
-      "sha256": "60f8e337b793de2059e9abc0380d0d5adb8858bbe05a6af176a6a2dd7a9f9800",
+      "sha256": "644486f0f3cbf49fe508c1103aae2bf2661fcf979bae86c090f059cd1419c757",
       "width": 824,
       "height": 1830,
-      "colours": 370,
+      "colours": 371,
       "lumaDeviation": 40.08,
       "onSheet": {
        "bounds": [
@@ -5637,11 +5637,11 @@
      {
       "role": "approach",
       "file": "angso-h01-approach.jpg",
-      "sha256": "07ecc014f22263f3761c0bfed28a5213ee80ef2b7f881bcb44488cb2395aa406",
+      "sha256": "64e104460ceb0eca03673cab19fec1c312cd5852e340cf9448b1e74fa77f158e",
       "width": 1280,
       "height": 720,
-      "colours": 190,
-      "lumaDeviation": 61.51,
+      "colours": 182,
+      "lumaDeviation": 61.52,
       "onSheet": {
        "bounds": [
         500,
@@ -5652,7 +5652,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.8,
+       "meanChannelError": 0.75,
        "visibleFraction": 1
       }
      },
@@ -5681,7 +5681,7 @@
        "sha256": "bc4f8137203c3760bda1879a26727ec887e7c4a2c1b1df72faddc743b4f00e0e",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -5711,20 +5711,20 @@
     },
     "role": "approach",
     "file": "angso-h01-approach.jpg",
-    "sha256": "07ecc014f22263f3761c0bfed28a5213ee80ef2b7f881bcb44488cb2395aa406",
+    "sha256": "64e104460ceb0eca03673cab19fec1c312cd5852e340cf9448b1e74fa77f158e",
     "width": 1280,
     "height": 720,
-    "colours": 190,
-    "lumaDeviation": 61.51,
+    "colours": 182,
+    "lumaDeviation": 61.52,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h01-approach.jpg",
-      "sha256": "07ecc014f22263f3761c0bfed28a5213ee80ef2b7f881bcb44488cb2395aa406",
+      "sha256": "64e104460ceb0eca03673cab19fec1c312cd5852e340cf9448b1e74fa77f158e",
       "width": 1280,
       "height": 720,
-      "colours": 190,
-      "lumaDeviation": 61.51
+      "colours": 182,
+      "lumaDeviation": 61.52
      }
     ],
     "camera": {
@@ -5763,20 +5763,20 @@
     },
     "role": "summary",
     "file": "angso-h02.jpg",
-    "sha256": "04947745acbde263fd69f7aa435d84f66c1ff610125f34b119921d1ce22dea74",
+    "sha256": "eb0deb7a4bf577d1067c7f4f932e4616587665e68b249c0514ad8da91259a223",
     "width": 1560,
     "height": 1560,
-    "colours": 619,
-    "lumaDeviation": 48.65,
+    "colours": 637,
+    "lumaDeviation": 48.66,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h02-tee.jpg",
-      "sha256": "1a2de3464236692c812814a9b4aa43d42f248d8efa484f275b70a20a0d2d5fbe",
+      "sha256": "7fff77213a3dac87daa9c84a0fd520ec56c8e16b824230f966fdd3e7af964cd8",
       "width": 1280,
       "height": 720,
-      "colours": 259,
-      "lumaDeviation": 60.31,
+      "colours": 264,
+      "lumaDeviation": 60.3,
       "onSheet": {
        "bounds": [
         10,
@@ -5787,18 +5787,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.67,
+       "meanChannelError": 0.74,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h02-top.jpg",
-      "sha256": "44e359ccaeb8d38b613e6c12c6deaf6cd7fa5d4727c57129e67fea7cb7f6224e",
+      "sha256": "1c87af1d8a18a34860acd9a03cfea5d95ba656e20b6c6a3f3795c915f17bb0f6",
       "width": 1280,
       "height": 720,
-      "colours": 188,
-      "lumaDeviation": 15.94,
+      "colours": 196,
+      "lumaDeviation": 15.95,
       "onSheet": {
        "bounds": [
         785,
@@ -5809,18 +5809,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 0.6,
+       "meanChannelError": 0.66,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h02-map.jpg",
-      "sha256": "477715f64d6b8456caae128423635cd7dccb73c5dce4ed7e7d5977e46da6765a",
+      "sha256": "42d3e59f76081a1616138582a89734d099d9508942869c5792faf2a142cddd4a",
       "width": 824,
       "height": 1830,
       "colours": 468,
-      "lumaDeviation": 38.61,
+      "lumaDeviation": 38.6,
       "onSheet": {
        "bounds": [
         10,
@@ -5838,11 +5838,11 @@
      {
       "role": "approach",
       "file": "angso-h02-approach.jpg",
-      "sha256": "e1cc9597852623bcf3e31ec657e5752a56be0ff48030706680c0bf075da5a5ba",
+      "sha256": "6227f63a4bf3134337d44fbdc5f48a7fa5478e9ca13d20b26e7ca69992fd1a35",
       "width": 1280,
       "height": 720,
-      "colours": 325,
-      "lumaDeviation": 61.09,
+      "colours": 340,
+      "lumaDeviation": 61.08,
       "onSheet": {
        "bounds": [
         500,
@@ -5853,7 +5853,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.87,
+       "meanChannelError": 0.95,
        "visibleFraction": 1
       }
      },
@@ -5882,7 +5882,7 @@
        "sha256": "25ca61053d27888c64e0d4d7a532828fbe040697cdb66826b07e2bd23cf734ee",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -5912,20 +5912,20 @@
     },
     "role": "approach",
     "file": "angso-h02-approach.jpg",
-    "sha256": "e1cc9597852623bcf3e31ec657e5752a56be0ff48030706680c0bf075da5a5ba",
+    "sha256": "6227f63a4bf3134337d44fbdc5f48a7fa5478e9ca13d20b26e7ca69992fd1a35",
     "width": 1280,
     "height": 720,
-    "colours": 325,
-    "lumaDeviation": 61.09,
+    "colours": 340,
+    "lumaDeviation": 61.08,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h02-approach.jpg",
-      "sha256": "e1cc9597852623bcf3e31ec657e5752a56be0ff48030706680c0bf075da5a5ba",
+      "sha256": "6227f63a4bf3134337d44fbdc5f48a7fa5478e9ca13d20b26e7ca69992fd1a35",
       "width": 1280,
       "height": 720,
-      "colours": 325,
-      "lumaDeviation": 61.09
+      "colours": 340,
+      "lumaDeviation": 61.08
      }
     ],
     "camera": {
@@ -5964,19 +5964,19 @@
     },
     "role": "summary",
     "file": "angso-h03.jpg",
-    "sha256": "b7cf40780ad7db9c69c3997536f6de9e22ccbb66df4248fd95a080e20f498ec8",
+    "sha256": "0bbce9dc82504c6844305271a239251d8964697d3f29b50f7eccdb5620110adb",
     "width": 1560,
     "height": 1560,
-    "colours": 533,
-    "lumaDeviation": 47.35,
+    "colours": 536,
+    "lumaDeviation": 47.34,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h03-tee.jpg",
-      "sha256": "038db3f4ece337f843651a7f8f77447c2b0bbd1579e3daf481fcc3ea8b1d025a",
+      "sha256": "63b31902cad07cb297caa35c11681c959271e82871389c397a855ccda406266a",
       "width": 1280,
       "height": 720,
-      "colours": 216,
+      "colours": 218,
       "lumaDeviation": 61.2,
       "onSheet": {
        "bounds": [
@@ -5988,18 +5988,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.77,
+       "meanChannelError": 0.78,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h03-top.jpg",
-      "sha256": "d050b9b67fb7bd4bc55128ed5b11a281c71c7898fdecbf8f455f69614261bd6a",
+      "sha256": "2c3bac1f2b194d2a9fe826ced9ba75de06b3b6c91baaa0d8002795a9d8cd6801",
       "width": 1280,
       "height": 720,
       "colours": 152,
-      "lumaDeviation": 16.93,
+      "lumaDeviation": 16.91,
       "onSheet": {
        "bounds": [
         785,
@@ -6010,18 +6010,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.62,
+       "meanChannelError": 0.65,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h03-map.jpg",
-      "sha256": "8d8aa45a7aae628d469cfd2741bb6ff90c102b2c16198aab70cbea4d0572247f",
+      "sha256": "fee3ed5432411aea56ababbd59fa5a35806899f38d6d0c7ca09313aee46c0fba",
       "width": 824,
       "height": 1830,
-      "colours": 307,
-      "lumaDeviation": 38,
+      "colours": 308,
+      "lumaDeviation": 37.99,
       "onSheet": {
        "bounds": [
         10,
@@ -6039,11 +6039,11 @@
      {
       "role": "approach",
       "file": "angso-h03-approach.jpg",
-      "sha256": "ded547490224d034621c5a2c4ab81cf78a1ce4ac2dc1d07e6c32c4906d672d06",
+      "sha256": "be834fde0211560682a9dc2ef0f4b9bd88949d2c9629adc8ae45d935db4cabc2",
       "width": 1280,
       "height": 720,
-      "colours": 232,
-      "lumaDeviation": 56.2,
+      "colours": 235,
+      "lumaDeviation": 56.21,
       "onSheet": {
        "bounds": [
         500,
@@ -6054,7 +6054,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.65,
+       "meanChannelError": 0.61,
        "visibleFraction": 1
       }
      },
@@ -6083,7 +6083,7 @@
        "sha256": "397a789d9868ee8e5963883faaa9e4d764f71a6b0d1092c487dbef2d39972fe7",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -6113,20 +6113,20 @@
     },
     "role": "approach",
     "file": "angso-h03-approach.jpg",
-    "sha256": "ded547490224d034621c5a2c4ab81cf78a1ce4ac2dc1d07e6c32c4906d672d06",
+    "sha256": "be834fde0211560682a9dc2ef0f4b9bd88949d2c9629adc8ae45d935db4cabc2",
     "width": 1280,
     "height": 720,
-    "colours": 232,
-    "lumaDeviation": 56.2,
+    "colours": 235,
+    "lumaDeviation": 56.21,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h03-approach.jpg",
-      "sha256": "ded547490224d034621c5a2c4ab81cf78a1ce4ac2dc1d07e6c32c4906d672d06",
+      "sha256": "be834fde0211560682a9dc2ef0f4b9bd88949d2c9629adc8ae45d935db4cabc2",
       "width": 1280,
       "height": 720,
-      "colours": 232,
-      "lumaDeviation": 56.2
+      "colours": 235,
+      "lumaDeviation": 56.21
      }
     ],
     "camera": {
@@ -6165,20 +6165,20 @@
     },
     "role": "summary",
     "file": "angso-h04.jpg",
-    "sha256": "1fb59f0b88df189aceeccb06420f14c8805dd18052662f519f4b46c71a261586",
+    "sha256": "b259dd5c93859ea7e6e184be75d0420a7510d09306fc01e1e9cbbee5ebba5f93",
     "width": 1560,
     "height": 1560,
-    "colours": 660,
-    "lumaDeviation": 47.48,
+    "colours": 659,
+    "lumaDeviation": 47.47,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h04-tee.jpg",
-      "sha256": "3c5018a232621f1181930d28e0f673ae0b9b9f5f2ccf7964ef33613a398c3f06",
+      "sha256": "60472b7f5671298f68e93670855871f3b8c338b40542444ae1332700b298d00a",
       "width": 1280,
       "height": 720,
-      "colours": 321,
-      "lumaDeviation": 57.06,
+      "colours": 306,
+      "lumaDeviation": 57.05,
       "onSheet": {
        "bounds": [
         10,
@@ -6189,18 +6189,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.85,
+       "meanChannelError": 0.83,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h04-top.jpg",
-      "sha256": "ceca3218592add77c767d0d59b08dd9103b9202bd45f1b9aaea976e74aeae1af",
+      "sha256": "237623c87dd4910b9e3a47c99f40455773fa1d7ffa60e0bd42f920a08bfcf78f",
       "width": 1280,
       "height": 720,
-      "colours": 350,
-      "lumaDeviation": 24.06,
+      "colours": 362,
+      "lumaDeviation": 24.1,
       "onSheet": {
        "bounds": [
         785,
@@ -6210,19 +6210,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.999,
-       "meanChannelError": 0.92,
+       "correlation": 0.998,
+       "meanChannelError": 0.94,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h04-map.jpg",
-      "sha256": "5a9d30ff9586b141985cd7247d92bbbb82ebc26c095ec22d91b0ebc79d0294ae",
+      "sha256": "c6856d8a9b983b394de465e6ca41b5e697fb1867de0cba939e972834d65a9394",
       "width": 824,
       "height": 1830,
       "colours": 483,
-      "lumaDeviation": 37.89,
+      "lumaDeviation": 37.9,
       "onSheet": {
        "bounds": [
         10,
@@ -6240,10 +6240,10 @@
      {
       "role": "approach",
       "file": "angso-h04-approach.jpg",
-      "sha256": "c27bca46cfdde84962e4ddad726870f655a6c7d9bee7fe739420ecd20bf0a50a",
+      "sha256": "98ab952b43c521a9768b223373f95af3a8e0b16702988e92c288b751c4e2100f",
       "width": 1280,
       "height": 720,
-      "colours": 384,
+      "colours": 393,
       "lumaDeviation": 48.36,
       "onSheet": {
        "bounds": [
@@ -6255,7 +6255,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.33,
+       "meanChannelError": 1.31,
        "visibleFraction": 1
       }
      },
@@ -6284,7 +6284,7 @@
        "sha256": "adcee7ec3e5d6eddd963c80fc041ff837f21ef880f33fad6db6ee4bc11cfdbf8",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -6314,19 +6314,19 @@
     },
     "role": "approach",
     "file": "angso-h04-approach.jpg",
-    "sha256": "c27bca46cfdde84962e4ddad726870f655a6c7d9bee7fe739420ecd20bf0a50a",
+    "sha256": "98ab952b43c521a9768b223373f95af3a8e0b16702988e92c288b751c4e2100f",
     "width": 1280,
     "height": 720,
-    "colours": 384,
+    "colours": 393,
     "lumaDeviation": 48.36,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h04-approach.jpg",
-      "sha256": "c27bca46cfdde84962e4ddad726870f655a6c7d9bee7fe739420ecd20bf0a50a",
+      "sha256": "98ab952b43c521a9768b223373f95af3a8e0b16702988e92c288b751c4e2100f",
       "width": 1280,
       "height": 720,
-      "colours": 384,
+      "colours": 393,
       "lumaDeviation": 48.36
      }
     ],
@@ -6366,19 +6366,19 @@
     },
     "role": "summary",
     "file": "angso-h05.jpg",
-    "sha256": "91c4caf46de197af8f6f5fdef2688301e430f3c69669ddbda5a0d748a114f871",
+    "sha256": "65d06674a2ef58c0367535f1e0748aed0791a729fab40746f528fdd1a05d0e0f",
     "width": 1560,
     "height": 1560,
-    "colours": 559,
-    "lumaDeviation": 47.95,
+    "colours": 565,
+    "lumaDeviation": 47.93,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h05-tee.jpg",
-      "sha256": "587c41f14eeaf2151a30f9f20e9bc20787a9e3ef757bbf7158e4139f164f1196",
+      "sha256": "ea6b365f07a7b643cd6ae70350f9b22f9be70ad303c135a67f3e9a159f619624",
       "width": 1280,
       "height": 720,
-      "colours": 283,
+      "colours": 284,
       "lumaDeviation": 50.19,
       "onSheet": {
        "bounds": [
@@ -6390,18 +6390,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.86,
+       "meanChannelError": 0.85,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h05-top.jpg",
-      "sha256": "571b4eb3cf489091ac211b69618ba873cf2962d90a21c1083cfdc6b73122d82e",
+      "sha256": "6906b96c6a30607e1d0394c36e73196eff395aff8f45a755e86c1393deb0f31a",
       "width": 1280,
       "height": 720,
-      "colours": 318,
-      "lumaDeviation": 23.8,
+      "colours": 309,
+      "lumaDeviation": 23.79,
       "onSheet": {
        "bounds": [
         785,
@@ -6412,18 +6412,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.996,
-       "meanChannelError": 1.07,
+       "meanChannelError": 1.15,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h05-map.jpg",
-      "sha256": "b3c444ba9a12ede18d25a21eba48937762cac7c72a29f913b179c98cc922678b",
+      "sha256": "c41728c0ba739840d6e315e821f075a28b3796d0201b050e458132199dca716f",
       "width": 824,
       "height": 1830,
-      "colours": 365,
-      "lumaDeviation": 36.83,
+      "colours": 364,
+      "lumaDeviation": 36.79,
       "onSheet": {
        "bounds": [
         10,
@@ -6434,18 +6434,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.36,
+       "meanChannelError": 1.34,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "angso-h05-approach.jpg",
-      "sha256": "604f0a806b12d91ae5fcbdcb17d7695e3452d0605f67710c21191985929a279c",
+      "sha256": "037502640054ee70f14c11d05b6ae0d7c119a2070b125d7be5ea97a0f9c6cbda",
       "width": 1280,
       "height": 720,
-      "colours": 260,
-      "lumaDeviation": 56.64,
+      "colours": 256,
+      "lumaDeviation": 56.63,
       "onSheet": {
        "bounds": [
         500,
@@ -6456,7 +6456,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.93,
+       "meanChannelError": 0.98,
        "visibleFraction": 1
       }
      },
@@ -6485,7 +6485,7 @@
        "sha256": "e6f7091f82d874d8f16da43c26c1d9c04fa82d7694ea57e72c96e1bc407c2974",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -6515,20 +6515,20 @@
     },
     "role": "approach",
     "file": "angso-h05-approach.jpg",
-    "sha256": "604f0a806b12d91ae5fcbdcb17d7695e3452d0605f67710c21191985929a279c",
+    "sha256": "037502640054ee70f14c11d05b6ae0d7c119a2070b125d7be5ea97a0f9c6cbda",
     "width": 1280,
     "height": 720,
-    "colours": 260,
-    "lumaDeviation": 56.64,
+    "colours": 256,
+    "lumaDeviation": 56.63,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h05-approach.jpg",
-      "sha256": "604f0a806b12d91ae5fcbdcb17d7695e3452d0605f67710c21191985929a279c",
+      "sha256": "037502640054ee70f14c11d05b6ae0d7c119a2070b125d7be5ea97a0f9c6cbda",
       "width": 1280,
       "height": 720,
-      "colours": 260,
-      "lumaDeviation": 56.64
+      "colours": 256,
+      "lumaDeviation": 56.63
      }
     ],
     "camera": {
@@ -6567,20 +6567,20 @@
     },
     "role": "summary",
     "file": "angso-h06.jpg",
-    "sha256": "196fcf98245abed625d7fcc1568bb271a8a09f96f54ffef547edfe8418bf5392",
+    "sha256": "ea8ad5c2460e97d18b02cb2d0321a77c41a371a61bc268153760620e4743849a",
     "width": 1560,
     "height": 1560,
-    "colours": 636,
-    "lumaDeviation": 47.58,
+    "colours": 634,
+    "lumaDeviation": 47.57,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h06-tee.jpg",
-      "sha256": "63b6a76a80848fc691cdd8050743c8ca3beb3cbf0020354f926d5dd7ec724b25",
+      "sha256": "0c6b2336ab9f427d6073853562e73b688083f15720d22952d801e02756eeaef7",
       "width": 1280,
       "height": 720,
-      "colours": 341,
-      "lumaDeviation": 50.61,
+      "colours": 332,
+      "lumaDeviation": 50.62,
       "onSheet": {
        "bounds": [
         10,
@@ -6598,11 +6598,11 @@
      {
       "role": "top",
       "file": "angso-h06-top.jpg",
-      "sha256": "ef8f952ae4abb75c1ed7e2975d273cc24b51269266e73c54fea5acbec2e8d1a9",
+      "sha256": "fbdd77236653a31e4fd3c8c1ba4d20a125d1ac6c6ef1cfe0f9cf49ee6918c6f1",
       "width": 1280,
       "height": 720,
-      "colours": 282,
-      "lumaDeviation": 24.08,
+      "colours": 292,
+      "lumaDeviation": 24.16,
       "onSheet": {
        "bounds": [
         785,
@@ -6613,17 +6613,17 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.08,
+       "meanChannelError": 1.07,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h06-map.jpg",
-      "sha256": "0e4e4bc9af885364be50261a983b05ddfc83db56e5523f01b0780b6cc843412e",
+      "sha256": "3daad45f4e0c560feb7a153fa9102bffb24a41e74b83c85910db238f62939ec9",
       "width": 824,
       "height": 1830,
-      "colours": 460,
+      "colours": 459,
       "lumaDeviation": 37.98,
       "onSheet": {
        "bounds": [
@@ -6642,11 +6642,11 @@
      {
       "role": "approach",
       "file": "angso-h06-approach.jpg",
-      "sha256": "55fae455d9d85abbec9dde863ed8e542059154d64e37a434461ad4d70217f32c",
+      "sha256": "ac404db50b0180efb5dc6d504b2a8c7250977d9bfd98bf0f90385f91b4f238ac",
       "width": 1280,
       "height": 720,
-      "colours": 307,
-      "lumaDeviation": 48.49,
+      "colours": 308,
+      "lumaDeviation": 48.47,
       "onSheet": {
        "bounds": [
         500,
@@ -6657,7 +6657,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.92,
+       "meanChannelError": 0.97,
        "visibleFraction": 1
       }
      },
@@ -6686,7 +6686,7 @@
        "sha256": "92237e4f5ccc15d9fe4a9ec90160c8fc487ce68a44949163163479b0b115d3c9",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -6716,20 +6716,20 @@
     },
     "role": "approach",
     "file": "angso-h06-approach.jpg",
-    "sha256": "55fae455d9d85abbec9dde863ed8e542059154d64e37a434461ad4d70217f32c",
+    "sha256": "ac404db50b0180efb5dc6d504b2a8c7250977d9bfd98bf0f90385f91b4f238ac",
     "width": 1280,
     "height": 720,
-    "colours": 307,
-    "lumaDeviation": 48.49,
+    "colours": 308,
+    "lumaDeviation": 48.47,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h06-approach.jpg",
-      "sha256": "55fae455d9d85abbec9dde863ed8e542059154d64e37a434461ad4d70217f32c",
+      "sha256": "ac404db50b0180efb5dc6d504b2a8c7250977d9bfd98bf0f90385f91b4f238ac",
       "width": 1280,
       "height": 720,
-      "colours": 307,
-      "lumaDeviation": 48.49
+      "colours": 308,
+      "lumaDeviation": 48.47
      }
     ],
     "camera": {
@@ -6768,19 +6768,19 @@
     },
     "role": "summary",
     "file": "angso-h07.jpg",
-    "sha256": "3049217d7f197d3cccdae892ae69f68df3d1da1f48525c8d7bc0d874bb630ebf",
+    "sha256": "79732b88910d4fd32f005ed9fec02d88884fbbd8add15ec4750e1d6cc60b4219",
     "width": 1560,
     "height": 1560,
-    "colours": 595,
-    "lumaDeviation": 47.58,
+    "colours": 599,
+    "lumaDeviation": 47.56,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h07-tee.jpg",
-      "sha256": "beb3f3b34de7639895b25f3e21995fd0a500b78a7947e56f605040b456e1780b",
+      "sha256": "ef0fe2ede54676b34cb417cb5d8e4f4b0fe44f683b87eb96181f065ddd37c976",
       "width": 1280,
       "height": 720,
-      "colours": 340,
+      "colours": 335,
       "lumaDeviation": 50.09,
       "onSheet": {
        "bounds": [
@@ -6792,18 +6792,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.03,
+       "meanChannelError": 1.01,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h07-top.jpg",
-      "sha256": "4e983d119307060ff3d3c0c6906de8b8349a307aee44954f26e6c787e73c5da4",
+      "sha256": "d44348f185ab0b9a802b389745c8787d0d127a730735e6b8d4d62ea46c7832d5",
       "width": 1280,
       "height": 720,
-      "colours": 334,
-      "lumaDeviation": 24.46,
+      "colours": 328,
+      "lumaDeviation": 24.41,
       "onSheet": {
        "bounds": [
         785,
@@ -6814,18 +6814,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.04,
+       "meanChannelError": 1.03,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h07-map.jpg",
-      "sha256": "3c671af2ea065682a49b6400b4e1af5b4e78e5da47c8605463106508fab070c6",
+      "sha256": "6b6c0872aa623f367a2e973a81c17392624581a63697b10ff351ab1166149f98",
       "width": 824,
       "height": 1830,
-      "colours": 390,
-      "lumaDeviation": 38.7,
+      "colours": 389,
+      "lumaDeviation": 38.69,
       "onSheet": {
        "bounds": [
         10,
@@ -6843,11 +6843,11 @@
      {
       "role": "approach",
       "file": "angso-h07-approach.jpg",
-      "sha256": "309f80a89cdb6fa8640651e19762c3d3afbaa2193ac5033e7d943b6c597c239a",
+      "sha256": "9bc9686210ef69817429c339a5c7412dd3cc8958184395125efc15bda1b80f63",
       "width": 1280,
       "height": 720,
-      "colours": 311,
-      "lumaDeviation": 47.47,
+      "colours": 313,
+      "lumaDeviation": 47.45,
       "onSheet": {
        "bounds": [
         500,
@@ -6858,7 +6858,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.35,
+       "meanChannelError": 1.24,
        "visibleFraction": 1
       }
      },
@@ -6887,7 +6887,7 @@
        "sha256": "ceb577e1344146252663a6007ec89c1870cbcac8f663565c6a6fd79d90c83d17",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -6924,20 +6924,20 @@
     },
     "role": "approach",
     "file": "angso-h07-approach.jpg",
-    "sha256": "309f80a89cdb6fa8640651e19762c3d3afbaa2193ac5033e7d943b6c597c239a",
+    "sha256": "9bc9686210ef69817429c339a5c7412dd3cc8958184395125efc15bda1b80f63",
     "width": 1280,
     "height": 720,
-    "colours": 311,
-    "lumaDeviation": 47.47,
+    "colours": 313,
+    "lumaDeviation": 47.45,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h07-approach.jpg",
-      "sha256": "309f80a89cdb6fa8640651e19762c3d3afbaa2193ac5033e7d943b6c597c239a",
+      "sha256": "9bc9686210ef69817429c339a5c7412dd3cc8958184395125efc15bda1b80f63",
       "width": 1280,
       "height": 720,
-      "colours": 311,
-      "lumaDeviation": 47.47
+      "colours": 313,
+      "lumaDeviation": 47.45
      }
     ],
     "camera": {
@@ -6976,20 +6976,20 @@
     },
     "role": "summary",
     "file": "angso-h08.jpg",
-    "sha256": "04f1facb57c5049caef7608a0b0dc453813e79239794afe6a7df370afee8dc52",
+    "sha256": "15a5d91ecc955daf25906b098e59e51c4973de0bcd5622bd83503481d23e8f2d",
     "width": 1560,
     "height": 1560,
-    "colours": 559,
-    "lumaDeviation": 47.32,
+    "colours": 561,
+    "lumaDeviation": 47.33,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h08-tee.jpg",
-      "sha256": "5689a47dec85599565313116e3a90c95209943a3772a66db7c273cd9c0f8b966",
+      "sha256": "98ebf49d76de00f43ce9e0c52462ebd50d5e756b0024cb9dc384f86375f482c3",
       "width": 1280,
       "height": 720,
-      "colours": 226,
-      "lumaDeviation": 49.45,
+      "colours": 219,
+      "lumaDeviation": 49.43,
       "onSheet": {
        "bounds": [
         10,
@@ -7000,18 +7000,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.16,
+       "meanChannelError": 1.12,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h08-top.jpg",
-      "sha256": "979d3da478e37449818046536b8b1ac5c2843bb6ffd112b0bcaf6b4b34795d0b",
+      "sha256": "4860a6a1e2e113b494bc63f2956ef5ddc032a06c7db8025779d30535481db895",
       "width": 1280,
       "height": 720,
-      "colours": 316,
-      "lumaDeviation": 27.5,
+      "colours": 318,
+      "lumaDeviation": 27.51,
       "onSheet": {
        "bounds": [
         785,
@@ -7022,18 +7022,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.995,
-       "meanChannelError": 1.38,
+       "meanChannelError": 1.35,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h08-map.jpg",
-      "sha256": "25c2bf3e8ea21cad57a06b8ea1eb1b9f19c751ab2a5496489113f769660f910f",
+      "sha256": "6f706b0dc7d3a88c9132466c58512b068f2a3dca093d55986721f4642beb4838",
       "width": 824,
       "height": 1830,
-      "colours": 404,
-      "lumaDeviation": 37.07,
+      "colours": 405,
+      "lumaDeviation": 37.06,
       "onSheet": {
        "bounds": [
         10,
@@ -7051,11 +7051,11 @@
      {
       "role": "approach",
       "file": "angso-h08-approach.jpg",
-      "sha256": "c71c0f70a0f04c809bef924bfb41f957a4d15edc84dff0c4c31735fa45c1e29a",
+      "sha256": "aa3b6b98ef72c3f44d9cbb7cb55035af65b946de4a5b6391b0ea250a97a985be",
       "width": 1280,
       "height": 720,
-      "colours": 251,
-      "lumaDeviation": 55.21,
+      "colours": 258,
+      "lumaDeviation": 55.18,
       "onSheet": {
        "bounds": [
         500,
@@ -7095,7 +7095,7 @@
        "sha256": "d34ddec07d470dc4c348d3a2f8727a764ea86051c109496220d15a9602bbd7a1",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -7132,20 +7132,20 @@
     },
     "role": "approach",
     "file": "angso-h08-approach.jpg",
-    "sha256": "c71c0f70a0f04c809bef924bfb41f957a4d15edc84dff0c4c31735fa45c1e29a",
+    "sha256": "aa3b6b98ef72c3f44d9cbb7cb55035af65b946de4a5b6391b0ea250a97a985be",
     "width": 1280,
     "height": 720,
-    "colours": 251,
-    "lumaDeviation": 55.21,
+    "colours": 258,
+    "lumaDeviation": 55.18,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h08-approach.jpg",
-      "sha256": "c71c0f70a0f04c809bef924bfb41f957a4d15edc84dff0c4c31735fa45c1e29a",
+      "sha256": "aa3b6b98ef72c3f44d9cbb7cb55035af65b946de4a5b6391b0ea250a97a985be",
       "width": 1280,
       "height": 720,
-      "colours": 251,
-      "lumaDeviation": 55.21
+      "colours": 258,
+      "lumaDeviation": 55.18
      }
     ],
     "camera": {
@@ -7184,20 +7184,20 @@
     },
     "role": "summary",
     "file": "angso-h09.jpg",
-    "sha256": "e4dd0a0c6b0a6fe34c1d7c2482e37a44788882c58a82c27769512ee5512c49d1",
+    "sha256": "1395206bd0ccb0dc88b90598bb0d36f24cbdaf27878a8948e4fceafa532ffff9",
     "width": 1560,
     "height": 1560,
     "colours": 640,
-    "lumaDeviation": 46.18,
+    "lumaDeviation": 46.16,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h09-tee.jpg",
-      "sha256": "e0c2d76498e1a4918e50b51441c40f339844fda742f539246e9f4b9d0a169c36",
+      "sha256": "f5e95d130198b0b24bbbb6b38cc439d7d1efc0ae47c9512af08f0931133dbae3",
       "width": 1280,
       "height": 720,
-      "colours": 346,
-      "lumaDeviation": 50.92,
+      "colours": 348,
+      "lumaDeviation": 50.95,
       "onSheet": {
        "bounds": [
         10,
@@ -7208,18 +7208,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.92,
+       "meanChannelError": 1,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h09-top.jpg",
-      "sha256": "e7e18df29e1628b2139be75a41fc12e957260d0a6d673c3fba6e6a6def025e3b",
+      "sha256": "7f9ac2c44f9b6b3df7e265e3a2b268466c5531708ad347b6be62d54444fb235a",
       "width": 1280,
       "height": 720,
-      "colours": 360,
-      "lumaDeviation": 27.81,
+      "colours": 367,
+      "lumaDeviation": 27.79,
       "onSheet": {
        "bounds": [
         785,
@@ -7229,15 +7229,15 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.995,
-       "meanChannelError": 1.48,
+       "correlation": 0.996,
+       "meanChannelError": 1.42,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h09-map.jpg",
-      "sha256": "a3476429e605c12a985e2ddbc0254afdc54d46f6fe34baad136fe81ec3fcc576",
+      "sha256": "e746c464441b3af8dba19aa52e39bc77f07cc819ed7ee68f99ff7f6f0dde2e96",
       "width": 824,
       "height": 1830,
       "colours": 450,
@@ -7259,11 +7259,11 @@
      {
       "role": "approach",
       "file": "angso-h09-approach.jpg",
-      "sha256": "ce2f6ac742461675e1d2c6219fce05470ce784fb666deac21328be5d2e0a3b6a",
+      "sha256": "ce069fbac9e04d024b6a7eb9ca56204aa8f9bad5709b9b011202954bbc18b73d",
       "width": 1280,
       "height": 720,
-      "colours": 309,
-      "lumaDeviation": 49.86,
+      "colours": 308,
+      "lumaDeviation": 49.85,
       "onSheet": {
        "bounds": [
         500,
@@ -7274,7 +7274,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.02,
+       "meanChannelError": 0.98,
        "visibleFraction": 1
       }
      },
@@ -7303,7 +7303,7 @@
        "sha256": "249cac80ba68e33f0861bb78c29fc136b5a3aaa94039fdf32a34f6259484714e",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -7333,20 +7333,20 @@
     },
     "role": "approach",
     "file": "angso-h09-approach.jpg",
-    "sha256": "ce2f6ac742461675e1d2c6219fce05470ce784fb666deac21328be5d2e0a3b6a",
+    "sha256": "ce069fbac9e04d024b6a7eb9ca56204aa8f9bad5709b9b011202954bbc18b73d",
     "width": 1280,
     "height": 720,
-    "colours": 309,
-    "lumaDeviation": 49.86,
+    "colours": 308,
+    "lumaDeviation": 49.85,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h09-approach.jpg",
-      "sha256": "ce2f6ac742461675e1d2c6219fce05470ce784fb666deac21328be5d2e0a3b6a",
+      "sha256": "ce069fbac9e04d024b6a7eb9ca56204aa8f9bad5709b9b011202954bbc18b73d",
       "width": 1280,
       "height": 720,
-      "colours": 309,
-      "lumaDeviation": 49.86
+      "colours": 308,
+      "lumaDeviation": 49.85
      }
     ],
     "camera": {
@@ -7385,20 +7385,20 @@
     },
     "role": "summary",
     "file": "angso-h10.jpg",
-    "sha256": "05500e3e6d31cb56e3aba21df453d36e80106b40b5a4739cb9cfb4a7919243fa",
+    "sha256": "9d206defc4d0c040eb0f3594481dba9b8ab7f584db404d19e0c998c27a408aaa",
     "width": 1560,
     "height": 1560,
-    "colours": 644,
+    "colours": 650,
     "lumaDeviation": 47.89,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h10-tee.jpg",
-      "sha256": "0da9a507599677ef7c0243628b8c6302e3c9aba4a4904a880a9f21d19bcd3df8",
+      "sha256": "eeba50cb1842bb71c1c9ddc212da560b29a9ba396b03b908550c62602b713dfb",
       "width": 1280,
       "height": 720,
-      "colours": 357,
-      "lumaDeviation": 48.39,
+      "colours": 355,
+      "lumaDeviation": 48.38,
       "onSheet": {
        "bounds": [
         10,
@@ -7416,11 +7416,11 @@
      {
       "role": "top",
       "file": "angso-h10-top.jpg",
-      "sha256": "045307e1b0ca26a9482c1387f4141b725d5dcbf905cbe04cc4581bc92b5bca2a",
+      "sha256": "be32f8c0c0a813877825a572e04ed324bb3f4844de1797503006ed8db5c2d1fb",
       "width": 1280,
       "height": 720,
-      "colours": 348,
-      "lumaDeviation": 28.32,
+      "colours": 346,
+      "lumaDeviation": 28.35,
       "onSheet": {
        "bounds": [
         785,
@@ -7431,14 +7431,14 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.994,
-       "meanChannelError": 1.52,
+       "meanChannelError": 1.58,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h10-map.jpg",
-      "sha256": "46f144967aefa2748fcab0fc82134c2ea4075249f0b8314e96fef892db16abfa",
+      "sha256": "ea454ce14851f5398c7634fb1865c1f95230e5ff980774fb9ac8b08b4a1c76ea",
       "width": 824,
       "height": 1830,
       "colours": 451,
@@ -7460,10 +7460,10 @@
      {
       "role": "approach",
       "file": "angso-h10-approach.jpg",
-      "sha256": "9745c32298881bf4b61fc863e90a2a8f4e08ac9b134216cca4f7ef57c04413bf",
+      "sha256": "c426b095ec4cc30db6d6c099a8f5fad7d4827369e1cd3926ebf7674019e366b5",
       "width": 1280,
       "height": 720,
-      "colours": 296,
+      "colours": 285,
       "lumaDeviation": 51.27,
       "onSheet": {
        "bounds": [
@@ -7475,7 +7475,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 0.99,
+       "meanChannelError": 1.08,
        "visibleFraction": 1
       }
      },
@@ -7504,7 +7504,7 @@
        "sha256": "cf80fb0a12f34da19220f4bdd8be2ec6c191e96ad10bd7d1c2b87ac83749c778",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -7541,19 +7541,19 @@
     },
     "role": "approach",
     "file": "angso-h10-approach.jpg",
-    "sha256": "9745c32298881bf4b61fc863e90a2a8f4e08ac9b134216cca4f7ef57c04413bf",
+    "sha256": "c426b095ec4cc30db6d6c099a8f5fad7d4827369e1cd3926ebf7674019e366b5",
     "width": 1280,
     "height": 720,
-    "colours": 296,
+    "colours": 285,
     "lumaDeviation": 51.27,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h10-approach.jpg",
-      "sha256": "9745c32298881bf4b61fc863e90a2a8f4e08ac9b134216cca4f7ef57c04413bf",
+      "sha256": "c426b095ec4cc30db6d6c099a8f5fad7d4827369e1cd3926ebf7674019e366b5",
       "width": 1280,
       "height": 720,
-      "colours": 296,
+      "colours": 285,
       "lumaDeviation": 51.27
      }
     ],
@@ -7593,20 +7593,20 @@
     },
     "role": "summary",
     "file": "angso-h11.jpg",
-    "sha256": "ae24e5cb0000d4d6836502e4d7f8a9128a3f1a6cd185c403bb5b1a1d6038f1b4",
+    "sha256": "39ba5a6059c63bf4a9605efb2505e912e35c4ceab3eda8675f0d0c05869c03f9",
     "width": 1560,
     "height": 1560,
-    "colours": 637,
+    "colours": 632,
     "lumaDeviation": 48.42,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h11-tee.jpg",
-      "sha256": "e79a89b2c0444e6bf9800d85069431b6d006890dfd38bfa55899ad449c9a7e26",
+      "sha256": "630831685df80392c1cc4af2a66902c92bad42faac85d49a41c4929008d42c54",
       "width": 1280,
       "height": 720,
-      "colours": 398,
-      "lumaDeviation": 50.37,
+      "colours": 392,
+      "lumaDeviation": 50.39,
       "onSheet": {
        "bounds": [
         10,
@@ -7617,18 +7617,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.94,
+       "meanChannelError": 0.95,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h11-top.jpg",
-      "sha256": "64510db94400caddd84312c95eac7faa190291f16d4d0efbde8b9073deb1e783",
+      "sha256": "658f5f745c55f24d16d5b07b5bd74b8d4caaacb3f149381cd30fcca1ededb54f",
       "width": 1280,
       "height": 720,
-      "colours": 332,
-      "lumaDeviation": 26.68,
+      "colours": 324,
+      "lumaDeviation": 26.62,
       "onSheet": {
        "bounds": [
         785,
@@ -7638,18 +7638,18 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.993,
-       "meanChannelError": 1.34,
+       "correlation": 0.994,
+       "meanChannelError": 1.36,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h11-map.jpg",
-      "sha256": "877e5261d84a0807951ba2b32383310c3442a33624d1874b84a5cde2d07725d7",
+      "sha256": "4ce6dd14991f80121afc11832fef517571d7f5ae4141cc71d9b874420e3509de",
       "width": 824,
       "height": 1830,
-      "colours": 425,
+      "colours": 424,
       "lumaDeviation": 39.77,
       "onSheet": {
        "bounds": [
@@ -7668,11 +7668,11 @@
      {
       "role": "approach",
       "file": "angso-h11-approach.jpg",
-      "sha256": "da6281c9d348e26d1f4cf9647a53697133ed1204f94bab4659bcf80229e352e8",
+      "sha256": "74e95433d5f2666b304394cbaac27905d8420babceff2be6eba0cf9a931f88a6",
       "width": 1280,
       "height": 720,
-      "colours": 296,
-      "lumaDeviation": 50.9,
+      "colours": 299,
+      "lumaDeviation": 50.91,
       "onSheet": {
        "bounds": [
         500,
@@ -7682,8 +7682,8 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.999,
-       "meanChannelError": 1.16,
+       "correlation": 1,
+       "meanChannelError": 1.01,
        "visibleFraction": 1
       }
      },
@@ -7712,7 +7712,7 @@
        "sha256": "478c38f7a1a942411f6aca2a698ec90618cebf4d4e934fb95f675135d6058e7f",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -7749,20 +7749,20 @@
     },
     "role": "approach",
     "file": "angso-h11-approach.jpg",
-    "sha256": "da6281c9d348e26d1f4cf9647a53697133ed1204f94bab4659bcf80229e352e8",
+    "sha256": "74e95433d5f2666b304394cbaac27905d8420babceff2be6eba0cf9a931f88a6",
     "width": 1280,
     "height": 720,
-    "colours": 296,
-    "lumaDeviation": 50.9,
+    "colours": 299,
+    "lumaDeviation": 50.91,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h11-approach.jpg",
-      "sha256": "da6281c9d348e26d1f4cf9647a53697133ed1204f94bab4659bcf80229e352e8",
+      "sha256": "74e95433d5f2666b304394cbaac27905d8420babceff2be6eba0cf9a931f88a6",
       "width": 1280,
       "height": 720,
-      "colours": 296,
-      "lumaDeviation": 50.9
+      "colours": 299,
+      "lumaDeviation": 50.91
      }
     ],
     "camera": {
@@ -7801,19 +7801,19 @@
     },
     "role": "summary",
     "file": "angso-h12.jpg",
-    "sha256": "6d7f132a9084855c4c7e9abab36bbd135a1779bd6fdbd5d8727cbb1148e01c11",
+    "sha256": "3bcd5ca2852c16323d580bba34057560865d11a906fc0af8459e5dccd941ae78",
     "width": 1560,
     "height": 1560,
-    "colours": 675,
-    "lumaDeviation": 42.08,
+    "colours": 678,
+    "lumaDeviation": 42.07,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h12-tee.jpg",
-      "sha256": "332780b4923425a4edabc63404be21f12c5ce11ab72fc9b1962ff5963e293d0e",
+      "sha256": "76b42864d8708ec831cd3cfbce571533c2364f3168225e8091ffa4940003c666",
       "width": 1280,
       "height": 720,
-      "colours": 388,
+      "colours": 398,
       "lumaDeviation": 49.9,
       "onSheet": {
        "bounds": [
@@ -7825,18 +7825,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.22,
+       "meanChannelError": 1.25,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h12-top.jpg",
-      "sha256": "a5a341938b167389f87cc48be3bf21132e72deb2c774596b380112c666c90ec6",
+      "sha256": "98119b4a2f428f0fa0cb3b489264aa70ab384b5a6c83173c73e52d48e0ba6e1f",
       "width": 1280,
       "height": 720,
-      "colours": 315,
-      "lumaDeviation": 25.73,
+      "colours": 309,
+      "lumaDeviation": 25.7,
       "onSheet": {
        "bounds": [
         785,
@@ -7847,14 +7847,14 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.26,
+       "meanChannelError": 1.18,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h12-map.jpg",
-      "sha256": "393a99cedd32c60129f808d839f54d8f962fcafc09222283e54dafd9eef82a98",
+      "sha256": "8f32797ca3910ca617bfa3eed58860b9b94218dbc47001f750d977af75b13578",
       "width": 824,
       "height": 1830,
       "colours": 450,
@@ -7876,11 +7876,11 @@
      {
       "role": "approach",
       "file": "angso-h12-approach.jpg",
-      "sha256": "9d086fb14ea75395f291d26fe801dd39f35f78daa0f5e94cb390f1734f86b987",
+      "sha256": "d2e426685e303dfd8d39a14b6548bf38bc517748762b47e95454505c431b7ef3",
       "width": 1280,
       "height": 720,
-      "colours": 310,
-      "lumaDeviation": 44.18,
+      "colours": 294,
+      "lumaDeviation": 44.1,
       "onSheet": {
        "bounds": [
         500,
@@ -7891,7 +7891,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.09,
+       "meanChannelError": 1.18,
        "visibleFraction": 1
       }
      },
@@ -7920,7 +7920,7 @@
        "sha256": "57124e2395e67978f17113c7b53cbc2203c8b6ec9d7c1b953d9468cfd9c25edc",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -7950,20 +7950,20 @@
     },
     "role": "approach",
     "file": "angso-h12-approach.jpg",
-    "sha256": "9d086fb14ea75395f291d26fe801dd39f35f78daa0f5e94cb390f1734f86b987",
+    "sha256": "d2e426685e303dfd8d39a14b6548bf38bc517748762b47e95454505c431b7ef3",
     "width": 1280,
     "height": 720,
-    "colours": 310,
-    "lumaDeviation": 44.18,
+    "colours": 294,
+    "lumaDeviation": 44.1,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h12-approach.jpg",
-      "sha256": "9d086fb14ea75395f291d26fe801dd39f35f78daa0f5e94cb390f1734f86b987",
+      "sha256": "d2e426685e303dfd8d39a14b6548bf38bc517748762b47e95454505c431b7ef3",
       "width": 1280,
       "height": 720,
-      "colours": 310,
-      "lumaDeviation": 44.18
+      "colours": 294,
+      "lumaDeviation": 44.1
      }
     ],
     "camera": {
@@ -8002,20 +8002,20 @@
     },
     "role": "summary",
     "file": "angso-h13.jpg",
-    "sha256": "fa9cee1c1dd884de4e446481bed1bd791711172e29498650ac9a88c017333478",
+    "sha256": "5611895f3439c3d1444f819da9cd8b69d1f8470f1359d57b28b52f3521a6d43a",
     "width": 1560,
     "height": 1560,
-    "colours": 680,
+    "colours": 696,
     "lumaDeviation": 45.49,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h13-tee.jpg",
-      "sha256": "633c63f539ee4939c2cac5504c9aeaff41ddb47ed5711d82176297a9df133f8e",
+      "sha256": "1d5896faba5e671cc6777003d099e916b9c4e01fc8cb6b33694af0af05851bb6",
       "width": 1280,
       "height": 720,
-      "colours": 336,
-      "lumaDeviation": 50.84,
+      "colours": 342,
+      "lumaDeviation": 50.88,
       "onSheet": {
        "bounds": [
         10,
@@ -8026,18 +8026,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.85,
+       "meanChannelError": 0.83,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h13-top.jpg",
-      "sha256": "0a360cdef3733ea2600a9ae979f47490df8b78abe5aef0dcbe1c05f8fa970197",
+      "sha256": "317272d1bc8fc7bdceffb9f6116fe3e516d7b21a07525fa83d526aae79b59e9f",
       "width": 1280,
       "height": 720,
-      "colours": 348,
-      "lumaDeviation": 28.65,
+      "colours": 339,
+      "lumaDeviation": 28.66,
       "onSheet": {
        "bounds": [
         785,
@@ -8047,19 +8047,19 @@
        ],
        "samples": 81,
        "matched": 81,
-       "correlation": 0.995,
-       "meanChannelError": 1.31,
+       "correlation": 0.994,
+       "meanChannelError": 1.4,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h13-map.jpg",
-      "sha256": "a31c870b20e0d1336685b9dbeb3e8d19d3fab694ca5a456dfa0cf3b4d901b0c9",
+      "sha256": "69ab18b6e9fef43ebaad7ebe3da4d01e67852a1b69b200ea72a30b153d068b21",
       "width": 824,
       "height": 1830,
       "colours": 478,
-      "lumaDeviation": 38.76,
+      "lumaDeviation": 38.74,
       "onSheet": {
        "bounds": [
         10,
@@ -8077,10 +8077,10 @@
      {
       "role": "approach",
       "file": "angso-h13-approach.jpg",
-      "sha256": "1ce3f21c4e0c920c5236fd18f811cc0707463ccc057619a4852c42c6ead113b3",
+      "sha256": "9b9e9f15b91523e8e390090eba98571daeca115bb44bb1835107874962f3e635",
       "width": 1280,
       "height": 720,
-      "colours": 350,
+      "colours": 342,
       "lumaDeviation": 52.16,
       "onSheet": {
        "bounds": [
@@ -8121,7 +8121,7 @@
        "sha256": "ecf21656df8433dc5ae48cc03813887385507e88c9e37edf0cac991ed9154854",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -8151,19 +8151,19 @@
     },
     "role": "approach",
     "file": "angso-h13-approach.jpg",
-    "sha256": "1ce3f21c4e0c920c5236fd18f811cc0707463ccc057619a4852c42c6ead113b3",
+    "sha256": "9b9e9f15b91523e8e390090eba98571daeca115bb44bb1835107874962f3e635",
     "width": 1280,
     "height": 720,
-    "colours": 350,
+    "colours": 342,
     "lumaDeviation": 52.16,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h13-approach.jpg",
-      "sha256": "1ce3f21c4e0c920c5236fd18f811cc0707463ccc057619a4852c42c6ead113b3",
+      "sha256": "9b9e9f15b91523e8e390090eba98571daeca115bb44bb1835107874962f3e635",
       "width": 1280,
       "height": 720,
-      "colours": 350,
+      "colours": 342,
       "lumaDeviation": 52.16
      }
     ],
@@ -8203,19 +8203,19 @@
     },
     "role": "summary",
     "file": "angso-h14.jpg",
-    "sha256": "2170f7836c30bbfc56eb80698712464fdc39b931f40059bbfd2a1f8bcae34b66",
+    "sha256": "630567025ddeefbb1c9b986299b8cc38c613612eb7fdcde21b9ec0a24f230e16",
     "width": 1560,
     "height": 1560,
-    "colours": 607,
+    "colours": 598,
     "lumaDeviation": 45.04,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h14-tee.jpg",
-      "sha256": "21224054aa9a032d9085cf07103d956fc89969b693f8dde583aa2b2dc07c483b",
+      "sha256": "e94eb1b35fb9e8f112e9de29006e22712c8c60d79f15e537fb4908b66397dc5d",
       "width": 1280,
       "height": 720,
-      "colours": 307,
+      "colours": 301,
       "lumaDeviation": 49.03,
       "onSheet": {
        "bounds": [
@@ -8227,18 +8227,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.87,
+       "meanChannelError": 0.9,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h14-top.jpg",
-      "sha256": "bef10a70110da73f2bb88808867b2d832964cbe1ecd0ef0edccc23c043e6b8be",
+      "sha256": "d4bcdd4d682bcc04b8b9d7617901562918dca6b1ad0d24c1ba4e146a5e279859",
       "width": 1280,
       "height": 720,
-      "colours": 314,
-      "lumaDeviation": 30.73,
+      "colours": 312,
+      "lumaDeviation": 30.67,
       "onSheet": {
        "bounds": [
         785,
@@ -8249,18 +8249,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.997,
-       "meanChannelError": 1.42,
+       "meanChannelError": 1.46,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h14-map.jpg",
-      "sha256": "eaf23ae89aa72ec078f08e7a4d95a8538984fc4382ad8927ea390bed4a89696a",
+      "sha256": "c6504a3c99ce06c270ae07f40ae0daeedc72ab5c7ec5aa9ad217cbe831400a54",
       "width": 824,
       "height": 1830,
       "colours": 422,
-      "lumaDeviation": 38.19,
+      "lumaDeviation": 38.21,
       "onSheet": {
        "bounds": [
         10,
@@ -8278,11 +8278,11 @@
      {
       "role": "approach",
       "file": "angso-h14-approach.jpg",
-      "sha256": "63e4e221d633cbd0f47dae5fdafde6003c2b7a1325d4416b10c1494dfdba6967",
+      "sha256": "f7a213cfeab932df2c2b8b1bd417b3ba62f7949b05817882eef232865cfdc757",
       "width": 1280,
       "height": 720,
-      "colours": 302,
-      "lumaDeviation": 48.34,
+      "colours": 301,
+      "lumaDeviation": 48.33,
       "onSheet": {
        "bounds": [
         500,
@@ -8293,7 +8293,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.58,
+       "meanChannelError": 1.43,
        "visibleFraction": 1
       }
      },
@@ -8322,7 +8322,7 @@
        "sha256": "96453644e30794a560e0712835167f21410f17585df40ef5dd9b23785dfa386f",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -8352,20 +8352,20 @@
     },
     "role": "approach",
     "file": "angso-h14-approach.jpg",
-    "sha256": "63e4e221d633cbd0f47dae5fdafde6003c2b7a1325d4416b10c1494dfdba6967",
+    "sha256": "f7a213cfeab932df2c2b8b1bd417b3ba62f7949b05817882eef232865cfdc757",
     "width": 1280,
     "height": 720,
-    "colours": 302,
-    "lumaDeviation": 48.34,
+    "colours": 301,
+    "lumaDeviation": 48.33,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h14-approach.jpg",
-      "sha256": "63e4e221d633cbd0f47dae5fdafde6003c2b7a1325d4416b10c1494dfdba6967",
+      "sha256": "f7a213cfeab932df2c2b8b1bd417b3ba62f7949b05817882eef232865cfdc757",
       "width": 1280,
       "height": 720,
-      "colours": 302,
-      "lumaDeviation": 48.34
+      "colours": 301,
+      "lumaDeviation": 48.33
      }
     ],
     "camera": {
@@ -8404,20 +8404,20 @@
     },
     "role": "summary",
     "file": "angso-h15.jpg",
-    "sha256": "c19b47e2996b5447dd1e8e9bd2257e8d61a79c37f1fe9674ba4942cfa9ce3977",
+    "sha256": "8f73fbaa1c5d36af4542a343c23be84487de6a191cb619353898b61e22cf0104",
     "width": 1560,
     "height": 1560,
-    "colours": 670,
-    "lumaDeviation": 43.63,
+    "colours": 669,
+    "lumaDeviation": 43.64,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h15-tee.jpg",
-      "sha256": "378e575f29f408e629152235b3ed90e83285203c4e6df191788475f997fca384",
+      "sha256": "6d8043e7d42dd9348fc48aa4bfb65d05c84bdc73f11d24fa6e90d0747ef18753",
       "width": 1280,
       "height": 720,
-      "colours": 312,
-      "lumaDeviation": 50.53,
+      "colours": 305,
+      "lumaDeviation": 50.55,
       "onSheet": {
        "bounds": [
         10,
@@ -8428,18 +8428,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.02,
+       "meanChannelError": 1,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h15-top.jpg",
-      "sha256": "752aec50c273ab405ff9035909ea195c7c6582c027ee6ffeae157087b3ffa4a2",
+      "sha256": "ba888dd1b655682d97826b9a50b883512d0abb508180ff44914b438c484a4482",
       "width": 1280,
       "height": 720,
-      "colours": 300,
-      "lumaDeviation": 25.47,
+      "colours": 307,
+      "lumaDeviation": 25.46,
       "onSheet": {
        "bounds": [
         785,
@@ -8450,18 +8450,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.998,
-       "meanChannelError": 1.18,
+       "meanChannelError": 1.11,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h15-map.jpg",
-      "sha256": "61d3c6725e66655f3e06755c2723d75e7f0cf98a2d41da351883747eff2b44a0",
+      "sha256": "0b0efd2a4f25ad61e462af52b906df17ca8412840b3ab13ab52606a6f54f7d5a",
       "width": 824,
       "height": 1830,
-      "colours": 492,
-      "lumaDeviation": 41.75,
+      "colours": 493,
+      "lumaDeviation": 41.74,
       "onSheet": {
        "bounds": [
         10,
@@ -8479,11 +8479,11 @@
      {
       "role": "approach",
       "file": "angso-h15-approach.jpg",
-      "sha256": "6ed88fd29d2dcb58870998440f01d23025466b0fdb854b033e9f50f8a7ba2697",
+      "sha256": "bbe63ec405ed8e2587b638a7b04b7cae5fb81e238ea3d67b7388720baa1ac1c4",
       "width": 1280,
       "height": 720,
-      "colours": 384,
-      "lumaDeviation": 45.06,
+      "colours": 377,
+      "lumaDeviation": 45.02,
       "onSheet": {
        "bounds": [
         500,
@@ -8523,7 +8523,7 @@
        "sha256": "5249da513b3a31639403286c166c14ae80c1d65f9741548e370c32e594a5a4bf",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -8553,20 +8553,20 @@
     },
     "role": "approach",
     "file": "angso-h15-approach.jpg",
-    "sha256": "6ed88fd29d2dcb58870998440f01d23025466b0fdb854b033e9f50f8a7ba2697",
+    "sha256": "bbe63ec405ed8e2587b638a7b04b7cae5fb81e238ea3d67b7388720baa1ac1c4",
     "width": 1280,
     "height": 720,
-    "colours": 384,
-    "lumaDeviation": 45.06,
+    "colours": 377,
+    "lumaDeviation": 45.02,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h15-approach.jpg",
-      "sha256": "6ed88fd29d2dcb58870998440f01d23025466b0fdb854b033e9f50f8a7ba2697",
+      "sha256": "bbe63ec405ed8e2587b638a7b04b7cae5fb81e238ea3d67b7388720baa1ac1c4",
       "width": 1280,
       "height": 720,
-      "colours": 384,
-      "lumaDeviation": 45.06
+      "colours": 377,
+      "lumaDeviation": 45.02
      }
     ],
     "camera": {
@@ -8605,20 +8605,20 @@
     },
     "role": "summary",
     "file": "angso-h16.jpg",
-    "sha256": "816a126d7c6ad719f6763650218cf8a109c868b31803d065c3821dc1ce4a9272",
+    "sha256": "e7dbeb42cf6d2898cc61512f0364efa49277dbb058964bb85c958dd9b9de29ef",
     "width": 1560,
     "height": 1560,
-    "colours": 641,
+    "colours": 649,
     "lumaDeviation": 47.08,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h16-tee.jpg",
-      "sha256": "3da8aae540e46c00d70ea4273a56c2037faec5cea5a04f4da2de1bd3b4720009",
+      "sha256": "abe11435f1747220fbd386e43ca499886c05813f1dfdb7a1448e52f038fb2252",
       "width": 1280,
       "height": 720,
-      "colours": 311,
-      "lumaDeviation": 62.79,
+      "colours": 302,
+      "lumaDeviation": 62.82,
       "onSheet": {
        "bounds": [
         10,
@@ -8629,18 +8629,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.73,
+       "meanChannelError": 0.78,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h16-top.jpg",
-      "sha256": "23c347d6aca579d4cd58346cf461c0a3779ca7b7ded36a6c51e23d551cab3f44",
+      "sha256": "cc817e04dfa8bb3e82a4d9f023947936b01a340dd4c84e09c7d2910bc74c3889",
       "width": 1280,
       "height": 720,
-      "colours": 365,
-      "lumaDeviation": 27.04,
+      "colours": 369,
+      "lumaDeviation": 27.08,
       "onSheet": {
        "bounds": [
         785,
@@ -8651,18 +8651,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.996,
-       "meanChannelError": 1.33,
+       "meanChannelError": 1.32,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h16-map.jpg",
-      "sha256": "552029cb4fefd9c293186fc093e3b322ce42433e1d230c27e202c82b017e6aeb",
+      "sha256": "5af6ffdbda2547a6fd9f53b33e6f96906dc170f50495f3d23eb7f36b630e98bc",
       "width": 824,
       "height": 1830,
       "colours": 463,
-      "lumaDeviation": 38.61,
+      "lumaDeviation": 38.62,
       "onSheet": {
        "bounds": [
         10,
@@ -8673,18 +8673,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.999,
-       "meanChannelError": 1.27,
+       "meanChannelError": 1.26,
        "visibleFraction": 0.965
       }
      },
      {
       "role": "approach",
       "file": "angso-h16-approach.jpg",
-      "sha256": "991b57b9b56bb31464e01416a74fa01720e8d5d414070e6503909727bb4a0bba",
+      "sha256": "e81ff514f68db9bb7be500dbba238c063b9c0c1f886a6e27025cec483a8525ea",
       "width": 1280,
       "height": 720,
-      "colours": 309,
-      "lumaDeviation": 56.33,
+      "colours": 304,
+      "lumaDeviation": 56.32,
       "onSheet": {
        "bounds": [
         500,
@@ -8695,7 +8695,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.12,
+       "meanChannelError": 1.13,
        "visibleFraction": 1
       }
      },
@@ -8724,7 +8724,7 @@
        "sha256": "8df500d81019cebdbbf9b538e2b57412203923f57ab7a4397ddc583924bba2ff",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -8754,20 +8754,20 @@
     },
     "role": "approach",
     "file": "angso-h16-approach.jpg",
-    "sha256": "991b57b9b56bb31464e01416a74fa01720e8d5d414070e6503909727bb4a0bba",
+    "sha256": "e81ff514f68db9bb7be500dbba238c063b9c0c1f886a6e27025cec483a8525ea",
     "width": 1280,
     "height": 720,
-    "colours": 309,
-    "lumaDeviation": 56.33,
+    "colours": 304,
+    "lumaDeviation": 56.32,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h16-approach.jpg",
-      "sha256": "991b57b9b56bb31464e01416a74fa01720e8d5d414070e6503909727bb4a0bba",
+      "sha256": "e81ff514f68db9bb7be500dbba238c063b9c0c1f886a6e27025cec483a8525ea",
       "width": 1280,
       "height": 720,
-      "colours": 309,
-      "lumaDeviation": 56.33
+      "colours": 304,
+      "lumaDeviation": 56.32
      }
     ],
     "camera": {
@@ -8806,20 +8806,20 @@
     },
     "role": "summary",
     "file": "angso-h17.jpg",
-    "sha256": "2f2df047890d03a6f0ef408153f6c0be6ce96e9ce94ae0576a047b8f27a024be",
+    "sha256": "4f025ea5f4ce2beb00ce85d400472223c446817da0f140b552a8724df9357d0e",
     "width": 1560,
     "height": 1560,
-    "colours": 696,
+    "colours": 693,
     "lumaDeviation": 48.63,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h17-tee.jpg",
-      "sha256": "05e1a85cea57a5188637f4c857f7da6c6d874690590bdcc6785fab138a17ef33",
+      "sha256": "72d5c948567aa7daa6523f7da9a4d67248d636e60e769a2e35e577fe441aed03",
       "width": 1280,
       "height": 720,
-      "colours": 363,
-      "lumaDeviation": 52.05,
+      "colours": 356,
+      "lumaDeviation": 52.07,
       "onSheet": {
        "bounds": [
         10,
@@ -8830,18 +8830,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.17,
+       "meanChannelError": 1.11,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h17-top.jpg",
-      "sha256": "e424d1abb58b3512172a2a3fa641f16bc7f4e8855297540d204a5e49a65f2594",
+      "sha256": "ed0a48145afa51f8850baf3f62867ed4b99b9ee5f6318289f6824ef3bbc1c4b3",
       "width": 1280,
       "height": 720,
       "colours": 346,
-      "lumaDeviation": 29.54,
+      "lumaDeviation": 29.6,
       "onSheet": {
        "bounds": [
         785,
@@ -8852,18 +8852,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.995,
-       "meanChannelError": 1.39,
+       "meanChannelError": 1.29,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h17-map.jpg",
-      "sha256": "a5711b17411c59501e8ee07bb2cf8802a64ec52722aee6212f8989d960ba826d",
+      "sha256": "16ec99fe53ed77b41eaa764aab8559179099c59bbc718ce693718e5788d6b788",
       "width": 824,
       "height": 1830,
       "colours": 556,
-      "lumaDeviation": 39.95,
+      "lumaDeviation": 39.92,
       "onSheet": {
        "bounds": [
         10,
@@ -8881,11 +8881,11 @@
      {
       "role": "approach",
       "file": "angso-h17-approach.jpg",
-      "sha256": "cd7271fb76e7d54927a2fd60e8a0ada21972680ad83fe72cf9ac72fbef85e091",
+      "sha256": "e8089ba3359d8b319835a3da8046df393657b502a349166fb170fdfab8617968",
       "width": 1280,
       "height": 720,
-      "colours": 390,
-      "lumaDeviation": 52.9,
+      "colours": 391,
+      "lumaDeviation": 52.87,
       "onSheet": {
        "bounds": [
         500,
@@ -8896,7 +8896,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.08,
+       "meanChannelError": 1.06,
        "visibleFraction": 1
       }
      },
@@ -8925,7 +8925,7 @@
        "sha256": "dcd48565f6f3774eebc34d348f018102ad4cbe795b5925a4d9628df72046c689",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -8962,20 +8962,20 @@
     },
     "role": "approach",
     "file": "angso-h17-approach.jpg",
-    "sha256": "cd7271fb76e7d54927a2fd60e8a0ada21972680ad83fe72cf9ac72fbef85e091",
+    "sha256": "e8089ba3359d8b319835a3da8046df393657b502a349166fb170fdfab8617968",
     "width": 1280,
     "height": 720,
-    "colours": 390,
-    "lumaDeviation": 52.9,
+    "colours": 391,
+    "lumaDeviation": 52.87,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h17-approach.jpg",
-      "sha256": "cd7271fb76e7d54927a2fd60e8a0ada21972680ad83fe72cf9ac72fbef85e091",
+      "sha256": "e8089ba3359d8b319835a3da8046df393657b502a349166fb170fdfab8617968",
       "width": 1280,
       "height": 720,
-      "colours": 390,
-      "lumaDeviation": 52.9
+      "colours": 391,
+      "lumaDeviation": 52.87
      }
     ],
     "camera": {
@@ -9014,20 +9014,20 @@
     },
     "role": "summary",
     "file": "angso-h18.jpg",
-    "sha256": "28d06453f0b70d247204e5c1505fd9074b34b0b3f4d48a9ef4875cc49e4a2e1f",
+    "sha256": "28f83b57b71e4534b3a75bfd5870b8a1e09c50dc4922449b7707fd83965cffdf",
     "width": 1560,
     "height": 1560,
-    "colours": 634,
+    "colours": 630,
     "lumaDeviation": 48.75,
     "panels": [
      {
       "role": "tee",
       "file": "angso-h18-tee.jpg",
-      "sha256": "e0f8df192a0c56c675c1ebab3cbf4038aa6d6418d8a69a7fce4e608713750433",
+      "sha256": "f1b95d6ba2746d95fbd90636f4ff41f84c3f0d50fa389c6c32c119e02a4d2431",
       "width": 1280,
       "height": 720,
-      "colours": 302,
-      "lumaDeviation": 54.15,
+      "colours": 295,
+      "lumaDeviation": 54.17,
       "onSheet": {
        "bounds": [
         10,
@@ -9038,17 +9038,17 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 0.87,
+       "meanChannelError": 0.82,
        "visibleFraction": 1
       }
      },
      {
       "role": "top",
       "file": "angso-h18-top.jpg",
-      "sha256": "a8e771e0e43d2c2d30386bd82adbe21207a80f34e86b6a7e71d039ebdc22570b",
+      "sha256": "8e470e54778dbab21b3f10ca93836fabd5563ad6d459b0642b1b189e1a4c08a0",
       "width": 1280,
       "height": 720,
-      "colours": 364,
+      "colours": 379,
       "lumaDeviation": 30.36,
       "onSheet": {
        "bounds": [
@@ -9060,18 +9060,18 @@
        "samples": 81,
        "matched": 81,
        "correlation": 0.995,
-       "meanChannelError": 1.59,
+       "meanChannelError": 1.55,
        "visibleFraction": 1
       }
      },
      {
       "role": "map",
       "file": "angso-h18-map.jpg",
-      "sha256": "4da687c922bea335e5d1018ec7ea1e6af660f435a6f7297b56e859cb6a4014f1",
+      "sha256": "10b3354e602cc3b9b48ca6be600c0b9db8c69bc4b300a5aa64c24c8ab17f0e74",
       "width": 824,
       "height": 1830,
       "colours": 477,
-      "lumaDeviation": 39.12,
+      "lumaDeviation": 39.1,
       "onSheet": {
        "bounds": [
         10,
@@ -9089,11 +9089,11 @@
      {
       "role": "approach",
       "file": "angso-h18-approach.jpg",
-      "sha256": "1cba827da19b829908ab7ba28bbbc9ebd01055ac305d6cc5b44f5e1c4a36e9c3",
+      "sha256": "e9ceb50e7046789100f55ed4de6f4cb440aabc3a6d7a01c0d696429537b2d688",
       "width": 1280,
       "height": 720,
-      "colours": 278,
-      "lumaDeviation": 53.86,
+      "colours": 267,
+      "lumaDeviation": 53.87,
       "onSheet": {
        "bounds": [
         500,
@@ -9104,7 +9104,7 @@
        "samples": 81,
        "matched": 81,
        "correlation": 1,
-       "meanChannelError": 1.02,
+       "meanChannelError": 1.08,
        "visibleFraction": 1
       }
      },
@@ -9133,7 +9133,7 @@
        "sha256": "5d91950d6d84944f2aed8fd94c3adb415cf13c95250ba347beca54307d679770",
        "acquisitionSha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4",
        "rendererSha256": "e8990c7a5645324cb981cc0f0a62266e096d80e36b1e68ef57a0c31186e3bb69",
-       "reviewSha256": "daaf6239cd89241e43a8ed1a736f81ad538d5444f758a595d0f1c9a918473808",
+       "reviewSha256": "2a9fefebf1c9d08a6508280cc05db5c7badfb94b093521267b31676562cb74a1",
        "coverage": 1,
        "windows": [
         {
@@ -9163,20 +9163,20 @@
     },
     "role": "approach",
     "file": "angso-h18-approach.jpg",
-    "sha256": "1cba827da19b829908ab7ba28bbbc9ebd01055ac305d6cc5b44f5e1c4a36e9c3",
+    "sha256": "e9ceb50e7046789100f55ed4de6f4cb440aabc3a6d7a01c0d696429537b2d688",
     "width": 1280,
     "height": 720,
-    "colours": 278,
-    "lumaDeviation": 53.86,
+    "colours": 267,
+    "lumaDeviation": 53.87,
     "panels": [
      {
       "role": "approach",
       "file": "angso-h18-approach.jpg",
-      "sha256": "1cba827da19b829908ab7ba28bbbc9ebd01055ac305d6cc5b44f5e1c4a36e9c3",
+      "sha256": "e9ceb50e7046789100f55ed4de6f4cb440aabc3a6d7a01c0d696429537b2d688",
       "width": 1280,
       "height": 720,
-      "colours": 278,
-      "lumaDeviation": 53.86
+      "colours": 267,
+      "lumaDeviation": 53.87
      }
     ],
     "camera": {
@@ -9204,7 +9204,7 @@
  "blind": {
   "reviewer": "claude-opus-5-5",
   "reviewedOn": "2026-12-15",
-  "manifestSha256": "3ebd3f4bd55e02b06ff9b067483a8c8d55ac4e6ea3bdc952bb3ff05c3b419161",
+  "manifestSha256": "8567e8617acb43e51538b62f665ef21ea4d47c12827942e27bb4d707c8a04b61",
   "sheets": [
    "angso-site-b01-detailed",
    "angso-site-b03-detailed",
@@ -9356,16 +9356,22 @@
    "angso-h18-approach": 1
   },
   "doubts": {
-   "angso-site-b07-map": "Phone map: the gravel area just right of and in front of the open shed's right end is empty, but the detailed view of the same shed (angso-site-b07-detailed) shows two large white motorhomes parked there, so the two renderers disagree about these vehicles.",
-   "angso-site-b07-detailed": "Detailed view: the concrete floor under the left (red-walled) end of the open shed has a speckled, noisy patch, roughly x 390-480 px, y 430-480 px, that does not match the smooth floor elsewhere and looks like a shadow or texture fault.",
-   "angso-site-b13-map": "Phone map: at the right gable end of the large grey hall a dark grey wedge seems to push through the wall (around x 715-760 px, y 930-1000 px), with a black strip along the base of the long wall below it. The terrain seems to cut through the building there; the detailed view shows a grass mound against the same gable."
+   "angso-site-b11-detailed": "The detailed camera sits inside a birch crown, so leaves and trunks fill the frame and only a small patch of the red wall and orange tile roof of the building shows through near the centre; the facility is effectively not visible.",
+   "angso-site-b11-map": "In the phone map a large, blurred, smeared green tree crown covers the building almost entirely; only fragments of red wall and orange roof are visible left of and above the trunk, so the facility is not visible and the crown looks like a low-detail blob rather than foliage.",
+   "angso-site-b05-detailed": "The detailed camera is so close to the hipped orange roof that the roof fills the left two thirds of the frame; no walls or footprint of the building can be seen, so the facility cannot be judged as a whole.",
+   "angso-site-b05-map": "In the phone map the dark clubhouse roof with its dormer fills the lower half of the frame and hides most of the hipped orange-roofed building behind it; only the roof top is visible.",
+   "angso-site-b13-map": "At the right gable end of the large hall a dark grey rock or terrain mass pokes through the corner of the end wall (lower right of the building), so the geometry appears to intersect. The hall roof is light blue here but silver-grey in the detailed view.",
+   "angso-site-b07-map": "The two white motorhomes parked on the gravel to the right of the open shelter in the detailed view are absent from the same gravel area in the phone map.",
+   "angso-site-b04a-map": "The shadow cast on the grass to the left of the annex and main building has hard, blocky, stair-stepped edges (left third of the frame, mid-height), which reads as shadow-map aliasing.",
+   "angso-h02": "Overhead detailed panel: a perfectly straight north-south tonal seam in the ground texture runs the full height of the frame between hole 2 and the lake shore, separating darker rough from a lighter strip. Phone map panel: the tan field to the right of the fairway has blocky stair-stepped edges (right side, level with the fairway bunker and again near the 140 m marker) rather than a natural field boundary.",
+   "angso-h09-approach": "The creek crossing in front of the green is drawn as an angular zigzag ribbon with sharp polygonal kinks across the left half of the frame, unlike the smooth creek in the phone map and the photograph.",
+   "angso-phone-low-approach": "In the low-quality phone emulation the creek behind and left of the green shows only as a pale white sliver at the left edge, not as visible water as in the full-quality approach.",
+   "angso-winter-campus": "A thin black line runs from the near-left corner of the terrace railing down to the snow (right of the glazed extension, lower right of the building), looking like a stray shadow or geometry edge."
   },
   "cannotTell": {
-   "angso-site-b11-detailed": "Detailed view: the camera sits inside a birch crown, so leaves and branches hide almost all of the building. Only a small piece of red wall and orange tiled roof shows near the centre, and the building's shape, roof form and placement cannot be judged.",
-   "angso-site-b11-map": "Phone map: a large birch crown, drawn as a blurred green blob, covers the building. Only its shadow and a few red and orange fragments show, so the building's geometry and roof cannot be compared with the detailed view.",
-   "angso-site-b05-detailed": "Detailed view: the camera is pressed against an orange standing-seam hip roof that fills the lower left of the frame, with a tiled roof along the bottom edge. The walls and footprint of the target building are not visible, so its full shape cannot be compared with the phone map, which shows these roofs from farther back.",
-   "angso-h16": "Phone map panel and separate approach both show a large white- or grey-roofed hall and grey rock outcrops to the player's left beyond the green. The traced photograph does not reach far enough east of the green, in the part that would match, to confirm the hall or the outcrops.",
-   "angso-h03": "Overhead detailed panel (also checked full size): broad, soft dark bands cross the open rough between hole 3 and hole 5 where there are no trees to cast them, for example a vertical band left of the hole 3 fairway and diagonal bands toward hole 5. The images cannot show whether this is terrain relief shading, cloud shadow or a baked-lighting fault."
+   "angso-h16": "The phone map shows a large ribbed-roof hall and grey rock outcrops to the left of the green; the photograph crop does not extend far enough east of the green to confirm that the hall and outcrops are placed there.",
+   "angso-site-s05-detailed": "This picture frames the same flat-roofed red shed with a wooden deck as angso-site-b08-detailed; from the image alone it cannot be told whether the deck is the feature s05 should show or whether a separate practice area is missing from the frame.",
+   "angso-winter-play": "Tee, fairway and green are under uniform snow with only the tee markers visible; the image cannot show whether the play surfaces are meant to stay distinguishable in winter."
   }
  },
  "carried": {
@@ -10028,6 +10034,66 @@
    },
    "sheet": "angso-site-b07-map",
    "previousSheetSha256": "9717d8b4c755cb485a3d02ac37cac7d3c7564db0be428842e3994644fe70c7fb"
+  },
+  "doubts-fe25d4d04912@angso-site-b07-map": {
+   "reason": "Phone map: the gravel area just right of and in front of the open shed's right end is empty, but the detailed view of the same shed (angso-site-b07-detailed) shows two large white motorhomes parked there, so the two renderers disagree about these vehicles.",
+   "resolution": null,
+   "fault": "The detailed course stands motorhomes on a lot that says so (the caravan lot trace-caravans, vehicles 'motorhome'): bays across the lot's long axis, every second one taken (main.js). The phone map draws only the cars observed one by one (surveyedParkingSpots), and has no rule for a motorhome lot, so it shows the lot empty; Puttom's ställplats is the same.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/map/map-course.mjs",
+    "next": "Restate the detailed course's motorhome rule (a lot with vehicles 'motorhome': bays every 3.6 m across its long axis, two rows past 8 m deep, every second hashed) for the phone map's parked vehicles (map-course.mjs parkedCars, map-houses.mjs), held equal to the detailed one by a test, and bake the map."
+   },
+   "sheet": "angso-site-b07-map",
+   "previousSheetSha256": "e842d08558fee35debe684de074df8789103486626a80332a7833534b6925512"
+  },
+  "doubts-4831b4beb68c@angso-site-b13-map": {
+   "reason": "Phone map: at the right gable end of the large grey hall a dark grey wedge seems to push through the wall (around x 715-760 px, y 930-1000 px), with a black strip along the base of the long wall below it. The terrain seems to cut through the building there; the detailed view shows a grass mound against the same gable.",
+   "resolution": null,
+   "fault": "Located with the phone map's own switches on the review's camera: the dark peaked shape behind the hall's east gable is drawn by the club-building layer (gone with ?clubhouses=0, kept with ?wallfoot=0), and is no part of the detailed view; the grey mound on the far side stands on the club's northern service yard (S07, about 15 m north of the hall) and stays with ?clubhouses=0, and it is no rock (no traced stone within 85 m), no building footprint (B13's own is the only one within 80 m) and no club piece the map draws. The detailed view draws neither.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/map/map-club-buildings.mjs",
+    "next": "Identify the two map-only objects at B13: draw the phone map's club record for B13 alone (map-club-buildings.mjs) to find the faces behind the east gable, and the map's trees and parked vehicles on the S07 yard (the tree record copies only the trunk half of isFacilityTreeObstruction, so a tree the detailed course removes from the campus paving may still stand there); correct that layer and bake the map."
+   },
+   "sheet": "angso-site-b13-map",
+   "previousSheetSha256": "08fad9ea10810cd9a2c4465bc19290b11cfb12c25e34ea622d4df755fcdb1802"
+  },
+  "cannotTell@angso-site-b11-detailed": {
+   "reason": "Detailed view: the camera sits inside a birch crown, so leaves and branches hide almost all of the building. Only a small piece of red wall and orange tiled roof shows near the centre, and the building's shape, roof form and placement cannot be judged.",
+   "resolution": null,
+   "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "tools/course-review-pictures.mjs",
+    "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views."
+   },
+   "sheet": "angso-site-b11-detailed",
+   "previousSheetSha256": "f7e3bf3da6b74a515037114bb96cb08003eea406a76ca8bae187f925dfc10011"
+  },
+  "cannotTell@angso-site-b11-map": {
+   "reason": "Phone map: a large birch crown, drawn as a blurred green blob, covers the building. Only its shadow and a few red and orange fragments show, so the building's geometry and roof cannot be compared with the detailed view.",
+   "resolution": null,
+   "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "tools/course-review-pictures.mjs",
+    "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views."
+   },
+   "sheet": "angso-site-b11-map",
+   "previousSheetSha256": "aad3602b6e94dc00fe6b4e18c29420a16e16f8bb269a259b4f7552aca3575f55"
+  },
+  "cannotTell@angso-site-b05-detailed": {
+   "reason": "Detailed view: the camera is pressed against an orange standing-seam hip roof that fills the lower left of the frame, with a tiled roof along the bottom edge. The walls and footprint of the target building are not visible, so its full shape cannot be compared with the phone map, which shows these roofs from farther back.",
+   "resolution": null,
+   "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "tools/course-review-pictures.mjs",
+    "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views."
+   },
+   "sheet": "angso-site-b05-detailed",
+   "previousSheetSha256": "7bf6c316ae6afeab0a8d1017e68d5d751e63a652c6ce94f2b6385cb5b8281b03"
   }
  },
  "groundId": "angso",
@@ -10039,79 +10105,79 @@
   "drawnOn": "2026-12-15",
   "gpu": true,
   "sheets": {
-   "angso-site-b01-detailed": "917948a9c2573e125e3c91aa8d659c83169c04bed79b6a69ef3c0df06c36fa19",
-   "angso-site-b03-detailed": "b1a81b0f8aa85f74a2938e67f916967a32e8e1d0d3070325256a8f248d58cbad",
-   "angso-site-b04-detailed": "9e059488f6699b392b8de7e783d85d26be0c94a059472043ea4c69ff168d5cdd",
-   "angso-site-b04a-detailed": "e67f484f90ad8337540b3c516da041e227d702806aca7913dc89c23265df304c",
-   "angso-site-s06-detailed": "03e30c36d1d83a6a140b9549878771a95e56795056021ad521fbaf0812432963",
-   "angso-site-b05-detailed": "7bf6c316ae6afeab0a8d1017e68d5d751e63a652c6ce94f2b6385cb5b8281b03",
-   "angso-site-b06-detailed": "b13e1d1dffe77ea49c476fef4fe51ab65eff9237add3e560057089c068506d2e",
-   "angso-site-b07-detailed": "273b01f993633ee5a52923f3048df7480d4bbe9ba92779083ec11dbb23153ad2",
-   "angso-site-b08-detailed": "c25cf096e6c4b8324a7070f3997083ca1e7ddc79b24cad98dd13ab11e6e9f213",
-   "angso-site-b09-detailed": "0bf048f2a78970c0c05c9f166c8bdae4adcd3c68332d9e76d2fe7bdf603b30e6",
-   "angso-site-b10-detailed": "040db340ee955c83cbd99a70b3e17ebc87b2d94081db65e2f5b3de3cc224e1b3",
-   "angso-site-b11-detailed": "f7e3bf3da6b74a515037114bb96cb08003eea406a76ca8bae187f925dfc10011",
-   "angso-site-b12-detailed": "eff4fb9a0b5b41071830da85255b30e380c92d50cfb8cb173f5c36aff60c58bd",
-   "angso-site-b13-detailed": "c79638ebc76420e3522fe8e2c267692ef1685674b5393f69230bc2696a1964df",
-   "angso-site-s05-detailed": "4e2f14ea46e1c96c91e8d0a736c6993d3e007d151f23f59a9ee93723b0b9fa9d",
-   "angso-site-range-detailed": "461ccf228f655b5fe0190990228f32121922265618d6c6f2138b003ac1c0dea9",
-   "angso-winter-campus": "1cfdbf4abc9a8a47fa5eaeaf3e86b74b884da6e5afed7adb8c1e663fc9b40d6c",
-   "angso-winter-crowns": "ccd1239249b91c55ccb7627aa5ceea6548e6af9cc0aa34581cda63e93aff4d6d",
-   "angso-winter-play": "97e0ff8f6fe99134d39b90b002383aac332de7bfdd4f453ad180de5aefd3bc1c",
-   "angso-phone-low": "ed10a169cff5293c80f62d884adbb06857861897c774e211f910b2e607af3dfc",
-   "angso-phone-low-approach": "acd2495eceaa7052e1d72365584793baafe9f73b433c61c8f2daed0519525b06",
-   "angso-site-b01-map": "4a9f493be8fa93a7957e4dbd08f656efa4ef2a967cb213df933c0d64b85cde0c",
-   "angso-site-b03-map": "500ac0529fab7c2f20783145a412a7ae107699759c7b99370de60eb269af4efa",
-   "angso-site-b04-map": "3fc06585644c01540f6d10b0bf04d96ff36105bffcc338a84a8b429cd88dd9f8",
-   "angso-site-b04a-map": "b153e1d6cc5228b8dbe6e451486797639c54c28d330ceb6fd5ff19d81bf366b0",
-   "angso-site-s06-map": "945fe7347f5dec79448e3daf6650cedbe116508eb1b24ab4f2f309944c26945f",
-   "angso-site-b05-map": "7c411e40f9a7f06839b20aae362ec3e63274b159d6cbd29dd192ec1980ed394e",
-   "angso-site-b06-map": "c193b50621e48768c63781742c11d5673167ba0496ae7088f3027fff7b5e332b",
-   "angso-site-b07-map": "e842d08558fee35debe684de074df8789103486626a80332a7833534b6925512",
-   "angso-site-b08-map": "aae9b2ce422be6f58e73f934944a35796925990f0334ba6b7ff65e3a8777d64d",
-   "angso-site-b09-map": "72a73d8a2f3497ad97e67fdb5f9c120d3782f7188c45949dccd2703419633009",
-   "angso-site-b10-map": "2846fc9cf86e2d4ed93929ef47011673a3e18f6a38f758847c6e5d6be40bf418",
-   "angso-site-b11-map": "aad3602b6e94dc00fe6b4e18c29420a16e16f8bb269a259b4f7552aca3575f55",
-   "angso-site-b12-map": "71453cab54767006a963a52862686f7790b46e114929f4c4b8177aad83b1c7b0",
-   "angso-site-b13-map": "08fad9ea10810cd9a2c4465bc19290b11cfb12c25e34ea622d4df755fcdb1802",
-   "angso-site-s05-map": "d20e64c983abb92a6709d829b7c2ab2d8ae64799180755e2eb577ade84e812d0",
-   "angso-site-range-map": "138b125eda35e7161fabc4eea88fc59aee4e72f6190ba754876e151d92c98a7a",
-   "angso-h01": "7d0b8f41718ce4c97f5c55c1310fa43ee6d1fed16223f9e28fa0712e364120f1",
-   "angso-h01-approach": "07ecc014f22263f3761c0bfed28a5213ee80ef2b7f881bcb44488cb2395aa406",
-   "angso-h02": "04947745acbde263fd69f7aa435d84f66c1ff610125f34b119921d1ce22dea74",
-   "angso-h02-approach": "e1cc9597852623bcf3e31ec657e5752a56be0ff48030706680c0bf075da5a5ba",
-   "angso-h03": "b7cf40780ad7db9c69c3997536f6de9e22ccbb66df4248fd95a080e20f498ec8",
-   "angso-h03-approach": "ded547490224d034621c5a2c4ab81cf78a1ce4ac2dc1d07e6c32c4906d672d06",
-   "angso-h04": "1fb59f0b88df189aceeccb06420f14c8805dd18052662f519f4b46c71a261586",
-   "angso-h04-approach": "c27bca46cfdde84962e4ddad726870f655a6c7d9bee7fe739420ecd20bf0a50a",
-   "angso-h05": "91c4caf46de197af8f6f5fdef2688301e430f3c69669ddbda5a0d748a114f871",
-   "angso-h05-approach": "604f0a806b12d91ae5fcbdcb17d7695e3452d0605f67710c21191985929a279c",
-   "angso-h06": "196fcf98245abed625d7fcc1568bb271a8a09f96f54ffef547edfe8418bf5392",
-   "angso-h06-approach": "55fae455d9d85abbec9dde863ed8e542059154d64e37a434461ad4d70217f32c",
-   "angso-h07": "3049217d7f197d3cccdae892ae69f68df3d1da1f48525c8d7bc0d874bb630ebf",
-   "angso-h07-approach": "309f80a89cdb6fa8640651e19762c3d3afbaa2193ac5033e7d943b6c597c239a",
-   "angso-h08": "04f1facb57c5049caef7608a0b0dc453813e79239794afe6a7df370afee8dc52",
-   "angso-h08-approach": "c71c0f70a0f04c809bef924bfb41f957a4d15edc84dff0c4c31735fa45c1e29a",
-   "angso-h09": "e4dd0a0c6b0a6fe34c1d7c2482e37a44788882c58a82c27769512ee5512c49d1",
-   "angso-h09-approach": "ce2f6ac742461675e1d2c6219fce05470ce784fb666deac21328be5d2e0a3b6a",
-   "angso-h10": "05500e3e6d31cb56e3aba21df453d36e80106b40b5a4739cb9cfb4a7919243fa",
-   "angso-h10-approach": "9745c32298881bf4b61fc863e90a2a8f4e08ac9b134216cca4f7ef57c04413bf",
-   "angso-h11": "ae24e5cb0000d4d6836502e4d7f8a9128a3f1a6cd185c403bb5b1a1d6038f1b4",
-   "angso-h11-approach": "da6281c9d348e26d1f4cf9647a53697133ed1204f94bab4659bcf80229e352e8",
-   "angso-h12": "6d7f132a9084855c4c7e9abab36bbd135a1779bd6fdbd5d8727cbb1148e01c11",
-   "angso-h12-approach": "9d086fb14ea75395f291d26fe801dd39f35f78daa0f5e94cb390f1734f86b987",
-   "angso-h13": "fa9cee1c1dd884de4e446481bed1bd791711172e29498650ac9a88c017333478",
-   "angso-h13-approach": "1ce3f21c4e0c920c5236fd18f811cc0707463ccc057619a4852c42c6ead113b3",
-   "angso-h14": "2170f7836c30bbfc56eb80698712464fdc39b931f40059bbfd2a1f8bcae34b66",
-   "angso-h14-approach": "63e4e221d633cbd0f47dae5fdafde6003c2b7a1325d4416b10c1494dfdba6967",
-   "angso-h15": "c19b47e2996b5447dd1e8e9bd2257e8d61a79c37f1fe9674ba4942cfa9ce3977",
-   "angso-h15-approach": "6ed88fd29d2dcb58870998440f01d23025466b0fdb854b033e9f50f8a7ba2697",
-   "angso-h16": "816a126d7c6ad719f6763650218cf8a109c868b31803d065c3821dc1ce4a9272",
-   "angso-h16-approach": "991b57b9b56bb31464e01416a74fa01720e8d5d414070e6503909727bb4a0bba",
-   "angso-h17": "2f2df047890d03a6f0ef408153f6c0be6ce96e9ce94ae0576a047b8f27a024be",
-   "angso-h17-approach": "cd7271fb76e7d54927a2fd60e8a0ada21972680ad83fe72cf9ac72fbef85e091",
-   "angso-h18": "28d06453f0b70d247204e5c1505fd9074b34b0b3f4d48a9ef4875cc49e4a2e1f",
-   "angso-h18-approach": "1cba827da19b829908ab7ba28bbbc9ebd01055ac305d6cc5b44f5e1c4a36e9c3"
+   "angso-site-b01-detailed": "23b24e481882d6039f0a4a6c889ddd7a6b3851e10b935f0c9d9ee9e879e1d147",
+   "angso-site-b03-detailed": "d77ca3c10d3a8df75b12a951f5473883a045021fa68a6fd5a37047cf5ba026be",
+   "angso-site-b04-detailed": "4c15f1f5da1e4f3ebb6261bb3cdab052c708634b4b66f6a07abcd4951b89eeed",
+   "angso-site-b04a-detailed": "3e1922655f8393533dacf851d12894354b6bd92d2e55a60453a38af87989f758",
+   "angso-site-s06-detailed": "812492eec781afefff2b876491794d7bf14bc2ba413158ca0270795153fa8960",
+   "angso-site-b05-detailed": "3685500d8fcaab4df6305b48ee5e94c0d81d76789a50b5a61479c3c862c57c3e",
+   "angso-site-b06-detailed": "4c25b47f8830f6129133db790b3720b4bd9201998940c31a842a35db88870500",
+   "angso-site-b07-detailed": "99efc772740dec09b99e54aba32f422e18a56c3ea342e0fe0f56e4272aaa9042",
+   "angso-site-b08-detailed": "4e51455913e81c6dd15c0b70da06f32d991bad0986fb572b6759438f776f320c",
+   "angso-site-b09-detailed": "b5a5f1bff93f484b832d2f38e0021f20766a9a1f2e16f7ff8ae821b4ac9846ca",
+   "angso-site-b10-detailed": "ac11c738a4a3fd8f6340d9731115bf814fa86e2fdf2d9c4841eb0406759b7fef",
+   "angso-site-b11-detailed": "24652fc2d6e6974810a5e7dd1fe15d7384ff09f82e1a3786d5fbcf084bb21a75",
+   "angso-site-b12-detailed": "22f297934bab11096c56968bc29e9e12f68ac0ac5b39384b24a4e0c6dcb18944",
+   "angso-site-b13-detailed": "c0ae70941b0c0d77618b819f44c787b4054856bdd848826bd4ac5845e9a3857c",
+   "angso-site-s05-detailed": "4cd05f997a4b693ce3f33f4be28af8268bb04ea130f6c18f928b685afdba61fc",
+   "angso-site-range-detailed": "e2ca30bc60947d84e559cc373be0c71c10ed880e76b1207d516e77c86c639e52",
+   "angso-winter-campus": "51dd881f34aa4cef5acd31a4873a34438a03d9ff8484ebcb5502b53e64a1d323",
+   "angso-winter-crowns": "d1bc92a4404d4758af15c3a92c41173d186671c76d632ca05e4f3826d811f9bd",
+   "angso-winter-play": "3cb26b6e7811cd43395cfba936d8332bf73b879470f40b8c44c0468ef573c220",
+   "angso-phone-low": "4a92fed791d71de6745b1bebf7d25187d7310578e662427df78db6937994d4cd",
+   "angso-phone-low-approach": "465301d4afbc93641ec438848315ba553b116330c79eca1253f25fe82e49081f",
+   "angso-site-b01-map": "49cc13df065e2b74d0f15858f35e4377ec5a9c3b36f16c0bf740b16dbc5b927b",
+   "angso-site-b03-map": "1a467ef60a5f46f7b5d129842b3d2e5ee29499e037ea5543103a335e8e9b8abc",
+   "angso-site-b04-map": "35247c040c0c280a6362f8c7d2306b6f3f985a7a393b3cfad624b18deeb62f72",
+   "angso-site-b04a-map": "44ab845d7f3f9f5785e8b3ccc79f58b2f6768f7bcd035bb66c551287801f9994",
+   "angso-site-s06-map": "4a388837fe1fd6c3f96c637424ca0c4a79d5c2dad94c9f6a731911980d9d1ef3",
+   "angso-site-b05-map": "5dd6da5b0bcba9709de9d83816f023bb6930180bc249f4e39529eb6524a19af1",
+   "angso-site-b06-map": "55a52330ef3a374ab2529af0081804b629d37928c25279ca76267ff34123c650",
+   "angso-site-b07-map": "2282a704511e1f134210841c8f25a79c3562759ae853748a276ed989e705cdc9",
+   "angso-site-b08-map": "a7d83fded99c5468b22d5cf23718b78503c78f75eb6f927fad11b34c18df1dad",
+   "angso-site-b09-map": "f759ff907f5a50dbd07b5a5da47c2099dbb5cf2a2e6e17a3cd5b498d77427071",
+   "angso-site-b10-map": "12fcbe86f048fdcaca43e504f892af98daf9d6562bbe64b692351bb46caa28a6",
+   "angso-site-b11-map": "82f813afb10f05c02f1fd1c5c6fd47fbd01376980aff7433be4e95da57a55424",
+   "angso-site-b12-map": "146268b4aa061383ba67a1d17af86af1b2ddd5da4fb676c312d54a7b5e770d6b",
+   "angso-site-b13-map": "167578cda4097dae0bb6c74507dbdcc654c7ff1358c347871a967fe0f0260608",
+   "angso-site-s05-map": "e3c97a26e23769561c5892c6ed426b683a780e1caca8fa6275b7a9d2293eac91",
+   "angso-site-range-map": "6cd10a401739380b6b6828d782fc8215236c6bf925af0905c18a304749b2a196",
+   "angso-h01": "e59bc63033bfb77065007be8701841929e10e68f8cf5aa9336602daec2162435",
+   "angso-h01-approach": "64e104460ceb0eca03673cab19fec1c312cd5852e340cf9448b1e74fa77f158e",
+   "angso-h02": "eb0deb7a4bf577d1067c7f4f932e4616587665e68b249c0514ad8da91259a223",
+   "angso-h02-approach": "6227f63a4bf3134337d44fbdc5f48a7fa5478e9ca13d20b26e7ca69992fd1a35",
+   "angso-h03": "0bbce9dc82504c6844305271a239251d8964697d3f29b50f7eccdb5620110adb",
+   "angso-h03-approach": "be834fde0211560682a9dc2ef0f4b9bd88949d2c9629adc8ae45d935db4cabc2",
+   "angso-h04": "b259dd5c93859ea7e6e184be75d0420a7510d09306fc01e1e9cbbee5ebba5f93",
+   "angso-h04-approach": "98ab952b43c521a9768b223373f95af3a8e0b16702988e92c288b751c4e2100f",
+   "angso-h05": "65d06674a2ef58c0367535f1e0748aed0791a729fab40746f528fdd1a05d0e0f",
+   "angso-h05-approach": "037502640054ee70f14c11d05b6ae0d7c119a2070b125d7be5ea97a0f9c6cbda",
+   "angso-h06": "ea8ad5c2460e97d18b02cb2d0321a77c41a371a61bc268153760620e4743849a",
+   "angso-h06-approach": "ac404db50b0180efb5dc6d504b2a8c7250977d9bfd98bf0f90385f91b4f238ac",
+   "angso-h07": "79732b88910d4fd32f005ed9fec02d88884fbbd8add15ec4750e1d6cc60b4219",
+   "angso-h07-approach": "9bc9686210ef69817429c339a5c7412dd3cc8958184395125efc15bda1b80f63",
+   "angso-h08": "15a5d91ecc955daf25906b098e59e51c4973de0bcd5622bd83503481d23e8f2d",
+   "angso-h08-approach": "aa3b6b98ef72c3f44d9cbb7cb55035af65b946de4a5b6391b0ea250a97a985be",
+   "angso-h09": "1395206bd0ccb0dc88b90598bb0d36f24cbdaf27878a8948e4fceafa532ffff9",
+   "angso-h09-approach": "ce069fbac9e04d024b6a7eb9ca56204aa8f9bad5709b9b011202954bbc18b73d",
+   "angso-h10": "9d206defc4d0c040eb0f3594481dba9b8ab7f584db404d19e0c998c27a408aaa",
+   "angso-h10-approach": "c426b095ec4cc30db6d6c099a8f5fad7d4827369e1cd3926ebf7674019e366b5",
+   "angso-h11": "39ba5a6059c63bf4a9605efb2505e912e35c4ceab3eda8675f0d0c05869c03f9",
+   "angso-h11-approach": "74e95433d5f2666b304394cbaac27905d8420babceff2be6eba0cf9a931f88a6",
+   "angso-h12": "3bcd5ca2852c16323d580bba34057560865d11a906fc0af8459e5dccd941ae78",
+   "angso-h12-approach": "d2e426685e303dfd8d39a14b6548bf38bc517748762b47e95454505c431b7ef3",
+   "angso-h13": "5611895f3439c3d1444f819da9cd8b69d1f8470f1359d57b28b52f3521a6d43a",
+   "angso-h13-approach": "9b9e9f15b91523e8e390090eba98571daeca115bb44bb1835107874962f3e635",
+   "angso-h14": "630567025ddeefbb1c9b986299b8cc38c613612eb7fdcde21b9ec0a24f230e16",
+   "angso-h14-approach": "f7a213cfeab932df2c2b8b1bd417b3ba62f7949b05817882eef232865cfdc757",
+   "angso-h15": "8f73fbaa1c5d36af4542a343c23be84487de6a191cb619353898b61e22cf0104",
+   "angso-h15-approach": "bbe63ec405ed8e2587b638a7b04b7cae5fb81e238ea3d67b7388720baa1ac1c4",
+   "angso-h16": "e7dbeb42cf6d2898cc61512f0364efa49277dbb058964bb85c958dd9b9de29ef",
+   "angso-h16-approach": "e81ff514f68db9bb7be500dbba238c063b9c0c1f886a6e27025cec483a8525ea",
+   "angso-h17": "4f025ea5f4ce2beb00ce85d400472223c446817da0f140b552a8724df9357d0e",
+   "angso-h17-approach": "e8089ba3359d8b319835a3da8046df393657b502a349166fb170fdfab8617968",
+   "angso-h18": "28f83b57b71e4534b3a75bfd5870b8a1e09c50dc4922449b7707fd83965cffdf",
+   "angso-h18-approach": "e9ceb50e7046789100f55ed4de6f4cb440aabc3a6d7a01c0d696429537b2d688"
   }
  },
  "reviewer": "claude-opus-5-5",
@@ -10192,39 +10258,8 @@
   "angso-winter-play"
  ],
  "doubts": {
-  "angso-site-b07-map": {
-   "reason": "Phone map: the gravel area just right of and in front of the open shed's right end is empty, but the detailed view of the same shed (angso-site-b07-detailed) shows two large white motorhomes parked there, so the two renderers disagree about these vehicles.",
-   "resolution": null,
-   "fault": "The detailed course stands motorhomes on a lot that says so (the caravan lot trace-caravans, vehicles 'motorhome'): bays across the lot's long axis, every second one taken (main.js). The phone map draws only the cars observed one by one (surveyedParkingSpots), and has no rule for a motorhome lot, so it shows the lot empty; Puttom's ställplats is the same.",
-   "disposition": {
-    "kind": "needs-data",
-    "source": "apps/golf/src/map/map-course.mjs",
-    "next": "Restate the detailed course's motorhome rule (a lot with vehicles 'motorhome': bays every 3.6 m across its long axis, two rows past 8 m deep, every second hashed) for the phone map's parked vehicles (map-course.mjs parkedCars, map-houses.mjs), held equal to the detailed one by a test, and bake the map."
-   }
-  },
-  "angso-site-b07-detailed": {
-   "reason": "Detailed view: the concrete floor under the left (red-walled) end of the open shed has a speckled, noisy patch, roughly x 390-480 px, y 430-480 px, that does not match the smooth floor elsewhere and looks like a shadow or texture fault.",
-   "resolution": "Fixed after this look. The speckles were grass blades growing up through the cart shelter's concrete floor: drawn again with ?neargrass=0 and every other switch as the review's, they are gone. The detailed course grows blades round the eye from the ground's class under them, and the open structures' slabs (the cart shelter B07, the range's covered shelter B12 and the courtyard's canopies B05 and B06) stood on rough. Their footprints are now hard ground under the slab (reconcile.mjs, OPEN_FLOORS), where no blade grows, in both modes.",
-   "fault": null,
-   "evidence": {
-    "path": "angsobuild/reconcile.mjs",
-    "sha256": "c49aa697f52be87b2945dce0352d00baf81fd0be76c57ecde143c25864fcd8c2"
-   }
-  },
-  "angso-site-b13-map": {
-   "reason": "Phone map: at the right gable end of the large grey hall a dark grey wedge seems to push through the wall (around x 715-760 px, y 930-1000 px), with a black strip along the base of the long wall below it. The terrain seems to cut through the building there; the detailed view shows a grass mound against the same gable.",
-   "resolution": null,
-   "fault": "Located with the phone map's own switches on the review's camera: the dark peaked shape behind the hall's east gable is drawn by the club-building layer (gone with ?clubhouses=0, kept with ?wallfoot=0), and is no part of the detailed view; the grey mound on the far side stands on the club's northern service yard (S07, about 15 m north of the hall) and stays with ?clubhouses=0, and it is no rock (no traced stone within 85 m), no building footprint (B13's own is the only one within 80 m) and no club piece the map draws. The detailed view draws neither.",
-   "disposition": {
-    "kind": "needs-data",
-    "source": "apps/golf/src/map/map-club-buildings.mjs",
-    "next": "Identify the two map-only objects at B13: draw the phone map's club record for B13 alone (map-club-buildings.mjs) to find the faces behind the east gable, and the map's trees and parked vehicles on the S07 yard (the tree record copies only the trunk half of isFacilityTreeObstruction, so a tree the detailed course removes from the campus paving may still stand there); correct that layer and bake the map."
-   }
-  }
- },
- "cannotTell": {
   "angso-site-b11-detailed": {
-   "reason": "Detailed view: the camera sits inside a birch crown, so leaves and branches hide almost all of the building. Only a small piece of red wall and orange tiled roof shows near the centre, and the building's shape, roof form and placement cannot be judged.",
+   "reason": "The detailed camera sits inside a birch crown, so leaves and trunks fill the frame and only a small patch of the red wall and orange tile roof of the building shows through near the centre; the facility is effectively not visible.",
    "resolution": null,
    "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
    "disposition": {
@@ -10234,7 +10269,7 @@
    }
   },
   "angso-site-b11-map": {
-   "reason": "Phone map: a large birch crown, drawn as a blurred green blob, covers the building. Only its shadow and a few red and orange fragments show, so the building's geometry and roof cannot be compared with the detailed view.",
+   "reason": "In the phone map a large, blurred, smeared green tree crown covers the building almost entirely; only fragments of red wall and orange roof are visible left of and above the trunk, so the facility is not visible and the crown looks like a low-detail blob rather than foliage.",
    "resolution": null,
    "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
    "disposition": {
@@ -10244,7 +10279,7 @@
    }
   },
   "angso-site-b05-detailed": {
-   "reason": "Detailed view: the camera is pressed against an orange standing-seam hip roof that fills the lower left of the frame, with a tiled roof along the bottom edge. The walls and footprint of the target building are not visible, so its full shape cannot be compared with the phone map, which shows these roofs from farther back.",
+   "reason": "The detailed camera is so close to the hipped orange roof that the roof fills the left two thirds of the frame; no walls or footprint of the building can be seen, so the facility cannot be judged as a whole.",
    "resolution": null,
    "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
    "disposition": {
@@ -10253,8 +10288,86 @@
     "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views."
    }
   },
+  "angso-site-b05-map": {
+   "reason": "In the phone map the dark clubhouse roof with its dormer fills the lower half of the frame and hides most of the hipped orange-roofed building behind it; only the roof top is visible.",
+   "resolution": null,
+   "fault": "The building is drawn as modelled; the picture cannot show it. The review's site camera stands at one fixed bearing from every facility (south-west, above it, scaled by its size), and nothing checks what stands between it and its subject: for B11, a 17 m² shed under birches, it stands inside the birch crown over it in both modes; for B05, the courtyard's open south-west canopy between the clubhouse's wings, it stands just above the canopy's hip roof, and the phone map's camera on the same bearing frames the clubhouse's roof in front of it. So in every look these two buildings go unseen.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "tools/course-review-pictures.mjs",
+    "next": "Let the site camera turn round its subject, in steps from its bearing, to the first view whose sight lines to the building pass clear of measured crowns and of the club's other buildings (course-review-pictures.mjs, site-camera.mjs; the crowns' heights and radii from the page), so a building under a tree or between wings is seen; every course's site views."
+   }
+  },
+  "angso-site-b13-map": {
+   "reason": "At the right gable end of the large hall a dark grey rock or terrain mass pokes through the corner of the end wall (lower right of the building), so the geometry appears to intersect. The hall roof is light blue here but silver-grey in the detailed view.",
+   "resolution": null,
+   "fault": "Located with the phone map's own switches on the review's camera: the dark peaked shape behind the hall's east gable is drawn by the club-building layer (gone with ?clubhouses=0, kept with ?wallfoot=0), and is no part of the detailed view; the grey mound on the far side stands on the club's northern service yard (S07, about 15 m north of the hall) and stays with ?clubhouses=0, and it is no rock (no traced stone within 85 m), no building footprint (B13's own is the only one within 80 m) and no club piece the map draws. The detailed view draws neither.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/map/map-club-buildings.mjs",
+    "next": "Identify the two map-only objects at B13: draw the phone map's club record for B13 alone (map-club-buildings.mjs) to find the faces behind the east gable, and the map's trees and parked vehicles on the S07 yard (the tree record copies only the trunk half of isFacilityTreeObstruction, so a tree the detailed course removes from the campus paving may still stand there); correct that layer and bake the map."
+   }
+  },
+  "angso-site-b07-map": {
+   "reason": "The two white motorhomes parked on the gravel to the right of the open shelter in the detailed view are absent from the same gravel area in the phone map.",
+   "resolution": null,
+   "fault": "The detailed course stands motorhomes on a lot that says so (the caravan lot trace-caravans, vehicles 'motorhome'): bays across the lot's long axis, every second one taken (main.js). The phone map draws only the cars observed one by one (surveyedParkingSpots), and has no rule for a motorhome lot, so it shows the lot empty; Puttom's ställplats is the same.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/map/map-course.mjs",
+    "next": "Restate the detailed course's motorhome rule (a lot with vehicles 'motorhome': bays every 3.6 m across its long axis, two rows past 8 m deep, every second hashed) for the phone map's parked vehicles (map-course.mjs parkedCars, map-houses.mjs), held equal to the detailed one by a test, and bake the map."
+   }
+  },
+  "angso-site-b04a-map": {
+   "reason": "The shadow cast on the grass to the left of the annex and main building has hard, blocky, stair-stepped edges (left third of the frame, mid-height), which reads as shadow-map aliasing.",
+   "resolution": "Measured: the phone map has no shadow map to alias. It draws a building's shadow by laying the building's own triangles along the sun onto the ground under them (map-gl.mjs, HOUSE_SHADOW_VERTEX), so a shadow's outline is the building's outline as the sun sees it. Drawn again on the review's camera with ?clubhouses=0, where the map stands the annex's plain footprint box instead of the club's model, the same shadow is one straight-edged rectangle; with the club's model its steps follow the model's own outline laid along a low sun, and the annex carries an outdoor stair, a lean-to and a dormer on that side. The edges are hard because the phone map draws every building's and tree's sun shadow at full strength inside its outline, on every course.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/src/map/map-gl.mjs",
+    "sha256": "7e1685f4d784f9b5f2fbeacb0f3d8a3bfe77569462e06104150dde9c58cd8527"
+   }
+  },
+  "angso-h02": {
+   "reason": "Overhead detailed panel: a perfectly straight north-south tonal seam in the ground texture runs the full height of the frame between hole 2 and the lake shore, separating darker rough from a lighter strip. Phone map panel: the tan field to the right of the fairway has blocky stair-stepped edges (right side, level with the fairway bunker and again near the 140 m marker) rather than a natural field boundary.",
+   "resolution": "Fixed after this look. The stepped edge was the field ring w520133398 as the laser-water builder re-traced it where the lake's reed belt cuts into it: traced on the lake's 4 m cells, the whole ring came out as a staircase, its straight edges far from any water too (95% of its edges ran along the grid, steps of 4 m). The builder now traces such a field on a 1 m grid whose cell edges include the lake's (build-laser-water.mjs): its own edges are the map's straight outline again, and only the cut along the reed belt keeps the 4 m cells, where the reed belt's own ring runs (w520133398: 53,923 m², 51% of its edges on the grid, all of them along the reeds; w215488548 the same). The lake's and the reed belts' rings are unchanged.",
+   "fault": null,
+   "evidence": {
+    "path": "angsobuild/laser-water.json",
+    "sha256": "f5937a4842b871e39c82ab08c7d14745ee89bfa4be0da3100eae5d03f8daf1e3"
+   }
+  },
+  "angso-h09-approach": {
+   "reason": "The creek crossing in front of the green is drawn as an angular zigzag ribbon with sharp polygonal kinks across the left half of the frame, unlike the smooth creek in the phone map and the photograph.",
+   "resolution": null,
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
+  },
+  "angso-phone-low-approach": {
+   "reason": "In the low-quality phone emulation the creek behind and left of the green shows only as a pale white sliver at the left edge, not as visible water as in the full-quality approach.",
+   "resolution": "Measured on the capture's report: the phone sheet and angso-h01-approach stand on the same camera (-118.6, 633.5) and look at the same pin, but the phone's frame is 412 by 915, portrait, so it sees about a quarter of the landscape frame's width. The creek behind and left of the 1st green runs across the landscape view from x 340 to 500 of 1280; its green-side end projects to x about 16, y about 438 in the phone's frame, which is where the pale sliver lies, and the rest of the creek falls outside the frame. At that grazing angle the water mirrors the bright sky, as its far end does in the landscape view.",
+   "fault": null,
+   "evidence": {
+    "path": "angsobuild/laser-water.json",
+    "sha256": "f5937a4842b871e39c82ab08c7d14745ee89bfa4be0da3100eae5d03f8daf1e3"
+   }
+  },
+  "angso-winter-campus": {
+   "reason": "A thin black line runs from the near-left corner of the terrace railing down to the snow (right of the glazed extension, lower right of the building), looking like a stray shadow or geometry edge.",
+   "resolution": "The line is the west edge of the restaurant's raised terrace (S06), its dark timber side seen edge-on under the snow on the deck: the same dark strip runs under the terrace's front railing. The terrace is a raised deck the model stands on the ground, not a draped sheet.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/public/models/angso/facilities-v1.json",
+    "sha256": "649521b088f5426efca169cc8dd01e6c633dd0cc9008266dc6946ed47b0cc352"
+   }
+  }
+ },
+ "cannotTell": {
   "angso-h16": {
-   "reason": "Phone map panel and separate approach both show a large white- or grey-roofed hall and grey rock outcrops to the player's left beyond the green. The traced photograph does not reach far enough east of the green, in the part that would match, to confirm the hall or the outcrops.",
+   "reason": "The phone map shows a large ribbed-roof hall and grey rock outcrops to the left of the green; the photograph crop does not extend far enough east of the green to confirm that the hall and outcrops are placed there.",
    "resolution": "The hall left of the 16th's green is B13, the club's northern service hall, built from the April 2025 orthophoto and the 2021 laser (facilities-v1.json); the grey patches are three granite outcrops traced off the photos and the laser 37, 44 and 61 m from the green (73, 16 and 187 m², traced-rock.json, looked at and blind-reviewed). The photo panel's window is cropped east of the green.",
    "fault": null,
    "evidence": {
@@ -10262,13 +10375,22 @@
     "sha256": "a640f44ae99b8243c99752f6166e0440c0090697e176a1c02635600979e0cc61"
    }
   },
-  "angso-h03": {
-   "reason": "Overhead detailed panel (also checked full size): broad, soft dark bands cross the open rough between hole 3 and hole 5 where there are no trees to cast them, for example a vertical band left of the hole 3 fairway and diagonal bands toward hole 5. The images cannot show whether this is terrain relief shading, cloud shadow or a baked-lighting fault.",
-   "resolution": "Measured: the band is a cloud's shadow, not the ground. Drawn again with ?cloudshadows=0 and every other switch as the review's, the dark band left of the 1st is gone; the difference between the two pictures is one soft shadow over the upper half of the view, and the straight edges inside it are the edge of the pale mapped field between the 2nd, 3rd and 5th and the hedge row along the 5th, which a shadow darkens more than the rough beside them. The review's light (Dag, det=1) draws the same clouds every time: the far holes' overheads are identical between this capture and the last. The 3rd's bands are the same shadow over the same field.",
+  "angso-site-s05-detailed": {
+   "reason": "This picture frames the same flat-roofed red shed with a wooden deck as angso-site-b08-detailed; from the image alone it cannot be told whether the deck is the feature s05 should show or whether a separate practice area is missing from the frame.",
+   "resolution": "S05 is the kiosk's south-west terrace: the timber deck along the front of the kiosk and toilets building B08 (facilities-v1.json, 'Kiosk southwest terrace'). Its site view frames the deck and therefore the hut it belongs to, which is why it shows the same subject as the b08 view; since the third look the phone map draws the deck from the model's own faces.",
    "fault": null,
    "evidence": {
-    "path": "apps/golf/src/engine/cloud-shadow.mjs",
-    "sha256": "096f0153e5f9638f7dfade34e4f479f8b3b9663672a171ee1f00b7626e2b6a46"
+    "path": "apps/golf/public/models/angso/facilities-v1.json",
+    "sha256": "649521b088f5426efca169cc8dd01e6c633dd0cc9008266dc6946ed47b0cc352"
+   }
+  },
+  "angso-winter-play": {
+   "reason": "Tee, fairway and green are under uniform snow with only the tee markers visible; the image cannot show whether the play surfaces are meant to stay distinguishable in winter.",
+   "resolution": "By design: Vinter lays whole snow over the ground's finish on tees, fairways and greens alike (snow.mjs, the winter light of 6 November), and since 15 December the snow also hides the mown passes' tilt of the light, so a fairway's stripes no longer show through it (snowHidesLay). A play surface is read in winter by its shape in the snow: the tee's raised deck and its edges are seen here, with its markers.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/src/engine/snow.mjs",
+    "sha256": "a29180b1a71e8c67024b7caec896a894cf5b49f162e28a1cb9652cde780fbceb"
    }
   }
  },

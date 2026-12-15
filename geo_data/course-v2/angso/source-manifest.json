@@ -319,7 +319,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "angsobuild/course-model.json",
-      "sha256": "8d02a4b9142861c6fa31ef7db2dc28ee11b3caa8c4e2ffaecd42c6c55a72ae1a",
+      "sha256": "6ecf15bff0bee447cfe6946cbb3e3d062ce0b8e8cfccd6bb5b795a23cbe061a6",
       "derivedFrom": [
         "terrain-lm-1m",
         "osm-legacy",
@@ -417,7 +417,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/angso/migration/course-model.epsg3006.json",
-      "sha256": "1f0a399bf1f7d29db02d59f36afdcdf4bdd0ad829faaa135965ee3eedaff439d",
+      "sha256": "6d227aa0bb71b3141d7bd3e38366c51acc322866cfd69b4c32169f2bade1dd2d",
       "derivedFrom": [
         "terrain-lm-1m",
         "osm-legacy",
@@ -446,7 +446,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/angso/migration/residual-report.json",
-      "sha256": "d4515db2a212efff410f2c25ca5a1939b8916958f6668b14534a5676013a6ce6",
+      "sha256": "d543c4ca0b73c916ca99860160067479263c1e75aa6e61f5b674f3fbd162fa3a",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -689,7 +689,7 @@
       "path": "angsobuild/mapping/tee-coordinate-audit.json",
       "use": "discovery-evidence",
       "notes": "Independent native-pixel, PROJ, pack, camera and routing checks for all colour references; checks actual rendered marker pairs against the assigned mown surface. Explicit unresolved identities remain documented.",
-      "sha256": "43e4b65b9b96e3d76268372f517572902822d2ff47781d0799547d6d1be206fd",
+      "sha256": "973c23ac582075a10a86b4913e2d4222040445f9b32df1288f6c55e2196d3759",
       "derivedFrom": [
         "imagery-lm-ortho",
         "club-guide-legacy"

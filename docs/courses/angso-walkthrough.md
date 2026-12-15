@@ -184,6 +184,10 @@ the laser under every deck, a blind second look, and a decision file for every t
   edges on the grid). Fixed on 15 December: a field is re-traced on a 1 m grid whose cell edges include the lake's
   (`build-laser-water.mjs`), so its own edges are the map's straight outline and only the cut along the reed belt keeps
   the 4 m cells, where the belt's own ring runs.
+- **Grass through the cart shelter's floor** (the sixth blind look, b07): the detailed course grows blades round the
+  eye from the ground's class, and the open sheds' slabs (B05, B06, B07 and B12) stood on rough, so blades came up
+  through the concrete (gone with `?neargrass=0`). Fixed on 15 December: their footprints are hard ground under the
+  slab (`OPEN_FLOORS` in `reconcile.mjs`), where no blade grows, in both modes; the seventh look saw the floor clean.
 - **The creek short of the 7th's green stops at the fairway's edges:** right, not a fault. The laser's channel is
   0.44-0.80 m deep either side and 0.07-0.13 m across the fairway's 48 m; the creek runs piped under the fairway.
 - **The review cannot see B11 or B05** (every look): the site camera stands at one fixed bearing from each building, so
@@ -201,8 +205,8 @@ the laser under every deck, a blind second look, and a decision file for every t
 - **Two objects at the service hall (B13) that only the phone map draws** (the fourth and fifth blind looks): a dark
   peaked shape behind the east gable, drawn by the club-building layer (gone with `?clubhouses=0`), and a grey mound on
   the service yard north of the hall (S07), which stays without the club buildings and is no rock, no footprint and no
-  club piece. Next: draw B13's map record alone, and the map's trees and vehicles on the yard (the map's tree record
-  copies only the trunk half of the detailed course's campus rule), then correct that layer.
+  club piece. Next: draw B13's map record alone, and the map's trees and vehicles on the yard, then correct that
+  layer.
 - **One rock outline may not be rock:** 36 m² on a reddish-brown mound in a grazed meadow (rock sheet t605312_6605952),
   perhaps a heather-covered knoll or a clearance cairn.
 - **The trees are automatic,** the campus model is about 87,000 triangles against an advisory 80,000, and the release is advisory

@@ -593,8 +593,15 @@ if (fs.existsSync(reviewFile)) {
   const paving = receipt.facilities.filter(f => PAVED_SITES.includes(f.id)).flatMap(f =>
     (f.groundSurfaceRingsLocal ?? []).filter(r => r.length >= 3).map((ring, i) =>
       ({ id: `campus-${f.id}-${i + 1}`, kind: 'hardstanding', material: 'gravel', rings: [ring], prov: 'campus-model' })));
-  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...paving];
-  console.log(`campus paving: ${paving.length} rings of ${PAVED_SITES.join(', ')} as hardstanding`);
+  /* The open structures stand on a slab: the courtyard's two canopies, the cart shelter and the range's covered
+     shelter. With rough under them, the grass the detailed course grows round the eye came up through the cart
+     shelter's floor (the fifth blind look of 15 December, b07). Their footprints are hard ground, under the slab. */
+  const OPEN_FLOORS = ['B05', 'B06', 'B07', 'B12'];
+  const floors = receipt.facilities.filter(f => OPEN_FLOORS.includes(f.id) && f.footprintLocal?.length >= 3).map(f =>
+    ({ id: `campus-${f.id}-floor`, kind: 'hardstanding', material: 'asphalt', rings: [f.footprintLocal], prov: 'campus-model' }));
+  if (floors.length !== OPEN_FLOORS.length) throw new Error(`campus floors: ${floors.length} of ${OPEN_FLOORS.length} open structures have a footprint`);
+  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...paving, ...floors];
+  console.log(`campus paving: ${paving.length} rings of ${PAVED_SITES.join(', ')} as hardstanding, and the floors of ${OPEN_FLOORS.join(', ')}`);
 }
 writeJSON(path.join(HERE, 'course-model.json'), model);
 
