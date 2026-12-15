@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "what": "Measurements answering the blind look of 15 December on the winter-stripes and impostor-bark build (capture 072272eba6eb, branch graphics/winter-stripes-2026-12-15). The admitted capture of the same morning is 4e08da586f0d (commit b4879fc1).",
+  "frame": "EPSG:3006 east and north; the course model's local frame is x = E - 669130.5, z = 6611250.5 - N",
+  "unchangedFromAdmittedCapture": {
+    "method": "mean absolute difference per pixel, grey levels 0-255 averaged over the three channels, between this capture's sheet and the admitted capture's sheet of the same view, and the share of pixels more than 20 levels apart",
+    "tjusta-site-range-shelter-map": { "mean": 0.57, "over20Percent": 0.452 },
+    "tjusta-site-chipping-target-1-map": { "mean": 2.76, "over20Percent": 0.619 },
+    "tjusta-h16-map": { "mean": 0.81, "over20Percent": 1.019 },
+    "tjusta-site-range-detailed": { "mean": 2.59, "over20Percent": 1.555 },
+    "tjusta-winter-play": { "mean": 1.06, "over20Percent": 0.372 },
+    "tjusta-h03-top": { "mean": 1.77, "over20Percent": 0.41 },
+    "note": "This build changes only the detailed course's mown-pass lighting under snow (snow.mjs snowHidesLay) and the far trees' baked bark (tree-impostor.mjs). The phone map's code is unchanged."
+  },
+  "winterPlayLeftPatch": {
+    "box": [0, 300, 220, 390],
+    "meanAgainstEarlierCaptures": { "4e08da586f0d": 2.96, "0a8aecce9a8e": 3.18, "8ee79c9a9e9e": 2.49 },
+    "pixelsOver20": { "4e08da586f0d": 302, "0a8aecce9a8e": 352, "8ee79c9a9e9e": 222, "of": 19800 },
+    "answer": "The same two steep ground faces measured on 13 December (blind-look-2026-12-13b.json): 50.5 and 52 degrees, about 153 m from the tee, where the snow rule leaves the turf showing. The pixels that change are the trees in front of them."
+  },
+  "h18TeeStone": {
+    "stoneIndex": 288,
+    "record": "geo_data/course-v2/tjusta/rock/traced-rock.json stones[288]",
+    "stone": { "e": 669431.96, "n": 6611549.28, "length": 1.16, "width": 0.98, "height": 0.54, "source": "rule" },
+    "yellowTee": "tjusta-tee-18-1, centre E 669426.9 N 6611548.0",
+    "distanceToTeeOutlineMetres": 0.82,
+    "placement": "4.5 m behind the tee's centre and 2.7 m to the left, seen down the hole: the boulder at the tee view's lower left",
+    "inAdmittedCapture": true,
+    "cause": "trace-rock.py rule_stones keeps a rule stone's centre 0.3 m inside its rock area (poly.buffer(-0.3)) and off mapped ground, but not its body: a 1.16 m stone reaches 0.58 m from its centre, so it overhangs rock area 91's edge, which runs along the tee, onto the tee's mown edge."
+  },
+  "h08TeeLine": {
+    "inAdmittedCapture": true,
+    "switches": {
+      "mow=0": "the line is gone",
+      "groundedges=0": "the line stays",
+      "turf=painted": "the line stays",
+      "stripereach=0": "the line stays",
+      "tee passes laid on the atlas's lateral distance (local experiment, not committed)": "the line is gone, but the passes bend into curves behind the line's start"
+    },
+    "notTheOwnershipLine": "Hole 15's line passes 5.4 m from the yellow tee's far corner, but only 3 of the tee's 1,730 quarter-metre cells are nearer hole 15 than hole 8.",
+    "cause": "The tee's passes are laid on a world coordinate across the hole's bearing (ground-material-core.mjs, SURFACE.TEE: pass(across, ...)). The tee lies about 640 m from the frame's origin, so a step of one in the atlas's 8-bit bearing (about 0.008 rad) moves the coordinate about 5 m within a texel, and several passes are squeezed into a thin dark line along the hole."
+  },
+  "h03WoodFloor": {
+    "woods": [
+      { "index": 18, "vertices": 11, "squareMetres": 4595, "nearestToHoleLineMetres": 11.7 },
+      { "index": 21, "vertices": 31, "squareMetres": 47522, "nearestToHoleLineMetres": 16.6 }
+    ],
+    "record": "tjustabuild/course-model.json vegetation.wood",
+    "inAdmittedCapture": true,
+    "answer": "The darker straight-edged ground is the wood floor, drawn exactly to the mapped wood outlines; their sides are straight (wood 18: 11 corners round 4,595 square metres) while the trees' own edge is ragged."
+  },
+  "h16Tee": {
+    "yellowTee": { "id": "tjusta-tee-16-1", "e": 669163.3, "n": 6610864.6 },
+    "redTee": { "id": "tjusta-tee-16-2", "e": 669156.3, "n": 6610906.1 },
+    "fairwaySouthTip": { "e": 669168.8, "n": 6611026.6 },
+    "yellowTeeFromFairwayTip": "162 m south and 5.5 m west",
+    "holeLine": [[669163.2, 6610863.7], [669165.0, 6610950.0], [669180.0, 6611150.0], [669242.0, 6611228.4]],
+    "answer": "The tee stands directly south of the fairway, as on the photograph and the detailed overhead. The hole bends right past 200 m, so the green lies 12 degrees east of north from the tee; the phone map's hole frame, turned toward the green, puts the fairway's start up and to the left of the tee, and the 162 m of rough and trees between them under the drive."
+  },
+  "earlierRecords": {
+    "rangeFelledWood": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-stones.json",
+    "rangeShelterSlope": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json",
+    "heightCurves": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+    "winterSteepFaces": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13b.json",
+    "practiceCups": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+  }
+}
