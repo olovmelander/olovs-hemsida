@@ -1545,6 +1545,176 @@
     "url": "grounds/veckefjarden/startup/manifest-eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc.json",
     "bytes": 173276,
     "sha256": "eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc"
+   },
+   "preparedWater": {
+    "identity": "f381ef21bfa27c9e3942f66b64b8f65faf68952c444f8a85a4cfe6eb1c43934f",
+    "url": "courses/veckefjarden/prepared/water-8e41bc30ec2df4bd50f04f9e69d40381dcc4ede624f89d77fa8cdfaf3780a116.bin",
+    "bytes": 347076,
+    "decodedBytes": 63198261,
+    "sha256": "8e41bc30ec2df4bd50f04f9e69d40381dcc4ede624f89d77fa8cdfaf3780a116",
+    "decodedSha256": "e36e3ef01f4c648bbddb2c6cfa2b15f6fd540308460524da680c025ddcc0e0ea"
+   },
+   "preparedTint": {
+    "painted-hi": {
+     "identity": "25e0561346f744263686ed9c774fa6b9d9ea4bf0d8e1e380e06f9c8efa28ee43",
+     "url": "courses/veckefjarden/prepared/tint-5e8fcd2031acbf124b61dc68610f765fe95ae9dfb2e211b99e548664773193c3.bin",
+     "bytes": 1487432,
+     "decodedBytes": 3132040,
+     "sha256": "5e8fcd2031acbf124b61dc68610f765fe95ae9dfb2e211b99e548664773193c3",
+     "decodedSha256": "587fa7effcff2f849ef3d5504eb73e9c140299ac34939aa49409c65309a4d776",
+     "layers": [
+      {
+       "n": 513,
+       "dx": 6,
+       "bounds": {
+        "x0": -1779,
+        "z0": -1995,
+        "x1": 1299,
+        "z1": 1083
+       },
+       "offset": 0,
+       "bytes": 1052676
+      },
+      {
+       "n": 721,
+       "dx": 24,
+       "bounds": {
+        "x0": -8652,
+        "z0": -8652,
+        "x1": 8652,
+        "z1": 8652
+       },
+       "offset": 1052676,
+       "bytes": 2079364
+      }
+     ]
+    },
+    "painted-lo": {
+     "identity": "dd9bc9bc57356310719d99fabafc8c525499310a87f591aa965565df42adc34c",
+     "url": "courses/veckefjarden/prepared/tint-5e8fcd2031acbf124b61dc68610f765fe95ae9dfb2e211b99e548664773193c3.bin",
+     "bytes": 1487432,
+     "decodedBytes": 3132040,
+     "sha256": "5e8fcd2031acbf124b61dc68610f765fe95ae9dfb2e211b99e548664773193c3",
+     "decodedSha256": "587fa7effcff2f849ef3d5504eb73e9c140299ac34939aa49409c65309a4d776",
+     "layers": [
+      {
+       "n": 513,
+       "dx": 6,
+       "bounds": {
+        "x0": -1779,
+        "z0": -1995,
+        "x1": 1299,
+        "z1": 1083
+       },
+       "offset": 0,
+       "bytes": 1052676
+      },
+      {
+       "n": 721,
+       "dx": 24,
+       "bounds": {
+        "x0": -8652,
+        "z0": -8652,
+        "x1": 8652,
+        "z1": 8652
+       },
+       "offset": 1052676,
+       "bytes": 2079364
+      }
+     ]
+    }
+   },
+   "preparedVista": {
+    "vista-hi": {
+     "identity": "b7fe1e03ad0e5f7c2c8608db732c8e723838a180253c655ac45f8099f04e5c04",
+     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
+     "url": "courses/veckefjarden/prepared/vista-ee0c1fd03b87f5f89c1322c35032af6683cada7ebdb6ee7cc2b649a8a7cd94a0.bin",
+     "bytes": 145013,
+     "decodedBytes": 337682,
+     "sha256": "ee0c1fd03b87f5f89c1322c35032af6683cada7ebdb6ee7cc2b649a8a7cd94a0",
+     "decodedSha256": "dffc9c95fa2a2cc74d6acf21e93e53658eb14568eef2cf3a5dd69e43aa3d1514",
+     "candidates": 2701452,
+     "digest": "0cb117db1e6a86d8bdfe8b6ccc65c488b4e69e106000e59fc5a50e6edf0f9eef",
+     "skipped": 290440,
+     "points": 378908
+    },
+    "vista-lo": {
+     "identity": "781e3c29558aed9eb30814b335f66cd102a2c828f6d186f74ebe3bbbd7f56c85",
+     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
+     "url": "courses/veckefjarden/prepared/vista-44a227928692577e9b456c81df6ed55f8eed3262f99bb6a443ca69c4e09d3398.bin",
+     "bytes": 83045,
+     "decodedBytes": 187403,
+     "sha256": "44a227928692577e9b456c81df6ed55f8eed3262f99bb6a443ca69c4e09d3398",
+     "decodedSha256": "3a2439c3fd0547b51f36be29456cbb3a12fc76f3c7e67c5dd8d73574070b7b54",
+     "candidates": 1499218,
+     "digest": "86235bd602eb05bf5a1fb5ee506a5259f95dcf141f2db920d8dbbbd3f8657fdb",
+     "skipped": 161344,
+     "points": 209219
+    }
+   },
+   "preparedScatter": {
+    "scatter-hi": {
+     "identity": "ab1479d46cce6e6d6d96823bd81f619109fa4c00b6578863b326cdc2a80785ed",
+     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
+     "url": "courses/veckefjarden/prepared/scatter-4ca2dfed9e8ce22ea60034a384245a7e62d7cb57da9429414dc81b027edd310b.bin",
+     "bytes": 17744,
+     "decodedBytes": 444129,
+     "sha256": "4ca2dfed9e8ce22ea60034a384245a7e62d7cb57da9429414dc81b027edd310b",
+     "decodedSha256": "d9241fa2278799409a0e37b0300a447c3d5e7e27ef1bdfd8c62a838c0ab585df",
+     "sections": {
+      "reeds": {
+       "candidates": 1000615,
+       "offset": 0,
+       "digest": "d6f57311f4b1d52e67ea58b4e35d25261b7a79ad74fca09e45f749e6cc992294",
+       "extra": {}
+      },
+      "cover": {
+       "candidates": 202768,
+       "offset": 125077,
+       "digest": "24111246d17eee70101656bab0f4ec0213dd8737f7e28821cac80032ef1d28cc",
+       "extra": {
+        "facilityExcludedClutter": 0
+       }
+      },
+      "edge": {
+       "candidates": 2349648,
+       "offset": 150423,
+       "digest": "54b40ebe96bc8a0d682f46d0f069007cc279806b08e4cd325e319d94775542b8",
+       "extra": {}
+      }
+     }
+    },
+    "scatter-lo": {
+     "identity": "ceb54eaca1938cdd4be0b9a6d8a238a6aad0ede068f9851d38b5def86e574d37",
+     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
+     "url": "courses/veckefjarden/prepared/scatter-0ea916a47b7683e642fc7b75795f8a147d418ba0b970d8018ad02a8434075e1f.bin",
+     "bytes": 17762,
+     "decodedBytes": 444129,
+     "sha256": "0ea916a47b7683e642fc7b75795f8a147d418ba0b970d8018ad02a8434075e1f",
+     "decodedSha256": "6881233181117bf52656c6638d1e235e07b28899a0dc8c025444be6ac483472a",
+     "sections": {
+      "reeds": {
+       "candidates": 1000615,
+       "offset": 0,
+       "digest": "ea0cd3e2cd29f562900f95a4d8899822d2b2d32b3a85860188fcc60a991cb7c4",
+       "extra": {}
+      },
+      "cover": {
+       "candidates": 202768,
+       "offset": 125077,
+       "digest": "7e82ba5189a78b6d26631f953cadca718ee53e680804acf55436be5184eaea2c",
+       "extra": {
+        "facilityExcludedClutter": 0
+       }
+      },
+      "edge": {
+       "candidates": 2349648,
+       "offset": 150423,
+       "digest": "96ba00c61d73b36c099a001cdcb0495faa0491658d771768a250e3137512b68a",
+       "extra": {}
+      }
+     }
+    }
    }
   },
   {
@@ -1592,6 +1762,176 @@
     "url": "grounds/veckefjarden/startup/manifest-eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc.json",
     "bytes": 173276,
     "sha256": "eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc"
+   },
+   "preparedWater": {
+    "identity": "ff61d933a15046fd2ff2edc012583214ed9c2a53270553e936ba4d691b6d9e0a",
+    "url": "courses/veckefjarden-korthalsbanan/prepared/water-6509b398ab94eaa5e299294e6b415384b2833a810f5216cab5b4689bee5d397e.bin",
+    "bytes": 347080,
+    "decodedBytes": 63198265,
+    "sha256": "6509b398ab94eaa5e299294e6b415384b2833a810f5216cab5b4689bee5d397e",
+    "decodedSha256": "8c130f09cc208c7af8ad4bc1ad7894f8396455c6c708b7c8f8b15fe79c1f22a8"
+   },
+   "preparedTint": {
+    "painted-hi": {
+     "identity": "a81683bbd1179a871dcfbfcf3cbe6c0fcd80f6b34f41059307557c363fecd7ae",
+     "url": "courses/veckefjarden-korthalsbanan/prepared/tint-eb068b856d08fc743e027b0de2b8ef64caf7d3b8fb50fd71d4aefb15444d45fe.bin",
+     "bytes": 1484203,
+     "decodedBytes": 3132040,
+     "sha256": "eb068b856d08fc743e027b0de2b8ef64caf7d3b8fb50fd71d4aefb15444d45fe",
+     "decodedSha256": "9926d2dd00bdfc23c2d21248465655bfa6e58e8cad9cabe0436d888920bfcf61",
+     "layers": [
+      {
+       "n": 513,
+       "dx": 6,
+       "bounds": {
+        "x0": -1731,
+        "z0": -1995,
+        "x1": 1347,
+        "z1": 1083
+       },
+       "offset": 0,
+       "bytes": 1052676
+      },
+      {
+       "n": 721,
+       "dx": 24,
+       "bounds": {
+        "x0": -8652,
+        "z0": -8652,
+        "x1": 8652,
+        "z1": 8652
+       },
+       "offset": 1052676,
+       "bytes": 2079364
+      }
+     ]
+    },
+    "painted-lo": {
+     "identity": "385b749748f3f608031977e9ee40bf5ca3df1363b36f1d0cb087eba96f6eae8a",
+     "url": "courses/veckefjarden-korthalsbanan/prepared/tint-eb068b856d08fc743e027b0de2b8ef64caf7d3b8fb50fd71d4aefb15444d45fe.bin",
+     "bytes": 1484203,
+     "decodedBytes": 3132040,
+     "sha256": "eb068b856d08fc743e027b0de2b8ef64caf7d3b8fb50fd71d4aefb15444d45fe",
+     "decodedSha256": "9926d2dd00bdfc23c2d21248465655bfa6e58e8cad9cabe0436d888920bfcf61",
+     "layers": [
+      {
+       "n": 513,
+       "dx": 6,
+       "bounds": {
+        "x0": -1731,
+        "z0": -1995,
+        "x1": 1347,
+        "z1": 1083
+       },
+       "offset": 0,
+       "bytes": 1052676
+      },
+      {
+       "n": 721,
+       "dx": 24,
+       "bounds": {
+        "x0": -8652,
+        "z0": -8652,
+        "x1": 8652,
+        "z1": 8652
+       },
+       "offset": 1052676,
+       "bytes": 2079364
+      }
+     ]
+    }
+   },
+   "preparedVista": {
+    "vista-hi": {
+     "identity": "17934a1e8ccc658699b21a6995f5bab1b4f7159042a7a6c2e3f251d0783e0f71",
+     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
+     "url": "courses/veckefjarden-korthalsbanan/prepared/vista-0fc194d4e39627003b90c8a9642ae8b89f70497927cf5c21f008e6598e72a9e7.bin",
+     "bytes": 145017,
+     "decodedBytes": 337682,
+     "sha256": "0fc194d4e39627003b90c8a9642ae8b89f70497927cf5c21f008e6598e72a9e7",
+     "decodedSha256": "b204294f4e9f5d145c7e6e19ab60bbaa98328ce22ee006e0558b7e5a8eeb87fa",
+     "candidates": 2701452,
+     "digest": "5340ecbe9df6caa3591cd83639df451a0f77bb58f0df99f7fd2fb9c157301220",
+     "skipped": 290444,
+     "points": 378898
+    },
+    "vista-lo": {
+     "identity": "b670cfe1ce55e6a962715e2832bdf992a3980b000dc290ce339ae87754e1c9a5",
+     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
+     "url": "courses/veckefjarden-korthalsbanan/prepared/vista-15b81a027b1813c29420b07e14eed5c943fdb2ab08ce5582fdaef182aaf36f58.bin",
+     "bytes": 83046,
+     "decodedBytes": 187403,
+     "sha256": "15b81a027b1813c29420b07e14eed5c943fdb2ab08ce5582fdaef182aaf36f58",
+     "decodedSha256": "cbd07551a3376e861b383e432646f56b4d35c43a71dfc46c0ce2fb6ed7314915",
+     "candidates": 1499218,
+     "digest": "81dafe13f79250413b28fa5eb58c68b3ebb8a1246f8e4c8b55ec9f4cc30857ea",
+     "skipped": 161345,
+     "points": 209226
+    }
+   },
+   "preparedScatter": {
+    "scatter-hi": {
+     "identity": "9dad0e49b815968c5438e300157e0c05cb90bc5b7711a660785fe5b1ee1f10cd",
+     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
+     "url": "courses/veckefjarden-korthalsbanan/prepared/scatter-0b1cd076346b592280170b5150285623bbc8581841dd9501ec81525b8ab62769.bin",
+     "bytes": 5548,
+     "decodedBytes": 428253,
+     "sha256": "0b1cd076346b592280170b5150285623bbc8581841dd9501ec81525b8ab62769",
+     "decodedSha256": "fc1d1305e0abde27de8e93485f6d2422562759639045e7490f5cbb1950b0ee9c",
+     "sections": {
+      "reeds": {
+       "candidates": 1000615,
+       "offset": 0,
+       "digest": "2bcb72cc9f79abd67da79bbbc0c7ea6f64220be1ec6133f01e3880ed166738fd",
+       "extra": {}
+      },
+      "cover": {
+       "candidates": 202768,
+       "offset": 125077,
+       "digest": "ff49dfc1c0767f48438bff20ab97e4a9a270bd1af5ce232c49fd879d00c93053",
+       "extra": {
+        "facilityExcludedClutter": 0
+       }
+      },
+      "edge": {
+       "candidates": 2222640,
+       "offset": 150423,
+       "digest": "429a7051fea389c8b758b053c74a3a9d87cde7ab5eb021f5474eecb7e34fb82d",
+       "extra": {}
+      }
+     }
+    },
+    "scatter-lo": {
+     "identity": "a255761903abad6fd3289e0e602eea5665571888b7de84ad970dac9c01f787a1",
+     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
+     "url": "courses/veckefjarden-korthalsbanan/prepared/scatter-0c1d30e283ade67c2ec9a8c60fed8fd91ecbb011fa79200d410926ebec368c65.bin",
+     "bytes": 5022,
+     "decodedBytes": 428253,
+     "sha256": "0c1d30e283ade67c2ec9a8c60fed8fd91ecbb011fa79200d410926ebec368c65",
+     "decodedSha256": "93da9969e501f0252076a1855d81a9284499031492cc2d589c34f68d0a1c344b",
+     "sections": {
+      "reeds": {
+       "candidates": 1000615,
+       "offset": 0,
+       "digest": "3f67cd97cc68e16a0dfa2ff691ade9875568e99d856869e7508d9454b934e269",
+       "extra": {}
+      },
+      "cover": {
+       "candidates": 202768,
+       "offset": 125077,
+       "digest": "4934e97a2af72d20175260db586396ba143e3ee75252be51d9442166aecb863f",
+       "extra": {
+        "facilityExcludedClutter": 0
+       }
+      },
+      "edge": {
+       "candidates": 2222640,
+       "offset": 150423,
+       "digest": "325331064c73185f006c44aa3ace64275313b5136572008d0751188b09cfb844",
+       "extra": {}
+      }
+     }
+    }
    }
   },
   {

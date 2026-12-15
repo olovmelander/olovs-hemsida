@@ -1,0 +1,615 @@
+{
+ "schemaVersion": 1,
+ "groundId": "veckefjarden",
+ "items": [
+  {
+   "sheet": "veckefjarden-site-r09-detailed",
+   "kind": "needs-data",
+   "source": "geobuild/course-model.json",
+   "next": "Trace the range's mown edge off the 2024 orthophoto and replace the mapped ring's straight side (geobuild/reconcile.mjs scenery.range), then republish.",
+   "observation": "Detailed view of the range building: the striped range field ends in a perfectly straight vertical edge against the rough (upper middle, from the top edge down to roughly a third of the height), which reads as a hard clipping seam rather than a mown boundary."
+  },
+  {
+   "sheet": "veckefjarden-site-r01-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map campus overview: the main clubhouse and its long southern wing are drawn with staircase-stepped roof edges and jagged wall tops (centre of image), whereas the detailed view r01 shows clean gabled roofs on the same buildings."
+  },
+  {
+   "sheet": "veckefjarden-site-r02-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map at the annex: the annex roof is a rounded barrel-like bulge with wavy dark stripes (centre), while the detailed view r02 shows a low gable with standing seams; the main building at the left edge again has stepped wall tops."
+  },
+  {
+   "sheet": "veckefjarden-site-r03-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the building at the lower right has a jagged staircase roof edge and stepped walls (bottom-right quadrant), unlike the straight eaves in the detailed view r03."
+  },
+  {
+   "sheet": "veckefjarden-site-r04-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the swimming pool and padel court that the detailed view r04 shows next to the middle wing are not present. The main building at lower left has staircase-stepped roof and wall geometry."
+  },
+  {
+   "sheet": "veckefjarden-site-r05-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the pool with its arched cover and the fenced padel court seen in detailed view r05 north and east of the wing are missing; the area is plain gravel."
+  },
+  {
+   "sheet": "veckefjarden-site-r06-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the glass greenhouse is rendered as an opaque white-cyan solid block with no glazing or frame (centre), while the detailed view r06 shows a transparent framed structure."
+  },
+  {
+   "sheet": "veckefjarden-site-r07-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the gazebo is a closed solid octagonal block with full walls (centre), whereas the detailed view r07 shows an open pavilion on posts with a deck."
+  },
+  {
+   "sheet": "veckefjarden-site-r08-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map at the shed: the padel court shown beside the shed in detailed view r08 is absent. A tree crown intersects and pokes through the shed's long south wall (centre)."
+  },
+  {
+   "sheet": "veckefjarden-site-r09-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map at the range building: the roof is a rounded double bulge with wavy stripes and a dark faceted triangle artifact at the left gable; the detailed view r09 shows a single-pitch roof."
+  },
+  {
+   "sheet": "veckefjarden-site-r10-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the bottoms of the T-shaped building's walls undulate against the ground (centre). There are white gaps or slivers on the roof ridge near the junction of the wings."
+  },
+  {
+   "sheet": "veckefjarden-site-r11-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: there is a bright white strip along the right end of the roof ridge, the left gable is notched and faceted, and the wall bases undulate (centre)."
+  },
+  {
+   "sheet": "veckefjarden-site-r12-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "Phone map: the wall bases of the shed follow a wavy line rather than the ground (centre). A white sliver sits on the roof at the upper left corner."
+  },
+  {
+   "sheet": "veckefjarden-winter-campus",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Measure the snow share the inland pine's pads and the spruce's sprays take under Vinter (both tiers and the impostors) and give the pine's pad tops the snow a pine holds; a change to every course, so reviewed on the reference course.",
+   "observation": "Winter campus view: several broadleaf crowns near the main building (centre top, right of the wings, and the tree right of the parking cars) keep full green summer foliage with only a light dusting of snow, which is inconsistent with bare winter broadleaves."
+  },
+  {
+   "sheet": "veckefjarden-winter-crowns",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Measure the snow share the inland pine's pads and the spruce's sprays take under Vinter (both tiers and the impostors) and give the pine's pad tops the snow a pine holds; a change to every course, so reviewed on the reference course.",
+   "observation": "Winter crowns view: bright leafy broadleaf/pine-like crowns in the left foreground and left middle ground show full green foliage with no snow, beside heavily snow-laden conifers."
+  },
+  {
+   "sheet": "veckefjarden-h03-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Approach: there is a hard-edged, flat bright-blue angular water polygon at the bottom centre of the foreground that does not follow terrain, which looks like a creek mesh fault."
+  },
+  {
+   "sheet": "veckefjarden-h03",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Approach panel: a hard-edged, flat blue water polygon appears in the foreground (see the separate approach image)."
+  },
+  {
+   "sheet": "veckefjarden-h04-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Approach: the creek left of the green is a flat bright-blue band that ends abruptly. The same dark straight slab running into the lake shows in the background."
+  },
+  {
+   "sheet": "veckefjarden-h04",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Approach panel: the creek band ends abruptly, and a dark slab sits in the background lake (see the separate approach image)."
+  },
+  {
+   "sheet": "veckefjarden-h07",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Detailed overhead panel and native top: the creek running north from the junction near the 7 marker is drawn as disconnected dashed blue segments, while the phone map shows a continuous creek and the photograph traces one continuous watercourse."
+  },
+  {
+   "sheet": "veckefjarden-h08",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Detailed overhead panel and native top: the creek between holes 7 and 11 (centre-right) is rendered as broken dash segments rather than a continuous channel as in the phone map and photograph."
+  },
+  {
+   "sheet": "veckefjarden-h11",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Detailed overhead panel and native top: the creek between holes 7 and 11 is rendered as disconnected dashes (left-centre), which is inconsistent with the continuous creek in the phone map and photograph."
+  },
+  {
+   "sheet": "veckefjarden-h13",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "Detailed overhead panel and native top: the creek between holes 11 and 13 is shown as broken dashed segments (upper-left centre), while the phone map draws it as continuous."
+  },
+  {
+   "sheet": "veckefjarden-h15-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/v2-water-bed.mjs",
+   "next": "Blend the bed from the shallows' 0.28 m to its carved depth across a band at the shallows' edge (v2-water-bed.mjs), or retrace the shallows off the 2024 photo; check Veckefjärden's 14th and 15th from the water.",
+   "observation": "Approach: a straight diagonal seam crosses the lake surface where the water shading changes abruptly (bottom centre-right), which looks like a water tile or texture seam."
+  },
+  {
+   "sheet": "veckefjarden-h15",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/v2-water-bed.mjs",
+   "next": "Blend the bed from the shallows' 0.28 m to its carved depth across a band at the shallows' edge (v2-water-bed.mjs), or retrace the shallows off the 2024 photo; check Veckefjärden's 14th and 15th from the water.",
+   "observation": "Approach panel: a straight seam crosses the water surface in the foreground (see the separate approach image)."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h01",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel and native top: the green is drawn as a two-lobed shape whose second, darker lobe extends forward into the fairway, whereas the photograph shows a single oval green with mowing rings; the traced cyan outlines also overlap as two ellipses."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h01-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a second, darker oval lobe is attached to the front of the green and extends into the fairway, so the green reads as a dumbbell rather than the single oval in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h02",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel and native top: the green has a heart/dumbbell outline with a darker front lobe extending into the fairway, while the photograph shows a single oval green; the photo tracing has two overlapping cyan ellipses at this green."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h02-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: the green is a two-lobed heart shape with a darker lobe projecting toward the viewer, unlike the single oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h03",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel and phone map: the green is two-lobed with a darker forward lobe, while the photograph shows a single oval with rings; the traced cyan green outlines overlap as two ellipses."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h03-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: the green has a heart/dumbbell shape with a darker front lobe extending into the fairway, which does not match the single oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h04",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel and native top: there is a second darker lobe in front of the green and the traced cyan outlines overlap, while the photograph shows a single oval green."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h04-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a darker oval lobe extends from the green toward the foreground, which gives an L/dumbbell shape that the oval green in the photograph does not have."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h05",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel: the green has a second darker lobe toward the left foreground and the fairway strip ends in a straight cut edge; the photograph shows a single oval green."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h05-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a large darker lobe is attached to the green on the left foreground, and the fairway strip just right of it ends in a straight rectangular cut (lower centre)."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h06",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel: a separate darker oval sits in front of the green, and a wavy zig-zag ribbon texture runs across the adjacent fairway at the right."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h06-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a wavy zig-zag ribbon pattern is painted across the fairway at the right middle. A separate darker oval patch lies in the foreground in front of the green."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h07",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel and native top: the green has a large darker forward lobe and the traced cyan outlines overlap as two ellipses, while the photograph shows a single oval green."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h07-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a large darker lobe extends from the green into the fairway toward the viewer, which makes the green read as two joined ovals."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h08",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel: a darker oval patch sits in the fairway in front of the green, and the traced cyan outlines at the neighbouring green overlap; the photograph shows single oval greens."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h08-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a separate darker oval patch lies in the fairway in front of the green (lower left), which is not present in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h09",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach panel: a wavy zig-zag ribbon texture appears on the fairway at the lower left, and a darker lobe sits in front of the green."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h09-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "Approach: a wavy zig-zag ribbon pattern is painted on the fairway at the lower left. A darker oval lobe lies in the foreground in front of the green."
+  },
+  {
+   "sheet": "veckefjarden-site-r06-detailed",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/veckefjarden/facilities-v1.json",
+   "next": "Rebuild R06's and R07's floors on the laser's ground under their footprints (raised to its highest point, with a plinth), or cut the ground under them, in geobuild/facilities/build_facility_models.py, and republish the campus.",
+   "observation": "In the single detailed panel, the floor of the glass greenhouse has a jagged, broken edge at its far (right) end, where terrain appears to cut up through the floor slab."
+  },
+  {
+   "sheet": "veckefjarden-site-r07-detailed",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/veckefjarden/facilities-v1.json",
+   "next": "Rebuild R06's and R07's floors on the laser's ground under their footprints (raised to its highest point, with a plinth), or cut the ground under them, in geobuild/facilities/build_facility_models.py, and republish the campus.",
+   "observation": "In the single detailed panel, grass terrain pokes up through the greenhouse's right glass wall and floor at the lower left of the picture, leaving ragged white floor fragments inside the glass."
+  },
+  {
+   "sheet": "veckefjarden-site-r08-detailed",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/veckefjarden/facilities-v1.json",
+   "next": "Rebuild the barge boards from each roof's own pitch in geobuild/facilities/build_facility_models.py and republish the campus.",
+   "observation": "In the single detailed panel, the left gable end of the hall shows a white trim line running diagonally below the roof edge and a corner post standing outside the roof outline, so the gable trim does not follow the roof slope."
+  },
+  {
+   "sheet": "veckefjarden-site-r10-detailed",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/veckefjarden/facilities-v1.json",
+   "next": "Rebuild the barge boards from each roof's own pitch in geobuild/facilities/build_facility_models.py and republish the campus.",
+   "observation": "In the single detailed panel, the near gable of the long T-shaped building has a white diagonal trim bar lying below the actual roof edge, detached from the roof slope."
+  },
+  {
+   "sheet": "veckefjarden-site-r11-detailed",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/veckefjarden/facilities-v1.json",
+   "next": "Rebuild the barge boards from each roof's own pitch in geobuild/facilities/build_facility_models.py and republish the campus.",
+   "observation": "In the single detailed panel, both diagonal white trim bars on the near gable of the long building sit below the roof edge instead of along it."
+  },
+  {
+   "sheet": "veckefjarden-winter-crowns",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Measure the snow share the inland pine's pads and the spruce's sprays take under Vinter (both tiers and the impostors) and give the pine's pad tops the snow a pine holds; a change to every course, so reviewed on the reference course.",
+   "observation": "In the single winter panel, several crowns in the left foreground (broadleaf and pine) carry no snow at all, while the trees right beside them are heavily snow-laden."
+  },
+  {
+   "sheet": "veckefjarden-site-r01-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the main building and the long hall are rendered as stair-stepped, voxel-like blocks with jagged roofs and walls, unlike the clean gabled roofs in the detailed view. The green lawn around the main building in the detailed view is rendered as grey gravel in the map. The gazebo is a closed solid octagonal box instead of an open pavilion."
+  },
+  {
+   "sheet": "veckefjarden-site-r02-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the small annex has a rounded barrel-shaped roof with a sagging lower wall edge, while the detailed view shows a flat or low-pitch roof. The external stair, the terrace and the dark asphalt patch beside the annex are missing, and the lawn is gravel."
+  },
+  {
+   "sheet": "veckefjarden-site-r03-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the gazebo at the right edge is a closed opaque block. The building at the lower right is stair-stepped and jagged. The lawn around the building that the detailed view shows is gravel."
+  },
+  {
+   "sheet": "veckefjarden-site-r04-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the outdoor pool and deck that the detailed view shows between the gazebo and the middle building are missing. The building at the lower left is stair-stepped and jagged. The gazebo is a closed solid box."
+  },
+  {
+   "sheet": "veckefjarden-site-r05-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the pool and wooden deck next to the building on the left of the detailed view are missing, and the lawn and boulders are replaced by gravel."
+  },
+  {
+   "sheet": "veckefjarden-site-r06-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the glass greenhouse is an opaque solid white-cyan block with no visible glazing or frame. The boulders beside it in the detailed view are missing."
+  },
+  {
+   "sheet": "veckefjarden-site-r07-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the open gazebo is a closed opaque octagonal box with a crumpled, faceted roof, and the lawn around it in the detailed view is rendered as gravel."
+  },
+  {
+   "sheet": "veckefjarden-site-r08-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the padel court with its fencing beside the hall is missing; only gravel appears there. The stream to the right of the hall in the detailed view is not shown. A tree crown is cut by the hall's long wall, so the tree intersects the building."
+  },
+  {
+   "sheet": "veckefjarden-site-r09-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the building has a two-level rounded barrel roof with a faceted corner, unlike the single-slope roof in the detailed view."
+  },
+  {
+   "sheet": "veckefjarden-site-r10-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the dark doors on the halls in the detailed view are missing."
+  },
+  {
+   "sheet": "veckefjarden-site-r11-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the dark doors on the long hall in the detailed view are missing."
+  },
+  {
+   "sheet": "veckefjarden-site-r12-map",
+   "kind": "needs-data",
+   "source": "tools/bake-map-buildings.mjs",
+   "next": "Export Veckefjärden's campus with faces for the map, as Ängsö's (mapSourceMesh in the facility receipt; the gazebo, greenhouse, pool, padel court and decks as raised pieces), rebake the map's club buildings, and paint the clubhouse lawns from the model's lawn rather than the commercial land use.",
+   "observation": "In the native phone map panel, the two dark doors on the hall's long wall in the detailed view are missing."
+  },
+  {
+   "sheet": "veckefjarden-h01-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "In the full-resolution approach, the stream on the right-hand slope appears as separate flat blue patches stepping up the hill rather than one continuous channel; the overhead and the map show a continuous stream there."
+  },
+  {
+   "sheet": "veckefjarden-h03-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "In the full-resolution approach, the water at the bottom right appears as an angular blue slab with straight edges. The stream that the map and the photo show along the right side of the fairway is not visible in this view."
+  },
+  {
+   "sheet": "veckefjarden-h04-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "In the full-resolution approach, the stream flows through the middle of the greenside bunker to the right of the green. The stream also appears as disconnected flat segments: one beyond the green and another on the right side."
+  },
+  {
+   "sheet": "veckefjarden-h09-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "In the full-resolution approach, the stream to the right appears as isolated flat blue segments that do not join each other or the lily pond."
+  },
+  {
+   "sheet": "veckefjarden-h13-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Draw a mapped watercourse along its whole line at its mapped width, as a thin ribbon at the ground where the laser shows no cut, keeping the culvert rule (stream-water.mjs); a change to every course, so reviewed on the reference course.",
+   "observation": "In the full-resolution approach, the stream on the left is broken into disconnected flat blue pieces instead of a continuous channel."
+  },
+  {
+   "sheet": "veckefjarden-h15",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/v2-water-bed.mjs",
+   "next": "Blend the bed from the shallows' 0.28 m to its carved depth across a band at the shallows' edge (v2-water-bed.mjs), or retrace the shallows off the 2024 photo; check Veckefjärden's 14th and 15th from the water.",
+   "observation": "In the approach panel, the lake surface has a hard straight seam where the water brightness changes."
+  },
+  {
+   "sheet": "veckefjarden-h15-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/v2-water-bed.mjs",
+   "next": "Blend the bed from the shallows' 0.28 m to its carved depth across a band at the shallows' edge (v2-water-bed.mjs), or retrace the shallows off the 2024 photo; check Veckefjärden's 14th and 15th from the water.",
+   "observation": "In the full-resolution approach, a straight diagonal seam crosses the lake from the shore toward the bottom of the picture, with lighter and darker water on either side, which looks like a water tile or texture boundary."
+  },
+  {
+   "sheet": "veckefjarden-h18-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/water-level.mjs",
+   "next": "Measure the pond with tools/audit-water-levels.mjs and the traced water record, then correct its outline or level.",
+   "observation": "In the full-resolution approach, the small round pond to the left of the green appears as a tilted, narrow blue sliver standing in the rough."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h01",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, the single round green at the south end carries two overlapping cyan green outlines. Both renderers merge them: the map shows two overlapping light green shapes, and the detailed approach shows one large peanut-shaped putting surface."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h01-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, the green is a large peanut-shaped surface with no flag on it. The pin stands at the back edge beyond its collar."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h02",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, the oval green carries two overlapping, offset cyan green outlines. The detailed approach renders a heart-shaped green from their union, and the map shows two overlapping light shapes."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h02-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, the green is a heart or peanut shape with a large lobe reaching toward the viewer, which does not match the single oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h03",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, the oval green carries two overlapping cyan outlines. The approach shows a heart-shaped green, and the map shows two overlapping light shapes."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h03-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, the green is a heart-shaped surface with a long lobe toward the viewer instead of the single oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h04",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, the green carries two overlapping, offset cyan outlines. The approach shows a peanut green with a long forward lobe, and the map shows two overlapping light shapes."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h04-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, the green-coloured surface stretches far into the foreground as a long lobe, well beyond the oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h05",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, a second cyan green circle sits offset north-east of the real green and covers another hole's tee markers."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h05-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, a large green-coloured lobe extends from the green toward the front left, beyond the oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h06",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, a second cyan green circle sits east of the real green and reaches into the tree line and over the traced path. Wavy zigzag lines appear on the fairway to the right of the green in the approach panel."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h06-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, wavy zigzag lines run diagonally across the fairway to the right of the green, which looks like a texture or mowing-pattern artifact."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h07",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, the green carries two overlapping cyan outlines. The approach and map show the merged peanut shape."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h07-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, the green is a peanut-shaped surface with a long lobe toward the viewer instead of the single oval green in the photograph."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h08",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, a second cyan green circle is offset east of the real green, partly into the rough."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h09",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the photo panel, a second cyan green circle sits north-east of the real green, reaching into the tree line and over the traced road. The approach panel shows wavy zigzag lines on the fairway at the lower left."
+  },
+  {
+   "sheet": "veckefjarden-korthalsbanan-h09-approach",
+   "kind": "needs-data",
+   "source": "tools/build-nine.mjs",
+   "next": "Give each short-course hole its traced green (the scenery green under the route's end) in geobuild/korthalsbanan.json as a reviewed green, drop the synthesised circle, set the pin on it, and republish the short course.",
+   "observation": "In the full-resolution approach, wavy zigzag lines run across the fairway at the lower left, the same texture artifact seen on hole 6."
+  },
+  {
+   "sheet": "veckefjarden-site-r03-detailed",
+   "kind": "needs-data",
+   "source": "apps/golf/public/models/veckefjarden/facilities-v1.json",
+   "next": "Read R03-R05's roof faces and materials in the campus model (geobuild/facilities) and repaint any hip face that carries the wall's material.",
+   "observation": "In the single detailed panel, the olive triangular faces inside the roof outlines of both hipped buildings (also seen in r04 and r05) may be gable walls seen from above or hip faces using the wall material. This angle cannot tell which."
+  }
+ ]
+}
