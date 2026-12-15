@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
 import * as THREE from 'three/webgpu';
 import { hemiOctahedralEncode, hemiOctahedralDecode, frameBlend, viewBasis, frameNdcOffset, frameUv, impostorViewDirection, setBareBranchBlending, inspectBareBranchBlending } from './tree-impostor.mjs';
 
@@ -214,5 +215,16 @@ describe('bare branches in a single-sample temporal scene', () => {
       expect(material.alphaToCoverage).toBe(true);
       expect(material.blending).toBe(THREE.CustomBlending);
     }
+  });
+});
+
+describe('the baked bark', () => {
+  it('is the measured mean unless a comparison asks for the wood\'s vertex colours', () => {
+    const here = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
+    const bake = here('./tree-impostor.mjs');
+    expect(bake).toMatch(/into = null, bare = false, vertexBark = false \} = \{\}\) \{/);
+    expect(bake).toMatch(/const trunkVertexColour = Boolean\(vertexBark && foliage\?\.woodland && trunk\.getAttribute\('color'\)\);/);
+    /* the player bakes every form without it */
+    expect(here('../main.js')).not.toMatch(/vertexBark/);
   });
 });
