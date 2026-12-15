@@ -37,6 +37,15 @@ describe('Veckefjarden Blender facilities', () => {
       const source = original.facilities.find(f => f.id === node.userData.facilityId);
       const placement = result.report.facilities.find(f => f.id === node.userData.facilityId);
       const bounds = new THREE.Box3().setFromObject(node);
+      /* A site whose draped ground sheet was taken out keeps only what stands on it (or nothing): the course's ground
+         draws the rest, so what is left lies inside the receipt's bounds. */
+      if (result.report.drapedGroundRemoved.some(r => r.facilityId === node.userData.facilityId)) {
+        if (!bounds.isEmpty()) for (const axis of [0, 2]) {
+          expect(bounds.min.getComponent(axis)).toBeGreaterThanOrEqual(source.boundsLocalRh2000.min[axis] - .001);
+          expect(bounds.max.getComponent(axis)).toBeLessThanOrEqual(source.boundsLocalRh2000.max[axis] + .001);
+        }
+        continue;
+      }
       expect(bounds.min.y - placement.boundsAfterGroundContact.min[1]).toBeCloseTo(20.9924, 5);
       expect(placement.boundsBeforePlacement.min[1]).toBeCloseTo(source.boundsLocalRh2000.min[1], 3);
       expect(bounds.min.x).toBeCloseTo(source.boundsLocalRh2000.min[0], 3);
@@ -48,6 +57,24 @@ describe('Veckefjarden Blender facilities', () => {
     expect(disposed).toHaveBeenCalledTimes(1);
     expect(c.scene.children).toHaveLength(0);
     expect(result.replacedBuildingIndices.size).toBe(0);
+  });
+
+  /* No ground plates (the owner, 15 December 2026): the terrace's, car parks', island's and apron's draped sheets are
+     not drawn, the course's ground paints them (tools/ground-plates.mjs holds that), and the cars stand on that ground. */
+  it('takes out the six draped ground sheets and nothing else, and stands the cars on the ground', async () => {
+    const c = context({ terrainH: (x, z) => 50 + x * .01 }), result = await loadFacilities(c);
+    expect(result.report.status, result.report.reason).toBe('loaded');
+    expect(result.report.drapedGroundRemoved.map(r => r.facilityId).sort()).toEqual(['S01', 'S04', 'S05', 'S06', 'S07', 'S08']);
+    const left = [];
+    result.root.traverse(mesh => { if (mesh.isMesh && mesh.userData.groundContact === true) left.push(mesh.userData.facilityId); });
+    expect(left).toEqual([]);
+    expect(result.report.parkingCars.count).toBeGreaterThan(0);
+    for (const car of result.report.parkingCars.placements) {
+      const wheelX = [[-.85, -1.35], [.85, -1.35], [-.85, 1.35], [.85, 1.35]].map(([x, z]) => car.x + x * Math.cos(car.yaw) + z * Math.sin(car.yaw));
+      car.wheelHeights.forEach((height, i) => expect(height).toBeCloseTo(50 + wheelX[i] * .01, 6));
+      for (const clearance of car.wheelClearances) expect(clearance).toBeGreaterThanOrEqual(.024);
+    }
+    result.dispose();
   });
 
   it('fits paving over a ridge between model vertices while preserving the plan coordinates', () => {

@@ -1,4 +1,5 @@
-// Visual check of the six corrected ground materials in actual course lighting.
+// Visual check of the campus ground in actual course lighting. Since 15 December 2026 the six draped ground sheets
+// are taken out (scenery/veckefjarden-ground-materials.mjs) and the course's own ground draws them.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -19,6 +20,7 @@ page.on('pageerror', error => report.errors.push(String(error)));
 page.on('console', message => {
   if (message.type() === 'error' && /WebGPU|GPUValidation|WGSL|shader.*error/i.test(message.text())) report.errors.push(message.text());
 });
+const receipt = JSON.parse(fs.readFileSync(path.join(root, 'apps/golf/public/models/veckefjarden/facilities-v1.json'), 'utf8'));
 const views = {
   campus: { ids: ['R01', 'R03', 'R05', 'R08', 'S04', 'S05', 'S06'], offset: [-135, 155, 150] },
   parking: { ids: ['S04', 'S05', 'S06'], offset: [-52, 83, 62] },
@@ -31,8 +33,7 @@ try {
   report.facilities = await page.evaluate(() => window.V3D.stats.facilities);
   assert.equal(report.facilities.status, 'loaded', report.facilities.reason);
   assert.equal(report.facilities.triangles, 44422);
-  assert.deepEqual(report.facilities.groundSurfaceMaterials.map(m => m.featureId).sort(), ['S01', 'S04', 'S05', 'S06', 'S07', 'S08']);
-  assert.ok(report.facilities.groundSurfaceMaterials.every(m => m.detail && m.roughness >= .9));
+  assert.deepEqual(report.facilities.drapedGroundRemoved.map(m => m.facilityId).sort(), ['S01', 'S04', 'S05', 'S06', 'S07', 'S08']);
   const parked = report.facilities.parkingCars;
   assert.equal(parked.count, 24);
   assert.deepEqual(parked.lots, { S04: 6, S05: 12, S06: 6 });
@@ -40,13 +41,15 @@ try {
   assert.ok(parked.placements.every(car => car.matrix.every(Number.isFinite)
     && car.wheelClearances.every(h => h >= .024 && h < .3)));
   for (const light of ['kvall', 'dag']) for (const [name, view] of Object.entries(views)) {
-    await page.evaluate(({ light, view }) => {
-      const V = window.V3D, selected = V.facilityGeometry().facilities.filter(f => view.ids.includes(f.id));
-      const look = [0, 1, 2].map(i => (Math.min(...selected.map(f => f.min[i])) + Math.max(...selected.map(f => f.max[i]))) / 2);
+    /* Framed from the receipt's own bounds: the car parks' groups are empty since their sheets were taken out. */
+    const selected = receipt.facilities.filter(f => view.ids.includes(f.id)).map(f => f.boundsLocalRh2000);
+    const centre = [0, 2].map(i => (Math.min(...selected.map(b => b.min[i])) + Math.max(...selected.map(b => b.max[i]))) / 2);
+    await page.evaluate(({ light, view, centre }) => {
+      const V = window.V3D, look = [centre[0], V.terrainH(centre[0], centre[1]) + 2, centre[1]];
       const position = look.map((v, i) => v + view.offset[i]);
       position[1] = Math.max(position[1], V.terrainH(position[0], position[2]) + 12);
       V.setPreset(light === 'dag' ? 'noon' : 'golden'); V.placeCamera(position, look);
-    }, { light, view });
+    }, { light, view, centre });
     await page.waitForFunction(() => window.V3D.settled(), null, { timeout: 90000 });
     assert.equal(await page.locator('[data-preset].on').first().getAttribute('data-preset'), light === 'dag' ? 'noon' : 'golden');
     await page.evaluate(() => window.V3D.prepareCapture());

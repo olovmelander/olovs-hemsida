@@ -826,6 +826,26 @@ if (fs.existsSync(orthoReviewFile)) {
   say(`white: ${before} runs kept clear of play as ${out.filter(m => m.color === 'w').length}; ${moved} stakes moved off a hole's ground, ${dropped} dropped, ${splits} runs split where they crossed it`);
 }
 
+/* THE CAMPUS'S GROUND IS THE COURSE'S (15 December 2026). The club model of September laid its own draped sheets for
+   the dining terrace (S01), the car parks (S04-S06), the entrance's island (S07) and the range's mat apron (S08); the
+   owner asked for no such plate on any course, so the detailed course no longer draws them
+   (scenery/veckefjarden-ground-materials.mjs) and the course's ground paints them, in both modes. The car parks are
+   the pack's own parking lots already. The other three are written here as hard standing from the model's own traced
+   outlines (geobuild/facilities/ortho-traces.json, 0.5-0.8 m): the terrace and the apron "visible paved" on the 2024
+   photo, so asphalt (the ground's paved class); the island as the model's own gravel. tools/ground-plates.mjs fails
+   when a hidden sheet is not painted. */
+const CAMPUS_GROUND = { S01: 'asphalt', S07: 'gravel', S08: 'asphalt' };
+{
+  const receipt = readJSON(path.join(ROOT, 'apps/golf/public/models/veckefjarden/facilities-v1.json'));
+  const ground = Object.entries(CAMPUS_GROUND).map(([id, material]) => {
+    const ring = receipt.facilities.find(f => f.id === id)?.planRingLocal;
+    if (!(ring?.length >= 3)) throw new Error(`campus ground ${id}: no plan ring in the facility receipt`);
+    return { id: `campus-${id}`, kind: 'hardstanding', material, rings: [ring.map(([x, z]) => [r1(x), r1(z)])], prov: 'campus-model' };
+  });
+  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...ground];
+  say(`campus ground: ${ground.map(g => `${g.id} (${g.material})`).join(', ')} as hard standing`);
+}
+
 const dest = path.join(ROOT, 'geobuild/course-model.json');
 writeJSON(dest, model);
 
