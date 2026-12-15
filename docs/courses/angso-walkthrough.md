@@ -96,12 +96,6 @@ the laser under every deck, a blind second look, and a decision file for every t
   rebuild the campus models (`angsobuild/facilities/build_facility_models.py`) with the fronts and gable ends in the red
   cladding. The builder pins its terrain input by checksum (`model-inputs.json`), and Lantmäteriet re-issued tile 660_60
   on 14 September 2026, so the rebuild waits for the owner to approve re-pinning it.
-- **Lätt 3D stands a tree inside the long cart shelter and at the range shelter's corner,** which Detaljerad 3D clears by
-  Ängsö's own rule (`isFacilityTreeObstruction` in `scenery/angso.js`: a trunk within 0.3 m of a club building, or a
-  crown reaching it below its roof). The phone map drops such trees only from a per-course tree record
-  (`tools/bake-map-tree-placement.mjs`), which needs a detailed/map tree comparison that a ground without reviewed
-  crossings or a landmark survey does not get. What would fix it: carry Ängsö's facility rule into the tree draw proof
-  and bake its map tree record.
 - **Dark columns among the far trees** on the 1st and right of the range (the blind look of 15 December): dark brown
   shapes about twice a trunk's width, 60 to 150 m out, most likely one species' impostor drawn without its leaves.
   Shared tree drawing, not Ängsö's data; the graphics change of 15 December did not add them (measured on Tjusta). What
@@ -130,7 +124,8 @@ the laser under every deck, a blind second look, and a decision file for every t
   trough.
 - **The club in Lätt 3D:** the club's buildings drawn from the models' own faces (open carports and shelters on posts,
   the dormers, the hall's pitched roof), and the car parks, the service yard and the restaurant's terrace painted as the
-  campus model drapes them, both since 15 December.
+  campus model drapes them, and no tree standing inside a club building (its own tree record, baked since 15 December
+  from the detailed course's planter: 74 trees it leaves out, 9 of them in the shelters, carports and sheds).
 - **The greens:** all 18 sit on the putting surface inside the collar on both spring photos (2023, 2025), September's
   hand tracing at its best.
 

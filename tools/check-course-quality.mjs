@@ -41,6 +41,7 @@ import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { MISSING_WATER_PREPARATION, registeredWaterBytes, routingDrawProof, routingTreeDrawProof } from './course-draw-proof.mjs';
+import { clearsTrees } from './course-tree-draw-proof.mjs';
 import { groundRangeMowingSurveys, surveyedRangeBedErrors } from '../packages/course-geo/mapping/range-bed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -146,7 +147,7 @@ export function checkGroundQuality({
   const mapBuildings = crossing && readJson(path.join(publicRoot, 'models/map-buildings.json')).grounds[groundId];
   const buildings = mapBuildings && readJson(path.join(publicRoot, mapBuildings.file));
   const facilityFile = path.join(publicRoot, `models/${groundId}/facilities-v1.json`);
-  const facility = (crossing || survey || treePlots.length) && fs.existsSync(facilityFile) ? readJson(facilityFile) : null;
+  const facility = (crossing || survey || treePlots.length || deriveTreePlacement) && fs.existsSync(facilityFile) ? readJson(facilityFile) : null;
   const groundManifest = readJson(path.join(publicRoot, firstCourse.groundManifest.url));
   const { nodes } = buildTileTree(groundManifest);
   const frame = createMapFrame(groundId, groundManifest.frame);
@@ -196,7 +197,7 @@ export function checkGroundQuality({
         sourceFrame: input.frame, channelSurvey });
       errors.push(...draw.errors.map(e => /^h\d+:/.test(e) ? `${entry.slug} ${e}` : `${entry.slug}: ${e}`));
     }
-    if (!crossing && (survey || treePlots.length)) {
+    if (!crossing && (survey || treePlots.length || (deriveTreePlacement && facility?.facilities?.some(clearsTrees)))) {
       const map = buildMapCourse({ meta: packEntry, geo: header.GEO, vectors, ground: groundManifest,
         course: readJson(path.join(publicRoot, entry.manifest.url)) });
       const trees = routingTreeDrawProof({ map, meta: packEntry, vectors, publicRoot, facility, heightAtWorld, deriveTreePlacement, survey, treePlots });

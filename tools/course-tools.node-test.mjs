@@ -12,7 +12,7 @@ import { validatedNewPreparation, preliminaryResult, checkGroundQuality } from '
 import { crossingInputs, crossingReview } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { routingDrawProof, buildingDrawProof, surveyedChannelDrawProof } from './course-draw-proof.mjs';
-import { treeDrawProof, readTreeRaster } from './course-tree-draw-proof.mjs';
+import { treeDrawProof, readTreeRaster, clearsTrees } from './course-tree-draw-proof.mjs';
 import { treePlacementRecord } from './bake-map-tree-placement.mjs';
 import { withoutDetail } from './bake-map-buildings.mjs';
 import { compilePack } from '../packages/course-pack/compile-pack.mjs';
@@ -47,6 +47,18 @@ import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = text => createHash('sha256').update(text).digest('hex');
+
+test('a club building clears trees by either receipt name, and Ängsö gets its phone map tree record from it', () => {
+  // The shared campus receipts say excludeVegetation; Ängsö's own say vegetationExclusion (scenery/angso-facilities.mjs).
+  assert.equal(clearsTrees({ excludeVegetation: true }), true);
+  assert.equal(clearsTrees({ vegetationExclusion: true }), true);
+  assert.equal(clearsTrees({ vegetationExclusion: false }), false);
+  assert.equal(clearsTrees({}), false);
+  const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models/angso/facilities-v1.json'), 'utf8'));
+  assert.ok(receipt.facilities.filter(clearsTrees).map(f => f.id).includes('B07'));
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models/map-tree-placement/angso.json'), 'utf8'));
+  assert.equal(record.version, 1);
+});
 
 test('reference boots require both qualities and actual backends for Tjusta and both Bro Hof routings', async () => {
   const slugs = ['tjusta', 'bro-hof-stadium', 'bro-hof-castle'];
