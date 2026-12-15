@@ -80,8 +80,13 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      Later that night: the brooks and ditches traced off the laser and the DTM follow one smooth line
      (reconcile.mjs smoothTrace, the 9th's brook drawn as angular slabs in the first blind look); only
      those stream lines change. Then the campus model's paved ground (sites S01, S02, S06, S07) goes into
-     the model as hardstanding, so the phone map paints it as Detaljerad 3D drapes it. */
-  angso: '1022be6fd6b83383ab7cd212e62391e8826c2d159a8ee43ed7635ea043876102',
+     the model as hardstanding, so the phone map paints it as Detaljerad 3D drapes it.
+     The second round of 15 December: the car parks' west edges moved off the road verge, the range's mat
+     strip and the open sheds' floors (B05, B06, B07, B12) as hardstanding, the 9th's path traced, the 4th's
+     two ponds and a pond left of the 17th restored, and the farmland rings clipped to the lake re-traced
+     without chords (laser-water.mjs, build-laser-water.mjs); greens, tees, bunkers and the hole lines are
+     unchanged. */
+  angso: '6d227aa0bb71b3141d7bd3e38366c51acc322866cfd69b4c32169f2bade1dd2d',
   norrfallsviken: 'b6b65607904c8727b8789c85235ebf1278d2185990f558f6fae5099da975d15f',
   /* 2026-09-05: re-migrated by migrate-without-proj.mjs (Krüger series vs the
      committed cs2cs migration: worst 1.4 mm over 3,564 coordinates) after the
