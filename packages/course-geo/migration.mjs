@@ -201,7 +201,9 @@ export function migrationResiduals(localPairs, projected, origin) {
     direct: residualSummary(direct),
     bestFitSimilarity: {
       scale: round(fit.scale, 9),
-      rotationDegrees: round(fit.rotationDegrees, 9),
+      /* a millionth of a degree moves a point 2 km out by 0.035 mm; quoted to the ninth decimal, the angle's last
+         digit was the platform's own (Linux's cs2cs gave Ängsö -1.729707362, Windows -1.729707363) */
+      rotationDegrees: round(fit.rotationDegrees, 6),
       translationMetres: {
         x: round(fit.translateX),
         z: round(fit.translateZ),
