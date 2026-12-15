@@ -864,6 +864,24 @@ test('CI rechecks an existing advisory routing when its rendered metadata change
   writeJson(root,'apps/golf/public/models/map-land.json',after);assert.deepEqual(since(),{own:[],shared:[bro]});
   after.grounds[bro].shores.picture.sha256='f'.repeat(64);
   writeJson(root,'apps/golf/public/models/map-land.json',after);assert.deepEqual(since(),{own:[bro],shared:[]});
+  /* Its pictures baked again from its unchanged ground and packs, by an edit to the bake's code every ground runs,
+     follow from what every course shares. Its own sources changed with them, it is its own change again. */
+  fs.mkdirSync(path.join(root,'tools'),{recursive:true});
+  fs.writeFileSync(path.join(root,'tools/bake-map-land.mjs'),"import { rule } from './land-rule.mjs';\n");
+  fs.writeFileSync(path.join(root,'tools/land-rule.mjs'),'export const rule = 1;\n');
+  git('add','apps/golf/public/models','tools');git('-c','commit.gpgsign=false','commit','-qm','bake');
+  const baked=git('rev-parse','HEAD');
+  const sinceBake=()=>{const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+    const {own,shared}=visualChanges(root,baked,read('apps/golf/public/courses/v2-index.json'),read('apps/golf/public/courses/index.json'),read('apps/golf/public/courses/index.json'));
+    return {own:[...own],shared:[...shared]};};
+  after.grounds[bro].water.sha256='9'.repeat(64);
+  writeJson(root,'apps/golf/public/models/map-land.json',after);
+  assert.deepEqual(sinceBake(),{own:[bro],shared:[]},'a picture that moved with no code changed is the ground\'s own');
+  fs.writeFileSync(path.join(root,'tools/land-rule.mjs'),'export const rule = 2;\n');
+  assert.deepEqual(sinceBake(),{own:[],shared:[bro]},'a shared bake rule moved the picture');
+  after.grounds[bro].shores.packs={'bro-hof-stadium':'1'.repeat(64)};
+  writeJson(root,'apps/golf/public/models/map-land.json',after);
+  assert.deepEqual(sinceBake(),{own:[bro],shared:[]},'the ground\'s own pack moved it too');
 });
 
 test('every reference ground is published, has a production profile and has been through a blind review', () => {

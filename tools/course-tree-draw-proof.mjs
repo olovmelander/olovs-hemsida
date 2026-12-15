@@ -21,6 +21,7 @@ import { createTreeRules, plantTile, TREE_FLOATS } from '../apps/golf/src/map/ma
 import { planV2Vegetation, measuredTrunkSpot, trunkGround, trunkSeatReach } from '../apps/golf/src/engine/v2-vegetation.mjs';
 import { landcoverSampler, unpackNibbles } from '../apps/golf/src/engine/landcover.mjs';
 import { lineDistance } from '../packages/course-geo/mapping/crossing-review.mjs';
+import placementCrowns from '../apps/golf/src/data/tree-placement-crowns.mjs';
 
 export function readTreeRaster(publicRoot, ref) {
   if (!ref) return null;
@@ -56,6 +57,69 @@ const nearBox = (x, z, [x0, z0, x1, z1], pad) => x >= x0 - pad && x <= x1 + pad 
    Ängsö's own (scenery/angso-facilities.mjs). */
 export const clearsTrees = f => Boolean(f.excludeVegetation || f.vegetationExclusion);
 
+/* The player's species order (ghibli-tree-assets.mjs GHIBLI_SPECIES, which imports three; tree-draw-proof.test.mjs holds
+   the two equal). */
+export const PLAYER_SPECIES = Object.freeze(['gran', 'tall', 'björk', 'al', 'ek']);
+
+/* Each species' crown at template scale as the high-quality player places it (main.js SPECIES: `placement.base`, the
+   drawn Hero crown's underside, from the woodland library's record of the catalogue's first variant). */
+export function playerCrownBases(publicRoot, groundId) {
+  const catalogue = JSON.parse(fs.readFileSync(path.join(publicRoot, 'models/trees',
+    groundId === 'visby' ? 'realistic-visby.json' : 'realistic-v2.json'), 'utf8'));
+  return PLAYER_SPECIES.map(key => {
+    const entry = catalogue.species.find(s => s.key === key);
+    const crown = placementCrowns[entry?.variants[0]?.tiers.hero?.sha256];
+    if (!crown) throw new Error(`${key}: no placement crown for the catalogue's first Hero variant`);
+    return { base: crown.base, height: crown.height };
+  });
+}
+
+/* Ängsö's own campus keeps more trees out than its footprints (scenery/angso.js isFacilityTreeObstruction, 15 December):
+   a trunk within 0.3 m of a building or on the campus paving, and a crown that hangs within its radius and 0.25 m of a
+   building, lower than its roof top while the tree stands above its floor. Each building's floor and roof are its GLB
+   node's bounds (positions in the receipt's own frame, held absolute in RH2000). Only a receipt in that form, with
+   `vegetationExclusion` on its facilities, takes the rule: the shared campus receipts' players keep the footprint alone. */
+export function ownCampusTreeRule({ facility, publicRoot, groundId, crownBases = null }) {
+  const own = facility?.facilities?.filter(f => 'vegetationExclusion' in f) ?? [];
+  if (!own.length) return null;
+  crownBases ??= playerCrownBases(publicRoot, groundId);
+  const bytes = fs.readFileSync(path.join(publicRoot, facility.asset.url));
+  if (bytes.readUInt32LE(0) !== 0x46546c67) throw new Error(`${facility.asset.url}: not a GLB`);
+  const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8'));
+  const nodeIndex = new Map(gltf.nodes.map((node, index) => [node.name, index]));
+  const heights = name => {
+    let floor = Infinity, roof = -Infinity;
+    const walk = index => {
+      const node = gltf.nodes[index];
+      if (node.matrix || node.translation || node.rotation || node.scale) throw new Error(`GLB node ${node.name} carries a transform`);
+      if (node.mesh !== undefined) for (const primitive of gltf.meshes[node.mesh].primitives) {
+        const accessor = gltf.accessors[primitive.attributes.POSITION];
+        if (accessor.normalized) throw new Error(`GLB node ${node.name}: quantized positions`);
+        floor = Math.min(floor, accessor.min[1]); roof = Math.max(roof, accessor.max[1]);
+      }
+      for (const child of node.children ?? []) walk(child);
+    };
+    if (!nodeIndex.has(name)) throw new Error(`the GLB has no node ${name}`);
+    walk(nodeIndex.get(name));
+    return { floor, roof };
+  };
+  const buildings = own.filter(f => f.vegetationExclusion ?? ['building', 'shelter', 'canopy'].includes(f.kind)).map(f => {
+    if (f.placement !== 'absolute-rh2000') throw new Error(`${f.id}: placement ${f.placement} is not replayed`);
+    return { id: f.id, ring: f.footprintLocal, box: bbox(f.footprintLocal), ...heights(f.nodeName) };
+  });
+  const paving = own.flatMap(f => (f.groundSurfaceRingsLocal ?? []).map((ring, index) => ({ id: `${f.id}-ground-${index}`, ring, box: bbox(ring) })));
+  const near = (item, x, z, margin) => nearBox(x, z, item.box, margin) && ringSD(x, z, item.ring) <= margin;
+  /* x, z in the receipt's frame (the pack's); y the ground under the trunk; height and radius in metres */
+  return (x, z, { y, height, radius, species }) => {
+    const wall = buildings.find(b => near(b, x, z, .3)) ?? paving.find(p => near(p, x, z, .1));
+    if (wall) return `campus exclusion ${wall.id}`;
+    const crown = crownBases[species];
+    const crownBottom = y - .25 + crown.base * height / crown.height;
+    const roof = buildings.find(b => crownBottom < b.roof && y + height > b.floor && near(b, x, z, radius + .25));
+    return roof ? `campus exclusion ${roof.id} roof` : null;
+  };
+}
+
 export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld, plant = plantTile, placementRecord, survey = null, treePlots = [] }) {
   const rules = createTreeRules(map, placementRecord), { easting, northing } = map.ground.frame.origin;
   const routeBoxes = map.holes.map(h => ({ h, box: bbox(h.line) }));
@@ -70,6 +134,10 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   // A record named so is left out wherever its trunk would be seated, as the ground's scenery module leaves it out.
   const withheld = new Set((facility?.facilities ?? []).filter(clearsTrees)
     .flatMap(f => (f.vegetationExclusionsLocal ?? []).map(e => e.record)));
+  // and what Ängsö's own campus keeps out besides (ownCampusTreeRule), tested where the trunk is drawn
+  const campusRule = ownCampusTreeRule({ facility, publicRoot, groundId: map.ground.groundId });
+  const campusReason = (x, z, tree) => campusRule ? campusRule(...map.frame.toPack(x, z), tree) : null;
+  const campusKept = tree => !campusReason(tree.x, tree.z, tree);
   const points = [...vectors.holes.flatMap(h => [...h.line, ...h.green.ring]), ...vectors.scenery.greens.flat(), ...vectors.scenery.range.flat()];
   const bounds = bbox(points), snap = n => Math.round(n / 36) * 36;
   const CORE = { x0: snap(bounds[0] - 150), z0: snap(bounds[1] - 150), x1: snap(bounds[2] + 150), z1: snap(bounds[3] + 150) };
@@ -171,41 +239,44 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     };
     const placement = { mapper: { toWorld: (e, n) => [e - easting, northing - n] }, groundHeightAt: heightAtWorld, excludeAt: exclude, seatAt,
       species: rules.species, defaultSpecies: rules.defaultSpecies, shoreDistanceAt: rules.shoreDistanceAt };
-    const detail = planV2Vegetation(input, placement);
+    // main.js leaves a planned tree out where the campus would stand in it, after planting it (the plan is frozen)
+    const planned = planV2Vegetation(input, placement).instances, detailed = campusRule ? planned.filter(campusKept) : planned;
     for (const { id, seat } of tileSeats.values()) objectAt.set(key(...seat), id);
     seats.push(...tileSeats.values());
-    const low = new Set(planV2Vegetation(input, { ...placement, lowQuality: true }).instances.map(tree => key(tree.x, tree.z)));
-    const detailedPositions = intersecting.some(p => p.includeCrowns) ? new Set(detail.instances.map(tree => key(tree.x, tree.z))) : null;
+    const low = new Set(planV2Vegetation(input, { ...placement, lowQuality: true }).instances.filter(campusKept).map(tree => key(tree.x, tree.z)));
+    const detailedPositions = intersecting.some(p => p.includeCrowns) ? new Set(detailed.map(tree => key(tree.x, tree.z))) : null;
     const packed = [];
     const data = plant({ node, ground: map.ground, rules, objects, stand, groundAt: heightAtWorld,
       onPacked: controls.length || intersecting.length ? (tree, index) => { packed[index] = tree; } : null });
     const light = new Map();
     for (let k = 0; k < data.length; k += TREE_FLOATS) {
       const x = data[k], z = data[k + 2], hole = owner(x, z);
+      const shape = rules.catalogue.species[data[k + 6]];
+      const drawn = { y: data[k + 1], height: data[k + 5] * shape.templateHeight, radius: data[k + 4] * shape.templateRadius, species: data[k + 6] };
       if (controls.length || intersecting.length) {
-        const shape = rules.catalogue.species[data[k + 6]];
         const instance = packed[k / TREE_FLOATS];
         const id = instance ? instance.id : objectAt.get(key(x, z));
         const difference = detailedPositions && !detailedPositions.has(key(x, z))
           ? (exclude(instance?.x ?? x, instance?.z ?? z, byId.get(id)) ?? 'missing from detailed placement') : null;
-        recordDraw('map', id, x, z, data[k + 5] * shape.templateHeight, data[k + 4] * shape.templateRadius, false, instance, difference);
+        recordDraw('map', id, x, z, drawn.height, drawn.radius, false, instance, difference);
       }
       // Away from play the comparison is not kept tree by tree, but a map tree standing
       // in a facility the detailed player keeps clear is still recorded for omission.
       const foot = hole == null && feet.length ? footAt(...map.frame.toPack(x, z)) : null;
-      if (foot) {
+      const offPlay = hole != null ? null : foot ? `campus exclusion ${foot.id}` : campusReason(x, z, drawn);
+      if (offPlay) {
         const pos = key(x, z);
         differences.push({ id: objectAt.get(pos) ?? `${t.id}/stand/${pos}`, tile: t.id, hole: null,
-          mode: 'map only or different height/species', at: [x, z], reason: `campus exclusion ${foot.id}` });
+          mode: 'map only or different height/species', at: [x, z], reason: offPlay });
       }
       if (hole != null) {
         const pos = key(x, z), id = objectAt.get(pos) ?? `${t.id}/stand/${pos}`;
-        light.set(pos, { id, x, z, hole, height: data[k + 5], species: data[k + 6] });
+        light.set(pos, { id, x, z, hole, height: data[k + 5], species: data[k + 6], drawn });
         byHole[hole].mapIdentities.push(id);
         mapCount++;
       }
     }
-    for (const tree of detail.instances) {
+    for (const tree of detailed) {
       if (controls.length || intersecting.length) recordDraw('detailed', tree.kind === 'individual' ? tree.id : null, tree.x, tree.z, tree.height, tree.radius, low.has(key(tree.x, tree.z)));
       const hole = owner(tree.x, tree.z);
       if (hole == null) continue;
@@ -221,7 +292,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     }
     for (const l of light.values()) {
       byHole[l.hole].mapOnly++;
-      differences.push({ id: l.id, tile: t.id, hole: l.hole, mode: 'map only or different height/species', at: [l.x, l.z], reason: exclude(l.x, l.z, byId.get(l.id)) ?? 'height, species or position' });
+      differences.push({ id: l.id, tile: t.id, hole: l.hole, mode: 'map only or different height/species', at: [l.x, l.z], reason: exclude(l.x, l.z, byId.get(l.id)) ?? campusReason(l.x, l.z, l.drawn) ?? 'height, species or position' });
     }
   }
   for (const [hole, counts] of Object.entries(byHole)) {

@@ -10,6 +10,7 @@ import {
   localToProjected,
   migrationResiduals,
   roundedCoordinate,
+  sameWithinLastDigit,
 } from './migration.mjs';
 import { latLonToSweref99Tm } from './proj.mjs';
 import { selectMigrationInputs } from './migration-inputs.mjs';
@@ -93,11 +94,23 @@ async function emit(path, content) {
   if (mode === 'write') {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, content);
-    return;
+    return content;
   }
   if (!existsSync(path)) throw new Error(`Generated artifact is missing: ${repoPath(path)}`);
   const current = await readFile(path, 'utf8');
-  if (current !== content) throw new Error(`Generated artifact is stale: ${repoPath(path)}`);
+  if (current !== content && path.endsWith('.json') && sameWithinLastDigit(JSON.parse(current), JSON.parse(content))) {
+    console.warn(`${repoPath(path)}: reproduced within the last printed digit of its finest figures`);
+    return current;   /* what stands is the committed file: what records its hash must say so */
+  }
+  if (current !== content) {
+    /* Name the lines: a backend on another platform can differ in a last printed digit, and "stale" alone
+       cannot say whether that or a real change is the cause. */
+    const was = current.split('\n'), now = content.split('\n'), lines = [];
+    for (let i = 0; i < Math.max(was.length, now.length) && lines.length < 12; i++)
+      if (was[i] !== now[i]) lines.push(`  line ${i + 1}: committed ${JSON.stringify(was[i] ?? null)}, reproduced ${JSON.stringify(now[i] ?? null)}`);
+    throw new Error(`Generated artifact is stale: ${repoPath(path)}\n${lines.join('\n')}`);
+  }
+  return content;
 }
 
 const manifestPaths = readdir(GEO_ROOT, { withFileTypes: true })
@@ -200,11 +213,11 @@ for (const manifestPath of await manifestPaths) {
       geometry: migratedModel,
     };
     const outputContent = compactJson(converted);
-    await emit(outputFile, outputContent);
+    const outputStands = await emit(outputFile, outputContent);
 
     modelResults.push({
       source: { path: artifact.path, sha256: sourceSha256 },
-      output: { path: repoPath(outputFile), sha256: hash(outputContent) },
+      output: { path: repoPath(outputFile), sha256: hash(outputStands) },
       coordinatePairCount: collected.coordinates.length,
       ignoredMetadataPairCount: collected.ignored.length,
       coordinatePathCounts: coordinatePathCounts(collected.coordinates),
@@ -270,7 +283,7 @@ for (const manifestPath of await manifestPaths) {
     ],
   };
   const reportContent = stableJson(report);
-  await emit(reportFile, reportContent);
+  const reportStands = await emit(reportFile, reportContent);
   groundReports.push({
     groundId: manifest.groundId,
     courseSlugs: manifest.courseSlugs,
@@ -279,7 +292,7 @@ for (const manifestPath of await manifestPaths) {
     coordinatePairCount: report.aggregate.coordinatePairCount,
     outsideCourseVicinity5km: report.aggregate.outsideCourseVicinity5km,
     scopes: report.aggregate.scopes,
-    report: { path: repoPath(reportFile), sha256: hash(reportContent) },
+    report: { path: repoPath(reportFile), sha256: hash(reportStands) },
     outputs: modelResults.map(result => result.output),
   });
 }

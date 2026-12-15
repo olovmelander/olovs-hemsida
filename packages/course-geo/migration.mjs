@@ -221,3 +221,27 @@ export function coordinatePathCounts(entries) {
 export function roundedCoordinate(value) {
   return round(value, 3);
 }
+
+/* A finely quoted figure reproduces within one unit of its last printed decimal (15 December 2026). Linux's cs2cs
+   and Windows' agree on every coordinate, but the best-fit rotation's ninth decimal of a degree, 0.00003 mm at
+   2 km, was each platform's own (Ängsö -1.729707362 against -1.729707363). Re-quoting it coarser would change every
+   ground's report and so its source manifest, which the published grounds pin. Only figures quoted to six decimals
+   or more are given the unit; any other difference (a key, a string, a count, a coarser figure, or a fine one off by
+   more) is still stale. */
+const decimalsOf = value => {
+  const [mantissa, exponent] = String(Math.abs(value)).split('e');
+  return Math.max(0, (mantissa.split('.')[1] ?? '').length - Number(exponent ?? 0));
+};
+export function sameWithinLastDigit(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') {
+    if (a === b) return true;
+    const decimals = Math.max(decimalsOf(a), decimalsOf(b));
+    return decimals >= 6 && Math.abs(a - b) <= 1.000001 * 10 ** -decimals;
+  }
+  if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => sameWithinLastDigit(v, b[i]));
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const keys = Object.keys(a);
+    return JSON.stringify(keys) === JSON.stringify(Object.keys(b)) && keys.every(k => sameWithinLastDigit(a[k], b[k]));
+  }
+  return a === b;
+}

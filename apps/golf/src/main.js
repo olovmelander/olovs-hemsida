@@ -166,7 +166,7 @@ import { createWaterReflectionLighting } from './engine/water-lighting.mjs';
 import { configureWaterRenderPasses, configureWaterDepth, waterSheetIsOpaque, measuredSheetLift, MEASURED_WATER_CLEARANCE_METRES } from './engine/water-render-policy.mjs';
 import { waterShoreDistance } from './engine/water-shore.mjs';
 import { waterReach, waterDryGround, refineNearShore, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './engine/water-reach.mjs';
-import { mappedFields } from './engine/mapped-fields.mjs';
+import { mappedFields, mappedWetlands } from './engine/mapped-fields.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from './engine/water-plate-level.mjs';
 import { shoreLevel } from './engine/water-level.mjs';
 import { buildStreamWater } from './engine/stream-water.mjs';
@@ -897,6 +897,9 @@ const SHORE_LEVELS = new URLSearchParams(location.search).get('waterlevel') !== 
 /* A level flat on land mapped as a field is that field, not a lake (v2-flat-water.mjs
    FIELD_KINDS); ?fieldflats=0 is the before, every flat a lake. */
 const FIELD_FLATS = new URLSearchParams(location.search).get('fieldflats') !== '0';
+/* and one on land mapped as wetland is that wetland (v2-flat-water.mjs, 15 December);
+   ?wetflats=0 is the before */
+const WETLAND_FLATS = new URLSearchParams(location.search).get('wetflats') !== '0';
 /* A mapped field is drawn as a field whatever the orthophoto's colour verdict, and
    gives way to the course's rough where a hole is played over it, as in Lätt 3D
    (engine/field-ground.mjs); ?fields=before is the ground as it was. */
@@ -1064,8 +1067,9 @@ function reachWaters(bodies, heightAt, near = null) {
         .map(w => ({ ring: w.ring, level: w.level, ...(w.innerRings?.length ? { holes: w.innerRings } : {}),
           ...(w.exactShore ? { exactShore: true } : {}) }));
       const fields = FIELD_FLATS ? mappedFields(M.infra?.landuse) : [];
+      const wetlands = WETLAND_FLATS ? mappedWetlands(M.veg?.wetland) : [];
       const waterInputs = WATER_PREPARATION.preparedWaterInputs({ knownBodies, bridge: TERRAIN_PREVIEW.bridge,
-        origin: TERRAIN_PREVIEW_CONFIG.legacyOriginEpsg3006, ocean: CONTINUOUS_OCEAN ? OCEAN_SOURCE.asset : null, fields });
+        origin: TERRAIN_PREVIEW_CONFIG.legacyOriginEpsg3006, ocean: CONTINUOUS_OCEAN ? OCEAN_SOURCE.asset : null, fields, wetlands });
       const preparedWater = await PREPARED_WATER_LOADING;
       const restoreWater = !!preparedWater && preparedWater.inputs === waterInputs;
       BOOT_PERF.preparedWater = restoreWater;
@@ -1076,7 +1080,7 @@ function reachWaters(bodies, heightAt, near = null) {
         flat = terrainV2.flatWater = preparedWater.flatWater;
         terrainV2.knownBodies = knownBodies;
       } else flat = terrainV2.detectFlatWater(knownBodies, {
-        quantizationAware: TERRAIN_PREVIEW_CONFIG.flatWaterQuantizationAware === true, fields,
+        quantizationAware: TERRAIN_PREVIEW_CONFIG.flatWaterQuantizationAware === true, fields, wetlands,
       });
       if (CONTINUOUS_OCEAN && !restoreWater) {
         flat=excludeOceanFromFlatWater(flat,CONTINUOUS_OCEAN,(x,z)=>TERRAIN_PREVIEW.bridge.toLegacy(x,z));
@@ -4756,8 +4760,11 @@ if (new URLSearchParams(location.search).get('ditches') !== '0' && M.streams?.le
   const bed = terrainV2.waterBed ?? null, toGrid = TERRAIN_PREVIEW.bridge?.toGrid;
   const inLake = bed && typeof toGrid === 'function'
     ? (x, z) => { const [gx, gz] = toGrid(x, z); return bed.inWater(gx, gz) || bed.depthAt(gx, gz) > 0; } : null;
-  const ribbons = buildStreamWater(streams, (x, z) => terrainH(x, z),
-    new URLSearchParams(location.search).get('ditchwidth') === 'before' ? { widthReachMetres: null } : {}, inLake);
+  const ditchQuery = new URLSearchParams(location.search);
+  const ribbons = buildStreamWater(streams, (x, z) => terrainH(x, z), {
+    ...(ditchQuery.get('ditchwidth') === 'before' ? { widthReachMetres: null } : {}),
+    /* ?ditchgaps=1: a dry stretch is joined only where it is one sample long, as before 15 December */
+    ...(ditchQuery.get('ditchgaps') === '1' ? { bridgeMetres: 2 } : {}) }, inLake);
   if (ribbons.indices.length) {
     const count = ribbons.positions.length / 3;
     const g = new THREE.BufferGeometry();

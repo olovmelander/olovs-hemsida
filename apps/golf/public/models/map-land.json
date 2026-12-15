@@ -4,14 +4,14 @@
  "grounds": {
   "angso": {
    "water": {
-    "file": "models/map-land/angso-water-ce3015a639210ca4.png",
-    "sha256": "ce3015a639210ca4772c35f76033f8570471f60da6ca99f2d4eec3917a2198a8",
-    "bytes": 19069
+    "file": "models/map-land/angso-water-1167a07efaedc8a3.png",
+    "sha256": "1167a07efaedc8a3f9736d470a3f61300f3f1a7ea335f7a71bbd6c4403cda889",
+    "bytes": 18761
    },
    "forest": {
-    "file": "models/map-land/angso-forest-67a63926e140b2cd.png",
-    "sha256": "67a63926e140b2cd89c6ee1630b1d202d9d1c384970723c7301c8c3b4ff58113",
-    "bytes": 145296
+    "file": "models/map-land/angso-forest-e8e1c2385d1ba846.png",
+    "sha256": "e8e1c2385d1ba846c4fbf1281b2f97bdf1cf70eeac22c711d9914a8ed15d1503",
+    "bytes": 145390
    },
    "width": 2049,
    "height": 2049,
@@ -21,18 +21,18 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/angso-shores-bf5174e7710cfba5.png",
-     "sha256": "bf5174e7710cfba53ecfe783f2b313516c0a6c4aced3e496c1e1a1e013d9c7eb",
-     "bytes": 5069
+     "file": "models/map-land/angso-shores-8e1c61f399a29cf8.png",
+     "sha256": "8e1c61f399a29cf87565369458a3aecec87d86ac1c1beb5c6d9d8562edce9876",
+     "bytes": 5550
     },
     "lakes": {
-     "file": "models/map-land/angso-shores-14592b4a94914e34.json",
-     "sha256": "14592b4a94914e34392ef43da43ddacdf1a22f6cef79a287c851be4fb1ab9d87",
-     "bytes": 2633
+     "file": "models/map-land/angso-shores-0075aa859d607eb0.json",
+     "sha256": "0075aa859d607eb0bb9c5264c2c14d5aacf3f4839f371550bb802d5696a03c73",
+     "bytes": 3271
     },
     "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
-     "angso": "e2d6325fb502bc2500fcc28ba294a46c326871a6164aac99121e82b0dc0c5f6d"
+     "angso": "309d449e76649f58e712b79be3e2afc6211c0a69dab1ae500afddc1f043345e3"
     }
    },
    "ground": "bfc6a0f04badb8e31cd874bc28e58ed679dd591164d8cb9a96ca9a96209b9318",
@@ -215,14 +215,14 @@
   },
   "ribbingsfors": {
    "water": {
-    "file": "models/map-land/ribbingsfors-water-df50a38a5ff10faf.png",
-    "sha256": "df50a38a5ff10faf464cb05b6325ec984c6afc5f68937c13372278c22697a100",
-    "bytes": 30634
+    "file": "models/map-land/ribbingsfors-water-2a029d65cdc581c6.png",
+    "sha256": "2a029d65cdc581c6d06e791f38f767e24f87696791fff2957cd98760691a4161",
+    "bytes": 30293
    },
    "forest": {
-    "file": "models/map-land/ribbingsfors-forest-fc5823713ef78daa.png",
-    "sha256": "fc5823713ef78daa6cde9012de73bb69254af056be8dd52f1fa5759fcace2de4",
-    "bytes": 133205
+    "file": "models/map-land/ribbingsfors-forest-b85a6e278cd2b59c.png",
+    "sha256": "b85a6e278cd2b59c0f722a05602a4920e18e4270a7c4f7daaa834ee3d33043b5",
+    "bytes": 133215
    },
    "width": 2049,
    "height": 2049,
@@ -313,14 +313,14 @@
   },
   "upsala": {
    "water": {
-    "file": "models/map-land/upsala-water-aa4f017a445a29a1.png",
-    "sha256": "aa4f017a445a29a147b9182dc2755a357d0219bb51609b71a245e0f9f4a6cdd0",
-    "bytes": 6595
+    "file": "models/map-land/upsala-water-962164d25654b8de.png",
+    "sha256": "962164d25654b8de118d399ce40d3c254322fea402b50c0a850d04fa14b8bbf2",
+    "bytes": 6547
    },
    "forest": {
-    "file": "models/map-land/upsala-forest-efa75dbdfb8a7b6a.png",
-    "sha256": "efa75dbdfb8a7b6ad19f103f2b8a03bbe65e175f75046b8b01110b56795a2ff4",
-    "bytes": 195780
+    "file": "models/map-land/upsala-forest-cc88f4b10d7e461e.png",
+    "sha256": "cc88f4b10d7e461e910d2237bf848ca377973ee4bb1b87842888a89d518d69db",
+    "bytes": 195783
    },
    "width": 2049,
    "height": 2049,

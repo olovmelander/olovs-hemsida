@@ -541,9 +541,14 @@ land cover's WATER class is a colour verdict: never paint from it. See
   a large flat measured lake within 10 cm of it, an outline that misses its basin at
   its own ground. Ditches and streams take water in their cut channels
   (`stream-water.mjs`; Tortuna's stay centrelines), at most half their mapped width
-  plus 0.5 m from the line (`?ditchwidth=before`). A level flat the laser found is no
+  plus 0.5 m from the line (`?ditchwidth=before`), and across a dry stretch of up to 12 m
+  between two wet ones where its channel is still cut half the rule's depth and nothing
+  crosses it (`bridgeMetres`, 15 December: Ängsö's creeks read as pools in a row;
+  `?ditchgaps=1`). A level flat the laser found is no
   lake where most of it lies on mapped farmland, in both modes (`mappedFields`,
-  `?fieldflats=0`; see [the water in both modes](docs/visual-water-modes-2026-12-05.md)).
+  `?fieldflats=0`; see [the water in both modes](docs/visual-water-modes-2026-12-05.md)),
+  nor where most of it lies on the pack's mapped wetland (`mappedWetlands`, `?wetflats=0`,
+  15 December: Mälaren's shore meadows at Ängsö were drawn as lakes with their alders in them).
   `tools/audit-water-levels.mjs`
   measures every course on the CPU. `?waterlevel=before` and `?ditches=0`; see
   [one way to stand the water](docs/visual-water-levels-2026-11-08.md).

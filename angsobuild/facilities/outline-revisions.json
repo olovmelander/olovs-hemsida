@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "note": "Revisions of the campus outlines traced in September (orthophoto-reference.json, whose checksum the height record holds, so it is left as traced). prepare-model-inputs.py takes each revision's ring in place of the traced one and keeps the traced ring beside it. Judgement goes here, with its evidence; the trace stays the record of what was traced.",
+  "revisions": [
+    {
+      "id": "S01",
+      "decidedOn": "2026-12-15",
+      "why": "The north car park's west edge was traced along the road's edge, and took in the grass verge and its row of young trees between the road and the gravel: about 3 m wide at the north end, 4-5 m along the middle and 6-7 m beside the entrance (the blind look at hard-ground sheet t605440_6605056, 15 December 2026). On the 2023 and 2025 spring photos, with a 5 m grid over them and brightness profiles across the edge every 7 m, the gravel begins at the east foot of the tree row; the west edge is moved there. Every other vertex is as traced.",
+      "evidence": "south-2023.tif and south-2025.tif (Lantmäteriet orthophotos, the ground's acquisition records); profiles across the traced edge at N 6605135-6605232 agree with the grid reading within about a metre",
+      "ringEPSG3006": [
+        [605467.84, 6605246.72], [605473.6, 6605251.84], [605480, 6605247.52], [605483.2, 6605242.08],
+        [605484.16, 6605210.56], [605489.6, 6605200.16], [605495.84, 6605195.36], [605500.32, 6605167.2],
+        [605497.28, 6605159.04], [605494.72, 6605151.04], [605497.12, 6605137.92], [605468.48, 6605135.36],
+        [605471.5, 6605142.0], [605471.5, 6605149.0], [605470.0, 6605156.0], [605469.5, 6605163.0],
+        [605468.5, 6605170.0], [605468.0, 6605177.0], [605467.5, 6605190.0], [605467.0, 6605204.0],
+        [605465.5, 6605218.0], [605464.0, 6605232.0]
+      ]
+    },
+    {
+      "id": "S02",
+      "decidedOn": "2026-12-15",
+      "why": "The south car park's west edge was traced on the road's shoulder, 4-8 m west of the gravel, and took in the raised grass verge and its row of trees (the blind look at hard-ground sheet t605440_6605056, 15 December 2026). On the 2023 and 2025 spring photos, with a 5 m grid over them, the gravel and the cars parked along it begin at E 605470.3-605470.6 from the entrance down to the south-west corner; the three west vertices are moved there. Every other vertex is as traced.",
+      "evidence": "south-2023.tif and south-2025.tif (Lantmäteriet orthophotos, the ground's acquisition records), read on a 5 m grid; brightness profiles there are darkened by the trees' shadows and the parked cars, so the grid reading decides",
+      "ringEPSG3006": [
+        [605468.16, 6605135.52], [605497.12, 6605137.92], [605500.32, 6605130.08], [605500.48, 6605096.64],
+        [605496.48, 6605091.2], [605475.2, 6605090.24], [605469.12, 6605085.28], [605470.3, 6605094.7],
+        [605470.6, 6605110.4], [605470.6, 6605122.9]
+      ]
+    }
+  ]
+}

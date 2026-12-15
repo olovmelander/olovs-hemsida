@@ -319,7 +319,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "angsobuild/course-model.json",
-      "sha256": "8d54432e427a8cb18666d82abc3215d78d221a49c9b39c248925a800399bafb3",
+      "sha256": "6ecf15bff0bee447cfe6946cbb3e3d062ce0b8e8cfccd6bb5b795a23cbe061a6",
       "derivedFrom": [
         "terrain-lm-1m",
         "osm-legacy",
@@ -345,7 +345,7 @@
       "id": "legacy-laser-water",
       "kind": "composite",
       "path": "angsobuild/laser-water.json",
-      "sha256": "dbe19c665c63dec2da5ab803892d51be4859ab5d932cc8787d18be9c8ec1342d",
+      "sha256": "f5937a4842b871e39c82ab08c7d14745ee89bfa4be0da3100eae5d03f8daf1e3",
       "derivedFrom": [
         "terrain-lm-1m"
       ],
@@ -368,7 +368,7 @@
       "id": "legacy-marking",
       "kind": "composite",
       "path": "angsobuild/marking.json",
-      "sha256": "9d1a484dda329a1c5785b8f13bf899e2c4be5710afd91baa01f6803dd48ab7e1",
+      "sha256": "11ea903a1ead3af1d5f251400dd8d955976f09a38809d1c63c3f1cdf043dc0dc",
       "derivedFrom": [
         "club-guide-legacy",
         "esri-imagery-legacy",
@@ -404,10 +404,11 @@
       "id": "legacy-surface-traces",
       "kind": "surface",
       "path": "angsobuild/sat-shapes.json",
-      "sha256": "d232ee9cffc93a3174011d33d08f4edea0fedf9f5122a7cbdc3a3d7361c97078",
+      "sha256": "7a80caccd64a86aaaee7a0419b6f4160a02b4e6bb27c34a9f8acc49579fe761e",
       "derivedFrom": [
         "esri-imagery-legacy",
-        "club-guide-legacy"
+        "club-guide-legacy",
+        "imagery-lm-ortho"
       ],
       "use": "migration-only",
       "notes": "Hand-reviewed surface shapes traced from legacy imagery."
@@ -416,7 +417,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/angso/migration/course-model.epsg3006.json",
-      "sha256": "1022be6fd6b83383ab7cd212e62391e8826c2d159a8ee43ed7635ea043876102",
+      "sha256": "6d227aa0bb71b3141d7bd3e38366c51acc322866cfd69b4c32169f2bade1dd2d",
       "derivedFrom": [
         "terrain-lm-1m",
         "osm-legacy",
@@ -445,7 +446,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/angso/migration/residual-report.json",
-      "sha256": "34899e8e502dff725533f6c2d9d085caceee54aa311a6bca69866c119e0fd14a",
+      "sha256": "d543c4ca0b73c916ca99860160067479263c1e75aa6e61f5b674f3fbd162fa3a",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -688,7 +689,7 @@
       "path": "angsobuild/mapping/tee-coordinate-audit.json",
       "use": "discovery-evidence",
       "notes": "Independent native-pixel, PROJ, pack, camera and routing checks for all colour references; checks actual rendered marker pairs against the assigned mown surface. Explicit unresolved identities remain documented.",
-      "sha256": "fa93141ec72e15ab67971b8a27d58bdb5a797ac0af8e0cf012a6fa208c179eac",
+      "sha256": "973c23ac582075a10a86b4913e2d4222040445f9b32df1288f6c55e2196d3759",
       "derivedFrom": [
         "imagery-lm-ortho",
         "club-guide-legacy"

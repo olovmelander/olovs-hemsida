@@ -242,12 +242,25 @@ const measuredPond = ring => {
   const hit = (hf.ponds || []).find(p => dist(p.centroid, c) < 1.5 && p.level != null);
   return hit ? hit.level : null;
 };
+/* A pond the course traced is not a mapped lake's duplicate where that lake is refused as no water below (15 December).
+   The 4th is "Vattnet vid green": "Två dammar vaktar vänster om green" (the club's guide, guide-notes.json). OSM maps
+   them as w1415933883 and w1415933884, rings drawn round each pond and its banks, and the 4th's traced ponds are the
+   same rings. The laser found only 8-14% of each ring level, and the rings were refused as not water and drawn as wet
+   hollows; the 4th's ponds, skipped as their duplicates, went with them. Ängsö's water survey (tools/water-trace.mjs,
+   near-play-water.json) reads standing water inside both on the photos of 2021, 2023 and 2025, 287 and 237 m². Such a
+   pond is kept under its own name, `<osm id>-pond`, so every other pond keeps its number, and the water trace finds
+   its shore from the photos and the laser. */
+const refusedAsNoWater = new Set((laserPonds?.ponds || []).filter(p => p.verdict !== 'traced' && p.kind === 'not-water').map(p => p.id));
 let pondId = 0;
 for (const t of traces.holes) for (const w of t.water || []) {
   const ring = ring1(w.ring);
   const c = centroid(ring);
-  if (water.some(x => pointInPoly(c[0], c[1], x.ring) || dist(centroid(x.ring), c) < 20)) continue;
-  water.push({ id: `t${++pondId}`, ring, name: null, kind: w.kind,
+  const over = water.filter(x => pointInPoly(c[0], c[1], x.ring) || dist(centroid(x.ring), c) < 20);
+  const ownName = over.length && over.every(x => refusedAsNoWater.has(x.id)) ? `${over[0].id}-pond` : null;
+  if (over.length && (!ownName || water.some(x => x.id === ownName))) continue;
+  if (w.id && water.some(x => x.id === w.id)) continue;
+  /* a pond added since September states its own id, so the ponds after it keep theirs */
+  water.push({ id: w.id ?? ownName ?? `t${++pondId}`, ring, name: null, kind: w.kind,
                area: Math.round(Math.abs(polyArea(ring))), level: measuredPond(ring) ?? levelOfRing(ring), isLake: false });
 }
 /* A pond's SHORELINE is the edge of its own laser plate, not the line an eye
@@ -368,7 +381,17 @@ let model = {
     sand: [], rock: (osm.rock || []).map(r => r.ring),
   },
   infra: {
-    paths: osm.paths, tracks: osm.tracks, roads: osm.roads,
+    /* OSM's paths, plus the paths it never mapped, read off the orthophotos
+       (sat-shapes.json scenery.paths): hole 9's runs under crowns the hard-ground
+       trace cannot see through, so only a mapped line draws it whole */
+    paths: [
+      ...(osm.paths || []),
+      ...((traces.scenery && traces.scenery.paths) || []).map(p => ({
+        id: p.id, kind: 'path', line: p.line.map(([x, z]) => [r1(x), r1(z)]), surface: p.surface || 'gravel',
+        ...(p.widthMetres ? { widthMetres: p.widthMetres } : {}), prov: 'trace',
+      })),
+    ],
+    tracks: osm.tracks, roads: osm.roads,
     buildings: osm.buildings, farB: osm.farBuildings,
     /* OSM's two campsite lots, plus the club's own car park and caravan ground
        by the clubhouse traced off z18 tiles (sat-shapes.json scenery.parking) */
@@ -556,19 +579,29 @@ if (fs.existsSync(reviewFile)) {
 /* The campus model's own paving -- the car parks' gravel, the service yard and the restaurant's terrace, each a
    site's ground rings in the model receipt -- is draped by Detaljerad 3D alone, and Lätt 3D drew about 3,500 m² of it
    as grass: the south car park's yard round the outbuilding B09 among it (the first blind look, 15 December 2026). Each
-   ring goes into the model as hardstanding, so both modes paint it; the drape still stands over it in Detaljerad 3D.
-   The range's mat strip (S04) and the kiosk's wooden deck (S05) are no gravel and stay the model's. The hard-ground
-   trace already leaves these rings to the campus (facilityFootprints), so the record it was looked at by is unchanged. */
+   ring goes into the model as hardstanding, so both modes paint it. Since the same day Detaljerad 3D draws no drape
+   (hideAngsoDrapedGround: the owner asked why there was a dark sheet over the car parks at all), so the ground is all
+   there is: the range's paved mat strip (S04) is among these rings too, painted as gravel (the ground has no paver
+   class; its pavers are as pale on the 2025 photo), or the mats would stand on grass, as they did on the phone map.
+   The kiosk's wooden deck (S05) and the restaurant's terrace (S06) stand on it from their own faces. The hard-ground
+   trace already leaves these rings to the campus (facilityFootprints). */
 {
   const receipt = readJSON(path.join(HERE, '../apps/golf/public/models/angso/facilities-v1.json'));
   const o = receipt.coordinateFrame?.originWgs84;
   if (o?.lat !== model.origin?.lat || o?.lon !== model.origin?.lon) throw new Error('campus paving: the model receipt is in another frame than the course model');
-  const PAVED_SITES = ['S01', 'S02', 'S06', 'S07'];
+  const PAVED_SITES = ['S01', 'S02', 'S04', 'S06', 'S07'];
   const paving = receipt.facilities.filter(f => PAVED_SITES.includes(f.id)).flatMap(f =>
     (f.groundSurfaceRingsLocal ?? []).filter(r => r.length >= 3).map((ring, i) =>
       ({ id: `campus-${f.id}-${i + 1}`, kind: 'hardstanding', material: 'gravel', rings: [ring], prov: 'campus-model' })));
-  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...paving];
-  console.log(`campus paving: ${paving.length} rings of ${PAVED_SITES.join(', ')} as hardstanding`);
+  /* The open structures stand on a slab: the courtyard's two canopies, the cart shelter and the range's covered
+     shelter. With rough under them, the grass the detailed course grows round the eye came up through the cart
+     shelter's floor (the fifth blind look of 15 December, b07). Their footprints are hard ground, under the slab. */
+  const OPEN_FLOORS = ['B05', 'B06', 'B07', 'B12'];
+  const floors = receipt.facilities.filter(f => OPEN_FLOORS.includes(f.id) && f.footprintLocal?.length >= 3).map(f =>
+    ({ id: `campus-${f.id}-floor`, kind: 'hardstanding', material: 'asphalt', rings: [f.footprintLocal], prov: 'campus-model' }));
+  if (floors.length !== OPEN_FLOORS.length) throw new Error(`campus floors: ${floors.length} of ${OPEN_FLOORS.length} open structures have a footprint`);
+  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...paving, ...floors];
+  console.log(`campus paving: ${paving.length} rings of ${PAVED_SITES.join(', ')} as hardstanding, and the floors of ${OPEN_FLOORS.join(', ')}`);
 }
 writeJSON(path.join(HERE, 'course-model.json'), model);
 

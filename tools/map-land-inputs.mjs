@@ -8,10 +8,16 @@ import { MAP_GROUND_FRAMES } from '../apps/golf/src/map/map-frames.mjs';
 const FRAMES = 'apps/golf/src/map/map-frames.mjs';
 const JOHANNESBERG = 'apps/golf/src/engine/scenery/johannesberg-water.mjs';
 const HELPERS = 'tools/map-land-inputs.mjs';
+const recipeFiles = (root, groundId) => importClosure(root, ['tools/bake-map-land.mjs'], {
+  skip: (_, file) => file === HELPERS || file === JOHANNESBERG && groundId !== 'johannesberg',
+});
+/* The bake's code every ground runs: its recipe less what names one ground's own (Johannesberg's water review,
+   each ground's frame). An edit to one of these moves a ground's pictures by a rule every course shares. */
+export function sharedLandFiles(root) {
+  return recipeFiles(root, null).filter(file => file !== FRAMES && file !== JOHANNESBERG);
+}
 export function landRecipe(root, groundId) {
-  const files = importClosure(root, ['tools/bake-map-land.mjs'], {
-    skip: (_, file) => file === HELPERS || file === JOHANNESBERG && groundId !== 'johannesberg',
-  });
+  const files = recipeFiles(root, groundId);
   return hashObject(files.map(file => {
     let text = fs.readFileSync(path.join(root, file), 'utf8').replaceAll('\r\n', '\n');
     if (file === FRAMES) {

@@ -112,16 +112,60 @@
     }
   ],
   "activeRound": "r1",
+  "woods": {
+    "rounds": [
+      "r1"
+    ],
+    "rule": {
+      "canopyMetres": 3,
+      "windowHalfMetres": 8,
+      "cover": 0.75,
+      "measured": 0.9,
+      "standing": {
+        "ndviAbove": 0.12,
+        "shadowBelowOpenGround": 0.7,
+        "share": 0.66
+      },
+      "fringeMetres": 0,
+      "minimumAreaM2": 400,
+      "sliverM2": 25,
+      "tileMetres": 200,
+      "simplifyMetres": 1,
+      "keepClearMetres": 2
+    },
+    "chosenBy": "Tjusta's settings carried unchanged (course-workflows/tjusta/trees.json, fixed there on ground a person named standing or logged, never on a tree score), on the owner's rule of 7 December 2026 that dense forest is drawn by rule and judged as forest, relayed for Ängsö by the main session on 15 December 2026. Fixed before any Ängsö plot was marked and not re-fitted on Ängsö: no Ängsö ground has been named standing or logged. Ängsö's presence photo is 11 May 2023 (birch in leaf, oak and other late broadleaves leafing out), not a June photo as at Tjusta, so a closed oak stand can read as less green than it stands; shadow counts as canopy, as at Tjusta.",
+    "note": "Fixed on 15 December 2026, before any reference window of round r1 was declared. Round r1 pins the uncertain ground in its reference windows."
+  },
   "typeRule": {
     "round": "r1",
-    "broadleafMaximumAprilShare": 0.2,
-    "unknownBelowConfidence": 0.6
+    "broadleafMaximumAprilShare": 0.09,
+    "unknownBelowConfidence": 0.6,
+    "note": "Rechecked on 15 December 2026 against the type round's examples (type-rule.json, detected crowns matched to typed reference crowns), as the workflow asks before the Johannesberg 0.2 is trusted. At Ängsö 6 of 50 calibration reference conifers read below 0.2 in the leaf-off April 2021 photo (lowest 0.092), among them clear spruces red in the colour infrared: tall conifers in a neighbour's shadow or their own, and narrow ones whose disc takes in brown meadow. Set below every calibration reference conifer (0.09; chosen on calibration only). Held-out, reported and not used to choose: 1 of 89 reference conifers lies below 0.09 (0.078, a margin crown); 88 of 114 held-out and 86 of 122 calibration broadleaves still lie below it. Between the calls the type is unknown. Agent-led, on the owner's standing order of 13 December 2026 (\"always do whats recommended\")."
   },
   "holds": {
     "poleLike": {
       "maximumRadiusMetres": 1,
       "minimumHeightMetres": 5
-    }
+    },
+    "bank": {
+      "surfaces": [
+        "water",
+        "path",
+        "road",
+        "railway",
+        "green",
+        "tee",
+        "bunker",
+        "fairway",
+        "practice"
+      ],
+      "insetMetres": 0.5,
+      "reachMetres": 1.5,
+      "groundReturnsForLand": 2,
+      "minimumPresenceVegetatedShare": 0.15,
+      "note": "Johannesberg's bank rule (round 5), as at Bro Hof and Tjusta: a crown centroid over mapped water, a path, a road or a played surface gets a stem on its own laser crown's land side when the presence photo shows vegetation; never on a building"
+    },
+    "note": "the pole-like hold and the bank rule as at Johannesberg, Norrfällsviken, Bro Hof and Tjusta; held crowns are decided on the photo chips"
   },
   "review": {
     "spots": [],

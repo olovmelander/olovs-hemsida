@@ -7,6 +7,7 @@ import {
   localToLatLon,
   localToProjected,
   migrationResiduals,
+  sameWithinLastDigit,
 } from './migration.mjs';
 
 test('coordinate collection excludes two-value scorecard metadata', () => {
@@ -101,4 +102,16 @@ test('both measured stream banks migrate with the centreline', () => {
   assert.deepEqual(coordinates.filter(row => row.path === 'streams.[].reviewedBanks.[].[]').map(row => row.pair), reviewedBanks.flat());
   assert.equal(coordinates.length, 6);
   assert.throws(() => collectCoordinatePairs({ streams: [{ otherMeasurement: [1, 2] }] }), /Unclassified/);
+});
+
+test('a finely quoted figure reproduces within one unit of its last decimal, and nothing else is let through', () => {
+  /* Ängsö's best-fit rotation, as Windows and GitHub's Linux cs2cs quote it */
+  assert.ok(sameWithinLastDigit({ rotationDegrees: -1.729707363 }, { rotationDegrees: -1.729707362 }));
+  assert.ok(sameWithinLastDigit([5e-9, 0.000001], [4e-9, 0.000002]));
+  assert.ok(!sameWithinLastDigit({ rotationDegrees: -1.729707363 }, { rotationDegrees: -1.729707365 }), 'two units off');
+  assert.ok(!sameWithinLastDigit({ worst: 0.00125 }, { worst: 0.00126 }), 'a figure quoted to five decimals is exact');
+  assert.ok(!sameWithinLastDigit({ count: 7284 }, { count: 7285 }), 'a count is exact');
+  assert.ok(!sameWithinLastDigit({ a: 1.0000001 }, { b: 1.0000001 }), 'keys are exact');
+  assert.ok(!sameWithinLastDigit({ sha256: 'ab' }, { sha256: 'ac' }), 'strings are exact');
+  assert.ok(!sameWithinLastDigit([1.1234567], [1.1234567, 2]), 'lengths are exact');
 });

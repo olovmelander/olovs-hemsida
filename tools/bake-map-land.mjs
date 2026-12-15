@@ -34,7 +34,7 @@ import { atSurveyedWaterLevel, visitSurveyedWater } from '../apps/golf/src/engin
 import { markLandArea, projectLandArea } from './map-land-polygons.mjs';
 import { ringSD } from '../apps/golf/src/engine/geom.js';
 import { decodeLandcover, isTreeClass, LANDCOVER, landcoverSampler } from '../apps/golf/src/engine/landcover.mjs';
-import { detectFlatWater, mappedFields, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
+import { detectFlatWater, mappedFields, mappedWetlands, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
 /* the one scenery water review there is: tools may read it, the map may not */
 import * as johannesbergWater from '../apps/golf/src/engine/scenery/johannesberg-water.mjs';
 import { canopyAlpha } from '../apps/golf/src/map/map-canopy.mjs';
@@ -260,7 +260,10 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     const far = meta.surroundings ? json(meta.surroundings.url) : null;
     return mappedFields([...(packVectors(meta).vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])]);
   }).map(area => projectLandArea(area, frame));
-  const flat = detectFlatWater({ raster, quantizationAware: QUANTIZATION_AWARE.has(groundId), fields });
+  /* and the land they map as wetland, where no flat is a lake either (main.js's rule too) */
+  const wetlands = entries.flatMap(({ slug }) => mappedWetlands(packVectors(layouts.find(course => course.slug === slug)).vectors.veg?.wetland))
+    .map(area => projectLandArea(area, frame));
+  const flat = detectFlatWater({ raster, quantizationAware: QUANTIZATION_AWARE.has(groundId), fields, wetlands });
   const { width, height, spacing, x0, z0 } = flat;
   const { closed, filled } = closeSeams({ mask: flat.mask, width, height, heights: raster.heights });
   const dry = new Map();

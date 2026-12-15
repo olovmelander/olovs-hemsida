@@ -375,6 +375,22 @@ export function tilesDrawn(out, id) {
   if (!fs.existsSync(file)) return {};
   return Object.fromEntries(Object.entries(json(file)).map(([tile, w]) => [tile, [w.e0, w.n1 - w.rows * w.res, w.e0 + w.cols * w.res, w.n1].map(r2)]));
 }
+/** A blind look's verdicts with what it said of a body's shore tiles (`<id>~NN`) carried to the body (`<id>`), each
+ * naming its tile: the record keeps doubts by body, and a doubt filed on a tile was dropped as a ring it did not know
+ * (Ängsö's Mälaren, 15 December 2026). What it said of the body's own sheet comes first; a key that is no body's,
+ * nor any body's tile, is left as it was (a ring of another build on the same sheets). */
+export function verdictsByBody(verdicts, ids) {
+  const carry = said => {
+    const out = {};
+    for (const [key, text] of Object.entries(said ?? {})) {
+      const tile = /^(.*)(~\d+)$/.exec(key), id = tile && !ids.has(key) && ids.has(tile[1]) ? tile[1] : key;
+      const line = id === key ? text : `On ${tile[2]}: ${text}`;
+      out[id] = out[id] === undefined ? line : id === key ? `${line} | ${out[id]}` : `${out[id]} | ${line}`;
+    }
+    return out;
+  };
+  return { ...verdicts, doubts: carry(verdicts.doubts), cannotTell: carry(verdicts.cannotTell) };
+}
 const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** The sheets of a body a look has not seen as it is now: its own (the id), where the body moved as a whole, and each
  * shore tile whose stretch of the line moved, or that is new (`drawn`: the tiles a trace just drew, by name and window;
@@ -842,7 +858,7 @@ async function main() {
     if (arg('second')) {
       const owed = waterToLookAt(record);
       if (owed.length) throw new Error(`${groundId}: the first look has not seen ${owed.join(', ')} as they are now`);
-      const verdicts = json(path.resolve(arg('second'))), previous = record.second ?? null;
+      const verdicts = verdictsByBody(json(path.resolve(arg('second'))), ids), previous = record.second ?? null;
       const required = record.look.blindSheetsOwed ?? (previous?.unseen ?? [...ids]).map(id => id + '.png');
       checkBlindWaterSheets(required, verdicts, path.join(out, 'blind'));
       record.second = secondLook(verdicts, ids, previous);

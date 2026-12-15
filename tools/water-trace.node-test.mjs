@@ -6,8 +6,8 @@ import { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { applyTracedWater, ringKey, TRACED_WATER_DIR, tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { checkBlindWaterSheets, groundBodies, piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
-import { ringSignature } from '../packages/course-geo/mapping/ring-review.mjs';
+import { checkBlindWaterSheets, groundBodies, piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, verdictsByBody, waterRecordProblems } from './water-trace.mjs';
+import { ringSignature, secondLook } from '../packages/course-geo/mapping/ring-review.mjs';
 import { discoveryProblems, retainSurveyAnswers, updateSurveyAnswers } from './water-survey.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -150,6 +150,17 @@ test("a large body's look is held tile by tile: a stretch redrawn in one tile as
   const before = { seen: look.seen };
   assert.deepEqual(sheetsOwed(before, lake, tiles), [], 'a look from before tiles were held saw every tile of the ring it saw');
   assert.deepEqual(sheetsOwed(before, reed, tiles), ['g-w01~01', 'g-w01~02'], '...and none of a ring it did not see');
+});
+
+test("a blind look's doubt on a shore tile is the body's, never dropped", () => {
+  const ids = new Set(['angso-w15', 'angso-w07']);
+  const said = verdictsByBody({ reviewer: 'r', sheets: ['angso-w15.png', 'angso-w15~01.png', 'angso-w15~02.png'],
+    doubts: { 'angso-w15~02': 'a straight line through reeds', 'other-w01': 'a ring of another build' },
+    cannotTell: { 'angso-w15~01': 'under trees', 'angso-w15': 'the overview', 'angso-w07': 'shade' } }, ids);
+  assert.deepEqual(said.doubts, { 'angso-w15': 'On ~02: a straight line through reeds', 'other-w01': 'a ring of another build' });
+  assert.deepEqual(said.cannotTell, { 'angso-w15': 'the overview | On ~01: under trees', 'angso-w07': 'shade' });
+  assert.deepEqual(said.sheets, ['angso-w15.png', 'angso-w15~01.png', 'angso-w15~02.png'], 'the sheets stay as looked at');
+  assert.deepEqual(secondLook(said, ids).doubts, { 'angso-w15': { reason: 'On ~02: a straight line through reeds', resolution: null, fault: null } });
 });
 
 test('a blind second look must include the required body and shore tiles on the current pictures', t => {

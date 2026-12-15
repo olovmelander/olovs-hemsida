@@ -239,7 +239,10 @@ export function buildingDrawProof({ ground, map, publicRoot, heightAtWorld, reco
     const fields = new Set([...Object.keys(building), ...Object.keys(actual)]);
     const changed = [...fields].filter(key => JSON.stringify(actual[key]) !== JSON.stringify(building[key]));
     if (changed.length) {
-      errors.push(`${building.id}: map building differs from detailed GLB in ${changed.join(', ')}`);
+      /* a figure is named with both readings, so a reproduced last digit can be told from a moved building */
+      const named = changed.map(key => typeof building[key] === 'number' || typeof actual[key] === 'number'
+        ? `${key} (map ${actual[key]}, GLB ${building[key]})` : key);
+      errors.push(`${building.id}: map building differs from detailed GLB in ${named.join(', ')}`);
       continue;
     }
     if (!raiseClubBuilding(actual, heightAtWorld).length) {
@@ -317,7 +320,8 @@ export function preparedWaterDrawProof({ meta, vectors, publicRoot, pictures, fr
   }
   for (const fault of waterModesDisagree({ slug: meta.slug, reaches, lakes })) errors.push(`lake at ${fault.first}: ${fault.why}`);
   return { errors, lakes: reaches.length, outlineOnly: known.length - reaches.length, islandSamples,
-    fieldFlatsKeptDry: prepared.flatWater.refusedOnField?.length ?? 0, nearMetres: MODES_AGREE.nearMetres, farMetres: MODES_AGREE.farMetres };
+    fieldFlatsKeptDry: prepared.flatWater.refusedOnField?.length ?? 0,
+    wetlandFlatsKeptDry: prepared.flatWater.refusedOnWetland?.length ?? 0, nearMetres: MODES_AGREE.nearMetres, farMetres: MODES_AGREE.farMetres };
 }
 
 /* A reproducible interior point with a measured margin from the traced bank.

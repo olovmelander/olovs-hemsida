@@ -1,76 +1,51 @@
-import { Color, MeshStandardNodeMaterial } from 'three/webgpu';
-import { color, positionWorld, texture } from 'three/tsl';
+/* THE CAMPUS'S DRAPED GROUND IS THE COURSE'S (15 December 2026).
 
-/* The same fix Veckefjärden's authored campus needed, and for the same reason:
-   a Blender sheet lit for Blender reads as pale cream under this engine's sun.
-   Ängsö's export gives the campus gravel a linear .40/.39/.34 and the range
-   apron .47/.39/.30 -- squarely in the .30-.60 band that file already records
-   as too bright -- and MEASURED in a day-lit frame they render at luminance
-   203 and 205 against the course's own fairway turf at 115. A paved surface
-   that is nearly twice the ground around it is the flat white slab in the
-   screenshot, not a car park.
+   Ängsö's club buildings were modelled in Blender in September, before the course itself knew where its car parks,
+   yards and paved ways were, and the model brought its own: sheets of gravel and paving draped 12 cm over the ground
+   (S01 and S02, the car parks; S07, the service yard; the courtyard's and the range's paving). Detaljerad 3D drew
+   them; Lätt 3D never did, and paints the course's own ground there. Until 15 December this file retoned the sheets
+   from Blender's pale export to a dark grey (sRGB 0x64635c, 0x635b50 and 0x6c6d67, scaled to Veckefjärden's reviewed
+   paving), and the owner, looking at the clubhouse in both modes, asked why the car parks and the gravel wore "a
+   dark grey overlay", and then why there was an overlay at all. Measured on Lantmäteriet's 2025 photo, the car
+   parks' gravel is a near neutral grey at 1.44-1.54 times the turf's luminance on the same sheet; the sheets
+   rendered it at 1.1-1.3 times the lawn beside them, warm, and as one flat plate.
 
-   The target is not invented here either. Veckefjärden's paving was reviewed
-   and accepted, and photographed the same way it renders at 127-136. So each
-   colour below is Ängsö's OWN reviewed hue -- the gravel stays faintly warm,
-   the range apron sandier, exactly as its orthophoto review set them -- scaled
-   in LINEAR light to its Veckefjärden counterpart's luminance. Hue is the
-   Blender author's measurement and is kept; value is what was wrong.
-
-   Composition is not surveyed; these are display colours. */
-export const ANGSO_GROUND_SURFACES = Object.freeze({
-  campus_gravel: { profileId: 'warm-grey-campus-gravel', colorSrgb: 0x64635c },
-  range_paving: { profileId: 'sandy-grey-range-apron', colorSrgb: 0x635b50 },
-  terrace_paving: { profileId: 'grey-terrace-paving', colorSrgb: 0x6c6d67 },
-});
+   The course has carried the same ground since: the hard-ground tracing of 14 December wrote the yards and ways
+   into it, and reconcile.mjs writes every campus ground ring (S01, S02, S06, S07) into it as gravel hardstanding,
+   which surface-features.mjs paints as the ground's own class in both modes, with its grain, mottle, relief and
+   winter. So the sheets are not drawn: what lies 12 cm under them is the same outline in the course's own gravel,
+   as on every other course and as the phone map draws it. The ground under every campus ground piece is the same
+   1 m terrain the campus was built on (the September re-issue changed none of it), so the pads, grass insets,
+   charging posts and mats that stand on the sheets stay seated. The raised decks (the kiosk's S05, the restaurant's
+   railed S06) are structures, not ground, and keep their own materials. */
+export const ANGSO_DRAPED_GROUND = Object.freeze(['campus_gravel', 'range_paving']);
 
 /* Blender writes every material as "ANG MODEL 4 | <name>"; the sheet number
    moves whenever the file is re-exported, so match on the name itself. */
 const profileName = material => (material?.name || '').replace(/^ANG MODEL\s*\d*\s*\|\s*/, '');
 
-/** Retone the authored hardstanding, and only that. Keyed on a `site` group so
- * a material an author later reuses on a wall is untouched, and the grain is
- * the course's own gravel grain, so the surface has tooth instead of reading
- * as one flat plate. Returns what it applied, for the acceptance record. */
-export function applyAngsoGroundMaterials(root, detailTexture) {
-  const applied = [], originals = new Set(), materials = new Map();
+/** Take the draped ground sheets out of the campus, and only those: keyed on a `site` group, so a material an author
+ * later reuses on a wall is untouched. Returns what it took, for the load report. */
+export function hideAngsoDrapedGround(root) {
+  const removed = [], meshes = [];
   for (const group of root.children ?? []) {
     if (group.userData?.kind !== 'site') continue;
     group.traverse(mesh => {
-      if (!mesh.isMesh) return;
-      const name = profileName(mesh.material);
-      const spec = ANGSO_GROUND_SURFACES[name];
-      if (!spec) return;
-      const original = mesh.material;
-      originals.add(original);
-      /* Roughness and metalness stay the author's: the value was wrong, the
-         shading was not. Side is kept so a one-sided plate stays one-sided. */
-      const key = `${spec.profileId}/${original.side}/${original.roughness}`;
-      let material = materials.get(key);
-      if (!material) {
-        material = new MeshStandardNodeMaterial({
-          color: new Color(spec.colorSrgb), roughness: original.roughness, metalness: original.metalness,
-          side: original.side, transparent: false, opacity: 1,
-        });
-        material.name = `Angso ${spec.profileId}`;
-        if (detailTexture) {
-          // The same packed grain and world scale as the course's gravel roads.
-          const grain = texture(detailTexture, positionWorld.xz.mul(.31)).g.sub(.5);
-          material.colorNode = color(spec.colorSrgb).mul(grain.mul(.20).add(1));
-        }
-        materials.set(key, material);
-      }
-      mesh.material = material;
-      applied.push({ facilityId: group.userData.facilityId ?? group.name, profileId: spec.profileId,
-        sourceProfile: name, colorSrgb: '#' + spec.colorSrgb.toString(16).padStart(6, '0'),
-        roughness: original.roughness, detail: !!detailTexture });
+      if (mesh.isMesh && ANGSO_DRAPED_GROUND.includes(profileName(mesh.material))) meshes.push([group, mesh]);
     });
   }
-  /* An imported material may also serve trim elsewhere. Dispose only those no
-     mesh still references, leaving shared architectural materials intact. */
+  const materials = new Set();
+  for (const [group, mesh] of meshes) {
+    const index = mesh.geometry.index, triangles = (index ? index.count : mesh.geometry.getAttribute('position').count) / 3;
+    removed.push({ facilityId: group.userData.facilityId ?? group.name, material: profileName(mesh.material), triangles });
+    materials.add(mesh.material);
+    mesh.removeFromParent();
+    mesh.geometry.dispose();
+  }
+  /* An imported material may also serve something kept. Dispose only those no mesh still references. */
   root.traverse(mesh => {
-    if (mesh.isMesh) for (const material of [mesh.material].flat()) originals.delete(material);
+    if (mesh.isMesh) for (const material of [mesh.material].flat()) materials.delete(material);
   });
-  for (const material of originals) material.dispose();
-  return applied;
+  for (const material of materials) material.dispose();
+  return removed;
 }

@@ -168,7 +168,9 @@ class Builder:
 def build():
     global PREFIX
     OUT.mkdir(parents=True,exist_ok=True)
-    revision=1
+    # Count on from the last recorded build: the cache that holds the older .blend files is private and may be gone.
+    previous=HERE/'model-build-report.json'
+    revision=json.loads(previous.read_text(encoding='utf-8')).get('revision',0)+1 if previous.exists() else 1
     while (OUT/f'angso-facilities-v{revision}.blend').exists() or bpy.data.scenes.get(f'Angso | Facility architecture v{revision}'):
         revision+=1
     name=f'Angso | Facility architecture v{revision}';PREFIX=f'ANG MODEL {revision} | '
@@ -228,7 +230,7 @@ def build():
     scene.world=bpy.data.worlds.new(PREFIX+'World');scene.world.use_nodes=True
     scene.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.38,.46,.56,1)
     scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.65
-    scene.render.engine='BLENDER_EEVEE_NEXT';scene.render.resolution_x=1600;scene.render.resolution_y=1100
+    scene.render.engine=next(e for e in ('BLENDER_EEVEE_NEXT','BLENDER_EEVEE') if e in {i.identifier for i in scene.render.bl_rna.properties['engine'].enum_items});scene.render.resolution_x=1600;scene.render.resolution_y=1100
     scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.view_settings.view_transform='AgX'
     notes=bpy.data.texts.new(PREFIX+'Model source and interpretation');notes.use_fake_user=True
     notes.write(json.dumps({'origin':inputs['originEPSG3006'],'heightOrigin':8,'facilities':list(ctx.records.values()),'reports':reports},ensure_ascii=False,indent=2))
@@ -246,7 +248,7 @@ def build():
             'currentFilePreserved':True,'selectionPreserved':True,'cameras':{k:v.name for k,v in cameras.items()},
             'counts':{'facilities':len(ctx.roots),'meshObjects':len(meshes),'vertices':sum(len(o.data.vertices) for o in meshes)},
             'sourceInputs':[{'path':p.relative_to(ROOT).as_posix(),'sha256':sha(p)} for p in [HERE/'model-inputs.json',HERE/'model_clubhouse.py',HERE/'model_facilities.py',HERE/'build_facility_models.py']]}
-    (HERE/'model-build-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (HERE/'model-build-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({k:report[k] for k in ['passed','scene','blendPath','counts','existingScenesPreserved']}))
 
 
