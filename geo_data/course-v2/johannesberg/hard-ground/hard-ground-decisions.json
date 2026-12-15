@@ -1,0 +1,744 @@
+{
+ "schemaVersion": 1,
+ "groundId": "johannesberg",
+ "frame": "EPSG:3006",
+ "note": "Judgement on Johannesberg's traced hard ground (tools/hard-ground-trace.mjs). zone: ground the club reaches beyond its buildings; notHard: ground the trace must not call hard; parking: the yards cars park in, read off the 2025 leaf-on photo (a point names the traced yard it lies in; a ring takes the traced ground inside it).",
+ "zone": [],
+ "notHard": [
+  {
+   "id": "clubhouse-north-roof",
+   "ring": [
+    [
+     679189.6,
+     6626169.6
+    ],
+    [
+     679199.8,
+     6626183.7
+    ],
+    [
+     679217.8,
+     6626184.6
+    ],
+    [
+     679218.3,
+     6626181.6
+    ],
+    [
+     679203.3,
+     6626174.3
+    ],
+    [
+     679193,
+     6626167.9
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The clubhouse's north roof slope is dark slate in its own shade in the 2025 photo, leaning off the building's footprint; the trace took it for a shaded gravel strip. The ground under it is the lawn north of the clubhouse."
+  },
+  {
+   "id": "hotel-north-east-roof",
+   "ring": [
+    [
+     679338,
+     6626282.5
+    ],
+    [
+     679352,
+     6626282.5
+    ],
+    [
+     679352,
+     6626256
+    ],
+    [
+     679343,
+     6626256
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The hotel's pale grey roof leans off its footprint to the north-east in the 2025 photo and was traced as gravel; beside the hotel there is lawn and trees."
+  },
+  {
+   "id": "hotel-south-east-lawn",
+   "ring": [
+    [
+     679344,
+     6626249
+    ],
+    [
+     679356,
+     6626249
+    ],
+    [
+     679356,
+     6626240
+    ],
+    [
+     679344,
+     6626240
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "Lawn and a wooden stair between the hotel terrace and the red house, in the houses' shadow in the 2025 photo, traced as gravel; the terrace itself is kept."
+  },
+  {
+   "id": "black-barn-north-roof",
+   "ring": [
+    [
+     679483.4,
+     6626118
+    ],
+    [
+     679541.1,
+     6626128.6
+    ],
+    [
+     679556,
+     6626128.6
+    ],
+    [
+     679556,
+     6626125
+    ],
+    [
+     679547.5,
+     6626119.7
+    ],
+    [
+     679547.5,
+     6626112.5
+    ],
+    [
+     679484.6,
+     6626110.6
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The long black barn's roof leans north off its footprint in the 2025 photo and its north edge was traced as a gravel strip; the gravel yard in front of it lies further north."
+  },
+  {
+   "id": "farm-barn-west-and-bales",
+   "ring": [
+    [
+     679583,
+     6626210
+    ],
+    [
+     679612,
+     6626210
+    ],
+    [
+     679612,
+     6626128
+    ],
+    [
+     679583,
+     6626128
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The farm's big barn east of the course: its dark west roof half leans off its footprint and white wrapped bales lie by its gable; both were traced as hard ground. The farm is no part of the club."
+  },
+  {
+   "id": "farm-bales-west",
+   "ring": [
+    [
+     679542,
+     6626177
+    ],
+    [
+     679559,
+     6626177
+    ],
+    [
+     679559,
+     6626167
+    ],
+    [
+     679542,
+     6626167
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "A row of white wrapped bales by the farm road west of the big barn in the 2025 photo, traced as hard ground."
+  },
+  {
+   "id": "manor-east-wing-roof",
+   "ring": [
+    [
+     679345.5,
+     6626343
+    ],
+    [
+     679348,
+     6626347
+    ],
+    [
+     679376,
+     6626338
+    ],
+    [
+     679372,
+     6626330
+    ],
+    [
+     679367,
+     6626328
+    ],
+    [
+     679362,
+     6626328
+    ],
+    [
+     679358,
+     6626326
+    ],
+    [
+     679352,
+     6626334
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The slate roof of the manor's east wing leans off its footprint toward the yard in the 2025 photo; the laser stands its ground there, so two thin strips along the roof were traced as gravel."
+  },
+  {
+   "id": "hotel-loop-lawn-cars",
+   "ring": [
+    [
+     679399,
+     6626209
+    ],
+    [
+     679406.5,
+     6626209
+    ],
+    [
+     679406.5,
+     6626216
+    ],
+    [
+     679399,
+     6626216
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "Two cars parked on the grass verge west of the east track in the 2025 photo were traced as a gravel patch; the verge is lawn, and the track beside it keeps its own bays."
+  },
+  {
+   "id": "farm-shed-east-roof",
+   "ring": [
+    [
+     679565.1,
+     6626071.75
+    ],
+    [
+     679569.75,
+     6626072.25
+    ],
+    [
+     679571.6,
+     6626067.75
+    ],
+    [
+     679571.6,
+     6626052
+    ],
+    [
+     679570.1,
+     6626051.4
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The grey roof of the shed west of the greenkeepers' yard leans east off its footprint in the 2025 photo and its east half was traced as gravel (the blind look of 14 December)."
+  },
+  {
+   "id": "farm-paddock-bare-patch",
+   "ring": [
+    [
+     679644,
+     6626157
+    ],
+    [
+     679653,
+     6626157
+    ],
+    [
+     679653,
+     6626167
+    ],
+    [
+     679644,
+     6626167
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "A pale worn patch at the head of a sheep track in the paddock north-east of the farm buildings was traced as gravel; it is grazed ground, not a yard (the blind look of 14 December)."
+  },
+  {
+   "id": "farm-shade-by-shed",
+   "ring": [
+    [
+     679596,
+     6626070.5
+    ],
+    [
+     679606,
+     6626070.5
+    ],
+    [
+     679606,
+     6626080.5
+    ],
+    [
+     679596,
+     6626080.5
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "A patch in a tree's shade beside the small shed west of the farm's south road was traced as gravel; the photo shows a planted strip and stored things, no yard."
+  },
+  {
+   "id": "white-roof-south-of-loop",
+   "ring": [
+    [
+     679400,
+     6626173.75
+    ],
+    [
+     679410,
+     6626183.1
+    ],
+    [
+     679417.5,
+     6626186.9
+    ],
+    [
+     679421.9,
+     6626186.25
+    ],
+    [
+     679421.9,
+     6626170
+    ],
+    [
+     679400,
+     6626170
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The white roof of the building south-east of the oval lawn leans south-east off its footprint in the 2025 photo, over the track beside it, and was traced as gravel (the blind look of 14 December)."
+  },
+  {
+   "id": "stored-pallets-by-white-roof",
+   "ring": [
+    [
+     679411,
+     6626161
+    ],
+    [
+     679419,
+     6626161
+    ],
+    [
+     679419,
+     6626171
+    ],
+    [
+     679411,
+     6626171
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "A stack of white and grey pallets or stored material south of the white-roofed building was traced as gravel; the ground under it cannot be seen."
+  },
+  {
+   "id": "barn-south-soil-heaps",
+   "ring": [
+    [
+     679349.4,
+     6626180
+    ],
+    [
+     679358.75,
+     6626185
+    ],
+    [
+     679367.5,
+     6626189.4
+    ],
+    [
+     679378.1,
+     6626189
+    ],
+    [
+     679380,
+     6626180
+    ],
+    [
+     679372.5,
+     6626171.25
+    ],
+    [
+     679360,
+     6626169.4
+    ],
+    [
+     679349.4,
+     6626170
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "South of the orange-roofed barn a tan, hummocky area of dug soil and sand heaps (2025; grass in the older photo) was traced as gravel in blobs; it is a heap, not a yard."
+  },
+  {
+   "id": "sports-court",
+   "ring": [
+    [
+     679295,
+     6626182.7
+    ],
+    [
+     679304.6,
+     6626189.7
+    ],
+    [
+     679317.75,
+     6626175.1
+    ],
+    [
+     679309,
+     6626167.8
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The fenced court south-west of the oval lawn has a green playing surface; its north half lies outside its mapped footprint and was traced as gravel, its south half not. A court is not a yard."
+  },
+  {
+   "id": "farm-yard-entrance-verge",
+   "ring": [
+    [
+     679609,
+     6626110
+    ],
+    [
+     679632,
+     6626110
+    ],
+    [
+     679632,
+     6626131
+    ],
+    [
+     679609,
+     6626131
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "Between the farm junction and the yard south of the big barn the trace took the shrubs, a tree's shadow and the grass beside the entrance as gravel (both blind looks of 14 December); the yard itself is mapped already."
+  },
+  {
+   "id": "farm-sand-heap",
+   "ring": [
+    [
+     679626,
+     6626078
+    ],
+    [
+     679650,
+     6626078
+    ],
+    [
+     679650,
+     6626097
+    ],
+    [
+     679626,
+     6626097
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "East of the farm's south road a tan heap of sand or soil was traced as gravel along its foot (the second blind look of 14 December); it is a heap, not a yard."
+  },
+  {
+   "id": "farm-big-shed-north-roof",
+   "ring": [
+    [
+     679567.2,
+     6626054.7
+    ],
+    [
+     679600.8,
+     6626058.4
+    ],
+    [
+     679601.6,
+     6626049.6
+    ],
+    [
+     679567.2,
+     6626048
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The corrugated roof of the big shed south of the farm yard leans north off its footprint in the 2025 photo, and its north edge was traced as gravel for three or four metres (the second blind look of 14 December)."
+  }
+ ],
+ "warmHard": [
+  {
+   "id": "barn-yard-north-east-apron",
+   "ring": [
+    [
+     679341.4,
+     6626219.85
+    ],
+    [
+     679346.75,
+     6626222.3
+    ],
+    [
+     679356.9,
+     6626222.3
+    ],
+    [
+     679365.3,
+     6626205.5
+    ],
+    [
+     679362.5,
+     6626197.6
+    ],
+    [
+     679358.8,
+     6626197.35
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "Tan gravel apron along the north-east side and north end of the long brown barn in the 2025 photo, open to the sky in the laser; its warmth reads as soil, so it was left as grass 5 to 8 m wide (the third blind look of 14 December). Kept off the barn roof and the small red shed."
+  },
+  {
+   "id": "range-bays-walkway",
+   "ring": [
+    [
+     679202.25,
+     6626293.25
+    ],
+    [
+     679206.5,
+     6626293.25
+    ],
+    [
+     679210,
+     6626286.5
+    ],
+    [
+     679215.5,
+     6626277.5
+    ],
+    [
+     679217.75,
+     6626269
+    ],
+    [
+     679217.75,
+     6626260
+    ],
+    [
+     679210,
+     6626260
+    ],
+    [
+     679202.5,
+     6626289
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The reddish gravel walkway behind the driving range bays, running down to the hotel car park; the photo shows it bare and the laser open, but its warmth reads as soil (the third blind look of 14 December)."
+  },
+  {
+   "id": "manor-courtyard-footpath",
+   "ring": [
+    [
+     679343.9,
+     6626324.4
+    ],
+    [
+     679360,
+     6626317.4
+    ],
+    [
+     679359.25,
+     6626315.1
+    ],
+    [
+     679343.35,
+     6626322.1
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "A paved footpath of about 15 m from the manor courtyard to its car park, plain in the 2025 photo and not mapped (the third blind look of 14 December)."
+  }
+ ],
+ "parking": [
+  {
+   "id": "hotel-car-park",
+   "at": [
+    679285,
+    6626212
+   ],
+   "ring": [
+    [
+     679262,
+     6626229
+    ],
+    [
+     679296,
+     6626230
+    ],
+    [
+     679314,
+     6626203
+    ],
+    [
+     679308,
+     6626186
+    ],
+    [
+     679265,
+     6626188
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The 2025 photo shows the paved car park south of the hotel road full of cars in four rows (some forty cars); the builder's rectangle there (trace-parking-club) was half its size. Its ring keeps it off the road's bays to the north."
+  },
+  {
+   "id": "hotel-road-centre-bays",
+   "at": [
+    679291,
+    6626255
+   ],
+   "ring": [
+    [
+     679279.7,
+     6626280
+    ],
+    [
+     679294.4,
+     6626232
+    ],
+    [
+     679301,
+     6626234
+    ],
+    [
+     679286.3,
+     6626282
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The 2025 photo shows a row of angled bays down the middle of the hotel road's paved area, cars standing in most of them from the road's bend to the car park; the 2023 photo shows the same road lined with cars."
+  },
+  {
+   "id": "hotel-road-east-bays",
+   "at": [
+    679308,
+    6626236
+   ],
+   "ring": [
+    [
+     679297.5,
+     6626245.8
+    ],
+    [
+     679313.8,
+     6626222.1
+    ],
+    [
+     679318.8,
+     6626225.5
+    ],
+    [
+     679302.5,
+     6626249.2
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The 2025 photo shows a row of bays along the hotel road's east edge below the hotel, eight cars standing in it."
+  },
+  {
+   "id": "manor-east-yard",
+   "at": [
+    679364,
+    6626311
+   ],
+   "ring": [
+    [
+     679357.5,
+     6626331
+    ],
+    [
+     679390,
+     6626331
+    ],
+    [
+     679390,
+     6626285
+    ],
+    [
+     679346.5,
+     6626285
+    ],
+    [
+     679346.5,
+     6626308.8
+    ],
+    [
+     679352,
+     6626314.5
+    ],
+    [
+     679356.6,
+     6626317.4
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The 2025 photo shows eight cars parked in the gravel yard east of the manor's south wing; the 2023 photo shows cars there too. A ring, since the footpath from the manor courtyard joins the yard, and the access road enters it from the south-west: neither is car park."
+  },
+  {
+   "id": "east-track-bays",
+   "at": [
+    679427,
+    6626201
+   ],
+   "ring": [
+    [
+     679401.2,
+     6626227.6
+    ],
+    [
+     679448.7,
+     6626170.1
+    ],
+    [
+     679453.3,
+     6626173.9
+    ],
+    [
+     679405.8,
+     6626231.4
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The 2025 photo shows a row of some twenty cars parked nose in along the north-east side of the gravel track east of the oval lawn, from the lawn's corner to the white house; the 2023 photo shows the row too."
+  },
+  {
+   "id": "east-track-lot",
+   "at": [
+    679436,
+    6626170
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The 2025 photo shows a small paved lot on the south-west side of the east track by the white house, five cars in it."
+  }
+ ]
+}

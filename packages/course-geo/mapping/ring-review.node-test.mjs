@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { answerFinding, outlineRecordProblems, readSheetLook, recordBlindLook, reviewPhotoSources, traceOf } from './ring-review.mjs';
-import { LOOK_HOLDS, RING_SCORE_LINE, exportedBuilds, lookHolds, recordLook, recordText, reviewErrors, reviewProblems, ringSignature, ringsToLookAt,
+import { LOOK_HOLDS, RING_SCORE_LINE, exportedBuilds, keepUnnamedSheets, lookHolds, recordLook, recordText, reviewErrors, reviewProblems, ringSignature, ringsToLookAt,
   ringsUnderTheLine, secondLook, secondLookErrors, secondLookSummary, tracedBuilds } from './ring-review.mjs';
 import { exportErrors } from './export-model-surfaces.mjs';
 
@@ -320,4 +320,18 @@ test('both presentations cover the full real Tjusta and Bro Hof inventories, inc
     assert.deepEqual([...review.second.unseen].sort(), missed.sort(), build);
     assert.ok(reviewProblems(build, review, surfaces, trace).some(e => e.includes('blind look still owes')));
   }
+});
+
+test('a sheet-by-sheet look leaves what was said of the sheets it was not shown standing', () => {
+  const ids = new Set(['a', 'b', 'c']);
+  const previous = { unseen: [], doubts: { a: { reason: 'an open doubt on a', resolution: null, fault: null }, b: { reason: 'on b', resolution: null, fault: 'a fault on b, as recorded' } },
+    cannotTell: { a: 'a shaded corner of a', c: 'a crown over c' }, cannotTellAnswers: { a: { resolution: 'the laser sees open ground there', fault: null }, c: { resolution: 'the move is carried from the photo', fault: null } } };
+  const verdicts = { reviewer: 'a blind reviewer, round two', reviewedOn: '2026-12-14', sheets: ['c.png'], doubts: { c: 'a footpath on c has no magenta' }, cannotTell: { c: 'a new shaded corner of c' } };
+  const second = keepUnnamedSheets(secondLook(verdicts, ids, previous), previous, new Set(['c']));
+  assert.deepEqual(Object.keys(second.doubts).sort(), ['a', 'b', 'c']);
+  assert.equal(second.doubts.a.reason, 'an open doubt on a'); // secondLook alone drops it: it was never answered
+  assert.equal(second.doubts.c.resolution, null);
+  assert.deepEqual(Object.keys(second.cannotTellAnswers), ['a']); // c's answer was for what was said before
+  assert.equal(second.cannotTell.c, 'a new shaded corner of c');
+  assert.deepEqual(keepUnnamedSheets(secondLook(verdicts, ids, null), null, new Set(['c'])), secondLook(verdicts, ids, null));
 });

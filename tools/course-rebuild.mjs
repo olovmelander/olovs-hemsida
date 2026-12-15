@@ -132,6 +132,16 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       { gate: `Look at output/rock-trace/${groundId}/sheets and record it (rock-trace.mjs --ground ${groundId} --record --reviewer "<who, on what>"), `
         + `give output/rock-trace/${groundId}/blind to a second reviewer (.claude/agents/ring-reviewer.md; rock-trace.mjs --second), answer each doubt `
         + "(--resolve or --fault), emit the packs (the builder's emit-pack, or the stages below), then continue with --from rock." }),
+    /* the hard ground round the club (its yards, car parks, terraces and the ways through them), traced from the same
+       photos and the laser and looked at (14 December 2026, owner: "the ground around the clubhouse and parkinglots look
+       quite off"). After the rock, which it reads as rock; before the stages, since it is written into the builder models */
+    step('hard-ground', 'the yards, car parks and ways round the club, traced from the photos and the laser, looked at and written into the models',
+      when(published, [node('tools/hard-ground-trace.mjs', '--ground', groundId),
+        node('tools/hard-ground-trace.mjs', '--ground', groundId, '--check', '--looked'),
+        node('tools/hard-ground-trace.mjs', '--ground', groundId, '--apply', '--write')]),
+      { gate: `Look at output/hard-ground-trace/${groundId}/sheets and record it (hard-ground-trace.mjs --ground ${groundId} --record --reviewer "<who, on what>"), `
+        + `give output/hard-ground-trace/${groundId}/blind to a second reviewer (.claude/agents/ring-reviewer.md; hard-ground-trace.mjs --second), answer each doubt `
+        + `(a decision in geo_data/course-v2/${groundId}/hard-ground/hard-ground-decisions.json and trace again, or --resolve / --fault), then continue with --from hard-ground.` }),
     step('tests', 'the builds\' own tests', builds.filter(b => has(`${b}/course.node-test.mjs`)).map(b => node('--test', '--test-concurrency=1', `${b}/course.node-test.mjs`))),
     // only a ground compiled here from EPSG:3006 layers has models to inventory this way
     step('inventory', 'the models and checksums in the ground source records', when(builds.some(b => has(b + '/mapping/course-input.json')), [
@@ -160,11 +170,16 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     // The correction record reads the current map-buildings campus identity.
     // Rebuilding the campus map after this point would invalidate every measured exclusion.
-    step('quality', 'the quality gate, and every pack drawing the traced water and rock', when(hasProfile || published, [
-      ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
+    // A republished pack moves the record's pinned inputs, and the map then plants without any omission or seat:
+    // so it is baked again on every ground that has one, whichever builder made it (Johannesberg's own builder
+    // was missed on 14 December, and the map stood a pine through the range shelter's roof).
+    step('quality', 'the quality gate, and every pack drawing the traced water, rock and hard ground', when(hasProfile || published, [
+      ...when(layers || routings.some(r => has(`apps/golf/public/models/map-tree-placement/${r.slug}.json`)),
+        [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
       node('tools/rock-trace.mjs', '--ground', groundId, '--check'),
+      node('tools/hard-ground-trace.mjs', '--ground', groundId, '--check'),
       ...when(config, routings.map(r => node('packages/course-geo/mapping/green-edge.mjs', '--build', r.build,
         '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
