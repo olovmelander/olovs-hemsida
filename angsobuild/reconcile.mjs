@@ -553,6 +553,23 @@ if (fs.existsSync(reviewFile)) {
     console.log(`hard ground: ${t.areas} areas, ${t.carParks} car parks, ${t.ways} ways moved, ${t.original.parking.length} mapped car parks replaced`);
   } else if (record) console.log('hard ground: the traced record is not looked at as it is; the model keeps the mapped ground (hard-ground-trace.mjs --ground angso --check)');
 }
+/* The campus model's own paving -- the car parks' gravel, the service yard and the restaurant's terrace, each a
+   site's ground rings in the model receipt -- is draped by Detaljerad 3D alone, and Lätt 3D drew about 3,500 m² of it
+   as grass: the south car park's yard round the outbuilding B09 among it (the first blind look, 15 December 2026). Each
+   ring goes into the model as hardstanding, so both modes paint it; the drape still stands over it in Detaljerad 3D.
+   The range's mat strip (S04) and the kiosk's wooden deck (S05) are no gravel and stay the model's. The hard-ground
+   trace already leaves these rings to the campus (facilityFootprints), so the record it was looked at by is unchanged. */
+{
+  const receipt = readJSON(path.join(HERE, '../apps/golf/public/models/angso/facilities-v1.json'));
+  const o = receipt.coordinateFrame?.originWgs84;
+  if (o?.lat !== model.origin?.lat || o?.lon !== model.origin?.lon) throw new Error('campus paving: the model receipt is in another frame than the course model');
+  const PAVED_SITES = ['S01', 'S02', 'S06', 'S07'];
+  const paving = receipt.facilities.filter(f => PAVED_SITES.includes(f.id)).flatMap(f =>
+    (f.groundSurfaceRingsLocal ?? []).filter(r => r.length >= 3).map((ring, i) =>
+      ({ id: `campus-${f.id}-${i + 1}`, kind: 'hardstanding', material: 'gravel', rings: [ring], prov: 'campus-model' })));
+  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...paving];
+  console.log(`campus paving: ${paving.length} rings of ${PAVED_SITES.join(', ')} as hardstanding`);
+}
 writeJSON(path.join(HERE, 'course-model.json'), model);
 
 /* --- report ------------------------------------------------------------------- */

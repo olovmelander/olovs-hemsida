@@ -22,7 +22,7 @@
         "status": "horizontal-seed-only-pending-independent-control",
         "source": "legacyFrame.originWgs84"
       },
-      "coordinatePairCount": 16661,
+      "coordinatePairCount": 16880,
       "outsideCourseVicinity5km": 216,
       "scopes": {
         "playingGeometry": {
@@ -61,84 +61,84 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 16445,
+          "coordinatePairCount": 16664,
           "directFrameDelta": {
-            "count": 16445,
+            "count": 16664,
             "biasMetres": {
-              "x": 5.089184,
-              "z": 0.041559
+              "x": 5.108206,
+              "z": 0.10315
             },
-            "rmseMetres": 42.2773,
-            "p50Metres": 30.746064,
-            "p95Metres": 80.258264,
-            "p99Metres": 107.177658,
+            "rmseMetres": 42.014342,
+            "p50Metres": 30.324706,
+            "p95Metres": 80.227291,
+            "p99Metres": 107.10863,
             "maxMetres": 141.6113
           },
           "bestFitSimilarity": {
-            "scale": 1.001416034,
-            "rotationDegrees": -1.615518392,
+            "scale": 1.001415996,
+            "rotationDegrees": -1.615515553,
             "translationMetres": {
-              "x": 0.000562,
-              "z": -0.318045
+              "x": -0.001581,
+              "z": -0.31686
             },
             "residuals": {
-              "count": 16445,
+              "count": 16664,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 1.395834,
-              "p50Metres": 0.977367,
-              "p95Metres": 2.689157,
-              "p99Metres": 3.777943,
-              "maxMetres": 6.200335
+              "rmseMetres": 1.38698,
+              "p50Metres": 0.964812,
+              "p95Metres": 2.675434,
+              "p99Metres": 3.778614,
+              "maxMetres": 6.203056
             }
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 16661,
+          "coordinatePairCount": 16880,
           "directFrameDelta": {
-            "count": 16661,
+            "count": 16880,
             "biasMetres": {
-              "x": 5.564267,
-              "z": 0.700604
+              "x": 5.576882,
+              "z": 0.752857
             },
-            "rmseMetres": 84.81043,
-            "p50Metres": 31.02452,
-            "p95Metres": 81.589148,
-            "p99Metres": 147.586457,
+            "rmseMetres": 84.266231,
+            "p50Metres": 30.744785,
+            "p95Metres": 81.469844,
+            "p99Metres": 147.170905,
             "maxMetres": 1589.657155
           },
           "bestFitSimilarity": {
-            "scale": 1.002573834,
-            "rotationDegrees": -1.732452765,
+            "scale": 1.0025738,
+            "rotationDegrees": -1.73244497,
             "translationMetres": {
-              "x": -0.067192,
-              "z": -1.283302
+              "x": -0.072597,
+              "z": -1.277564
             },
             "residuals": {
-              "count": 16661,
+              "count": 16880,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 10.972292,
-              "p50Metres": 2.903008,
-              "p95Metres": 7.555358,
-              "p99Metres": 14.601155,
-              "maxMetres": 213.934396
+              "rmseMetres": 10.901353,
+              "p50Metres": 2.875377,
+              "p95Metres": 7.520662,
+              "p99Metres": 14.355298,
+              "maxMetres": 213.948339
             }
           }
         }
       },
       "report": {
         "path": "geo_data/course-v2/angso/migration/residual-report.json",
-        "sha256": "570db080fb1871e52540f749fce970c3ee682cee5e1417a7149dcbf63375e8ff"
+        "sha256": "34899e8e502dff725533f6c2d9d085caceee54aa311a6bca69866c119e0fd14a"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/angso/migration/course-model.epsg3006.json",
-          "sha256": "9631ca8faa10cca71fad779b21a43c32f631511ba051351f0bc0ab4cf28809fa"
+          "sha256": "1022be6fd6b83383ab7cd212e62391e8826c2d159a8ee43ed7635ea043876102"
         }
       ]
     },

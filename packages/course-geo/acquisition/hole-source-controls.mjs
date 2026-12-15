@@ -79,8 +79,9 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      fairways, water and the hole lines are unchanged.
      Later that night: the brooks and ditches traced off the laser and the DTM follow one smooth line
      (reconcile.mjs smoothTrace, the 9th's brook drawn as angular slabs in the first blind look); only
-     those stream lines change. */
-  angso: '9631ca8faa10cca71fad779b21a43c32f631511ba051351f0bc0ab4cf28809fa',
+     those stream lines change. Then the campus model's paved ground (sites S01, S02, S06, S07) goes into
+     the model as hardstanding, so the phone map paints it as Detaljerad 3D drapes it. */
+  angso: '1022be6fd6b83383ab7cd212e62391e8826c2d159a8ee43ed7635ea043876102',
   norrfallsviken: 'b6b65607904c8727b8789c85235ebf1278d2185990f558f6fae5099da975d15f',
   /* 2026-09-05: re-migrated by migrate-without-proj.mjs (Krüger series vs the
      committed cs2cs migration: worst 1.4 mm over 3,564 coordinates) after the
