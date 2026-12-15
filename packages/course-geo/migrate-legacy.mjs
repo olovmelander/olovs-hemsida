@@ -97,7 +97,14 @@ async function emit(path, content) {
   }
   if (!existsSync(path)) throw new Error(`Generated artifact is missing: ${repoPath(path)}`);
   const current = await readFile(path, 'utf8');
-  if (current !== content) throw new Error(`Generated artifact is stale: ${repoPath(path)}`);
+  if (current !== content) {
+    /* Name the lines: a backend on another platform can differ in a last printed digit, and "stale" alone
+       cannot say whether that or a real change is the cause. */
+    const was = current.split('\n'), now = content.split('\n'), lines = [];
+    for (let i = 0; i < Math.max(was.length, now.length) && lines.length < 12; i++)
+      if (was[i] !== now[i]) lines.push(`  line ${i + 1}: committed ${JSON.stringify(was[i] ?? null)}, reproduced ${JSON.stringify(now[i] ?? null)}`);
+    throw new Error(`Generated artifact is stale: ${repoPath(path)}\n${lines.join('\n')}`);
+  }
 }
 
 const manifestPaths = readdir(GEO_ROOT, { withFileTypes: true })
