@@ -428,7 +428,10 @@ land cover's WATER class is a colour verdict: never paint from it. See
   `rounds` step: GitHub's software renderer has failed rounds on its own
   slowness); main deploys
   after them and checks the bookmarks and policy pages on the public site
-  (`check-legacy-links.mjs --url`).
+  (`check-legacy-links.mjs --url`). A merge that changed no file since its pull
+  request's passed run deploys without playing the journeys again (the run keeps
+  an artifact named for the tree and the courses' base commit:
+  `tools/release-journeys-evidence.mjs`); the checks on the live site still run.
 - Use the existing camera clamp; do not add a second clamp or snap to terrain.
   Preserve snapped shadow bounds and the renderer's reversed-depth conventions.
   See [the tree LOD measurements](docs/tree-lod-plan.md) for the failure cases.

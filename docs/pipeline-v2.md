@@ -542,12 +542,17 @@ only when it and the GPU pass have finished.
 
 Each rehearsal and clean boot publishes its progress by replacing a complete JSON receipt. On Windows the writer waits up to one second for a status reader to release the file. If the write still fails, close the reader and rerun the command. The last complete receipt remains available.
 
-**The Cloudflare deploy has a gate no pull request runs:** the browser journeys of
-`tools/check-release-journeys.sh` (the start menu, the lobby at a hundred clubs, a round on the map, a played
-round, the hand-over). They run on main after the merge, and a failure stops the deploy: the course is then on
-GitHub Pages and not on Cloudflare. Run them before the pull request, against a local Worker (the script as it is
-on Linux; on Windows start `wrangler dev --local` as the script does, build with `BANVY_BASE=/` from PowerShell,
-since Git Bash rewrites `/`, and run each `tools/check-<journey>.mjs` against it).
+**The Cloudflare deploy's browser journeys** (`tools/check-release-journeys.sh`: the start menu, the lobby at a
+hundred clubs, a round on the map, a played round, the hand-over, and a full round on each changed ground) run on
+the pull request, 40-55 minutes on GitHub's software renderer. A pull request's run that passes them keeps a small
+artifact named for the merge's tree and the commit its courses were chosen against, and main's deploy looks it up
+(`tools/release-journeys-evidence.mjs`): a merge that changed no file since that run deploys without playing them
+again (15 December 2026; before, every deploy played them twice and three were cut at the time limit). If main
+moved after the run, the deploy plays them, and a failure stops it before the upload. The checks of the changed
+courses on the live site after the upload always run. Play the full rounds here first on the real GPU (the
+rehearsal's `rounds` step); the shorter journeys run against a local Worker (the script as it is on Linux; on
+Windows start `wrangler dev --local` as the script does, build with `BANVY_BASE=/` from PowerShell, since Git
+Bash rewrites `/`, and run each `tools/check-<journey>.mjs` against it).
 
 ### 9. Ship
 
