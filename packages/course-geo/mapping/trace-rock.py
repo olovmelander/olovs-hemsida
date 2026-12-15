@@ -431,7 +431,11 @@ def trace(job):
     used = [y for y in leaf_on if calibration[y] and calibration[y]['usable']]
     if not used:
         raise SystemExit('no leaf-on photo year could be calibrated on its own turf and ways')
-    newest = used[-1]
+    # The newest year decides lichen rock and outcrops, so it must be a summer: a leaf-out photo (May) shows a broadleaf
+    # wood's bare grey crowns, which read as lichen rock (Ängsö's 2023, 14 December). A leaf-out year still checks bare
+    # rock as every other year does, which can only take rock away.
+    summers = [y for y in used if any(p.get('leafState') == 'leaf-on' for p in by_year[y])]
+    newest = summers[-1] if summers else used[-1]
     older_view = leaf_off[-1] if leaf_off else (used[0] if len(used) > 1 else None)
     # the leaf-off year, calibrated on its own turf and ways, for lichen rock; without one only bare rock is read
     spring_year = leaf_off[-1] if leaf_off else None

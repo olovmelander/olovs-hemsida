@@ -52,6 +52,10 @@ const bbox = ring => {
 };
 const nearBox = (x, z, [x0, z0, x1, z1], pad) => x >= x0 - pad && x <= x1 + pad && z >= z0 - pad && z <= z1 + pad;
 
+/* A facility keeps trees off its footprint: `excludeVegetation` in the shared campus receipts, `vegetationExclusion` in
+   Ängsö's own (scenery/angso-facilities.mjs). */
+export const clearsTrees = f => Boolean(f.excludeVegetation || f.vegetationExclusion);
+
 export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld, plant = plantTile, placementRecord, survey = null, treePlots = [] }) {
   const rules = createTreeRules(map, placementRecord), { easting, northing } = map.ground.frame.origin;
   const routeBoxes = map.holes.map(h => ({ h, box: bbox(h.line) }));
@@ -61,10 +65,10 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   for (const a of aprons) a.box = bbox(a.ring);
   // A facility keeps vegetation out of its footprint, and out of each place beside its walls that an evidence
   // record shows to be its roof (vegetationExclusionsLocal), as the ground's scenery module does at boot.
-  const feet = (facility?.facilities ?? []).filter(f => f.excludeVegetation).flatMap(f => [{ ...f, box: bbox(f.footprintLocal) },
+  const feet = (facility?.facilities ?? []).filter(clearsTrees).flatMap(f => [{ ...f, box: bbox(f.footprintLocal) },
     ...(f.vegetationExclusionsLocal ?? []).map(e => ({ id: `${f.id} ${e.record}`, footprintLocal: e.ring, box: bbox(e.ring) }))]);
   // A record named so is left out wherever its trunk would be seated, as the ground's scenery module leaves it out.
-  const withheld = new Set((facility?.facilities ?? []).filter(f => f.excludeVegetation)
+  const withheld = new Set((facility?.facilities ?? []).filter(clearsTrees)
     .flatMap(f => (f.vegetationExclusionsLocal ?? []).map(e => e.record)));
   const points = [...vectors.holes.flatMap(h => [...h.line, ...h.green.ring]), ...vectors.scenery.greens.flat(), ...vectors.scenery.range.flat()];
   const bounds = bbox(points), snap = n => Math.round(n / 36) * 36;

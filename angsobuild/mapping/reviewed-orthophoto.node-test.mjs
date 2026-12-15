@@ -8,7 +8,7 @@ import { ORIGIN, M_PER_LAT, M_PER_LON, pointInPoly } from '../lib.mjs';
 import { latLonToSweref99Tm } from '../../packages/course-geo/chmv2/projection.mjs';
 import { legacyGridBridge } from '../../apps/golf/src/engine/geodetic-frame.mjs';
 import { ANGSO_V2_CONFIG } from '../../apps/golf/src/engine/v2-angso-config.mjs';
-import { applyReviewedOrthophoto, orthophotoPointEpsg3006, orthophotoPoint,
+import { applyReviewedOrthophoto, applySurfaceRedraws, orthophotoPointEpsg3006, orthophotoPoint,
   orthophotoRing, verifyOrthophotoSources } from './reviewed-orthophoto.mjs';
 
 // These invented polygons verify mechanics, never real course acceptance.
@@ -229,4 +229,25 @@ test('cached image bytes and georeferencing are verified before adoption', t => 
   sidecar.geoTransform[0] += 1;
   fs.writeFileSync(path.join(dir, 'test-window.json'), JSON.stringify(sidecar));
   assert.throws(() => verifyOrthophotoSources(review, { sourceDirectory: dir }), /changed geoTransform/);
+});
+
+test('the surface redraws replace the rings they name, once, and never double the practice area', () => {
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const read = f => JSON.parse(fs.readFileSync(path.join(here, f), 'utf8'));
+  const model = read('../course-model.json'), redraws = read('surface-redraws.json');
+  const once = applySurfaceRedraws(model, redraws);
+  assert.deepEqual(applySurfaceRedraws(once, redraws), once, 'applied twice, as make-tee-decisions does');
+  const readopted = applySurfaceRedraws(applyReviewedOrthophoto(model, read('orthophoto-review.json')), redraws);
+  assert.equal(readopted.scenery.practiceGreens.length, redraws.practice.greens.length, 're-adopted, as check3d does');
+  for (const item of redraws.redraws.filter(r => r.kind === 'tee')) {
+    const pad = once.holes.find(h => h.n === item.hole).tees.pads.find(p => p.reviewId === item.reviewId);
+    assert.equal(pad.preserveTerrain, true, `${item.reviewId} keeps its measured deck`);
+    assert.equal(pad.redrawn.decidedOn, redraws.decidedOn);
+  }
+  const vague = structuredClone(redraws);
+  vague.redraws[0].why = 'looks better';
+  assert.throws(() => applySurfaceRedraws(model, vague), /evidence/);
+  const twice = structuredClone(redraws);
+  twice.redraws.push(structuredClone(twice.redraws[0]));
+  assert.throws(() => applySurfaceRedraws(model, twice), /redrawn twice/);
 });

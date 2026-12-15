@@ -13,12 +13,15 @@
    for where on a deck is the one Tjusta's tracer uses: the point on the colour's own deck where its card length
    falls, at least 0.8 m in from the edge, and 3 m clear of another colour on the same deck; a fairway tee (no
    deck) stands on the hole's reviewed fairway at its card length, 2 m in from the fairway's edge. A deck too
-   short for its card leaves the mark at the deck's end, and the walkthrough lists the rest. Decks never move. */
+   short for its card leaves the mark at the deck's end, and the walkthrough lists the rest. A deck moves only where
+   surface-redraws.json redraws it (14 December 2026: onto the laser's level platform), and the marks are placed on
+   the decks and fairways as redrawn. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { latLonToSweref99Tm } from '../../packages/course-geo/chmv2/projection.mjs';
 import { ORIGIN, M_PER_LAT, M_PER_LON, pointInPoly } from '../lib.mjs';
+import { applySurfaceRedraws } from './reviewed-orthophoto.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, 'tee-decisions.json');
@@ -127,7 +130,9 @@ const toEpsg3006 = ([x, z]) => {
 
 /* ------------------------------------------------------------------ the decisions */
 
-export function makeDecisions(model) {
+export function makeDecisions(built) {
+  const redrawFile = path.join(HERE, 'surface-redraws.json');
+  const model = fs.existsSync(redrawFile) ? applySurfaceRedraws(built, JSON.parse(fs.readFileSync(redrawFile, 'utf8'))) : built;
   const names = model.card.teeNames, marks = [], table = [];
   for (const hole of model.holes) {
     if (KEEP[hole.n]) continue;
@@ -162,7 +167,7 @@ export function makeDecisions(model) {
     });
   }
   return { decisions: { schemaVersion: 1, groundId: 'angso', decidedOn: DECIDED_ON,
-    method: 'Pipeline v2: the deck from the evidence (September\'s review, or the card with four photo years and the laser where they disagree), the place on it from the card, measured as the shared tracer measures. Decks never move.',
+    method: 'Pipeline v2: the deck from the evidence (September\'s review, or the card with four photo years and the laser where they disagree), the place on it from the card, measured as the shared tracer measures. Decks move only where surface-redraws.json redraws them.',
     sources: { card: 'angsobuild/card.json (Scorekort-2023)', photos: 'angsobuild/run-ortho-intake.mjs: 2025-04-24, 2023-05-11, 2021-04-14, 2019-07-14', laser: 'angsobuild/mapping/trace-config.json terrain (2021-03-20 flight)', looks: 'angsobuild/cache/looks/tees/ (private crops)' },
     kept: KEEP, unresolved: UNRESOLVED, marks }, table };
 }

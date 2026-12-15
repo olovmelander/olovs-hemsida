@@ -1,0 +1,800 @@
+{
+  "$schema": "../../../../packages/course-geo/acquisition/laser-campaigns.schema.json",
+  "schemaVersion": 1,
+  "groundId": "angso",
+  "groundName": "Ängsö Golfklubb",
+  "courseSlugs": [
+    "angso"
+  ],
+  "observedOn": "2026-12-14",
+  "state": "pinned-campaign-inventory",
+  "collection": "dsm-skoglig-copc",
+  "discovery": "https://api.lantmateriet.se/stac-hojd/v1/",
+  "terms": {
+    "documentId": "LM2026/077164",
+    "version": "1.0",
+    "effectiveFrom": "2026-06-01",
+    "licence": "CC-BY-4.0",
+    "attribution": "Laserdata Nedladdning, skog, © Lantmäteriet, bearbetad, CC BY 4.0",
+    "url": "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-laserdata-nedladdning-skog.pdf",
+    "personalData": "the licensee is data controller for the raw cloud; a registry of tree positions, heights and radii carries no personal data and the raw cloud is never published"
+  },
+  "aoi": {
+    "bboxWgs84": [
+      16.828,
+      59.545,
+      16.912,
+      59.597
+    ],
+    "bboxEpsg3006": [
+      604837.5,
+      6604125.5,
+      606493.5,
+      6607317.5
+    ],
+    "groundBboxEpsg3006": [
+      603190.578,
+      6602162.022,
+      608098.178,
+      6608084.831
+    ],
+    "note": "areas and coverage over a tree review window (--window), not the ground box"
+  },
+  "coverageRatio": 1,
+  "precedence": "newest campaign owns each area; a seam between active campaigns is a hard line that nothing is averaged across; a superseded campaign is a change reference and never contributes canopy",
+  "activeItemIds": [
+    "21c036-66025_6025_25",
+    "21c036-66025_6050_25",
+    "21c036-66050_6025_25",
+    "21c036-66050_6050_25"
+  ],
+  "supersededItemIds": [],
+  "seams": [
+    {
+      "id": "seam-easting-605000",
+      "axis": "easting",
+      "value": 605000,
+      "from": 6604125.5,
+      "to": 6605000,
+      "items": [
+        "21c036-66025_6025_25",
+        "21c036-66025_6050_25"
+      ]
+    },
+    {
+      "id": "seam-easting-605000",
+      "axis": "easting",
+      "value": 605000,
+      "from": 6605000,
+      "to": 6607317.5,
+      "items": [
+        "21c036-66050_6025_25",
+        "21c036-66050_6050_25"
+      ]
+    },
+    {
+      "id": "seam-northing-6605000",
+      "axis": "northing",
+      "value": 6605000,
+      "from": 604837.5,
+      "to": 605000,
+      "items": [
+        "21c036-66025_6025_25",
+        "21c036-66050_6025_25"
+      ]
+    },
+    {
+      "id": "seam-northing-6605000",
+      "axis": "northing",
+      "value": 6605000,
+      "from": 605000,
+      "to": 606493.5,
+      "items": [
+        "21c036-66025_6050_25",
+        "21c036-66050_6050_25"
+      ]
+    }
+  ],
+  "activeOverlapBands": [],
+  "items": [
+    {
+      "id": "21c036-66025_6025_25",
+      "collection": "dsm-skoglig-copc",
+      "projBbox": [
+        602500,
+        6602500,
+        605000,
+        6605000
+      ],
+      "capturedAt": "2021-03-20T00:00:00Z",
+      "captureStart": "2021-03-08T00:00:00Z",
+      "captureEnd": "2021-04-01T00:00:00Z",
+      "updatedAt": "2026-10-14T11:41:12Z",
+      "dataModifiedAt": "2021-07-28T00:00:00Z",
+      "scanArea": "21C036",
+      "flightHeightMetres": 3000,
+      "declaredPointDensityPerSquareMetre": 1.2,
+      "stacPcDensity": 0.7646342661,
+      "stacPointCount": 11006659,
+      "assets": {
+        "data": {
+          "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66025_6025_25.copc.laz",
+          "type": "application/vnd.laszip+copc",
+          "title": "y21c036-66025_6025_25.copc.laz",
+          "roles": [
+            "data"
+          ],
+          "bytes": 51232209,
+          "stacChecksum": "1220b6f878df6ffaf04dd498da650e1e3d200612beeb184366c57b605b16e44b22e6",
+          "sha256": "b6f878df6ffaf04dd498da650e1e3d200612beeb184366c57b605b16e44b22e6",
+          "projCode": "EPSG:5845",
+          "projBbox": [
+            602500,
+            6602500,
+            605000,
+            6605000
+          ],
+          "projShape": null
+        },
+        "info": {
+          "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66025_6025_25_info.json",
+          "type": "application/json",
+          "title": "y21c036-66025_6025_25_info.json",
+          "roles": [
+            "metadata"
+          ],
+          "bytes": 26077,
+          "stacChecksum": "12209161925ef377c1814c681face8ac6b05a997bd6f558d36c4972d6c0adcdb83f8",
+          "sha256": "9161925ef377c1814c681face8ac6b05a997bd6f558d36c4972d6c0adcdb83f8",
+          "projCode": null,
+          "projBbox": null,
+          "projShape": null
+        }
+      },
+      "overlapBboxEpsg3006": [
+        604837.5,
+        6604125.5,
+        605000,
+        6605000
+      ],
+      "overlapSquareMetres": 142106.3,
+      "overlapRatioOfAoi": 0.026884,
+      "statistics": {
+        "pointCount": 11006659,
+        "lasVersion": "1.4",
+        "pointRecordFormat": 6,
+        "pointLength": 30,
+        "compoundCrs": "EPSG:5845",
+        "boundsEpsg3006": [
+          602500,
+          6602500,
+          604999.99,
+          6604999.99
+        ],
+        "heightRangeRH2000": [
+          0.58,
+          560.95
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "offset": [
+          535000,
+          6715000,
+          0
+        ],
+        "boundaryAreaSquareMetres": 6435214.46,
+        "allReturnDensityPerSquareMetre": 1.71,
+        "boundaryDensity": 1.7104,
+        "averagePointSpacingMetres": 0.7646,
+        "averagePointsPerSquareUnit": 1.754,
+        "returns": {
+          "numberOfReturnsMean": 1.4509,
+          "numberOfReturnsMax": 5,
+          "returnNumberMean": 1.2255
+        },
+        "classificationMean": 4.1914,
+        "intensity": {
+          "min": 0,
+          "mean": 1989.51,
+          "max": 65535
+        },
+        "scanAngleDegrees": {
+          "min": -19.002,
+          "max": 19.002
+        },
+        "flightLines": {
+          "firstId": 18002,
+          "lastId": 18019,
+          "count": 18
+        },
+        "gpsTime": {
+          "min": 301288258.8,
+          "max": 301295522,
+          "spanSeconds": 7263.2
+        },
+        "copc": {
+          "spacingMetres": 19.53117188,
+          "halfSizeMetres": 1249.995,
+          "center": [
+            603749.995,
+            6603749.995,
+            1250.575
+          ],
+          "rootHierarchyOffset": 51218097,
+          "rootHierarchySize": 14112
+        },
+        "creation": {
+          "year": 2021,
+          "dayOfYear": 208
+        },
+        "software": "LASzip DLL 2.4 r0 (150731)"
+      },
+      "exclusiveSquareMetres": 142106.3,
+      "role": "active",
+      "supersededBy": [],
+      "excludedFromCanopy": false
+    },
+    {
+      "id": "21c036-66025_6050_25",
+      "collection": "dsm-skoglig-copc",
+      "projBbox": [
+        605000,
+        6602500,
+        607500,
+        6605000
+      ],
+      "capturedAt": "2021-03-20T00:00:00Z",
+      "captureStart": "2021-03-08T00:00:00Z",
+      "captureEnd": "2021-04-01T00:00:00Z",
+      "updatedAt": "2026-10-14T11:41:12Z",
+      "dataModifiedAt": "2021-07-28T00:00:00Z",
+      "scanArea": "21C036",
+      "flightHeightMetres": 3000,
+      "declaredPointDensityPerSquareMetre": 1.2,
+      "stacPcDensity": 0.566728752,
+      "stacPointCount": 20520237,
+      "assets": {
+        "data": {
+          "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66025_6050_25.copc.laz",
+          "type": "application/vnd.laszip+copc",
+          "title": "y21c036-66025_6050_25.copc.laz",
+          "roles": [
+            "data"
+          ],
+          "bytes": 96811985,
+          "stacChecksum": "1220ddeb4555c736fd3cba57abfa1e8fe7bf6591c894623fd129ef2c85ec1bc58ac1",
+          "sha256": "ddeb4555c736fd3cba57abfa1e8fe7bf6591c894623fd129ef2c85ec1bc58ac1",
+          "projCode": "EPSG:5845",
+          "projBbox": [
+            605000,
+            6602500,
+            607500,
+            6605000
+          ],
+          "projShape": null
+        },
+        "info": {
+          "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66025_6050_25_info.json",
+          "type": "application/json",
+          "title": "y21c036-66025_6050_25_info.json",
+          "roles": [
+            "metadata"
+          ],
+          "bytes": 23575,
+          "stacChecksum": "12206331e185982a8b69299fb51bdda98d43628531b120b156f0f9c04a8b49122b26",
+          "sha256": "6331e185982a8b69299fb51bdda98d43628531b120b156f0f9c04a8b49122b26",
+          "projCode": null,
+          "projBbox": null,
+          "projShape": null
+        }
+      },
+      "overlapBboxEpsg3006": [
+        605000,
+        6604125.5,
+        606493.5,
+        6605000
+      ],
+      "overlapSquareMetres": 1306065.8,
+      "overlapRatioOfAoi": 0.247082,
+      "statistics": {
+        "pointCount": 20520237,
+        "lasVersion": "1.4",
+        "pointRecordFormat": 6,
+        "pointLength": 30,
+        "compoundCrs": "EPSG:5845",
+        "boundsEpsg3006": [
+          605000,
+          6602500,
+          607499.99,
+          6604999.99
+        ],
+        "heightRangeRH2000": [
+          -164.79,
+          59.26
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "offset": [
+          535000,
+          6715000,
+          0
+        ],
+        "boundaryAreaSquareMetres": 6590720.06,
+        "allReturnDensityPerSquareMetre": 3.114,
+        "boundaryDensity": 3.1135,
+        "averagePointSpacingMetres": 0.5667,
+        "averagePointsPerSquareUnit": 0.9635,
+        "returns": {
+          "numberOfReturnsMean": 1.3466,
+          "numberOfReturnsMax": 5,
+          "returnNumberMean": 1.1732
+        },
+        "classificationMean": 1.8107,
+        "intensity": {
+          "min": 0,
+          "mean": 2352.6,
+          "max": 65535
+        },
+        "scanAngleDegrees": {
+          "min": -19.002,
+          "max": 19.002
+        },
+        "flightLines": {
+          "firstId": 18004,
+          "lastId": 18019,
+          "count": 16
+        },
+        "gpsTime": {
+          "min": 301288226.5,
+          "max": 301293915,
+          "spanSeconds": 5688.5
+        },
+        "copc": {
+          "spacingMetres": 19.53117188,
+          "halfSizeMetres": 1249.995,
+          "center": [
+            606249.995,
+            6603749.995,
+            1085.205
+          ],
+          "rootHierarchyOffset": 96768305,
+          "rootHierarchySize": 43680
+        },
+        "creation": {
+          "year": 2021,
+          "dayOfYear": 208
+        },
+        "software": "LASzip DLL 2.4 r0 (150731)"
+      },
+      "exclusiveSquareMetres": 1306065.8,
+      "role": "active",
+      "supersededBy": [],
+      "excludedFromCanopy": false
+    },
+    {
+      "id": "21c036-66050_6025_25",
+      "collection": "dsm-skoglig-copc",
+      "projBbox": [
+        602500,
+        6605000,
+        605000,
+        6607500
+      ],
+      "capturedAt": "2021-03-20T00:00:00Z",
+      "captureStart": "2021-03-08T00:00:00Z",
+      "captureEnd": "2021-04-01T00:00:00Z",
+      "updatedAt": "2026-10-14T11:41:13Z",
+      "dataModifiedAt": "2021-07-28T00:00:00Z",
+      "scanArea": "21C036",
+      "flightHeightMetres": 3000,
+      "declaredPointDensityPerSquareMetre": 1.2,
+      "stacPcDensity": 0.6768264035,
+      "stacPointCount": 14432036,
+      "assets": {
+        "data": {
+          "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66050_6025_25.copc.laz",
+          "type": "application/vnd.laszip+copc",
+          "title": "y21c036-66050_6025_25.copc.laz",
+          "roles": [
+            "data"
+          ],
+          "bytes": 78017822,
+          "stacChecksum": "12205be7f3425d0f1d4d63e3ee5e51f97dfb012b40abfa29aeff0c8e1f4fe151a77f",
+          "sha256": "5be7f3425d0f1d4d63e3ee5e51f97dfb012b40abfa29aeff0c8e1f4fe151a77f",
+          "projCode": "EPSG:5845",
+          "projBbox": [
+            602500,
+            6605000,
+            605000,
+            6607500
+          ],
+          "projShape": null
+        },
+        "info": {
+          "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66050_6025_25_info.json",
+          "type": "application/json",
+          "title": "y21c036-66050_6025_25_info.json",
+          "roles": [
+            "metadata"
+          ],
+          "bytes": 23869,
+          "stacChecksum": "1220518c3aeee0e0bbcf3749c63d4aae7f8246a6b05d069642aff075d0bffaa5a52a",
+          "sha256": "518c3aeee0e0bbcf3749c63d4aae7f8246a6b05d069642aff075d0bffaa5a52a",
+          "projCode": null,
+          "projBbox": null,
+          "projShape": null
+        }
+      },
+      "overlapBboxEpsg3006": [
+        604837.5,
+        6605000,
+        605000,
+        6607317.5
+      ],
+      "overlapSquareMetres": 376593.8,
+      "overlapRatioOfAoi": 0.071244,
+      "statistics": {
+        "pointCount": 14432036,
+        "lasVersion": "1.4",
+        "pointRecordFormat": 6,
+        "pointLength": 30,
+        "compoundCrs": "EPSG:5845",
+        "boundsEpsg3006": [
+          602500,
+          6605000,
+          604999.99,
+          6607499.99
+        ],
+        "heightRangeRH2000": [
+          0.58,
+          87.58
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "offset": [
+          535000,
+          6715000,
+          0
+        ],
+        "boundaryAreaSquareMetres": 6611228.82,
+        "allReturnDensityPerSquareMetre": 2.183,
+        "boundaryDensity": 2.183,
+        "averagePointSpacingMetres": 0.6768,
+        "averagePointsPerSquareUnit": 1.3743,
+        "returns": {
+          "numberOfReturnsMean": 1.6274,
+          "numberOfReturnsMax": 5,
+          "returnNumberMean": 1.3138
+        },
+        "classificationMean": 1.7021,
+        "intensity": {
+          "min": 0,
+          "mean": 2212.3,
+          "max": 65535
+        },
+        "scanAngleDegrees": {
+          "min": -19.002,
+          "max": 19.002
+        },
+        "flightLines": {
+          "firstId": 18002,
+          "lastId": 18004,
+          "count": 3
+        },
+        "gpsTime": {
+          "min": 301293915,
+          "max": 301295551.6,
+          "spanSeconds": 1636.6
+        },
+        "copc": {
+          "spacingMetres": 19.53117188,
+          "halfSizeMetres": 1249.995,
+          "center": [
+            603749.995,
+            6606249.995,
+            1250.575
+          ],
+          "rootHierarchyOffset": 77975262,
+          "rootHierarchySize": 42560
+        },
+        "creation": {
+          "year": 2021,
+          "dayOfYear": 208
+        },
+        "software": "LASzip DLL 2.4 r0 (150731)"
+      },
+      "exclusiveSquareMetres": 376593.8,
+      "role": "active",
+      "supersededBy": [],
+      "excludedFromCanopy": false
+    },
+    {
+      "id": "21c036-66050_6050_25",
+      "collection": "dsm-skoglig-copc",
+      "projBbox": [
+        605000,
+        6605000,
+        607500,
+        6607500
+      ],
+      "capturedAt": "2021-03-20T00:00:00Z",
+      "captureStart": "2021-03-08T00:00:00Z",
+      "captureEnd": "2021-04-01T00:00:00Z",
+      "updatedAt": "2026-10-14T11:41:13Z",
+      "dataModifiedAt": "2021-07-28T00:00:00Z",
+      "scanArea": "21C036",
+      "flightHeightMetres": 3000,
+      "declaredPointDensityPerSquareMetre": 1.2,
+      "stacPcDensity": 0.847023762,
+      "stacPointCount": 12581802,
+      "assets": {
+        "data": {
+          "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66050_6050_25.copc.laz",
+          "type": "application/vnd.laszip+copc",
+          "title": "y21c036-66050_6050_25.copc.laz",
+          "roles": [
+            "data"
+          ],
+          "bytes": 54651415,
+          "stacChecksum": "12201f9c948a467a509bcdb671cc578880872edc3a9f296a9590a9778fc91e9137a5",
+          "sha256": "1f9c948a467a509bcdb671cc578880872edc3a9f296a9590a9778fc91e9137a5",
+          "projCode": "EPSG:5845",
+          "projBbox": [
+            605000,
+            6605000,
+            607500,
+            6607500
+          ],
+          "projShape": null
+        },
+        "info": {
+          "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66050_6050_25_info.json",
+          "type": "application/json",
+          "title": "y21c036-66050_6050_25_info.json",
+          "roles": [
+            "metadata"
+          ],
+          "bytes": 23164,
+          "stacChecksum": "1220698f1f1987f97715f5dfbeabef2b4fcd4623244dd09a32da86908069b83653fc",
+          "sha256": "698f1f1987f97715f5dfbeabef2b4fcd4623244dd09a32da86908069b83653fc",
+          "projCode": null,
+          "projBbox": null,
+          "projShape": null
+        }
+      },
+      "overlapBboxEpsg3006": [
+        605000,
+        6605000,
+        606493.5,
+        6607317.5
+      ],
+      "overlapSquareMetres": 3461186.3,
+      "overlapRatioOfAoi": 0.65479,
+      "statistics": {
+        "pointCount": 12581802,
+        "lasVersion": "1.4",
+        "pointRecordFormat": 6,
+        "pointLength": 30,
+        "compoundCrs": "EPSG:5845",
+        "boundsEpsg3006": [
+          605000,
+          6605000,
+          607499.99,
+          6607499.99
+        ],
+        "heightRangeRH2000": [
+          -1.78,
+          345.14
+        ],
+        "scale": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "offset": [
+          535000,
+          6715000,
+          0
+        ],
+        "boundaryAreaSquareMetres": 9026804.45,
+        "allReturnDensityPerSquareMetre": 1.394,
+        "boundaryDensity": 1.3938,
+        "averagePointSpacingMetres": 0.847,
+        "averagePointsPerSquareUnit": 2.1523,
+        "returns": {
+          "numberOfReturnsMean": 1.3433,
+          "numberOfReturnsMax": 5,
+          "returnNumberMean": 1.1715
+        },
+        "classificationMean": 1.7469,
+        "intensity": {
+          "min": 0,
+          "mean": 2615.35,
+          "max": 65535
+        },
+        "scanAngleDegrees": {
+          "min": -12,
+          "max": 19.002
+        },
+        "flightLines": {
+          "firstId": 18004,
+          "lastId": 18005,
+          "count": 2
+        },
+        "gpsTime": {
+          "min": 301293521.5,
+          "max": 301293944.6,
+          "spanSeconds": 423.1
+        },
+        "copc": {
+          "spacingMetres": 19.53117188,
+          "halfSizeMetres": 1249.995,
+          "center": [
+            606249.995,
+            6606249.995,
+            1248.215
+          ],
+          "rootHierarchyOffset": 54639991,
+          "rootHierarchySize": 11424
+        },
+        "creation": {
+          "year": 2021,
+          "dayOfYear": 208
+        },
+        "software": "LASzip DLL 2.4 r0 (150731)"
+      },
+      "exclusiveSquareMetres": 3461186.3,
+      "role": "active",
+      "supersededBy": [],
+      "excludedFromCanopy": false
+    }
+  ],
+  "origin": {
+    "easting": 605689.962,
+    "northing": 6605447.157,
+    "source": "migration/residual-report.json candidateOrigin",
+    "seams": [
+      {
+        "seamId": "seam-easting-605000",
+        "signedDistanceMetres": 689.962,
+        "side": "east"
+      },
+      {
+        "seamId": "seam-easting-605000",
+        "signedDistanceMetres": 689.962,
+        "side": "east"
+      },
+      {
+        "seamId": "seam-northing-6605000",
+        "signedDistanceMetres": 447.157,
+        "side": "north"
+      },
+      {
+        "seamId": "seam-northing-6605000",
+        "signedDistanceMetres": 447.157,
+        "side": "north"
+      }
+    ]
+  },
+  "groundBounds": null,
+  "scanMetadata": [],
+  "infoEvidence": [
+    {
+      "itemId": "21c036-66000_6025_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66000_6025_25_info.json",
+      "bytes": 26842,
+      "sha256": "75b748b8735508c5198cfb44e946368ebf259919430e75206a538fa94e275f8d",
+      "expectedSha256": "75b748b8735508c5198cfb44e946368ebf259919430e75206a538fa94e275f8d",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 158.725
+    },
+    {
+      "itemId": "21c036-66000_6050_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66000_6050_25_info.json",
+      "bytes": 24498,
+      "sha256": "c4f230d4b76f938a044589ee3fe5b4dcbb2ce7178bf5ed4d363280f5e1526545",
+      "expectedSha256": "c4f230d4b76f938a044589ee3fe5b4dcbb2ce7178bf5ed4d363280f5e1526545",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 91.424
+    },
+    {
+      "itemId": "21c036-66000_6075_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66000_6075_25_info.json",
+      "bytes": 24694,
+      "sha256": "1ff6934fc4f4ee03046f22e46d11244120f415df5b893e362ce39661cfecbdc8",
+      "expectedSha256": "1ff6934fc4f4ee03046f22e46d11244120f415df5b893e362ce39661cfecbdc8",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 524.482
+    },
+    {
+      "itemId": "21c036-66025_6025_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66025_6025_25_info.json",
+      "bytes": 26077,
+      "sha256": "9161925ef377c1814c681face8ac6b05a997bd6f558d36c4972d6c0adcdb83f8",
+      "expectedSha256": "9161925ef377c1814c681face8ac6b05a997bd6f558d36c4972d6c0adcdb83f8",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 58.415
+    },
+    {
+      "itemId": "21c036-66025_6050_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66025_6050_25_info.json",
+      "bytes": 23575,
+      "sha256": "6331e185982a8b69299fb51bdda98d43628531b120b156f0f9c04a8b49122b26",
+      "expectedSha256": "6331e185982a8b69299fb51bdda98d43628531b120b156f0f9c04a8b49122b26",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 57.302
+    },
+    {
+      "itemId": "21c036-66025_6075_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66025_6075_25_info.json",
+      "bytes": 27374,
+      "sha256": "35be18e2c1b2cc8271bf639c857c552507dc32cb4b08c45550ac32bb4d049878",
+      "expectedSha256": "35be18e2c1b2cc8271bf639c857c552507dc32cb4b08c45550ac32bb4d049878",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 52.099
+    },
+    {
+      "itemId": "21c036-66050_6025_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66050_6025_25_info.json",
+      "bytes": 23869,
+      "sha256": "518c3aeee0e0bbcf3749c63d4aae7f8246a6b05d069642aff075d0bffaa5a52a",
+      "expectedSha256": "518c3aeee0e0bbcf3749c63d4aae7f8246a6b05d069642aff075d0bffaa5a52a",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 156.399
+    },
+    {
+      "itemId": "21c036-66050_6050_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66050_6050_25_info.json",
+      "bytes": 23164,
+      "sha256": "698f1f1987f97715f5dfbeabef2b4fcd4623244dd09a32da86908069b83653fc",
+      "expectedSha256": "698f1f1987f97715f5dfbeabef2b4fcd4623244dd09a32da86908069b83653fc",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 42.986
+    },
+    {
+      "itemId": "21c036-66050_6075_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66050_6075_25_info.json",
+      "bytes": 23874,
+      "sha256": "a53f604d3ac54c788dee1edf34f8f1989b9af238b2d6f1e414879d7ba6b8a99a",
+      "expectedSha256": "a53f604d3ac54c788dee1edf34f8f1989b9af238b2d6f1e414879d7ba6b8a99a",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 52.519
+    },
+    {
+      "itemId": "21c036-66075_6025_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66075_6025_25_info.json",
+      "bytes": 23766,
+      "sha256": "2057ad119968e32c353e19dfd132ba7405c5bebdf2be6c61929b02ad0b72b898",
+      "expectedSha256": "2057ad119968e32c353e19dfd132ba7405c5bebdf2be6c61929b02ad0b72b898",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 42.962
+    },
+    {
+      "itemId": "21c036-66075_6050_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66075_6050_25_info.json",
+      "bytes": 23347,
+      "sha256": "dd24d1483e5a4c2e1bcb5e6cf19427030e9cda74b6472470bf311a1bb59a2d9f",
+      "expectedSha256": "dd24d1483e5a4c2e1bcb5e6cf19427030e9cda74b6472470bf311a1bb59a2d9f",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 50.035
+    },
+    {
+      "itemId": "21c036-66075_6075_25",
+      "href": "https://dl1.lantmateriet.se/hojd/pub/pointcloud/sls/21c036/y21c036-66075_6075_25_info.json",
+      "bytes": 23253,
+      "sha256": "40ea8a1d26e06dfe4f3e64bb24cbcb84e1e95970655dd6b741a1624fc027ccb2",
+      "expectedSha256": "40ea8a1d26e06dfe4f3e64bb24cbcb84e1e95970655dd6b741a1624fc027ccb2",
+      "checksumVerified": true,
+      "elapsedMilliseconds": 32.356
+    }
+  ]
+}

@@ -23,6 +23,16 @@ source=ROOT/report['blendPath']
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
+# Lätt 3D draws each building from the model's own faces (owner request of 27 November, as on Johannesberg and
+# Tjusta): raised from a grid seen from above, the dormers drew as faceted pyramids, the chimneys as notches, the
+# hall's pitched roof as a barrel and the carports and shelters as closed boxes (Ängsö's first blind look, 15
+# December 2026). Every part is kept: leaving out the parts under 3 m (as Johannesberg's windows need) took the
+# railings' posts and the dormers' fronts and kept their bars and roofs, which the second look of 15 December saw
+# floating beside the clubhouse and lying on its roofs as bare pyramids.
+def map_flags(record):
+    if record['kind'] not in ('building','canopy'):return {}
+    return {'mapSourceMesh':True}
+
 
 assert bpy.app.background
 assert Path(bpy.data.filepath).resolve()==source.resolve()
@@ -139,6 +149,7 @@ for facility in report['facilities']:
         record['footprintLocal']=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]
         record['footprintEvidence']='Authored site geometry bounds; source image outline retained separately'
     record['appearance']='reference-based-model-with-estimated-hidden-details'
+    record.update(map_flags(record))
     facilities.append(record)
 manifest={'schemaVersion':1,'groundId':'angso','courseSlugs':['angso'],
           'coordinateFrame':{'kind':'legacy-local-rh2000','originWgs84':{'lat':59.5739,'lon':16.871},'mPerLat':111320,'mPerLon':56375.41},

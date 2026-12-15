@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BUNKER_BOWL_LINE, DECK_OFF_PLANE_LINE, DECK_SLOPE_LINE, bunkerGround, deckGround, deckGroundErrors, deckGroundRecord, offTheLine } from './deck-ground.mjs';
+import { BUNKER_BOWL_LINE, DECK_OFF_PLANE_LINE, DECK_SLOPE_LINE, bunkerGround, deckGround, deckGroundErrors, deckGroundRecord, levelPlatform, offTheLine } from './deck-ground.mjs';
 import { exportedBuilds, tracedBuilds } from './ring-review.mjs';
 
 const rectangle = (e0, n0, e1, n1) => [[e0, n0], [e1, n0], [e1, n1], [e0, n1], [e0, n0]];
@@ -78,4 +78,17 @@ test('every course traced with the shared tracer has its decks measured for the 
 
 test('an older ground whose outlines are exported for the looks has its decks measured for them', () => {
   for (const build of exportedBuilds()) assert.deepEqual(deckGroundErrors(build), []);
+});
+
+test('a deck the photo hides is the level platform beside the ring, kept inside the box the photos allow', () => {
+  // A deck 8 x 14 m at 20 m with a bank falling 1 in 4 west of it, and level ground at the same height running on north.
+  const ground = (e, n) => (e < 108 ? 20 - (108 - e) * 0.25 : 20) + (n > 220 && e < 108 ? 0.5 : 0);
+  const found = levelPlatform(ground, { seed: [111, 207], box: [107.5, 201, 116.5, 214.5] });
+  assert.equal(found.cells, 9 * 14);
+  assert.equal(found.level, 20);
+  assert.ok(found.spread <= 0.01 && found.slope < 0.5, JSON.stringify(found));
+  const es = found.ring.map(p => p[0]), ns = found.ring.map(p => p[1]);
+  assert.deepEqual([Math.min(...es), Math.max(...es), Math.min(...ns), Math.max(...ns)], [108.5, 116.5, 201.5, 214.5], 'half a cell inside the cells, never past the box');
+  assert.deepEqual(found.ring[0], found.ring.at(-1));
+  assert.throws(() => levelPlatform(ground, { seed: [99, 207], box: [107.5, 201, 116.5, 214.5] }), /outside its box/);
 });

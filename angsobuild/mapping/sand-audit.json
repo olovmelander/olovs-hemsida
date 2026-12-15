@@ -12,7 +12,7 @@
   "sandOutsideShare": 0.02
  },
  "surfaces": {
-  "angso": "c30af7625e2e1ecf94d86a618ea26b61b674348ce976dffad43edef893785385"
+  "angso": "5fc9ad532485b4d804945d27b44a1bdbf0ab82f3cd5b79c86194d81d319849cb"
  },
  "modelled": {
   "bunker": 33,
@@ -133,7 +133,7 @@
    "metresFromHole": 38.7,
    "on": null,
    "id": "sand-006",
-   "fault": "A bunker of 38 m2 by a green east of hole 1's tees that belongs to no hole: a practice green and its bunker, on both photo years. The model has no practice green or bunker at all (scenery.greens and scenery.bunkers are empty). Add the practice area to the model's scenery from the 2025 photo, then rebuild the ground's surfaces."
+   "verdict": "The practice bunker east of hole 1's tees, drawn since 15 December with its practice green as the practice ground's (angsobuild/mapping/surface-redraws.json, scenery.bunkers and practiceGreens). The outlines this audit reads are the holes' only, which hold no practice ground, so it still finds the sand unmodelled."
   },
   {
    "kind": "bunker",
@@ -1001,7 +1001,7 @@
    "metresFromHole": 59.1,
    "on": null,
    "id": "sand-068",
-   "fault": "A kidney-shaped bunker of 81 m2 by the clubhouse, 72 m from the 18th green, on both photo years: the practice bunker. Not in the model, which has no practice bunker. Add it to the model's scenery from the 2025 photo, then rebuild the ground's surfaces."
+   "verdict": "The practice bunker by the clubhouse, drawn since 15 December as the practice ground's (angsobuild/mapping/surface-redraws.json, scenery.bunkers). The outlines this audit reads are the holes' only, which hold no practice ground, so it still finds the sand unmodelled."
   },
   {
    "kind": "waste_sand",
@@ -1017,123 +1017,5 @@
    "id": "sand-069",
    "verdict": "A gravel path, its turning place or a crossing: on the 2025-04-24 spring photo the paths' gravel reads in the sand's colour; the map holds the paths as infrastructure, not as play surfaces."
   }
- ],
- "before": {
-  "captured": "2019-07-14",
-  "levels": {
-   "sandBrightness": 134,
-   "turfBrightness": 97,
-   "sandNdvi": -0.22,
-   "turfNdvi": 0.17
-  },
-  "lines": {
-   "wasSand": 0.85,
-   "wasGrass": 0.1,
-   "shade": 0.3
-  },
-  "bunkers": 33,
-  "wasSand": 16,
-  "changed": [
-   {
-    "id": "angso-bunker-01-4",
-    "slug": "angso",
-    "hole": 1,
-    "wasSand": 0.76,
-    "wasGrass": 0.14
-   },
-   {
-    "id": "angso-bunker-06-2",
-    "slug": "angso",
-    "hole": 6,
-    "wasSand": 0.82,
-    "wasGrass": 0.18
-   }
-  ],
-  "shaded": [
-   {
-    "id": "angso-bunker-01-1",
-    "slug": "angso",
-    "hole": 1,
-    "wasSand": 0.46,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-01-3",
-    "slug": "angso",
-    "hole": 1,
-    "wasSand": 0.65,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-02-1",
-    "slug": "angso",
-    "hole": 2,
-    "wasSand": 0.46,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-04-1",
-    "slug": "angso",
-    "hole": 4,
-    "wasSand": 0,
-    "wasGrass": 0.02
-   },
-   {
-    "id": "angso-bunker-06-1",
-    "slug": "angso",
-    "hole": 6,
-    "wasSand": 0.4,
-    "wasGrass": 0.02
-   },
-   {
-    "id": "angso-bunker-08-1",
-    "slug": "angso",
-    "hole": 8,
-    "wasSand": 0.65,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-09-1",
-    "slug": "angso",
-    "hole": 9,
-    "wasSand": 0.33,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-09-2",
-    "slug": "angso",
-    "hole": 9,
-    "wasSand": 0.25,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-11-2",
-    "slug": "angso",
-    "hole": 11,
-    "wasSand": 0.01,
-    "wasGrass": 0.02
-   },
-   {
-    "id": "angso-bunker-13-3",
-    "slug": "angso",
-    "hole": 13,
-    "wasSand": 0.51,
-    "wasGrass": 0
-   },
-   {
-    "id": "angso-bunker-16-2",
-    "slug": "angso",
-    "hole": 16,
-    "wasSand": 0.62,
-    "wasGrass": 0.01
-   },
-   {
-    "id": "angso-bunker-17-1",
-    "slug": "angso",
-    "hole": 17,
-    "wasSand": 0.44,
-    "wasGrass": 0
-   }
-  ]
- }
+ ]
 }

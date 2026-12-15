@@ -50,7 +50,11 @@ return. This tool decides where the ground is hard, what it is drawn as, and whe
 - A CAR PARK is the ground's own judgement: a decided point in `parking` names the yard cars park in, and the car
   park is that yard as traced, its lawns kept out; a decided ring (a row of bays along a road, a yard that runs on
   past its car park) takes every piece of the traced ground inside it. Detaljerad 3D
-  parks its cars there by its own rule. Without decided car parks the mapped ones are kept as they are.
+  parks its cars there by its own rule. Once the ground has said where its cars park (decided car parks, or a
+  campus that draws the club's own: Ängsö), the mapped car parks more than half inside the zone round the club's
+  buildings, practice ground and decisions are replaced, never one a facility stands in for or one on grass, nor one in the
+  zone only by its own `parkingMetres` (Ängsö's two far car parks were dropped so). Without either, the mapped ones
+  are kept as they are.
 
 Writes trace.json (areas, ways, car parks, calibration), sheets/ for the first look and blind/ for the second
 (each sheet one 128 m tile: the newest photo with what is drawn, the same photo bare, an older photo). The photos
@@ -377,6 +381,9 @@ def trace(job):
     res = HARD['pixelMetres']
     reach = {'club': HARD['clubMetres'], 'practice': HARD['practiceMetres'], 'parking': HARD['parkingMetres'], 'decided': 0.0}
     zone = unary_union([p.buffer(reach[z['grow']]) for z in job['zone'] for p in [polygon_of(z['ring'])] if p is not None])
+    # and the zone without the mapped car parks' own reach, which judges the car parks themselves
+    club_zone = unary_union([p.buffer(reach[z['grow']]) for z in job['zone'] if z['grow'] != 'parking'
+                             for p in [polygon_of(z['ring'])] if p is not None])
     win = zone.buffer(HARD['followMetres'] + 10)
     photos = job['photos']
     newest = max((p for p in photos if p['leafState'] == 'leaf-on'), key=lambda p: (int(p['year']), p['id']))['year']
@@ -653,12 +660,14 @@ def trace(job):
         lot['id'] = f"{job['groundId']}-lot-{i:02d}"
     print(f'car parks {sum(1 for l in lots if l["found"])} of {len(lots)} decided', flush=True)
 
-    # the mapped car parks the trace stands in for: in the club's zone, once the ground has decided its own
+    # the mapped car parks the trace stands in for: in the club's zone, once the ground has said where its cars park.
+    # The zone without the car parks' own reach: grown from every mapped car park it holds them all, and Ängsö's two
+    # car parks a kilometre north of the club were dropped (15 December; Johannesberg's three are replaced either way)
     replaced = []
-    if job.get('parkingDecided'):
+    if job.get('parkingDecided') or job.get('campusParks'):
         for lot in job['parking']:
             p = polygon_of(lot['ring'])
-            if p is not None and p.intersection(zone).area > 0.5 * p.area:
+            if p is not None and p.intersection(club_zone).area > 0.5 * p.area:
                 replaced.append(lot['key'])
 
     # sheets: 128 m tiles over the traced ground
@@ -779,6 +788,12 @@ def draw_sheet(out, sid, box, a, a_old, transform, areas, ways, mapped_ways, lot
     # is outlined: both blind looks of 14 December doubted Johannesberg's mapped farmyards as missing)
     blind = filled(base, lambda r: (255, 0, 255)); bd = ImageDraw.Draw(blind)
     outline_known(bd)
+    # and the ways mapped already that the trace leaves where they are, thin and orange as that ground: without them
+    # the blind look of 15 December doubted Ängsö's mapped roads and tracks as missing
+    kept_where_mapped = {wy['key'] for wy in ways}
+    for wy in mapped_ways:
+        if wy['key'] not in kept_where_mapped and len(wy['line']) >= 2:
+            bd.line([px(*p) for p in wy['line']], fill=(255, 140, 0), width=1)
     for wy in ways:
         bd.line([px(*p) for p in wy['line']], fill=(0, 255, 255), width=2)
     for l in lots:

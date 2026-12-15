@@ -307,7 +307,9 @@ function summaryBlock(f) {
       + (t.score ? ` ${t.round}, ${t.score.scored} unseen crowns, precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}. The ${HELD_OUT_GATE.precision * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : `; benchmark unavailable for ${t.round}`)
       + (t.exception ? `. Owner exception dated ${t.exception.decidedOn}` : '')
       + (t.treeCheck ? `. Released on the tree check of ${t.treeCheck.checkedOn}` : '')
-      + (t.held != null ? `; ${number(t.held)} doubtful trees held back` : '') + `. [Review](../../${t.reviewDir}/README.md).`
+      + (t.held != null ? `; ${number(t.held)} doubtful trees held back` : '')
+      /* a review begun and stopped at its first gate has written no README yet (Ängsö, 14 December): link none */
+      + (fs.existsSync(path.join(ROOT, t.reviewDir, 'README.md')) ? `. [Review](../../${t.reviewDir}/README.md).` : '. Its review has written no summary yet.')
       : `- **Trees:** automatic (${number(f.layers.objects)} object tiles, ${number(f.layers.stands)} stand tiles); not placed one by one.`,
     `- **Buildings:** ${number(f.buildings)} mapped`
       + (f.roofs ? `, ${number(f.roofs.measured)} with a roof colour measured on the photo` : '')

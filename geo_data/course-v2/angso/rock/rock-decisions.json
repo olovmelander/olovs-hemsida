@@ -1,0 +1,2167 @@
+{
+ "schemaVersion": 1,
+ "groundId": "angso",
+ "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it. On Ängsö the colour tests take canopy gaps, felled ground, yards and paths; the rock left beside play is the grey stones of two grazed meadows and three outcrops (sheets t605312_6605952, t605312_6606080, t605440_6605696, t605440_6606080, t605440_6606464).",
+ "notRock": [
+  {
+   "id": "angso-t605056_6606208",
+   "ring": [
+    [
+     605056,
+     6606208
+    ],
+    [
+     605184,
+     6606208
+    ],
+    [
+     605184,
+     6606336
+    ],
+    [
+     605056,
+     6606336
+    ],
+    [
+     605056,
+     6606208
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605056_6606208): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605184_6604800",
+   "ring": [
+    [
+     605184,
+     6604800
+    ],
+    [
+     605312,
+     6604800
+    ],
+    [
+     605312,
+     6604928
+    ],
+    [
+     605184,
+     6604928
+    ],
+    [
+     605184,
+     6604800
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6604800): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605184_6604928",
+   "ring": [
+    [
+     605184,
+     6604928
+    ],
+    [
+     605312,
+     6604928
+    ],
+    [
+     605312,
+     6605056
+    ],
+    [
+     605184,
+     6605056
+    ],
+    [
+     605184,
+     6604928
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6604928): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605184_6605312",
+   "ring": [
+    [
+     605184,
+     6605312
+    ],
+    [
+     605312,
+     6605312
+    ],
+    [
+     605312,
+     6605440
+    ],
+    [
+     605184,
+     6605440
+    ],
+    [
+     605184,
+     6605312
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6605312): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605184_6605440",
+   "ring": [
+    [
+     605184,
+     6605440
+    ],
+    [
+     605312,
+     6605440
+    ],
+    [
+     605312,
+     6605568
+    ],
+    [
+     605184,
+     6605568
+    ],
+    [
+     605184,
+     6605440
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6605440): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605184_6605568",
+   "ring": [
+    [
+     605184,
+     6605568
+    ],
+    [
+     605312,
+     6605568
+    ],
+    [
+     605312,
+     6605696
+    ],
+    [
+     605184,
+     6605696
+    ],
+    [
+     605184,
+     6605568
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6605568): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605184_6605696",
+   "ring": [
+    [
+     605184,
+     6605696
+    ],
+    [
+     605312,
+     6605696
+    ],
+    [
+     605312,
+     6605824
+    ],
+    [
+     605184,
+     6605824
+    ],
+    [
+     605184,
+     6605696
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6605696): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605184_6605824",
+   "ring": [
+    [
+     605184,
+     6605824
+    ],
+    [
+     605312,
+     6605824
+    ],
+    [
+     605312,
+     6605952
+    ],
+    [
+     605184,
+     6605952
+    ],
+    [
+     605184,
+     6605824
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6605824): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605184_6606080",
+   "ring": [
+    [
+     605184,
+     6606080
+    ],
+    [
+     605312,
+     6606080
+    ],
+    [
+     605312,
+     6606208
+    ],
+    [
+     605184,
+     6606208
+    ],
+    [
+     605184,
+     6606080
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6606080): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605184_6606208",
+   "ring": [
+    [
+     605184,
+     6606208
+    ],
+    [
+     605312,
+     6606208
+    ],
+    [
+     605312,
+     6606336
+    ],
+    [
+     605184,
+     6606336
+    ],
+    [
+     605184,
+     6606208
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6606208): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605184_6606592",
+   "ring": [
+    [
+     605184,
+     6606592
+    ],
+    [
+     605312,
+     6606592
+    ],
+    [
+     605312,
+     6606720
+    ],
+    [
+     605184,
+     6606720
+    ],
+    [
+     605184,
+     6606592
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6606592): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605184_6606848",
+   "ring": [
+    [
+     605184,
+     6606848
+    ],
+    [
+     605312,
+     6606848
+    ],
+    [
+     605312,
+     6606976
+    ],
+    [
+     605184,
+     6606976
+    ],
+    [
+     605184,
+     6606848
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605184_6606848): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605312_6604672",
+   "ring": [
+    [
+     605312,
+     6604672
+    ],
+    [
+     605440,
+     6604672
+    ],
+    [
+     605440,
+     6604800
+    ],
+    [
+     605312,
+     6604800
+    ],
+    [
+     605312,
+     6604672
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6604672): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605312_6604800",
+   "ring": [
+    [
+     605312,
+     6604800
+    ],
+    [
+     605440,
+     6604800
+    ],
+    [
+     605440,
+     6604928
+    ],
+    [
+     605312,
+     6604928
+    ],
+    [
+     605312,
+     6604800
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6604800): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605312_6604928",
+   "ring": [
+    [
+     605312,
+     6604928
+    ],
+    [
+     605440,
+     6604928
+    ],
+    [
+     605440,
+     6605056
+    ],
+    [
+     605312,
+     6605056
+    ],
+    [
+     605312,
+     6604928
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6604928): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605312_6605056",
+   "ring": [
+    [
+     605312,
+     6605056
+    ],
+    [
+     605440,
+     6605056
+    ],
+    [
+     605440,
+     6605184
+    ],
+    [
+     605312,
+     6605184
+    ],
+    [
+     605312,
+     6605056
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6605056): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605312_6605312",
+   "ring": [
+    [
+     605312,
+     6605312
+    ],
+    [
+     605440,
+     6605312
+    ],
+    [
+     605440,
+     6605440
+    ],
+    [
+     605312,
+     6605440
+    ],
+    [
+     605312,
+     6605312
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6605312): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605312_6605440",
+   "ring": [
+    [
+     605312,
+     6605440
+    ],
+    [
+     605440,
+     6605440
+    ],
+    [
+     605440,
+     6605568
+    ],
+    [
+     605312,
+     6605568
+    ],
+    [
+     605312,
+     6605440
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6605440): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605312_6605824",
+   "ring": [
+    [
+     605312,
+     6605824
+    ],
+    [
+     605440,
+     6605824
+    ],
+    [
+     605440,
+     6605952
+    ],
+    [
+     605312,
+     6605952
+    ],
+    [
+     605312,
+     6605824
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6605824): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605312_6606208",
+   "ring": [
+    [
+     605312,
+     6606208
+    ],
+    [
+     605440,
+     6606208
+    ],
+    [
+     605440,
+     6606336
+    ],
+    [
+     605312,
+     6606336
+    ],
+    [
+     605312,
+     6606208
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6606208): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605312_6606336",
+   "ring": [
+    [
+     605312,
+     6606336
+    ],
+    [
+     605440,
+     6606336
+    ],
+    [
+     605440,
+     6606464
+    ],
+    [
+     605312,
+     6606464
+    ],
+    [
+     605312,
+     6606336
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6606336): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605312_6606592",
+   "ring": [
+    [
+     605312,
+     6606592
+    ],
+    [
+     605440,
+     6606592
+    ],
+    [
+     605440,
+     6606720
+    ],
+    [
+     605312,
+     6606720
+    ],
+    [
+     605312,
+     6606592
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6606592): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605312_6606720",
+   "ring": [
+    [
+     605312,
+     6606720
+    ],
+    [
+     605440,
+     6606720
+    ],
+    [
+     605440,
+     6606848
+    ],
+    [
+     605312,
+     6606848
+    ],
+    [
+     605312,
+     6606720
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6606720): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605312_6606848",
+   "ring": [
+    [
+     605312,
+     6606848
+    ],
+    [
+     605440,
+     6606848
+    ],
+    [
+     605440,
+     6606976
+    ],
+    [
+     605312,
+     6606976
+    ],
+    [
+     605312,
+     6606848
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6606848): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605440_6605056",
+   "ring": [
+    [
+     605440,
+     6605056
+    ],
+    [
+     605568,
+     6605056
+    ],
+    [
+     605568,
+     6605184
+    ],
+    [
+     605440,
+     6605184
+    ],
+    [
+     605440,
+     6605056
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605056): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605440_6605184",
+   "ring": [
+    [
+     605440,
+     6605184
+    ],
+    [
+     605568,
+     6605184
+    ],
+    [
+     605568,
+     6605312
+    ],
+    [
+     605440,
+     6605312
+    ],
+    [
+     605440,
+     6605184
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605184): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605440_6605312",
+   "ring": [
+    [
+     605440,
+     6605312
+    ],
+    [
+     605568,
+     6605312
+    ],
+    [
+     605568,
+     6605440
+    ],
+    [
+     605440,
+     6605440
+    ],
+    [
+     605440,
+     6605312
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605312): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605440_6605440",
+   "ring": [
+    [
+     605440,
+     6605440
+    ],
+    [
+     605568,
+     6605440
+    ],
+    [
+     605568,
+     6605568
+    ],
+    [
+     605440,
+     6605568
+    ],
+    [
+     605440,
+     6605440
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605440): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605440_6605568",
+   "ring": [
+    [
+     605440,
+     6605568
+    ],
+    [
+     605568,
+     6605568
+    ],
+    [
+     605568,
+     6605696
+    ],
+    [
+     605440,
+     6605696
+    ],
+    [
+     605440,
+     6605568
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605568): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605440_6605824",
+   "ring": [
+    [
+     605440,
+     6605824
+    ],
+    [
+     605568,
+     6605824
+    ],
+    [
+     605568,
+     6605952
+    ],
+    [
+     605440,
+     6605952
+    ],
+    [
+     605440,
+     6605824
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605824): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605440_6605952",
+   "ring": [
+    [
+     605440,
+     6605952
+    ],
+    [
+     605568,
+     6605952
+    ],
+    [
+     605568,
+     6606080
+    ],
+    [
+     605440,
+     6606080
+    ],
+    [
+     605440,
+     6605952
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6605952): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605440_6606208",
+   "ring": [
+    [
+     605440,
+     6606208
+    ],
+    [
+     605568,
+     6606208
+    ],
+    [
+     605568,
+     6606336
+    ],
+    [
+     605440,
+     6606336
+    ],
+    [
+     605440,
+     6606208
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6606208): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605440_6606592",
+   "ring": [
+    [
+     605440,
+     6606592
+    ],
+    [
+     605568,
+     6606592
+    ],
+    [
+     605568,
+     6606720
+    ],
+    [
+     605440,
+     6606720
+    ],
+    [
+     605440,
+     6606592
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6606592): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605440_6606720",
+   "ring": [
+    [
+     605440,
+     6606720
+    ],
+    [
+     605568,
+     6606720
+    ],
+    [
+     605568,
+     6606848
+    ],
+    [
+     605440,
+     6606848
+    ],
+    [
+     605440,
+     6606720
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605440_6606720): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605568_6604544",
+   "ring": [
+    [
+     605568,
+     6604544
+    ],
+    [
+     605696,
+     6604544
+    ],
+    [
+     605696,
+     6604672
+    ],
+    [
+     605568,
+     6604672
+    ],
+    [
+     605568,
+     6604544
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6604544): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605568_6604672",
+   "ring": [
+    [
+     605568,
+     6604672
+    ],
+    [
+     605696,
+     6604672
+    ],
+    [
+     605696,
+     6604800
+    ],
+    [
+     605568,
+     6604800
+    ],
+    [
+     605568,
+     6604672
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6604672): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605568_6604928",
+   "ring": [
+    [
+     605568,
+     6604928
+    ],
+    [
+     605696,
+     6604928
+    ],
+    [
+     605696,
+     6605056
+    ],
+    [
+     605568,
+     6605056
+    ],
+    [
+     605568,
+     6604928
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6604928): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605568_6605056",
+   "ring": [
+    [
+     605568,
+     6605056
+    ],
+    [
+     605696,
+     6605056
+    ],
+    [
+     605696,
+     6605184
+    ],
+    [
+     605568,
+     6605184
+    ],
+    [
+     605568,
+     6605056
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6605056): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605568_6605184",
+   "ring": [
+    [
+     605568,
+     6605184
+    ],
+    [
+     605696,
+     6605184
+    ],
+    [
+     605696,
+     6605312
+    ],
+    [
+     605568,
+     6605312
+    ],
+    [
+     605568,
+     6605184
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6605184): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605568_6605312",
+   "ring": [
+    [
+     605568,
+     6605312
+    ],
+    [
+     605696,
+     6605312
+    ],
+    [
+     605696,
+     6605440
+    ],
+    [
+     605568,
+     6605440
+    ],
+    [
+     605568,
+     6605312
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6605312): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605568_6605696",
+   "ring": [
+    [
+     605568,
+     6605696
+    ],
+    [
+     605696,
+     6605696
+    ],
+    [
+     605696,
+     6605824
+    ],
+    [
+     605568,
+     6605824
+    ],
+    [
+     605568,
+     6605696
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6605696): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605568_6605824",
+   "ring": [
+    [
+     605568,
+     6605824
+    ],
+    [
+     605696,
+     6605824
+    ],
+    [
+     605696,
+     6605952
+    ],
+    [
+     605568,
+     6605952
+    ],
+    [
+     605568,
+     6605824
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6605824): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605568_6605952",
+   "ring": [
+    [
+     605568,
+     6605952
+    ],
+    [
+     605696,
+     6605952
+    ],
+    [
+     605696,
+     6606080
+    ],
+    [
+     605568,
+     6606080
+    ],
+    [
+     605568,
+     6605952
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6605952): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605568_6606080",
+   "ring": [
+    [
+     605568,
+     6606080
+    ],
+    [
+     605696,
+     6606080
+    ],
+    [
+     605696,
+     6606208
+    ],
+    [
+     605568,
+     6606208
+    ],
+    [
+     605568,
+     6606080
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6606080): outlines on a yard, a garden, a terrace or a heap beside buildings (gravel, paving, stacked material, a lawn's edge), not rock."
+  },
+  {
+   "id": "angso-t605568_6606208",
+   "ring": [
+    [
+     605568,
+     6606208
+    ],
+    [
+     605696,
+     6606208
+    ],
+    [
+     605696,
+     6606336
+    ],
+    [
+     605568,
+     6606336
+    ],
+    [
+     605568,
+     6606208
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6606208): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605568_6606336",
+   "ring": [
+    [
+     605568,
+     6606336
+    ],
+    [
+     605696,
+     6606336
+    ],
+    [
+     605696,
+     6606464
+    ],
+    [
+     605568,
+     6606464
+    ],
+    [
+     605568,
+     6606336
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605568_6606336): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605696_6604800",
+   "ring": [
+    [
+     605696,
+     6604800
+    ],
+    [
+     605824,
+     6604800
+    ],
+    [
+     605824,
+     6604928
+    ],
+    [
+     605696,
+     6604928
+    ],
+    [
+     605696,
+     6604800
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6604800): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605696_6604928",
+   "ring": [
+    [
+     605696,
+     6604928
+    ],
+    [
+     605824,
+     6604928
+    ],
+    [
+     605824,
+     6605056
+    ],
+    [
+     605696,
+     6605056
+    ],
+    [
+     605696,
+     6604928
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6604928): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605696_6605056",
+   "ring": [
+    [
+     605696,
+     6605056
+    ],
+    [
+     605824,
+     6605056
+    ],
+    [
+     605824,
+     6605184
+    ],
+    [
+     605696,
+     6605184
+    ],
+    [
+     605696,
+     6605056
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605056): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605696_6605184",
+   "ring": [
+    [
+     605696,
+     6605184
+    ],
+    [
+     605824,
+     6605184
+    ],
+    [
+     605824,
+     6605312
+    ],
+    [
+     605696,
+     6605312
+    ],
+    [
+     605696,
+     6605184
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605184): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605696_6605312",
+   "ring": [
+    [
+     605696,
+     6605312
+    ],
+    [
+     605824,
+     6605312
+    ],
+    [
+     605824,
+     6605440
+    ],
+    [
+     605696,
+     6605440
+    ],
+    [
+     605696,
+     6605312
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605312): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605696_6605440",
+   "ring": [
+    [
+     605696,
+     6605440
+    ],
+    [
+     605824,
+     6605440
+    ],
+    [
+     605824,
+     6605568
+    ],
+    [
+     605696,
+     6605568
+    ],
+    [
+     605696,
+     6605440
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605440): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605696_6605568",
+   "ring": [
+    [
+     605696,
+     6605568
+    ],
+    [
+     605824,
+     6605568
+    ],
+    [
+     605824,
+     6605696
+    ],
+    [
+     605696,
+     6605696
+    ],
+    [
+     605696,
+     6605568
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605568): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605696_6605696",
+   "ring": [
+    [
+     605696,
+     6605696
+    ],
+    [
+     605824,
+     6605696
+    ],
+    [
+     605824,
+     6605824
+    ],
+    [
+     605696,
+     6605824
+    ],
+    [
+     605696,
+     6605696
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605696): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605696_6605824",
+   "ring": [
+    [
+     605696,
+     6605824
+    ],
+    [
+     605824,
+     6605824
+    ],
+    [
+     605824,
+     6605952
+    ],
+    [
+     605696,
+     6605952
+    ],
+    [
+     605696,
+     6605824
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605824): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605696_6605952",
+   "ring": [
+    [
+     605696,
+     6605952
+    ],
+    [
+     605824,
+     6605952
+    ],
+    [
+     605824,
+     6606080
+    ],
+    [
+     605696,
+     6606080
+    ],
+    [
+     605696,
+     6605952
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6605952): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605696_6606080",
+   "ring": [
+    [
+     605696,
+     6606080
+    ],
+    [
+     605824,
+     6606080
+    ],
+    [
+     605824,
+     6606208
+    ],
+    [
+     605696,
+     6606208
+    ],
+    [
+     605696,
+     6606080
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605696_6606080): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605824_6605312",
+   "ring": [
+    [
+     605824,
+     6605312
+    ],
+    [
+     605952,
+     6605312
+    ],
+    [
+     605952,
+     6605440
+    ],
+    [
+     605824,
+     6605440
+    ],
+    [
+     605824,
+     6605312
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605824_6605312): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605824_6605568",
+   "ring": [
+    [
+     605824,
+     6605568
+    ],
+    [
+     605952,
+     6605568
+    ],
+    [
+     605952,
+     6605696
+    ],
+    [
+     605824,
+     6605696
+    ],
+    [
+     605824,
+     6605568
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605824_6605568): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605824_6605696",
+   "ring": [
+    [
+     605824,
+     6605696
+    ],
+    [
+     605952,
+     6605696
+    ],
+    [
+     605952,
+     6605824
+    ],
+    [
+     605824,
+     6605824
+    ],
+    [
+     605824,
+     6605696
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605824_6605696): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605824_6605824",
+   "ring": [
+    [
+     605824,
+     6605824
+    ],
+    [
+     605952,
+     6605824
+    ],
+    [
+     605952,
+     6605952
+    ],
+    [
+     605824,
+     6605952
+    ],
+    [
+     605824,
+     6605824
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605824_6605824): outlines on a felled stand's ground, its stumps, slash and bare soil (pink-brown on the 2019 photo, tan regrowth on 2025); no rock shows."
+  },
+  {
+   "id": "angso-t605952_6604800",
+   "ring": [
+    [
+     605952,
+     6604800
+    ],
+    [
+     606080,
+     6604800
+    ],
+    [
+     606080,
+     6604928
+    ],
+    [
+     605952,
+     6604928
+    ],
+    [
+     605952,
+     6604800
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605952_6604800): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605952_6604928",
+   "ring": [
+    [
+     605952,
+     6604928
+    ],
+    [
+     606080,
+     6604928
+    ],
+    [
+     606080,
+     6605056
+    ],
+    [
+     605952,
+     6605056
+    ],
+    [
+     605952,
+     6604928
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605952_6604928): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605952_6605184",
+   "ring": [
+    [
+     605952,
+     6605184
+    ],
+    [
+     606080,
+     6605184
+    ],
+    [
+     606080,
+     6605312
+    ],
+    [
+     605952,
+     6605312
+    ],
+    [
+     605952,
+     6605184
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605952_6605184): outlines on a cart path, a path's edge or bare and shaded ground beside play, not rock; no rock shows there on either photo."
+  },
+  {
+   "id": "angso-t605952_6605440",
+   "ring": [
+    [
+     605952,
+     6605440
+    ],
+    [
+     606080,
+     6605440
+    ],
+    [
+     606080,
+     6605568
+    ],
+    [
+     605952,
+     6605568
+    ],
+    [
+     605952,
+     6605440
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605952_6605440): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605952_6605696",
+   "ring": [
+    [
+     605952,
+     6605696
+    ],
+    [
+     606080,
+     6605696
+    ],
+    [
+     606080,
+     6605824
+    ],
+    [
+     605952,
+     6605824
+    ],
+    [
+     605952,
+     6605696
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605952_6605696): outlines on gaps between crowns and their shade in woodland; no rock shows there on the 2019 summer or the 2025 spring photo."
+  },
+  {
+   "id": "angso-t605312_6605952-path",
+   "ring": [
+    [
+     605406,
+     6606051
+    ],
+    [
+     605417,
+     6606051
+    ],
+    [
+     605417,
+     6606064
+    ],
+    [
+     605406,
+     6606064
+    ],
+    [
+     605406,
+     6606051
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6605952): an outline on the gravel path where it meets the pond's bank, not rock; the meadow's grey stones to the west stay rock."
+  },
+  {
+   "id": "angso-t605312_6605952-cottage",
+   "ring": [
+    [
+     605322,
+     6606000
+    ],
+    [
+     605338,
+     6606000
+    ],
+    [
+     605338,
+     6606017
+    ],
+    [
+     605322,
+     6606017
+    ],
+    [
+     605322,
+     6606000
+    ]
+   ],
+   "decidedOn": "2026-12-14",
+   "why": "The first look of 14 December (sheet t605312_6605952): two outlines on the cottage's yard and its woodpile west of the house, not rock; the meadow's grey stones north of it stay rock."
+  },
+  {
+   "id": "angso-t605312_6606080-dark-patch",
+   "ring": [
+    [
+     605328,
+     6606146
+    ],
+    [
+     605342,
+     6606146
+    ],
+    [
+     605342,
+     6606157
+    ],
+    [
+     605328,
+     6606157
+    ],
+    [
+     605328,
+     6606146
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "The doubt of the blind second look of 14 December (sheet t605312_6606080, west centre): the north half of the largest outline holds a near-black patch about 7 m across, a conifer's crown on the 2025 photo, with no grey rock in either year. The pink-grey slab in its south half stays rock."
+  },
+  {
+   "id": "angso-t605440_6605696-east-arm",
+   "ring": [
+    [
+     605492,
+     6605783
+    ],
+    [
+     605509,
+     6605783
+    ],
+    [
+     605509,
+     6605806
+    ],
+    [
+     605492,
+     6605806
+    ],
+    [
+     605492,
+     6605783
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "The doubt of the blind second look of 14 December (sheet t605440_6605696, north centre): the east arm of the large outline, reaching toward the path, lies on dark green growth in 2019 and brown forest floor in 2025. The grey slabs of the clearing west of it stay rock."
+  },
+  {
+   "id": "angso-t605440_6605696-gap-18",
+   "ring": [
+    [
+     605499.7,
+     6605811.9
+    ],
+    [
+     605505.6,
+     6605811.9
+    ],
+    [
+     605505.6,
+     6605818.2
+    ],
+    [
+     605499.7,
+     6605818.2
+    ],
+    [
+     605499.7,
+     6605811.9
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6605696, north, by the path): a small outline in a shaded gap of the wood, grey-brown in 2019 and with no clear grey among the leafless trees in 2025. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605440_6605696-gap-19",
+   "ring": [
+    [
+     605441,
+     6605801.3
+    ],
+    [
+     605449.2,
+     6605801.3
+    ],
+    [
+     605449.2,
+     6605808.4
+    ],
+    [
+     605441,
+     6605808.4
+    ],
+    [
+     605441,
+     6605801.3
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6605696, north-west): a small outline in a shaded gap of the wood, grey-brown in 2019 and with no clear grey among the leafless trees in 2025. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605440_6605696-gap-21",
+   "ring": [
+    [
+     605470,
+     6605756
+    ],
+    [
+     605478.8,
+     6605756
+    ],
+    [
+     605478.8,
+     6605766.2
+    ],
+    [
+     605470,
+     6605766.2
+    ],
+    [
+     605470,
+     6605756
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6605696, centre-west): a small outline in a shaded gap of the wood, grey-brown in 2019 and with no clear grey among the leafless trees in 2025. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605440_6605696-gap-22",
+   "ring": [
+    [
+     605478.6,
+     6605732.2
+    ],
+    [
+     605486,
+     6605732.2
+    ],
+    [
+     605486,
+     6605739.8
+    ],
+    [
+     605478.6,
+     6605739.8
+    ],
+    [
+     605478.6,
+     6605732.2
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6605696, south): a small outline in a shaded gap of the wood, grey-brown in 2019 and with no clear grey among the leafless trees in 2025. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605440_6605696-gap-23",
+   "ring": [
+    [
+     605483.7,
+     6605709
+    ],
+    [
+     605495.3,
+     6605709
+    ],
+    [
+     605495.3,
+     6605721.6
+    ],
+    [
+     605483.7,
+     6605721.6
+    ],
+    [
+     605483.7,
+     6605709
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6605696, south, by the path): a small outline in a shaded gap of the wood, grey-brown in 2019 and with no clear grey among the leafless trees in 2025. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605312_6605952-wood-edge",
+   "ring": [
+    [
+     605320.2,
+     6606030.3
+    ],
+    [
+     605328.6,
+     6606030.3
+    ],
+    [
+     605328.6,
+     6606040.8
+    ],
+    [
+     605320.2,
+     6606040.8
+    ],
+    [
+     605320.2,
+     6606030.3
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605312_6605952, west, a third of the way down): an outline at the wood's edge, in shade in 2019 and among crowns in 2025. Only rock in the open is traced, so it is left out; the meadow's stones north of it stay."
+  },
+  {
+   "id": "angso-t605440_6606080-east-of-green",
+   "ring": [
+    [
+     605542.4,
+     6606139.2
+    ],
+    [
+     605549.2,
+     6606139.2
+    ],
+    [
+     605549.2,
+     6606146.2
+    ],
+    [
+     605542.4,
+     6606146.2
+    ],
+    [
+     605542.4,
+     6606139.2
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6606080, east of the green): a small outline that reads as the grey-leaved crowns round it. Only rock in the open is traced, so it is left out; the line of stones east of the fairway stays."
+  },
+  {
+   "id": "angso-t605440_6606080-south-gap",
+   "ring": [
+    [
+     605491.7,
+     6606079.1
+    ],
+    [
+     605505.7,
+     6606079.1
+    ],
+    [
+     605505.7,
+     6606099.8
+    ],
+    [
+     605491.7,
+     6606099.8
+    ],
+    [
+     605491.7,
+     6606079.1
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6606080, south): an outline in a shaded gap with no clear grey in either year. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605440_6606464-track-edge",
+   "ring": [
+    [
+     605501.8,
+     6606544.4
+    ],
+    [
+     605511.8,
+     6606544.4
+    ],
+    [
+     605511.8,
+     6606561.2
+    ],
+    [
+     605501.8,
+     6606561.2
+    ],
+    [
+     605501.8,
+     6606544.4
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6606464, just east of the track): an outline in deep shade in 2019 and under a dark conifer in 2025. Only rock in the open is traced, so it is left out."
+  },
+  {
+   "id": "angso-t605440_6606464-north-outcrop",
+   "ring": [
+    [
+     605503.6,
+     6606531.2
+    ],
+    [
+     605517.6,
+     6606531.2
+    ],
+    [
+     605517.6,
+     6606546
+    ],
+    [
+     605503.6,
+     6606546
+    ],
+    [
+     605503.6,
+     6606531.2
+    ]
+   ],
+   "decidedOn": "2026-12-15",
+   "why": "What the blind second look of 14 December could not tell (sheet t605440_6606464, the northern pink outcrop): its outline lies half in deep shade in 2019 and under a conifer and its shadow in 2025. Only rock in the open is traced, so it is left out; the pink granite outcrops in the centre and south-east stay rock."
+  }
+ ]
+}

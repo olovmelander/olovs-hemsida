@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { applyReviewedOrthophoto, applyTeeDecisions } from './mapping/reviewed-orthophoto.mjs';
+import { applyReviewedOrthophoto, applySurfaceRedraws, applyTeeDecisions } from './mapping/reviewed-orthophoto.mjs';
 import { ROOT, readJSON, decodeHF, polyLen, pointInPoly, polyArea } from './lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -145,11 +145,13 @@ gate(P0.b64 === hf.hf0.b64 && P1.b64 === hf.hf1.b64,
    check could pass while the page still carried obsolete fairway boundaries. */
 if (model.orthophotoReview) {
   const review = readJSON(path.join(HERE, 'mapping/orthophoto-review.json'));
-  // ...and then the tee decisions of 27 November, which are applied after it (reconcile.mjs).
+  // ...then the redraws of 14 December and the tee decisions of 27 November, in that order (reconcile.mjs).
   const decisionFile = path.join(HERE, 'mapping/tee-decisions.json');
-  const readopted = applyReviewedOrthophoto(model, review);
+  const redrawFile = path.join(HERE, 'mapping/surface-redraws.json');
+  let readopted = applyReviewedOrthophoto(model, review);
+  if (fs.existsSync(redrawFile)) readopted = applySurfaceRedraws(readopted, readJSON(redrawFile));
   gate(JSON.stringify(fs.existsSync(decisionFile) ? applyTeeDecisions(readopted, readJSON(decisionFile)) : readopted) === JSON.stringify(model),
-    'orthophoto: current review and tee decisions reproduce accepted geometry, provenance and tee references');
+    'orthophoto: current review, surface redraws and tee decisions reproduce accepted geometry, provenance and tee references');
   const surfaceShape = h => ({ green: { ring: h.green.ring, c: h.green.c }, fairways: h.fairway.rings,
     tees: { pads: h.tees.pads.map(p => ({ ring: p.ring, preserveTerrain: p.preserveTerrain })), marks: h.tees.marks.map(m => ({ c: m.c, b: m.b, m: m.m,
       sourcePadId: m.sourcePadId, referenceSurfaceKind: m.referenceSurfaceKind, orthophotoReference: m.orthophotoReference })),

@@ -12,7 +12,7 @@ import { validatedNewPreparation, preliminaryResult, checkGroundQuality } from '
 import { crossingInputs, crossingReview } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { routingDrawProof, buildingDrawProof, surveyedChannelDrawProof } from './course-draw-proof.mjs';
-import { treeDrawProof, readTreeRaster } from './course-tree-draw-proof.mjs';
+import { treeDrawProof, readTreeRaster, clearsTrees } from './course-tree-draw-proof.mjs';
 import { treePlacementRecord } from './bake-map-tree-placement.mjs';
 import { withoutDetail } from './bake-map-buildings.mjs';
 import { compilePack } from '../packages/course-pack/compile-pack.mjs';
@@ -42,11 +42,23 @@ import { draftAcceptance, openItems } from '../packages/course-workflow/acceptan
 import { reviewErrors as releaseReviewErrors } from '../packages/course-workflow/release.mjs';
 import { reviewTemplate } from '../packages/course-workflow/standard.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
-import { reviewCandidate, reviewPhotoInput } from '../packages/course-workflow/visual-candidate.mjs';
+import { cameraPlan, reviewCandidate, reviewPhotoInput, siteViewName } from '../packages/course-workflow/visual-candidate.mjs';
 import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = text => createHash('sha256').update(text).digest('hex');
+
+test('a club building clears trees by either receipt name, and Ängsö gets its phone map tree record from it', () => {
+  // The shared campus receipts say excludeVegetation; Ängsö's own say vegetationExclusion (scenery/angso-facilities.mjs).
+  assert.equal(clearsTrees({ excludeVegetation: true }), true);
+  assert.equal(clearsTrees({ vegetationExclusion: true }), true);
+  assert.equal(clearsTrees({ vegetationExclusion: false }), false);
+  assert.equal(clearsTrees({}), false);
+  const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models/angso/facilities-v1.json'), 'utf8'));
+  assert.ok(receipt.facilities.filter(clearsTrees).map(f => f.id).includes('B07'));
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models/map-tree-placement/angso.json'), 'utf8'));
+  assert.equal(record.version, 1);
+});
 
 test('reference boots require both qualities and actual backends for Tjusta and both Bro Hof routings', async () => {
   const slugs = ['tjusta', 'bro-hof-stadium', 'bro-hof-castle'];
@@ -204,6 +216,16 @@ function temporary(t) {
   return dir;
 }
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
+
+test('a campus part named in capitals is pictured under a safe name, and a safe name is kept as it is', () => {
+  assert.equal(siteViewName('B04a'), 'b04a');
+  for (const name of ['clubhouse-terrace', 'range', 'practice', 'w42']) assert.equal(siteViewName(name), name);
+  const part = id => ({ id, sourceBuildingIds: [1], groundAnchorRh2000M: 0, boundsLocalRh2000: { min: [0, 0, 0], max: [10, 6, 12] } });
+  const views = cameraPlan('angso', [{ slug: 'angso', holes: 1 }], [part('S06'), part('clubhouse-terrace')], [], {});
+  const sites = views.filter(v => v.id.includes('-site-')).map(v => v.id);
+  assert.deepEqual(sites, ['angso-site-s06-detailed', 'angso-site-s06-map', 'angso-site-clubhouse-terrace-detailed', 'angso-site-clubhouse-terrace-map']);
+  for (const v of views) assert.match(v.id + '.jpg', /^[a-z0-9-]+\.(?:jpg|png)$/);
+});
 
 test('an absent native photo profile or source pin points to the first repair before a GPU capture', t => {
   const dir = temporary(t);
@@ -394,10 +416,12 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
 
 test('a rebuild serves a ground before it has a production profile, and an older ground with its own builder', t => {
   const ids = plan => plan.map(step => step.id);
-  // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack
-  assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: false, hasCard: true, published: true });
+  // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack;
+  // since 15 December Ängsö has a production profile too (the release camera draws it), so its stages and release follow
+  assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: true, hasCard: true, published: true });
   const own = ids(rebuildPlan('angso'));
-  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'rock', 'hard-ground', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough']);
+  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'rock', 'hard-ground', 'pin', 'configure', 'stages', 'promote', 'register', 'prune',
+    'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(!own.includes('trace'), 'its outlines are an export of its model: the tracer must never run over them');
 
   // a new ground has its card and its decisions long before its profile: the outlines are traced from the card alone

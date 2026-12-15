@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-inventory",
+  "reviewId": "review-2026-12-14",
+  "groundId": "angso",
+  "observedOn": "2026-12-14",
+  "frame": "EPSG:3006 horizontal, RH2000 (EPSG:5613) heights, compound EPSG:5845",
+  "windowEpsg3006": {
+    "inner": {
+      "minEasting": 604897.5,
+      "minNorthing": 6604185.5,
+      "maxEasting": 606433.5,
+      "maxNorthing": 6607257.5
+    },
+    "analysed": {
+      "minEasting": 604837.5,
+      "minNorthing": 6604125.5,
+      "maxEasting": 606493.5,
+      "maxNorthing": 6607317.5
+    }
+  },
+  "provider": "Lantmäteriet only (Skogsstyrelsen not used; the surface model matched from aerial photos not used)",
+  "sourcePolicy": {
+    "checked": "tools/tree-pipeline/source-policy.mjs",
+    "problems": []
+  },
+  "laser": {
+    "collection": "dsm-skoglig-copc",
+    "discovery": "https://api.lantmateriet.se/stac-hojd/v1/",
+    "campaign": "21C036",
+    "capturedOn": "2021-03-20",
+    "leafState": "leaf-off",
+    "label": "21C036 2021-03-20 leaf-off",
+    "note": "Laserdata Nedladdning, skog (dsm-skoglig-copc), re-tiled by Lantmäteriet into 2.5 km items; flown 2021-03-08 to 2021-04-01, 1.2 points/m2 declared; the only scan over the ground",
+    "pin": {
+      "file": "geo_data/course-v2/angso/acquisition/laser-campaigns-2026-12-14.json",
+      "sha256": "3fc2b93bc1a1087f3545772f0919b8d3c84dd1e4bad52a499e8b0285260cf22a"
+    },
+    "items": [
+      {
+        "id": "21c036-66025_6025_25",
+        "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66025_6025_25.copc.laz",
+        "bytes": 51232209,
+        "sha256": "b6f878df6ffaf04dd498da650e1e3d200612beeb184366c57b605b16e44b22e6",
+        "projBbox": [
+          602500,
+          6602500,
+          605000,
+          6605000
+        ],
+        "pointCount": 11006659,
+        "allReturnDensityPerSquareMetre": 1.71,
+        "updatedAt": "2026-10-14T11:41:12Z"
+      },
+      {
+        "id": "21c036-66025_6050_25",
+        "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66025_6050_25.copc.laz",
+        "bytes": 96811985,
+        "sha256": "ddeb4555c736fd3cba57abfa1e8fe7bf6591c894623fd129ef2c85ec1bc58ac1",
+        "projBbox": [
+          605000,
+          6602500,
+          607500,
+          6605000
+        ],
+        "pointCount": 20520237,
+        "allReturnDensityPerSquareMetre": 3.114,
+        "updatedAt": "2026-10-14T11:41:12Z"
+      },
+      {
+        "id": "21c036-66050_6025_25",
+        "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66050_6025_25.copc.laz",
+        "bytes": 78017822,
+        "sha256": "5be7f3425d0f1d4d63e3ee5e51f97dfb012b40abfa29aeff0c8e1f4fe151a77f",
+        "projBbox": [
+          602500,
+          6605000,
+          605000,
+          6607500
+        ],
+        "pointCount": 14432036,
+        "allReturnDensityPerSquareMetre": 2.183,
+        "updatedAt": "2026-10-14T11:41:13Z"
+      },
+      {
+        "id": "21c036-66050_6050_25",
+        "href": "https://dl1.lantmateriet.se/hojd/data/pointcloud/sls/21c036/y21c036-66050_6050_25.copc.laz",
+        "bytes": 54651415,
+        "sha256": "1f9c948a467a509bcdb671cc578880872edc3a9f296a9590a9778fc91e9137a5",
+        "projBbox": [
+          605000,
+          6605000,
+          607500,
+          6607500
+        ],
+        "pointCount": 12581802,
+        "allReturnDensityPerSquareMetre": 1.394,
+        "updatedAt": "2026-10-14T11:41:13Z"
+      }
+    ],
+    "licence": {
+      "documentId": "LM2026/077164",
+      "version": "1.0",
+      "effectiveFrom": "2026-06-01",
+      "licence": "CC-BY-4.0",
+      "attribution": "Laserdata Nedladdning, skog, © Lantmäteriet, bearbetad, CC BY 4.0",
+      "url": "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-laserdata-nedladdning-skog.pdf",
+      "personalData": "the licensee is data controller for the raw cloud; a registry of tree positions, heights and radii carries no personal data and the raw cloud is never published"
+    },
+    "measured": {
+      "cells": 18874368,
+      "squareMetres": 4718592,
+      "allReturnsPerSquareMetre": 2.275,
+      "firstReturnsPerSquareMetre": 1.867,
+      "emptyCellFraction050": 0.6208,
+      "voidFractionAfterPitFree": 0.02567,
+      "emptyCellFraction100": 0.156
+    },
+    "groundCheck": {
+      "statement": "cloud ground (mean of class 2/9 returns per 1 m cell, measured cells only) minus the published RH2000 terrain the app draws, inner window, every measured cell",
+      "publishedGroundManifest": "grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json",
+      "samples": 3528328,
+      "medianMetres": 0,
+      "meanMetres": 0.002,
+      "p05Metres": -0.063,
+      "p95Metres": 0.077,
+      "absoluteMedianMetres": 0.018,
+      "absoluteP95Metres": 0.095,
+      "absoluteP99Metres": 0.163
+    }
+  },
+  "orthophotos": {
+    "2021": {
+      "collection": "orto-o2-2021",
+      "date": "2021-04-14",
+      "season": "leaf-off",
+      "bands": [
+        "red",
+        "green",
+        "blue",
+        "near-infrared"
+      ],
+      "bandEvidence": "TIFF photometric RGB (2) with one unspecified extra sample (ExtraSamples 0, not alpha), 4 x 8 bit, pixel-interleaved",
+      "items": [
+        {
+          "id": "o66025_6025_25_mr21",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66025_6025_25_mr21.tif",
+          "captureStart": "2021-04-14T07:38:13Z",
+          "captureEnd": "2021-04-14T07:58:07Z",
+          "sourceBytes": 587347129,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 33,
+          "tileHashDigest": "9f06e8182fd1a9b9e1bcb6e34c85faceb71d3df256363c37966c052a52b8d543"
+        },
+        {
+          "id": "o66025_6050_25_mr21",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66025_6050_25_mr21.tif",
+          "captureStart": "2021-04-14T07:57:40Z",
+          "captureEnd": "2021-04-14T08:15:12Z",
+          "sourceBytes": 705737062,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 209,
+          "tileHashDigest": "fdfa3a0c8ca4254092249777a13838ace350d6f141f28a4fb84f338a6a25e59a"
+        },
+        {
+          "id": "o66050_6025_25_mr21",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66050_6025_25_mr21.tif",
+          "captureStart": "2021-04-14T07:37:56Z",
+          "captureEnd": "2021-04-14T07:58:24Z",
+          "sourceBytes": 759131542,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 87,
+          "tileHashDigest": "16221d5df7689a4de45563c605cfa809f40eaf5fed9b9e6d8e6113a345195b6c"
+        },
+        {
+          "id": "o66050_6050_25_mr21",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66050_6050_25_mr21.tif",
+          "captureStart": "2021-04-14T07:58:07Z",
+          "captureEnd": "2021-04-14T08:14:48Z",
+          "sourceBytes": 749303643,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 551,
+          "tileHashDigest": "3de5abe05334dffc7a64dfe550bc4a9f6f34de6156e3fa2a527d1dbbe7b9b9ee"
+        }
+      ],
+      "windowEpsg3006": [
+        604837.5,
+        6604125.5,
+        606493.5,
+        6607317.5
+      ],
+      "mosaic": {
+        "pixelMetres": 0.32,
+        "width": 5176,
+        "height": 9976,
+        "validFraction": 1,
+        "sha256": "51d988123d3d0645d4170bc249ea95b247a4becba7745fd76a115e4b8583e75a"
+      },
+      "registration": {
+        "dE": -0.48,
+        "dN": -0.518,
+        "via": "laser",
+        "patches": 36,
+        "residualMedian": 0.171,
+        "residualP90": 0.482,
+        "magnitude": 0.706
+      },
+      "applied": {
+        "dE": -0.48,
+        "dN": -0.518
+      }
+    },
+    "2023": {
+      "collection": "orto-o2-2023",
+      "date": "2023-05-11",
+      "season": "leaf-on",
+      "bands": [
+        "red",
+        "green",
+        "blue",
+        "near-infrared"
+      ],
+      "bandEvidence": "TIFF photometric RGB (2) with one unspecified extra sample (ExtraSamples 0, not alpha), 4 x 8 bit, pixel-interleaved",
+      "items": [
+        {
+          "id": "o66025_6025_25_mr23",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2023_O2/o66025_6025_25_mr23.tif",
+          "captureStart": "2023-05-11T07:45:57Z",
+          "captureEnd": "2023-05-11T08:04:31Z",
+          "sourceBytes": 533289677,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 33,
+          "tileHashDigest": "082daf0a7e7699d29ebcd8ce4fecc7603ed6e686e35b53000feb3f3787b592dd"
+        },
+        {
+          "id": "o66025_6050_25_mr23",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2023_O2/o66025_6050_25_mr23.tif",
+          "captureStart": "2023-05-11T08:04:12Z",
+          "captureEnd": "2023-05-11T08:20:50Z",
+          "sourceBytes": 624507685,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 209,
+          "tileHashDigest": "11ebfd171c9f64bcaa0b9940c79cab64a99a8df033badf87c5f6c60ec4b3a39d"
+        },
+        {
+          "id": "o66050_6025_25_mr23",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2023_O2/o66050_6025_25_mr23.tif",
+          "captureStart": "2023-05-11T07:45:35Z",
+          "captureEnd": "2023-05-11T08:04:50Z",
+          "sourceBytes": 679767398,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 87,
+          "tileHashDigest": "767291b6443c130f5b75577f75b652d46b38a643e581a041ea8aebacc23a1f4c"
+        },
+        {
+          "id": "o66050_6050_25_mr23",
+          "href": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2023_O2/o66050_6050_25_mr23.tif",
+          "captureStart": "2023-05-11T08:04:31Z",
+          "captureEnd": "2023-05-11T08:20:29Z",
+          "sourceBytes": 684925316,
+          "stacSha256": null,
+          "software": null,
+          "tilesCached": 551,
+          "tileHashDigest": "312106093862b03371504b2c78d8644c5f1b631597a826fa44e8f064df318070"
+        }
+      ],
+      "windowEpsg3006": [
+        604837.5,
+        6604125.5,
+        606493.5,
+        6607317.5
+      ],
+      "mosaic": {
+        "pixelMetres": 0.32,
+        "width": 5176,
+        "height": 9976,
+        "validFraction": 1,
+        "sha256": "ede10b33730f5307572a22b2bf3d5298dc00903f3edd64fe5b820dafb2d76711"
+      },
+      "registration": {
+        "dE": -0.316,
+        "dN": -0.517,
+        "via": "bright against 2021 bright, then laser",
+        "patches": 80,
+        "residualMedian": 0.093,
+        "residualP90": 0.38,
+        "magnitude": 0.606
+      },
+      "applied": {
+        "dE": -0.316,
+        "dN": -0.517
+      }
+    }
+  },
+  "orthophotosAvailableNotFetched": {
+    "orto-o2-2025": "2025-04-24 RGBI, leaf-off: the newest flight, but bare; the looks read it from the ground's acquisition windows (orthophoto-spring-2025.json)",
+    "orto-o2-2019": "2019-07-14 RGBI (leaf-on), flown before the scan, so it cannot show what stands since"
+  },
+  "terrain": {
+    "baselineGroundManifest": "grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json",
+    "note": "tree bases sample the published terrain the app draws (createGroundHeightLookup over the finest tiles)"
+  },
+  "rawCaches": {
+    "copc": "angsobuild/cache/trees-2026-12-14/copc",
+    "ortho": "angsobuild/cache/trees-2026-12-14/ortho",
+    "rasters": "angsobuild/cache/trees-2026-12-14/rasters",
+    "note": "ignored by git; never committed"
+  }
+}

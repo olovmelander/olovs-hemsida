@@ -16,8 +16,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyReviewedOrthophoto, applyTeeDecisions } from './mapping/reviewed-orthophoto.mjs';
+import { applyReviewedOrthophoto, applySurfaceRedraws, applyTeeDecisions } from './mapping/reviewed-orthophoto.mjs';
 import { APPROACH_REACH, FAIRWAY_STEP, GREEN_STEP, TEE_REACH, goodShotsCalledOut } from '../tools/out-of-bounds-shots.mjs';
+import { applyHardGround, hardGroundLooked, hardGroundProblems, recordStamp } from '../tools/hard-ground-trace.mjs';
 import {
   ORIGIN, M_PER_LAT, M_PER_LON,
   polyLen, polyArea, centroid, pointInPoly, distToLine, ptSeg,
@@ -192,6 +193,31 @@ const laserPonds = (() => { try { return readJSON(path.join(HERE, 'laser-ponds.j
 const dtm = (() => { try { return readJSON(path.join(HERE, 'dtm-features.json')); } catch { return null; } })();
 const laserStreams = (() => { try { return readJSON(path.join(HERE, 'laser-streams.json')); } catch { return null; } })();
 const marking = (() => { try { return readJSON(path.join(HERE, 'marking.json')); } catch { return null; } })();
+/* A channel traced off the laser steps across its trough every few metres: the
+   9th's brook zigzags in 3-7 m teeth where the photo shows one gentle curve. The
+   water the detailed course reads along such a line turns with every tooth, and
+   the blind look of 15 December saw the brook short of the 9th green as broad,
+   angular slabs. A running mean over 5 m either side, on a 1 m resample, keeps
+   every bend longer than about 10 m; the water's own reading still finds the
+   floor within the line's half-width and 1.5 m of it. Measured on the published
+   ground: the 9th brook's strip turns more than 45 degrees between neighbours 16
+   times before and once after, and the channel's median cut is the same (0.57 and
+   0.54 m). OSM's mapped ditches are straight and keep their lines. */
+const smoothTrace = (line, reach = 5) => {
+  const dense = [line[0]];
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [ax, az] = line[i], [bx, bz] = line[i + 1], L = Math.hypot(bx - ax, bz - az);
+    for (let s = 1; s <= L; s++) dense.push([ax + (bx - ax) * s / L, az + (bz - az) * s / L]);
+    if (L - Math.floor(L) > 1e-6) dense.push(line[i + 1]);
+  }
+  const mean = dense.map((p, i) => {
+    const k = Math.min(reach, i, dense.length - 1 - i);
+    let x = 0, z = 0;
+    for (let j = i - k; j <= i + k; j++) { x += dense[j][0]; z += dense[j][1]; }
+    return [x / (2 * k + 1), z / (2 * k + 1)];
+  });
+  return mean.filter((p, i) => i % 2 === 0 || i === mean.length - 1).map(([x, z]) => [Math.round(x * 10) / 10, Math.round(z * 10) / 10]);
+};
 const SUPERSEDED_BY_LASER = new Set(laser ? ['w307899187'] : []);
 const water = [];
 for (const w of osm.water) {
@@ -321,10 +347,10 @@ let model = {
      12th's and 13th's brooks, and the dry dike beside the 10th */
   streams: [
     ...osm.waterway.map(w => ({ id: w.id, line: w.line, kind: w.kind, w: w.kind === 'stream' ? 1.6 : 1.0 })),
-    ...(laserStreams?.streams || []).map(s => ({ id: s.id, line: s.line, kind: s.kind, w: s.kind === 'stream' ? 1.6 : 1.0, hole: s.hole, prov: 'laser' })),
+    ...(laserStreams?.streams || []).map(s => ({ id: s.id, line: smoothTrace(s.line), kind: s.kind, w: s.kind === 'stream' ? 1.6 : 1.0, hole: s.hole, prov: 'laser' })),
     /* and the ditches the valley filter found crossing a playing line that no
        traced watercourse already carried (derive-dtm-features.mjs) */
-    ...(dtm?.ditches || []).map((d, i) => ({ id: `dike-${d.hole}-${i + 1}`, line: d.line, kind: d.kind, w: 1.0, hole: d.hole, prov: 'dtm', meanDepth: d.meanDepth, crossesAt: d.crossesAt })),
+    ...(dtm?.ditches || []).map((d, i) => ({ id: `dike-${d.hole}-${i + 1}`, line: smoothTrace(d.line), kind: d.kind, w: 1.0, hole: d.hole, prov: 'dtm', meanDepth: d.meanDepth, crossesAt: d.crossesAt })),
   ],
   coast: { chains: [], beaches: (osm.sand || []).map(s => ({ id: s.id, ring: s.ring })) },
   /* penalty and out-of-bounds stakes from Lokala regler 2026, placed by the
@@ -379,6 +405,10 @@ let model = {
 const reviewFile = path.join(HERE, 'mapping/orthophoto-review.json');
 if (fs.existsSync(reviewFile)) {
   model = applyReviewedOrthophoto(model, readJSON(reviewFile));
+  /* Rings put right since (14 December 2026): decks onto the laser's level platforms, a fairway end, a bunker's tip and
+     the practice area, each on the evidence in the file. Before the tee decisions, which stand colours on the decks. */
+  const redrawFile = path.join(HERE, 'mapping/surface-redraws.json');
+  if (fs.existsSync(redrawFile)) model = applySurfaceRedraws(model, readJSON(redrawFile));
   /* Pipeline v2's tee decisions (27 November 2026): the card, four photo years and the laser, after the review. */
   const teeDecisionFile = path.join(HERE, 'mapping/tee-decisions.json');
   if (fs.existsSync(teeDecisionFile)) model = applyTeeDecisions(model, readJSON(teeDecisionFile));
@@ -509,6 +539,36 @@ if (fs.existsSync(reviewFile)) {
     h.elev.rise = r1(h.elev.green - h.elev.tee);
   }
   console.log('Adopted orthophoto review:', JSON.stringify(model.orthophotoReview.summary));
+}
+/* The yards, car parks and ways round the club, traced from the photos and the laser (tools/hard-ground-trace.mjs),
+   go into the model here, last, as the tool's --apply puts them: this file writes the model afresh, so an apply run
+   after it was lost at the next reconcile (15 December 2026). Only a record with both its looks and every doubt
+   answered is taken; otherwise the model keeps the mapped ground, and the tool's --check says why. */
+{
+  const recordFile = path.join(HERE, '../geo_data/course-v2/angso/hard-ground/traced-hard-ground.json');
+  const record = fs.existsSync(recordFile) ? readJSON(recordFile) : null;
+  if (record && hardGroundLooked(record) && !hardGroundProblems('angso', { models: false }).length) {
+    model = applyHardGround(model, record.byLayout.angso, recordStamp(record));
+    const t = model.hardGroundTrace;
+    console.log(`hard ground: ${t.areas} areas, ${t.carParks} car parks, ${t.ways} ways moved, ${t.original.parking.length} mapped car parks replaced`);
+  } else if (record) console.log('hard ground: the traced record is not looked at as it is; the model keeps the mapped ground (hard-ground-trace.mjs --ground angso --check)');
+}
+/* The campus model's own paving -- the car parks' gravel, the service yard and the restaurant's terrace, each a
+   site's ground rings in the model receipt -- is draped by Detaljerad 3D alone, and Lätt 3D drew about 3,500 m² of it
+   as grass: the south car park's yard round the outbuilding B09 among it (the first blind look, 15 December 2026). Each
+   ring goes into the model as hardstanding, so both modes paint it; the drape still stands over it in Detaljerad 3D.
+   The range's mat strip (S04) and the kiosk's wooden deck (S05) are no gravel and stay the model's. The hard-ground
+   trace already leaves these rings to the campus (facilityFootprints), so the record it was looked at by is unchanged. */
+{
+  const receipt = readJSON(path.join(HERE, '../apps/golf/public/models/angso/facilities-v1.json'));
+  const o = receipt.coordinateFrame?.originWgs84;
+  if (o?.lat !== model.origin?.lat || o?.lon !== model.origin?.lon) throw new Error('campus paving: the model receipt is in another frame than the course model');
+  const PAVED_SITES = ['S01', 'S02', 'S06', 'S07'];
+  const paving = receipt.facilities.filter(f => PAVED_SITES.includes(f.id)).flatMap(f =>
+    (f.groundSurfaceRingsLocal ?? []).filter(r => r.length >= 3).map((ring, i) =>
+      ({ id: `campus-${f.id}-${i + 1}`, kind: 'hardstanding', material: 'gravel', rings: [ring], prov: 'campus-model' })));
+  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...paving];
+  console.log(`campus paving: ${paving.length} rings of ${PAVED_SITES.join(', ')} as hardstanding`);
 }
 writeJSON(path.join(HERE, 'course-model.json'), model);
 
