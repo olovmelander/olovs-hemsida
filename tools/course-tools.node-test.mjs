@@ -416,10 +416,12 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
 
 test('a rebuild serves a ground before it has a production profile, and an older ground with its own builder', t => {
   const ids = plan => plan.map(step => step.id);
-  // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack
-  assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: false, hasCard: true, published: true });
+  // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack;
+  // since 15 December Ängsö has a production profile too (the release camera draws it), so its stages and release follow
+  assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: true, hasCard: true, published: true });
   const own = ids(rebuildPlan('angso'));
-  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'rock', 'hard-ground', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough']);
+  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'rock', 'hard-ground', 'pin', 'configure', 'stages', 'promote', 'register', 'prune',
+    'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(!own.includes('trace'), 'its outlines are an export of its model: the tracer must never run over them');
 
   // a new ground has its card and its decisions long before its profile: the outlines are traced from the card alone
