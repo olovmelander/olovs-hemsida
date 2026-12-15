@@ -28,7 +28,8 @@ the laser under every deck, a blind second look, and a decision file for every t
 - **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning.; benchmark unavailable for r1. Its review has written no summary yet.
 - **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,653 triangles.
 - **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84653 exceeds advisory budget 80000.
-- **Release:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
+- **Release:** admitted on the blind review of 2026-12-15.
+- **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
   - `angso-mark-08-1`: Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
   - `angso-mark-08-2`: Hole 8's Gul stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
@@ -82,7 +83,8 @@ the laser under every deck, a blind second look, and a decision file for every t
   ground and the mapped ways it follows out, so the cart paths beside holes far from the clubhouse stay rough (the blind
   look of 15 December found four: past a green, beside a fairway in two places, and toward a forward tee); one past a
   green inside the club's zone is drawn in four gravel pieces where it is open. What would fix it: trace the unmapped
-  cart paths beside play, from the photos and the laser, as the hard ground is traced.
+  cart paths beside play, from the photos and the laser, as the hard ground is traced. Where a traced way reaches the
+  end of the club's 150 m it ends in the rough (beside the 9th and left of the 18th green, the second look).
 - **Four small hard-ground misdraws, all minor:** the mapped footpath from the north to the clubhouse ends at its
   north-east corner, about 15 m from where the photo's path meets the building, and the camping ground's service track
   w519173720 is mapped about 8 m north of the red gravel road it serves, and a 15 m wedge stands where an unmapped field
@@ -100,7 +102,31 @@ the laser under every deck, a blind second look, and a decision file for every t
   shapes about twice a trunk's width, 60 to 150 m out, most likely one species' impostor drawn without its leaves.
   Shared tree drawing, not Ängsö's data; the graphics change of 15 December did not add them (measured on Tjusta). What
   would fix it: draw the 1st's approach with `?distanthero=0`, `?treeset=v1` and `?treemesh=full` to see which switch
-  changes them, then fix that drawing.
+  changes them, then fix that drawing. The second look of 15 December found the same far band behind the 11th green
+  drawn as pale, washed-out crowns.
+- **The creeks show as pools and, from above, as dashes in Detaljerad 3D** (the second blind look of 15 December: in
+  front of the 9th green, along the 10th, 12th, 13th and 18th). The creeks traced off the laser are cut less than 0.25 m
+  deep in places (0.19-0.22 m for 8 m and 4 m in front of the 9th green), and every course draws a channel's water only
+  where its cut reaches 0.25 m (`stream-water.mjs`): 19 of the 20 dry gaps on Ängsö's creeks are this, one is a
+  crossing. Lätt 3D strokes the whole line. What would fix it: carry a creek's water across short shallow gaps, a shared
+  rule (every course baked again and Tjusta reviewed), or measure the shallow channels on the ground.
+- **Water over the shore wood west of the 5th and over a wet meadow south-east of the 7th:** Mälaren's bay is drawn past
+  its shore onto the shore plain where the alders stand, with the far sheet's blocky edge, and a level flat the laser
+  found in a wet meadow is drawn as a pond with its trees standing in it (the second blind look of 15 December; both
+  were in the first look's pictures). Neither is a traced body. What would fix it: trace the bay's shore
+  (`water-trace.mjs`) and decide the meadow not water (`water-decisions.json`).
+- **In Vinter the fairways' mowing stripes show through the snow** (shared): the mown passes tilt the ground's lighting
+  normal, and under winter's low sun that lights the snow in stripes (`?mow=0` takes them away; measured on the 1st). The
+  graphics session's fix fades the tilt by the snow's share (`snow.mjs`), released after Ängsö.
+- **On the phone map, trees beside the long shelter and the range shelter reach over their roofs** (the third blind
+  look of 15 December). Detaljerad 3D leaves out a tree whose crown hangs over a club building below its roof, or that
+  stands on the campus paving (`isFacilityTreeObstruction` in `scenery/angso.js`); the phone map's tree record leaves
+  out only trees whose trunk stands inside a building. What would fix it: replay the whole rule in the map's tree record
+  (`course-tree-draw-proof.mjs`), with each building's roof top from its model and each species' crown base.
+- **Hut B08's deck is missing on the phone map,** though its faces are in the map's building record; not yet measured
+  whether the map's ground stands over it or the faces are left out.
+- **The courtyard canopies' roofs (B05, B06) are a plain orange without the tiles** of the clubhouse beside them, and
+  one gable face draws black in shade: to be put right when the campus models are rebuilt.
 - **One rock outline may not be rock:** 36 m² on a reddish-brown mound in a grazed meadow (rock sheet t605312_6605952),
   perhaps a heather-covered knoll or a clearance cairn.
 - **The trees are automatic,** the campus model is 84,653 triangles against an advisory 80,000, and the release is advisory
@@ -121,11 +147,12 @@ the laser under every deck, a blind second look, and a decision file for every t
   car parks and forecourt round the clubhouse, drawn by the campus model, and the traced paths and roads round them.
 - **The 9th's brook in front of the green** (approach view): the brooks and ditches traced off the laser follow one
   smooth line since 15 December; the brook's water was drawn as angular slabs along a line that zigzagged across its
-  trough.
-- **The club in Lätt 3D:** the club's buildings drawn from the models' own faces (open carports and shelters on posts,
-  the dormers, the hall's pitched roof), and the car parks, the service yard and the restaurant's terrace painted as the
-  campus model drapes them, and no tree standing inside a club building (its own tree record, baked since 15 December
-  from the detailed course's planter: 74 trees it leaves out, 9 of them in the shelters, carports and sheds).
+  trough. It still shows as three pools where its cut is shallow (see the creeks above).
+- **The club in Lätt 3D:** the club's buildings drawn from the models' own faces with every part (open carports and
+  shelters on posts, the dormers with their fronts and windows, the stair's railings, the hall's pitched roof), and the
+  car parks, the service yard and the restaurant's terrace painted as the campus model drapes them, and no tree
+  trunk inside a club building (its own tree record, baked since 15 December from the detailed course's planter: 74
+  trees it leaves out, 9 of them in the shelters, carports and sheds).
 - **The greens:** all 18 sit on the putting surface inside the collar on both spring photos (2023, 2025), September's
   hand tracing at its best.
 
