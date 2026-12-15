@@ -1,0 +1,247 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "what": "Measurements answering Tjusta's blind look on the ditch-gap and wetland-flat build (branch angso/full-2026-12-15, capture 37fbafb56b4b). The admitted capture it is compared with is 072272eba6eb (commit ba16c413).",
+ "frame": "EPSG:3006 east and north; the course model's local frame is x = E - 669130.5, z = 6611250.5 - N",
+ "unchangedFromAdmittedCapture": {
+  "method": "mean absolute difference per pixel, grey levels 0-255 averaged over the three channels, between this capture's sheet and the admitted capture's sheet of the same view, and the share of pixels more than 20 levels apart",
+  "tjusta-h08.jpg": {
+   "mean": 0.61,
+   "over20Percent": 0.008
+  },
+  "tjusta-h08-map.jpg": {
+   "mean": 0.03,
+   "over20Percent": 0.019
+  },
+  "tjusta-h08-top.jpg": {
+   "mean": 1.18,
+   "over20Percent": 0.01
+  },
+  "tjusta-site-range-shelter-map.jpg": {
+   "mean": 7.35,
+   "over20Percent": 6.082
+  },
+  "tjusta-site-clubhouse-map.jpg": {
+   "mean": 0.04,
+   "over20Percent": 0.027
+  },
+  "tjusta-site-clubhouse-terrace-map.jpg": {
+   "mean": 6.37,
+   "over20Percent": 7.536
+  },
+  "tjusta-winter-campus.jpg": {
+   "mean": 1.33,
+   "over20Percent": 0.278
+  },
+  "tjusta-winter-play.jpg": {
+   "mean": 0.97,
+   "over20Percent": 0.259
+  },
+  "tjusta-h03-approach.jpg": {
+   "mean": 1.58,
+   "over20Percent": 0.117
+  },
+  "tjusta-h16-map.jpg": {
+   "mean": 0.43,
+   "over20Percent": 0.426
+  },
+  "tjusta-h17.jpg": {
+   "mean": 0.72,
+   "over20Percent": 0.144
+  },
+  "tjusta-h17-top.jpg": {
+   "mean": 1.03,
+   "over20Percent": 0.011
+  },
+  "tjusta-h17-approach.jpg": {
+   "mean": 1.2,
+   "over20Percent": 0.037
+  },
+  "tjusta-site-practice-green-range-map.jpg": {
+   "mean": 3.56,
+   "over20Percent": 0.764
+  },
+  "tjusta-site-practice-green-chipping-map.jpg": {
+   "mean": 0.04,
+   "over20Percent": 0.027
+  },
+  "tjusta-site-chipping-target-1-map.jpg": {
+   "mean": 0.04,
+   "over20Percent": 0.027
+  },
+  "tjusta-site-chipping-target-3-map.jpg": {
+   "mean": 0.04,
+   "over20Percent": 0.027
+  },
+  "tjusta-site-practice-green-range-detailed.jpg": {
+   "mean": 1.21,
+   "over20Percent": 0.053
+  },
+  "tjusta-site-practice-green-chipping-detailed.jpg": {
+   "mean": 0.71,
+   "over20Percent": 0.007
+  },
+  "note": "This build joins a ditch's dry stretches of up to 12 m whose channel is cut at least half the rule's depth (stream-water.mjs bridgeMetres), and stops a level flat on mapped wetland from being drawn as a lake (v2-flat-water.mjs). The phone map's code is unchanged; its light and wind differ between the two captures."
+ },
+ "h08Ditch": {
+  "record": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13c.json (reach eighth-grassed-crossing, 78.5-126 m along way w293867826, type no-distinct-open-water)",
+  "photos": "On the 2019, 2021, 2023 and 2025 photos the stretch is worn turf and a diagonal path with no distinguishable water (water/review-2026-12-06/hole-08-crossing.json).",
+  "rule": "A ditch is drawn where its channel is cut at least 0.25 m; a dry stretch of up to 12 m is joined where every sample is cut at least 0.125 m.",
+  "reaches": {
+   "eighth-grassed-crossing": {
+    "from": [
+     669214.8,
+     6610653.3
+    ],
+    "to": [
+     669250.3,
+     6610684.8
+    ],
+    "samples": 24,
+    "wetSamples": 4,
+    "cutMetres": {
+     "min": 0.07,
+     "median": 0.19,
+     "max": 0.38
+    }
+   },
+   "eighth-vegetated-channel": {
+    "from": [
+     669250.8,
+     6610684.3
+    ],
+    "to": [
+     669257.9,
+     6610697.9
+    ],
+    "samples": 16,
+    "wetSamples": 16,
+    "cutMetres": {
+     "min": 0.92,
+     "median": 1.25,
+     "max": 1.28
+    }
+   }
+  }
+ },
+ "siloHeap": {
+  "silo": {
+   "e": 669164.5,
+   "n": 6611305.3,
+   "groundMetres": 21.51
+  },
+  "highestRise": {
+   "e": 669148.5,
+   "n": 6611307.3,
+   "rel": 1.46
+  },
+  "photos": "On the 2023 and 2025 orthophotos (Lantmäteriet, cropped on a 5 m grid; the crops are not kept, the imagery stays private) a grey pad of concrete and rubble, about 10 by 5 m, lies against the silo's west side under its shadow; the laser stands it 1.46 m over the yard round it.",
+  "modes": "Both modes stand the same laser ground; the phone map draws its relief twice over and paints this pad grey from its ground colour, the detailed course paints it as the yard and the grass round it."
+ },
+ "h17Surround": {
+  "greenCentre": [
+   669421.4,
+   6611495.3
+  ],
+  "groundMetres": 18.03,
+  "sectorsMetresRelativeToGreen": {
+   "east": {
+    "at10": 0.29,
+    "at20": 0.14,
+    "at30": -1.71,
+    "at40": -2.7
+   },
+   "south": {
+    "at10": 0.01,
+    "at20": -0.6,
+    "at30": -0.56,
+    "at40": 0.38
+   },
+   "west": {
+    "at10": -0.11,
+    "at20": 0.09,
+    "at30": 0.15,
+    "at40": 0.11
+   },
+   "north": {
+    "at10": 0.31,
+    "at20": 0.8,
+    "at30": 1.15,
+    "at40": 2.38
+   }
+  },
+  "within6to20Metres": {
+   "max": 1.25,
+   "min": -0.78
+  },
+  "sectors": "east, south, west and north of the green centre at 10, 20, 30 and 40 m; the course frame's z runs south",
+  "answer": "No raised ring: the ground falls 1.7-2.7 m away to the east past 30 m, rises up the slope to the north (0.8 m at 20 m, 2.4 m at 40 m), and lies within 0.6 m of the green to the south and west. Within 6-20 m of the centre it ranges from -0.78 to +1.25 m, the high side only to the north and north-west."
+ },
+ "h16Card": {
+  "source": "tjustabuild/reference/club-scorecard-git-2026.json",
+  "hole16": {
+   "par": 5,
+   "index": 16,
+   "yellowMetres": 395,
+   "redMetres": 350
+  }
+ },
+ "h03Rock": {
+  "record": "geo_data/course-v2/tjusta/rock/traced-rock.json",
+  "area": {
+   "index": 3,
+   "centre": [
+    669635.2,
+    6611901.4
+   ],
+   "squareMetres": 22.3
+  },
+  "stone": {
+   "index": 4,
+   "e": 669634.92,
+   "n": 6611903.04,
+   "length": 3,
+   "width": 2.91,
+   "height": 0.66,
+   "source": "laser"
+  },
+  "photo": "The 2025 photo shows a pale bare patch at the edge of the trees there; the traced rock record holds it (looked and blind-reviewed with the rock trace of 14 December)."
+ },
+ "siloCapSnow": {
+  "picture": "tjusta-winter-campus.jpg of this capture",
+  "model": "apps/golf/public/models/tjusta/facilities-v1.json: node Tjusta-FarmSilo-facade_silo_cap, 96 vertices at 33.65-33.85 m, every normal straight up, near-black (0.06); it takes roof snow by the shared rule (building-paint.mjs groundModel, snowOnRoof)",
+  "boxes": {
+   "cap": [
+    514,
+    173,
+    540,
+    176
+   ],
+   "body": [
+    514,
+    179,
+    540,
+    199
+   ],
+   "snowGround": [
+    600,
+    290,
+    639,
+    309
+   ],
+   "roof": [
+    320,
+    225,
+    339,
+    234
+   ]
+  },
+  "meanGrey": {
+   "cap": 169,
+   "body": 80.4,
+   "snowGround": 180.4,
+   "roof": 155.4
+  },
+  "answer": "The cap is the thin pale ellipse at the silo top: as bright as the snow round it and brighter than a snowed roof, where the red wall below it reads 80. Seen from the campus camera the 4.6 m cap shows as a sliver."
+ }
+}
