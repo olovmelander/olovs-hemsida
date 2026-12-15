@@ -226,7 +226,7 @@ function instancedBakeViews(camera, radius, centreY, count, geometries, material
 /* `into`: an atlas this bake made before, baked again in place -- the same targets, framing and
    textures, so every material that reads it follows. `bare`: the wood alone, no crown (a broadleaf
    in winter, engine/snow.mjs); its frames keep the leafy tree's framing, so a billboard keeps its size. */
-export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage = null, framesPerSide = null, frameSize = null, into = null, bare = false } = {}) {
+export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage = null, framesPerSide = null, frameSize = null, into = null, bare = false, vertexBark = false } = {}) {
   if (!renderer || !crown || !trunk) throw new TypeError('bakeImpostorAtlas needs the renderer and both template geometries');
   if (into) ({ framesPerSide, frameSize } = into);
   const openCrown = foliage?.playingHeight && foliage.key === 'bjork';
@@ -276,7 +276,13 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
   const crownAlbedo = new THREE.MeshBasicNodeMaterial();
   crownAlbedo.colorNode = attribute('color', 'vec3');
   const trunkBase = new THREE.Color(trunkColor);
-  const trunkVertexColour = Boolean(foliage?.woodland && trunk.getAttribute('color'));
+  /* THE BARK IS THE MEASURED MEAN (`trunkColor`). The woodland wood's vertex colours tint the
+     mesh's bark texture; baked alone, without it, the lower trunks came out near black and the
+     grey dead twigs lay over the crowns as pale specks, so far pines beside play read as dark
+     columns (Ängsö 1's approach, 15 December: against the Full meshes the forced impostors
+     differed by 9.2 luma levels with vertex bark and 8.0 with the mean, 5.1% and 3.9% of the
+     tree band past 40 levels). `vertexBark` is the 14 December bake, for comparison only. */
+  const trunkVertexColour = Boolean(vertexBark && foliage?.woodland && trunk.getAttribute('color'));
   const trunkAlbedo = new THREE.MeshBasicNodeMaterial(trunkVertexColour ? { vertexColors: true } : { color: trunkBase });
   if (trunkVertexColour) trunkAlbedo.colorNode = attribute('color', 'vec3');
   /* the normal in the tree's frame, and the crown mask in alpha. The mesh

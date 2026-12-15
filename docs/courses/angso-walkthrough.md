@@ -28,7 +28,7 @@ the laser under every deck, a blind second look, and a decision file for every t
 - **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning.; benchmark unavailable for r1. Its review has written no summary yet.
 - **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,653 triangles.
 - **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84653 exceeds advisory budget 80000.
-- **Release:** admitted on the blind review of 2026-12-15.
+- **Release:** blind review blocked (capture belongs to another served candidate, renderer or view specification).
 - **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
   - `angso-mark-08-1`: Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
@@ -99,11 +99,13 @@ the laser under every deck, a blind second look, and a decision file for every t
   cladding. The builder pins its terrain input by checksum (`model-inputs.json`), and Lantmäteriet re-issued tile 660_60
   on 14 September 2026, so the rebuild waits for the owner to approve re-pinning it.
 - **Dark columns among the far trees** on the 1st and right of the range (the blind look of 15 December): dark brown
-  shapes about twice a trunk's width, 60 to 150 m out, most likely one species' impostor drawn without its leaves.
-  Shared tree drawing, not Ängsö's data; the graphics change of 15 December did not add them (measured on Tjusta). What
-  would fix it: draw the 1st's approach with `?distanthero=0`, `?treeset=v1` and `?treemesh=full` to see which switch
-  changes them, then fix that drawing. The second look of 15 December found the same far band behind the 11th green
-  drawn as pale, washed-out crowns.
+  shapes about twice a trunk's width, 60 to 150 m out; and the second look found the same far band behind the 11th green
+  drawn as pale, washed-out crowns. Both were the impostors' bark: since the graphics overhaul the far trees' baked
+  pictures took each trunk's own vertex colours, which for the realistic trees hold dark wood and white flecks, where
+  the mesh draws the bark's measured mean. Fixed by 15049ef6 (`tree-impostor.mjs` bakes the measured mean again). On the
+  1st's approach with every tree forced to its picture, the trees' mean difference from the full meshes fell from 9.2
+  to 8.0 grey levels; behind the 11th green the pale pixels fell from 10.4 to 3.3 in 10,000, the meshes' own 3.1. It
+  clears at Ängsö's next blind look.
 - **The creeks show as pools and, from above, as dashes in Detaljerad 3D** (the second blind look of 15 December: in
   front of the 9th green, along the 10th, 12th, 13th and 18th). The creeks traced off the laser are cut less than 0.25 m
   deep in places (0.19-0.22 m for 8 m and 4 m in front of the 9th green), and every course draws a channel's water only
@@ -116,8 +118,10 @@ the laser under every deck, a blind second look, and a decision file for every t
   were in the first look's pictures). Neither is a traced body. What would fix it: trace the bay's shore
   (`water-trace.mjs`) and decide the meadow not water (`water-decisions.json`).
 - **In Vinter the fairways' mowing stripes show through the snow** (shared): the mown passes tilt the ground's lighting
-  normal, and under winter's low sun that lights the snow in stripes (`?mow=0` takes them away; measured on the 1st). The
-  graphics session's fix fades the tilt by the snow's share (`snow.mjs`), released after Ängsö.
+  normal, and under winter's low sun that lights the snow in stripes (`?mow=0` takes them away; measured on the 1st).
+  Fixed by f8daefc8 (`snowHidesLay` in `snow.mjs`): where the snow lies, a pass or a rake tilts no light. On the 1st's
+  winter view the mowing's whole effect fell from 1.18 to 0.35 grey levels a pixel against `?mow=0`, and what is left
+  lies in the swaying crowns, not on the snow. It clears at Ängsö's next blind look.
 - **On the phone map, trees beside the long shelter and the range shelter reach over their roofs** (the third blind
   look of 15 December). Detaljerad 3D leaves out a tree whose crown hangs over a club building below its roof, or that
   stands on the campus paving (`isFacilityTreeObstruction` in `scenery/angso.js`); the phone map's tree record leaves

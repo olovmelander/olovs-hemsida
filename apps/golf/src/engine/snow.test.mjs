@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { vec3, vec4, float } from 'three/tsl';
-import { SNOW, isBroadleaf, snowOnGround, snowOnCrown, snowOnRoof, setSnowDrawn } from './snow.mjs';
+import { SNOW, isBroadleaf, snowOnGround, snowOnCrown, snowOnRoof, snowHidesLay, setSnowDrawn } from './snow.mjs';
 import { ATMOSPHERE_PRESETS } from './atmosphere-presets.mjs';
 import { paintedAtmosphere } from './painted-world-palette.mjs';
 import { setPaintedWorldLighting, paintedSnow, paintedSeason } from './painted-world-lighting.mjs';
@@ -84,6 +84,17 @@ describe('winter (snow.mjs)', () => {
     const impostor = fs.readFileSync(new URL('./tree-impostor.mjs', import.meta.url), 'utf8');
     expect(mesh).toMatch(/m\.colorNode=paintedFoliageColour\(\{key,normal:lightNormal/);
     expect(impostor).toMatch(/paintedFoliageColour\(\{key:atlas\.foliage\.key,normal:nWorld/);
+  });
+  it('hides the mown passes\' and the rake\'s tilt of the light where it lies, so a low sun draws no stripes on it', () => {
+    const lay = snowHidesLay(vec3(0, 1, 0));
+    expect(lay).not.toBe(null);
+    setSnowDrawn(false);
+    try { expect(snowHidesLay(vec3(0, 1, 0)).value).toBe(0); } finally { setSnowDrawn(true); }
+    const here = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
+    expect(here('./material.js')).toMatch(/import \{ snowOnGround, snowHidesLay \} from '\.\/snow\.mjs';/);
+    expect(here('./material.js')).toMatch(/^\s+snowHidesLay,$/m);
+    expect(here('./ground-material-core.mjs')).toMatch(/const lay = shading\.snowHidesLay \? materialSlope\.mul\(oneMinus\(shading\.snowHidesLay\(normalWorld\)\)\) : materialSlope;/);
+    expect(here('./ground-material-core.mjs')).toMatch(/vec4\(lay\.x, 0, lay\.y, 0\)/);
   });
   it('draws nothing with ?snow=0: every colour passes through unchanged', () => {
     setSnowDrawn(false);

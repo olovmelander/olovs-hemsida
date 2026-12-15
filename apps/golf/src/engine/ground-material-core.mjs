@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import {
   float, vec2, vec3, attribute, texture, positionWorld, cameraPosition,
   mix, smoothstep, clamp, abs, sin, oneMinus, fwidth, dFdx, dFdy,
-  saturate, step, max, vec4, select, floor, normalize, cameraViewMatrix, cos,
+  saturate, step, max, vec4, select, floor, normalize, cameraViewMatrix, cos, normalWorld,
 } from 'three/tsl';
 
 import { SURFACE, surfaceTransitionWidthMetres } from './surface.js';
@@ -1228,8 +1228,10 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
         if (turfBump) material.normalNode = tour.normal;
       }
       if (materialSlope) {
+        /* the snow lies over the blades: where it lies whole, a pass or a rake tilts no light */
+        const lay = shading.snowHidesLay ? materialSlope.mul(oneMinus(shading.snowHidesLay(normalWorld))) : materialSlope;
         const n = normalize(material.normalNode);
-        const tilt = cameraViewMatrix.mul(vec4(materialSlope.x, 0, materialSlope.y, 0)).xyz;
+        const tilt = cameraViewMatrix.mul(vec4(lay.x, 0, lay.y, 0)).xyz;
         material.normalNode = normalize(n.add(tilt.sub(n.mul(n.dot(tilt)))));
       }
     }

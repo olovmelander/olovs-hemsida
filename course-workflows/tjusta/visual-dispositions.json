@@ -148,6 +148,34 @@
       "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
       "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
       "observation": "No cup or flag is visible on the chipping-area practice green in the detailed view or in its phone map; the images cannot show whether a hole marker is expected there."
+    },
+    {
+      "sheet": "tjusta-h03",
+      "kind": "needs-data",
+      "source": "tjustabuild/course-model.json",
+      "next": "Draw a wood's floor to the laser's own canopy edge (crowns over 2.5 m) rather than the mapped outline's straight sides, or fade it out over its last few metres, as a shared ground rule.",
+      "observation": "In the overhead detailed panel (native top), the ground beneath the tree stands left of the hole line and below the tee is painted as darker polygons with straight, hard-cut edges (bottom centre around the tee and the strip running up toward the green), a visible texture fault instead of a soft forest-floor transition."
+    },
+    {
+      "sheet": "tjusta-h08",
+      "kind": "needs-data",
+      "source": "apps/golf/src/engine/ground-material-core.mjs",
+      "next": "Lay a tee's passes on a coordinate measured from the tee itself (or the hole line's own start), not from the world origin, so a bearing step cannot shift them; the atlas's lateral distance alone bends them behind the line's start.",
+      "observation": "In the detailed tee panel (native tee), a thin dark seam line runs diagonally across the teeing surface from the centre toward the lower right, past the right yellow marker, where the main tee meets the second tee area; it looks like a mesh or texture seam on the playing surface."
+    },
+    {
+      "sheet": "tjusta-h18",
+      "kind": "needs-data",
+      "source": "packages/course-geo/mapping/trace-rock.py",
+      "next": "Keep a rule stone's whole footprint inside its rock area and clear of mapped ground (inset by half its length, not 0.3 m), then retrace the rock of Tjusta, Johannesberg and Ängsö and look at the moved stones.",
+      "observation": "In the detailed tee panel (native tee), a large low-poly grey boulder sits on the mown tee surface at the lower left, just inside the left yellow marker, so it intrudes into the teeing area; the photograph shows rock beside the tees but not on the teeing ground."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "A dated geolocated ground photograph or current club pin plan locating cups on the putting green by the range.",
+      "observation": "In the detailed panel, the practice green by the range shows no cups or flags (the phone map shows none either); the images cannot tell whether holes are meant to be marked on this practice green."
     }
   ]
 }
