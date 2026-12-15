@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "kind": "pilot-canopy-rasters",
+  "groundId": "angso",
+  "reviewId": "review-2026-12-14",
+  "builtFrom": {
+    "laserCampaigns": "geo_data/course-v2/angso/acquisition/laser-campaigns-2026-12-14.json",
+    "laserCampaignsSha256": "3fc2b93bc1a1087f3545772f0919b8d3c84dd1e4bad52a499e8b0285260cf22a",
+    "items": [
+      {
+        "itemId": "21c036-66025_6025_25",
+        "sha256": "b6f878df6ffaf04dd498da650e1e3d200612beeb184366c57b605b16e44b22e6",
+        "windowEpsg3006": [
+          604837.5,
+          6604125.5,
+          605000,
+          6605000
+        ],
+        "nodes": 19,
+        "decodedPoints": 558150,
+        "pointsInWindow": 205653,
+        "firstReturns": 149063,
+        "byClass": {
+          "1": 74537,
+          "2": 121492,
+          "7": 34,
+          "9": 9590
+        },
+        "headerPointCount": 11006659
+      },
+      {
+        "itemId": "21c036-66025_6050_25",
+        "sha256": "ddeb4555c736fd3cba57abfa1e8fe7bf6591c894623fd129ef2c85ec1bc58ac1",
+        "windowEpsg3006": [
+          605000,
+          6604125.5,
+          606493.5,
+          6605000
+        ],
+        "nodes": 324,
+        "decodedPoints": 3905727,
+        "pointsInWindow": 3215894,
+        "firstReturns": 2506070,
+        "byClass": {
+          "1": 1194052,
+          "2": 1857210,
+          "7": 410,
+          "9": 162953,
+          "17": 1132,
+          "18": 137
+        },
+        "headerPointCount": 20520237
+      },
+      {
+        "itemId": "21c036-66050_6025_25",
+        "sha256": "5be7f3425d0f1d4d63e3ee5e51f97dfb012b40abfa29aeff0c8e1f4fe151a77f",
+        "windowEpsg3006": [
+          604837.5,
+          6605000,
+          605000,
+          6607317.5
+        ],
+        "nodes": 135,
+        "decodedPoints": 1501950,
+        "pointsInWindow": 693000,
+        "firstReturns": 524521,
+        "byClass": {
+          "1": 325190,
+          "2": 367464,
+          "7": 346
+        },
+        "headerPointCount": 14432036
+      },
+      {
+        "itemId": "21c036-66050_6050_25",
+        "sha256": "1f9c948a467a509bcdb671cc578880872edc3a9f296a9590a9778fc91e9137a5",
+        "windowEpsg3006": [
+          605000,
+          6605000,
+          606493.5,
+          6607317.5
+        ],
+        "nodes": 223,
+        "decodedPoints": 8365741,
+        "pointsInWindow": 7839513,
+        "firstReturns": 6580055,
+        "byClass": {
+          "1": 2621662,
+          "2": 5214885,
+          "7": 1564,
+          "9": 1398,
+          "18": 4
+        },
+        "headerPointCount": 12581802
+      }
+    ]
+  },
+  "windowEpsg3006": [
+    604837.5,
+    6604125.5,
+    606493.5,
+    6607317.5
+  ],
+  "innerWindowEpsg3006": [
+    604897.5,
+    6604185.5,
+    606433.5,
+    6607257.5
+  ],
+  "points": {
+    "total": 11954060,
+    "noiseDropped": 2495,
+    "clippedAbove60m": 7,
+    "unreferenced": 0
+  },
+  "innerDensity": {
+    "cells": 18874368,
+    "squareMetres": 4718592,
+    "allReturnsPerSquareMetre": 2.275,
+    "firstReturnsPerSquareMetre": 1.867,
+    "emptyCellFraction050": 0.6208,
+    "voidFractionAfterPitFree": 0.02567,
+    "emptyCellFraction100": 0.156
+  },
+  "pitFree": {
+    "parameters": {
+      "thresholdsMetres": [
+        0,
+        2,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "radiusMetres": 1.5,
+      "groundRadiusMetres": 2,
+      "minimumQuadrants": 3,
+      "pit": {
+        "minimumHeightMetres": 2,
+        "absoluteMetres": 1.5,
+        "relativeFraction": 0.25,
+        "passes": 2
+      }
+    },
+    "layers": [
+      {
+        "thresholdMetres": 0,
+        "radiusMetres": 2,
+        "seedCells": 7976636,
+        "filledCells": 12560540,
+        "cellsRaised": 0
+      },
+      {
+        "thresholdMetres": 2,
+        "radiusMetres": 1.5,
+        "seedCells": 1985580,
+        "filledCells": 3369813,
+        "cellsRaised": 2493385
+      },
+      {
+        "thresholdMetres": 5,
+        "radiusMetres": 1.5,
+        "seedCells": 1638224,
+        "filledCells": 2824154,
+        "cellsRaised": 522383
+      },
+      {
+        "thresholdMetres": 10,
+        "radiusMetres": 1.5,
+        "seedCells": 1124577,
+        "filledCells": 2021226,
+        "cellsRaised": 621358
+      },
+      {
+        "thresholdMetres": 15,
+        "radiusMetres": 1.5,
+        "seedCells": 597224,
+        "filledCells": 1089888,
+        "cellsRaised": 417100
+      },
+      {
+        "thresholdMetres": 20,
+        "radiusMetres": 1.5,
+        "seedCells": 185603,
+        "filledCells": 319542,
+        "cellsRaised": 169557
+      },
+      {
+        "thresholdMetres": 25,
+        "radiusMetres": 1.5,
+        "seedCells": 13311,
+        "filledCells": 17090,
+        "cellsRaised": 11724
+      },
+      {
+        "thresholdMetres": 30,
+        "radiusMetres": 1.5,
+        "seedCells": 23,
+        "filledCells": 9,
+        "cellsRaised": 9
+      }
+    ],
+    "pitCellsFilled": 880193,
+    "emptyCells050": 13167172,
+    "voidCells050": 604053
+  },
+  "groundCheck": {
+    "statement": "cloud ground (mean of class 2/9 returns per 1 m cell, measured cells only) minus the published RH2000 terrain the app draws, inner window, every measured cell",
+    "publishedGroundManifest": "grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json",
+    "samples": 3528328,
+    "medianMetres": 0,
+    "meanMetres": 0.002,
+    "p05Metres": -0.063,
+    "p95Metres": 0.077,
+    "absoluteMedianMetres": 0.018,
+    "absoluteP95Metres": 0.095,
+    "absoluteP99Metres": 0.163
+  },
+  "files": {
+    "chmPitFree": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/chm-pitfree-050.bin",
+      "sha256": "32d323d5a5c73f3495bb237433580f043d1042a7f21c830c2baac3e621889d52"
+    },
+    "chmHighest": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/chm-highest-050.bin",
+      "sha256": "39644cead895cd0a1230fdc049ef4d23886ba26292fb61279d6ae1867fb6ae88"
+    },
+    "returnsAll": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/returns-all-050.bin",
+      "sha256": "8c309bac431350f4ce66cb255e4f933d1e3e3184f5c833d7dba097837c527524"
+    },
+    "returnsFirst": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/returns-first-050.bin",
+      "sha256": "bf6d4ec7e8206a52129d7c4b682774dfb0bdd535d8ccd6a95210eb2db6d9e222"
+    },
+    "returnsGround": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/returns-ground-050.bin",
+      "sha256": "640158ba010ddb86a35067f09c23d723398678463582f2e904a2486fb9e988ea"
+    },
+    "emptyCells": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/empty-050.bin",
+      "sha256": "d81d27e1b03b27086585c8aa8113eedf30185e491a9242f553f180bd7c5821cc"
+    },
+    "groundCloud": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/ground-cloud-100.bin",
+      "sha256": "c3b9a1bf5d93abf9b0c861a3ed0d2d59991b73a03ba6f7d30fda0f38d485fcf1"
+    },
+    "groundFillDistance": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/ground-fill-100.bin",
+      "sha256": "62bd60fc997c4c017c52f7192598268a30f3a65cc4784067a9ffbdbf0d341c06"
+    },
+    "chmLegacy": {
+      "file": "angsobuild/cache/trees-2026-12-14/rasters/chm-legacy-100.bin",
+      "sha256": "1432b3aac95c2f68d0896cea1b944688e0bf63a5b7b3dfd85698a5bf634da265"
+    }
+  },
+  "elapsedSeconds": 49.4
+}

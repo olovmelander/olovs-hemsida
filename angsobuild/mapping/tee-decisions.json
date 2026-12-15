@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "groundId": "angso",
  "decidedOn": "2026-11-27",
- "method": "Pipeline v2: the deck from the evidence (September's review, or the card with four photo years and the laser where they disagree), the place on it from the card, measured as the shared tracer measures. Decks never move.",
+ "method": "Pipeline v2: the deck from the evidence (September's review, or the card with four photo years and the laser where they disagree), the place on it from the card, measured as the shared tracer measures. Decks move only where surface-redraws.json redraws them.",
  "sources": {
   "card": "angsobuild/card.json (Scorekort-2023)",
   "photos": "angsobuild/run-ortho-intake.mjs: 2025-04-24, 2023-05-11, 2021-04-14, 2019-07-14",
@@ -155,8 +155,8 @@
    "surface": "platform",
    "deck": "lm-angso-03-physical-tee-02",
    "at": [
-    605885.95,
-    6604764.07
+    605886.42,
+    6604765.08
    ],
    "confidence": "high",
    "identity": "guide-orthophoto-correspondence",
@@ -168,8 +168,8 @@
    "surface": "platform",
    "deck": "lm-angso-03-physical-tee-02",
    "at": [
-    605878.36,
-    6604766.6
+    605879.53,
+    6604769.39
    ],
    "confidence": "high",
    "identity": "guide-orthophoto-correspondence",
@@ -285,8 +285,8 @@
    "surface": "platform",
    "deck": "lm-angso-06-physical-tee-03",
    "at": [
-    606099.53,
-    6604879.95
+    606100.98,
+    6604881.99
    ],
    "confidence": "medium",
    "identity": "guide-orthophoto-correspondence",
@@ -623,8 +623,8 @@
    "surface": "fairway",
    "deck": null,
    "at": [
-    605702.21,
-    6605919.93
+    605701.65,
+    6605921.91
    ],
    "confidence": "medium",
    "identity": "guide-orthophoto-correspondence",
@@ -662,8 +662,8 @@
    "surface": "platform",
    "deck": "lm-angso-12-physical-tee-01",
    "at": [
-    605572.87,
-    6606356.93
+    605576.72,
+    6606362.54
    ],
    "confidence": "high",
    "identity": "guide-orthophoto-correspondence",
@@ -675,8 +675,8 @@
    "surface": "platform",
    "deck": "lm-angso-12-physical-tee-01",
    "at": [
-    605573.03,
-    6606359.94
+    605577.62,
+    6606366.07
    ],
    "confidence": "high",
    "identity": "guide-orthophoto-correspondence",
@@ -1000,8 +1000,8 @@
    "surface": "platform",
    "deck": "lm-angso-18-physical-tee-04",
    "at": [
-    605376.9,
-    6605438.1
+    605378.37,
+    6605439.14
    ],
    "confidence": "high",
    "identity": "guide-orthophoto-correspondence",

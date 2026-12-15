@@ -25,7 +25,7 @@ export const LEGACY_COURSE_MODEL_SOURCES = Object.freeze({
     projectedOriginEpsg3006: Object.freeze({ easting: 677700.5, northing: 6586399.5 }) }),
   angso: Object.freeze({
     path: 'angsobuild/course-model.json',
-    sha256: '43bd0a4441d8a9b128b49a9163195dd845807ba555706d0738c719fb4644cf9b',
+    sha256: 'a082fb8e41d0ace2aea950f8c6d964635d45218d549a96ddce32510021e77f23',
   }),
   norrfallsviken: Object.freeze({
     path: 'nvgkbuild/course-model.json',
@@ -53,11 +53,11 @@ export const LEGACY_COURSE_MODEL_SOURCES = Object.freeze({
   }),
   johannesberg: Object.freeze({
     path: 'johannesbergbuild/course-model.json',
-    sha256: '7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7',
+    sha256: '995ea87eea1067fa85d7fc53766343293d48959dc6e3d1d7f45ea78e9b85cf50',
   }),
   'johannesberg-9': Object.freeze({
     path: 'johannesberg9build/course-model.json',
-    sha256: '230b86a47510fdfba3ffef2fb166c04b3b0ac3d5cac6a567d1b66427fcb6a3e6',
+    sha256: 'f8f82950c1347c690256c1f74f55aa24b21fa3b82c9500d88a37ab9115c1328d',
   }),
   veckefjarden: Object.freeze({
     path: 'geobuild/course-model.json',

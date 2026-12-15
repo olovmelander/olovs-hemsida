@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "slug": "angso",
- "surfacesSha256": "c30af7625e2e1ecf94d86a618ea26b61b674348ce976dffad43edef893785385",
+ "surfacesSha256": "5fc9ad532485b4d804945d27b44a1bdbf0ab82f3cd5b79c86194d81d319849cb",
  "terrainSha256": "d810d06bb671dedf0ffa5f9b1cd10f4a24e711906bb77e83a750ee7aea1099c7",
  "line": {
   "slopePercent": 3,
@@ -10,7 +10,7 @@
  "decks": 52,
  "measured": 52,
  "tooSmall": [],
- "level": 37,
+ "level": 40,
  "off": [
   {
    "id": "angso-tee-01-1",
@@ -45,17 +45,6 @@
    "slope": 9.9,
    "offPlane": 0.11,
    "aboveRim": 0.27
-  },
-  {
-   "id": "angso-tee-06-3",
-   "hole": 6,
-   "tees": [
-    "Vit"
-   ],
-   "cells": 28,
-   "slope": 18.9,
-   "offPlane": 0.09,
-   "aboveRim": -0.15
   },
   {
    "id": "angso-tee-07-2",
@@ -111,18 +100,6 @@
    "aboveRim": 0.35
   },
   {
-   "id": "angso-tee-12-1",
-   "hole": 12,
-   "tees": [
-    "Blå",
-    "Röd"
-   ],
-   "cells": 41,
-   "slope": 11.1,
-   "offPlane": 0.06,
-   "aboveRim": 0.21
-  },
-  {
    "id": "angso-tee-13-3",
    "hole": 13,
    "tees": [
@@ -166,17 +143,6 @@
    "slope": 12.6,
    "offPlane": 0.14,
    "aboveRim": 0.48
-  },
-  {
-   "id": "angso-tee-18-4",
-   "hole": 18,
-   "tees": [
-    "Röd"
-   ],
-   "cells": 32,
-   "slope": 17.5,
-   "offPlane": 0.05,
-   "aboveRim": 0.03
   }
  ],
  "bunkers": {

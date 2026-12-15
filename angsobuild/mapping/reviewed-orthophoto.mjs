@@ -394,3 +394,61 @@ export function applyTeeDecisions(input, decisions) {
     unresolved: references.filter(r => r.kind.startsWith('unresolved-')).length };
   return model;
 }
+
+/** Rings put right after the review (surface-redraws.json, 14 December 2026): a deck onto the laser's level platform,
+ * a fairway or bunker to the edge the photo years agree on, and the practice area the model never had. Each item
+ * names the reviewed ring it replaces by its review id, once; a deck keeps its terrain (`preserveTerrain`) and its
+ * centre follows its ring. Apply after the review and before the tee decisions, which place colours on the decks. */
+export function applySurfaceRedraws(input, redraws) {
+  if (redraws?.schemaVersion !== 1 || redraws.groundId !== 'angso' || !/^\d{4}-\d{2}-\d{2}$/.test(redraws.decidedOn ?? '')) {
+    throw new Error('Surface redraws need schema 1, the Angso ground and a date');
+  }
+  if (!input.orthophotoReview) throw new Error('Surface redraws apply after the orthophoto review');
+  const model = structuredClone(input), seen = new Set();
+  const ringOf = (item, label) => {
+    const ring = item.ring;
+    if (!Array.isArray(ring) || ring.length < 5 || !ring.every(finitePair) || !same(ring[0], ring.at(-1))) throw new Error(`${label}: a redraw needs a closed ring of at least four points`);
+    if (typeof item.why !== 'string' || item.why.length < 40 || !['high', 'medium', 'low'].includes(item.confidence)) throw new Error(`${label}: a redraw needs its evidence and a confidence`);
+    const local = ring.map(epsg3006ToModel);
+    if (!(Math.abs(polyArea(local)) > 4)) throw new Error(`${label}: the ring has no area`);
+    return local;
+  };
+  const stamp = item => ({ file: 'angsobuild/mapping/surface-redraws.json', decidedOn: redraws.decidedOn, confidence: item.confidence });
+  for (const item of redraws.redraws ?? []) {
+    const label = `${item.kind} ${item.reviewId}`;
+    if (seen.has(item.reviewId)) throw new Error(`${label}: redrawn twice`);
+    seen.add(item.reviewId);
+    const hole = model.holes.find(h => h.n === item.hole);
+    if (!hole) throw new Error(`${label}: no hole ${item.hole}`);
+    const ring = ringOf(item, label);
+    if (item.kind === 'tee') {
+      const pad = hole.tees.pads.find(p => p.reviewId === item.reviewId);
+      if (!pad) throw new Error(`${label}: no such deck on hole ${item.hole}`);
+      const c = centroid(ring);
+      Object.assign(pad, { ring, cx: c[0], cz: c[1], preserveTerrain: true, redrawn: stamp(item) });
+    } else if (item.kind === 'fairway') {
+      const index = (hole.fairway?.orthophotoSources ?? []).findIndex(s => s.reviewId === item.reviewId);
+      if (index < 0 || !hole.fairway.rings[index]) throw new Error(`${label}: no such fairway ring on hole ${item.hole}`);
+      hole.fairway.rings[index] = ring;
+      hole.fairway.orthophotoSources[index] = { ...hole.fairway.orthophotoSources[index], redrawn: stamp(item) };
+    } else if (item.kind === 'bunker') {
+      const bunker = (hole.bunkers ?? []).find(b => b.reviewId === item.reviewId);
+      if (!bunker) throw new Error(`${label}: no such bunker on hole ${item.hole}`);
+      Object.assign(bunker, { ring, redrawn: stamp(item) });
+    } else throw new Error(`${label}: unknown kind`);
+  }
+  const practice = redraws.practice ?? {};
+  const greens = (practice.greens ?? []).map(item => ringOf(item, item.id));
+  const bunkers = (practice.bunkers ?? []).map(item => ringOf(item, item.id));
+  /* Applied again to a model that has them (make-tee-decisions.mjs reads the built model, and the review's re-adoption
+     keeps the scenery but not the stamp): a practice ring already there is taken off first, so none is ever doubled. */
+  const added = new Set([...greens, ...bunkers].map(r => JSON.stringify(r)));
+  const without = list => (list ?? []).filter(r => !added.has(JSON.stringify(r)));
+  if (greens.length || bunkers.length) {
+    model.scenery = { ...model.scenery, greens: [...without(model.scenery?.greens), ...greens], bunkers: [...without(model.scenery?.bunkers), ...bunkers] };
+    if (greens.length) model.scenery.practiceGreens = [...without(model.scenery.practiceGreens), ...greens];
+  }
+  model.orthophotoReview.surfaceRedraws = { file: 'angsobuild/mapping/surface-redraws.json', decidedOn: redraws.decidedOn,
+    rings: seen.size, practiceGreens: greens.length, practiceBunkers: bunkers.length };
+  return model;
+}

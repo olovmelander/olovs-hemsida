@@ -16,8 +16,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyReviewedOrthophoto, applyTeeDecisions } from './mapping/reviewed-orthophoto.mjs';
+import { applyReviewedOrthophoto, applySurfaceRedraws, applyTeeDecisions } from './mapping/reviewed-orthophoto.mjs';
 import { APPROACH_REACH, FAIRWAY_STEP, GREEN_STEP, TEE_REACH, goodShotsCalledOut } from '../tools/out-of-bounds-shots.mjs';
+import { applyHardGround, hardGroundLooked, hardGroundProblems, recordStamp } from '../tools/hard-ground-trace.mjs';
 import {
   ORIGIN, M_PER_LAT, M_PER_LON,
   polyLen, polyArea, centroid, pointInPoly, distToLine, ptSeg,
@@ -379,6 +380,10 @@ let model = {
 const reviewFile = path.join(HERE, 'mapping/orthophoto-review.json');
 if (fs.existsSync(reviewFile)) {
   model = applyReviewedOrthophoto(model, readJSON(reviewFile));
+  /* Rings put right since (14 December 2026): decks onto the laser's level platforms, a fairway end, a bunker's tip and
+     the practice area, each on the evidence in the file. Before the tee decisions, which stand colours on the decks. */
+  const redrawFile = path.join(HERE, 'mapping/surface-redraws.json');
+  if (fs.existsSync(redrawFile)) model = applySurfaceRedraws(model, readJSON(redrawFile));
   /* Pipeline v2's tee decisions (27 November 2026): the card, four photo years and the laser, after the review. */
   const teeDecisionFile = path.join(HERE, 'mapping/tee-decisions.json');
   if (fs.existsSync(teeDecisionFile)) model = applyTeeDecisions(model, readJSON(teeDecisionFile));
@@ -509,6 +514,19 @@ if (fs.existsSync(reviewFile)) {
     h.elev.rise = r1(h.elev.green - h.elev.tee);
   }
   console.log('Adopted orthophoto review:', JSON.stringify(model.orthophotoReview.summary));
+}
+/* The yards, car parks and ways round the club, traced from the photos and the laser (tools/hard-ground-trace.mjs),
+   go into the model here, last, as the tool's --apply puts them: this file writes the model afresh, so an apply run
+   after it was lost at the next reconcile (15 December 2026). Only a record with both its looks and every doubt
+   answered is taken; otherwise the model keeps the mapped ground, and the tool's --check says why. */
+{
+  const recordFile = path.join(HERE, '../geo_data/course-v2/angso/hard-ground/traced-hard-ground.json');
+  const record = fs.existsSync(recordFile) ? readJSON(recordFile) : null;
+  if (record && hardGroundLooked(record) && !hardGroundProblems('angso', { models: false }).length) {
+    model = applyHardGround(model, record.byLayout.angso, recordStamp(record));
+    const t = model.hardGroundTrace;
+    console.log(`hard ground: ${t.areas} areas, ${t.carParks} car parks, ${t.ways} ways moved, ${t.original.parking.length} mapped car parks replaced`);
+  } else if (record) console.log('hard ground: the traced record is not looked at as it is; the model keeps the mapped ground (hard-ground-trace.mjs --ground angso --check)');
 }
 writeJSON(path.join(HERE, 'course-model.json'), model);
 

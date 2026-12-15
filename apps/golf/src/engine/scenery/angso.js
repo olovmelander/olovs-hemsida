@@ -18,6 +18,15 @@ import roofColours from './angso-roof-colours.json' with { type: 'json' };
 export const houseKit = true;
 export { roofColours };
 
+/* THE ROCK. Ängsö's traced granite (geo_data/course-v2/angso/rock/traced-rock.json) reads a median of 81, 80, 82
+   of 255 inside its outlines on the 2019-07-14 photo, its newest summer: a neutral grey, as Johannesberg's (87, 91, 86)
+   and Tjusta's (90, 90, 86) read on the 2025 photo. It takes the display colour Johannesberg's ground review chose for
+   its own, as Tjusta's does. The painted palette's rock is a pale blue-grey, and Tjusta's blind review of 14 December
+   read every traced outcrop drawn in it as standing water or ice with stones in it. */
+export const groundAppearance = Object.freeze({
+  palette: Object.freeze({ rock: 0x77776b }),
+});
+
 let installedFacilities = null;
 export const loadFacilitiesBeforeSurfaces = true;
 export const replacesRangeFacilities = true;

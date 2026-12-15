@@ -134,14 +134,23 @@ export function hardGroundDecisionsOf(groundId) {
   return decisions;
 }
 
-/** The club's own buildings (the ground's facility record), in its pack frame, or none. */
-function facilityFootprints(groundId, model) {
+/** The club's own facilities (the ground's facility record), in its pack frame, or none: each footprint, whether it
+ * is a building, the ground the campus paves itself, and the mapped car parks (indices into the model's parking) it
+ * stands in for. A `site` (a car park's hardstanding, a terrace, a yard: Ängsö's record has them) is the club's ground,
+ * so it reaches the zone; it is no roof. Its footprint is a frame (Ängsö's south site's is 35,458 m², of which the campus
+ * paves 3,632 m²), so only its `groundSurfaceRingsLocal` are hard ground mapped already, which the trace leaves alone;
+ * the rest of the frame is traced as any ground by the club (15 December: taken whole, the frame hid the roads and paths
+ * round the clubhouse lawn; traced as open ground, the trace replaced the two car parks the campus stands in for, and
+ * the campus, which checks them, fell back whole). */
+export function facilityFootprints(groundId, model) {
   const file = path.join(PUBLIC, 'models', groundId, 'facilities-v1.json');
   if (!fs.existsSync(file)) return [];
   const record = json(file);
   const o = record.coordinateFrame?.originWgs84;
   if (!o || o.lat !== model.origin?.lat || o.lon !== model.origin?.lon) return [];
-  return (record.facilities ?? []).map(f => f.footprintLocal).filter(r => Array.isArray(r) && r.length >= 3);
+  return (record.facilities ?? []).filter(f => Array.isArray(f.footprintLocal) && f.footprintLocal.length >= 3)
+    .map(f => ({ ring: f.footprintLocal, building: f.kind !== 'site', parking: f.sourceParkingIndices ?? [],
+      paved: f.kind === 'site' ? (f.groundSurfaceRingsLocal ?? []).filter(r => Array.isArray(r) && r.length >= 3) : [] }));
 }
 
 export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
@@ -155,9 +164,17 @@ export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
   };
   const decisions = hardGroundDecisionsOf(groundId);
   const zone = [], buildings = [], play = [], turf = [], water = [], waterLines = [], sand = [], rock = [], knownHard = [], parking = [], ways = [];
+  /* a campus that draws the club's own car parks has said where its cars park, as a decided point does */
+  let campusParks = false;
   for (const { model, vectors } of layouts) {
     const sc = vectors.scenery ?? {}, infra = vectors.infra ?? {};
-    for (const ring of facilityFootprints(groundId, model)) { once('zone-f', zone, { ring: en(ring), grow: 'club' }); once('b', buildings, { ring: en(ring) }); }
+    const facilities = facilityFootprints(groundId, model), standsFor = new Set(facilities.flatMap(f => f.parking));
+    campusParks ||= standsFor.size > 0;
+    for (const { ring, building, paved } of facilities) {
+      once('zone-f', zone, { ring: en(ring), grow: 'club' });
+      if (building) once('b', buildings, { ring: en(ring) });
+      for (const p of paved) once('k', knownHard, { ring: en(p) });
+    }
     const range = Array.isArray(sc.range?.[0]?.[0]) ? sc.range : Array.isArray(sc.range) && sc.range.length ? [sc.range] : [];
     for (const item of [...range, ...(sc.practiceGreens ?? [])]) { const ring = ringOf(item); if (ring?.length >= 3) { once('zone-p', zone, { ring: en(ring), grow: 'practice' }); once('p', play, { ring: en(ring) }); } }
     for (const b of infra.buildings ?? []) if (b.ring?.length >= 3) once('b', buildings, { ring: en(b.ring) });
@@ -176,7 +193,10 @@ export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
     for (const s of vectors.streams ?? []) if (s?.line?.length >= 2) once('wl', waterLines, { line: en(s.line), half: Math.max(0.5, (Number.isFinite(s.w) ? s.w : 1) / 2) });
     for (const item of vectors.veg?.sand ?? []) { const ring = ringOf(item); if (ring?.length >= 3) once('s', sand, { ring: en(ring) }); }
     for (const item of vectors.veg?.rock ?? []) { const ring = ringOf(item); if (ring?.length >= 3) once('r', rock, { ring: en(ring), innerRings: (item.innerRings ?? []).map(en) }); }
-    (infra.parking ?? []).forEach((lot, index) => { if (lot.ring?.length >= 3) { once('k-park', parking, { key: `parking:${lot.id ?? `#${index}`}`, ring: en(lot.ring) }); once('zone-k', zone, { ring: en(lot.ring), grow: 'parking' }); } });
+    /* a car park a facility stands in for is the facility's, never one the trace replaces; nor is a car park on grass
+     * (Ängsö's motorhomes on the range's east lawn, caravans there on the 2019 photo), which is no hard ground for the
+     * trace to see, and no sample of bare ground either */
+    (infra.parking ?? []).forEach((lot, index) => { if (lot.ring?.length >= 3) { if (!standsFor.has(index) && lot.surface !== 'grass') once('k-park', parking, { key: `parking:${lot.id ?? `#${index}`}`, ring: en(lot.ring) }); once('zone-k', zone, { ring: en(lot.ring), grow: 'parking' }); } });
     for (const list of WAY_LISTS) (infra[list] ?? []).forEach((item, index) => {
       if (item?.line?.length >= 2) once('way', ways, { key: wayKey(list, item, index), id: item.id ?? null, kind: item.kind ?? null, half: wayHalf(list, item), line: en(item.line), bareReference: list === 'roads', drawnSurface: drawnSurface(item) });
     });
@@ -199,7 +219,7 @@ export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
     job: { groundId, out, photos: photos.map(p => ({ id: p.id, year: String(p.year), leafState: p.leafState, file: p.file, bounds: p.bounds, sha256: p.sha256 })),
       zone: zoneRings, exclude: { buildings, play, turf, water, waterLines, sand, rock, knownHard, notHard: (decisions.notHard ?? []).map(d => ({ ring: d.ring })) },
       warmHard: (decisions.warmHard ?? []).map(d => ({ ring: d.ring })),
-      parking, ways, laser, parkingDecided: (decisions.parking ?? []).map(d => ({ id: d.id, at: d.at, ...(d.ring ? { ring: d.ring } : {}) })),
+      parking, ways, laser, campusParks, parkingDecided: (decisions.parking ?? []).map(d => ({ id: d.id, at: d.at, ...(d.ring ? { ring: d.ring } : {}) })),
       decisions: { zone: (decisions.zone ?? []).map(d => d.id), notHard: (decisions.notHard ?? []).map(d => d.id), warmHard: (decisions.warmHard ?? []).map(d => d.id), parking: (decisions.parking ?? []).map(d => d.id) } },
     frames, layouts,
   };

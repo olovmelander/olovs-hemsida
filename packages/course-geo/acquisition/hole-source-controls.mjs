@@ -72,8 +72,12 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      new back deck; white stakes are taken out where good shots crossed them an odd number of times
      (the boar fence right of 6 and 16 lay across their play); decks, greens, bunkers and water are
      byte-identical. The
-     migration follows the model through the canonical migrator. */
-  angso: '1f3afae38df8dd25c79d53e25905ff52fe4d07bbf2ee744aaf38a6c4a77e7907',
+     migration follows the model through the canonical migrator.
+     2026-12-15: four tee decks redrawn on the laser's level platforms, the practice green and its two
+     bunkers drawn and bunkers 01-2 and 06-2 put on their sand (angsobuild/mapping/surface-redraws.json),
+     and the traced hard ground applied by reconcile.mjs (geo_data/course-v2/angso/hard-ground); greens,
+     fairways, water and the hole lines are unchanged. */
+  angso: '80cc74a4a3329552751253f738a760ba7f6e5aec97fae3c3dcbd4d73728558a5',
   norrfallsviken: 'b6b65607904c8727b8789c85235ebf1278d2185990f558f6fae5099da975d15f',
   /* 2026-09-05: re-migrated by migrate-without-proj.mjs (Krüger series vs the
      committed cs2cs migration: worst 1.4 mm over 3,564 coordinates) after the
@@ -84,8 +88,11 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
   ribbingsfors: 'b2d9068b06a10b064d247b7e20dd16bded702b867ceb35672ad60415dea819e8',
   upsala: 'f9eea6dd02d04d2e74334c7a06e2fe3192118ba535d656564400682aa54e7ebb',
   'upsala-mellanbanan': 'fe252ba09bfc33b02a9dfd99f74d2fcadd488970a9143d133616563122af3649',
-  johannesberg: 'c62ea24ed1897d526fa0b54766c939d3622d129698eeac31a318a6844464d993',
-  'johannesberg-9': '923d27b2699cdcc896173c8b02144c3d7fee0112bd4978a14fc4498ba87b4a93',
+  /* 2026-12-15: the traced hard ground round the club applied into both models (reconcile through
+     hard-ground-trace.mjs --apply; geo_data/course-v2/johannesberg/hard-ground), renewed by
+     johannesbergbuild/mapping/pin-registries.mjs; the frame and every played surface are unchanged. */
+  johannesberg: 'f16a4548f9436a3a4930f1cd46a83fbb933430abee8f70f877f4ece0a5ef9b8f',
+  'johannesberg-9': '3be9e54e56a30c34b4adc506d848cf6377b709ae7a67ffac2ddfc2dc0e0c11d4',
   veckefjarden: 'a421b7d8c59b12869ec5f0f48b7c17a5a8223ff6154656e9e3e4e2d7f775bd3d',
   'veckefjarden-korthalsbanan': '155a87b7c81cecc4c8c40ba68c5c5a3b989d653b19c2b704001de45f7783effc',
 });

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "groundId": "angso",
+  "frame": "EPSG:3006",
+  "note": "Judgement on Ängsö's traced hard ground (tools/hard-ground-trace.mjs). zone: ground the club reaches beyond its buildings; notHard: ground the trace must not call hard; parking: none. The club's two car parks by the clubhouse are drawn by its campus (facility sites S01, the north parking and motorhome hardstanding, and S02, the south parking hardstanding), which the trace leaves alone as ground mapped already; points for them were decided on 15 December and taken out the same night, when the campus was found to check those two car parks and fall back whole without them.",
+  "zone": [],
+  "warmHard": [],
+  "notHard": [
+    {
+      "id": "range-caravans-2019",
+      "ring": [
+        [
+          605500,
+          6605214
+        ],
+        [
+          605512,
+          6605214
+        ],
+        [
+          605512,
+          6605241
+        ],
+        [
+          605500,
+          6605241
+        ],
+        [
+          605500,
+          6605214
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "Three white caravans parked on the lawn east of the range's gravel yard on the 2019 photo (sheet t605440_6605184), taken for gravel pads; on the 2025 photo the same ground is the range's grass with no pad. Not hard."
+    },
+    {
+      "id": "south-car-park-east-fence",
+      "ring": [
+        [
+          605500,
+          6605099
+        ],
+        [
+          605513,
+          6605099
+        ],
+        [
+          605513,
+          6605139
+        ],
+        [
+          605500,
+          6605139
+        ],
+        [
+          605500,
+          6605099
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "A long, narrow raised structure along the south car park's east side, brown and casting a shadow on the 2019 photo and a fence line on the 2025 photo (sheet t605440_6605056, the blind look's doubt): not open gravel. The car park's ring ends west of it."
+    },
+    {
+      "id": "range-building-dark-roof",
+      "ring": [
+        [
+          605558,
+          6605064
+        ],
+        [
+          605564,
+          6605066
+        ],
+        [
+          605572,
+          6605065
+        ],
+        [
+          605580,
+          6605055
+        ],
+        [
+          605578,
+          6605051
+        ],
+        [
+          605567,
+          6605049
+        ],
+        [
+          605558,
+          6605054
+        ],
+        [
+          605558,
+          6605064
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "The dark roof at the west end of the range building and a pale slab south of it, at the corner of four sheets (t605440_6605056, t605568_6605056, t605440_6604928, t605568_6604928; the blind look could not tell them): the roof is dark on both the 2019 and 2025 photos, an unmapped part of the building, and the slab is neither gravel nor paving on either. Not hard."
+    },
+    {
+      "id": "range-road-new-building",
+      "ring": [
+        [
+          605553,
+          6605171
+        ],
+        [
+          605563,
+          6605171
+        ],
+        [
+          605563,
+          6605199
+        ],
+        [
+          605553,
+          6605199
+        ],
+        [
+          605553,
+          6605171
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "A strip in the trees' shade east of the range road on the 2019 photo (sheets t605440_6605184 and t605440_6605056; the blind look could not tell it), where the 2025 photo has a red-roofed building built since: neither open ground then nor now. Not hard."
+    },
+    {
+      "id": "shed-caravan-2019",
+      "ring": [
+        [
+          605568,
+          6605104
+        ],
+        [
+          605585,
+          6605104
+        ],
+        [
+          605585,
+          6605113
+        ],
+        [
+          605568,
+          6605113
+        ],
+        [
+          605568,
+          6605104
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "A white caravan or trailer beside a dark-roofed shed on the 2019 photo (sheet t605568_6605056, the blind look's doubt), taken for gravel. Not hard."
+    },
+    {
+      "id": "camp-caravan-north-west",
+      "ring": [
+        [
+          605329,
+          6604910
+        ],
+        [
+          605341,
+          6604910
+        ],
+        [
+          605341,
+          6604921
+        ],
+        [
+          605329,
+          6604921
+        ],
+        [
+          605329,
+          6604910
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "A caravan or cabin roof at the camp's north-west on the 2019 photo (sheet t605312_6604800, the blind look's doubt), taken for gravel. Not hard."
+    },
+    {
+      "id": "camp-caravan-south-east",
+      "ring": [
+        [
+          605339,
+          6604834
+        ],
+        [
+          605349,
+          6604834
+        ],
+        [
+          605349,
+          6604841
+        ],
+        [
+          605339,
+          6604841
+        ],
+        [
+          605339,
+          6604834
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "A caravan and a boat or trailer inside the camp loop's south-east bend on the 2019 photo (sheet t605312_6604800, the blind look's doubt), taken for gravel; the loop's road beside them stays. Not hard."
+    }
+  ],
+  "parking": []
+}

@@ -19,6 +19,8 @@
    node packages/course-geo/mapping/deck-ground.mjs --config <build>/mapping/trace-config.json            the decks off the line
    node packages/course-geo/mapping/deck-ground.mjs --config <build>/mapping/trace-config.json --record   and keep the record
    node packages/course-geo/mapping/deck-ground.mjs --config <...> --around <ring id> [--pad 8]           the heights round one ring
+   node packages/course-geo/mapping/deck-ground.mjs --config <...> --platform --seed E,N --box E0,N0,E1,N1 [--tolerance 0.07]
+                                                                    the level platform a hidden deck stands on (levelPlatform)
 
    <build>/mapping/deck-ground.json is what the walkthrough and the owner's review page print on each hole.
 
@@ -112,6 +114,41 @@ export function bunkerGround(heightAt, ring) {
 
 export const offTheLine = deck => deck.measured && (deck.slope > DECK_SLOPE_LINE || deck.offPlane > DECK_OFF_PLANE_LINE);
 
+/** Where a deck the photo hides really is: the level platform the laser measures (14 December 2026; Ängsö's tees
+ * 3-2, 6-3, 12-1 and 18-4 hung off theirs onto a bank). From a seed on the platform, the connected 1 m cells whose
+ * height lies within `tolerance` of the platform's median, never leaving `box` (the deck's extent on the photos,
+ * since a platform can run on into level ground beside it); its ring is the hull of their centres, so half a cell
+ * inside the cells' edges, where the bank begins. What it finds is a measurement, and a person decides on the photos
+ * whether it is the deck: a level platform can also be an older deck (Castle 7) or a terrace in a wood. */
+export function levelPlatform(heightAt, { seed, box, tolerance = 0.07 }) {
+  const [e0, n0, e1, n1] = box, start = [Math.floor(seed[0]) + 0.5, Math.floor(seed[1]) + 0.5];
+  if (!(e0 < start[0] && start[0] < e1 && n0 < start[1] && start[1] < n1)) throw new Error('the seed lies outside its box');
+  let level = heightAt(...start), cells = [];
+  for (let pass = 0; pass < 3; pass++) {
+    const seen = new Set([start.join()]), todo = [start];
+    cells = [];
+    while (todo.length) {
+      const c = todo.pop();
+      if (c[0] < e0 || c[0] > e1 || c[1] < n0 || c[1] > n1 || Math.abs(heightAt(...c) - level) > tolerance) continue;
+      cells.push(c);
+      for (const [de, dn] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const next = [c[0] + de, c[1] + dn];
+        if (!seen.has(next.join())) { seen.add(next.join()); todo.push(next); }
+      }
+    }
+    level = quantile(cells.map(c => heightAt(...c)), 0.5);
+  }
+  const heights = cells.map(c => heightAt(...c)), cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const sorted = [...cells].sort((a, b) => a[0] - b[0] || a[1] - b[1]), lower = [], upper = [];
+  for (const p of sorted) { while (lower.length >= 2 && cross(lower.at(-2), lower.at(-1), p) <= 0) lower.pop(); lower.push(p); }
+  for (const p of sorted.reverse()) { while (upper.length >= 2 && cross(upper.at(-2), upper.at(-1), p) <= 0) upper.pop(); upper.push(p); }
+  const ring = [...lower.slice(0, -1), ...upper.slice(0, -1)];
+  ring.push(ring[0]);
+  const deck = cells.length >= 4 ? deckGround(heightAt, ring) : { measured: false };
+  return { cells: cells.length, level: round(level, 2), spread: round(Math.max(...heights) - Math.min(...heights), 2),
+    slope: deck.measured ? deck.slope : null, offPlane: deck.measured ? deck.offPlane : null, ring: ring.map(([e, n]) => [round(e, 2), round(n, 2)]) };
+}
+
 /** The trace config's terrain as a height function over EPSG:3006 metres (a north-up Float32 grid of 1 m cells). */
 export function terrainReader(terrain, root = ROOT) {
   const raw = fs.readFileSync(path.join(root, terrain.path));
@@ -152,7 +189,7 @@ export function deckGroundErrors(build) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
-  if (!flag('config')) throw new Error('usage: deck-ground.mjs --config <build>/mapping/trace-config.json [--record | --check | --around <ring id> [--pad 8]]');
+  if (!flag('config')) throw new Error('usage: deck-ground.mjs --config <build>/mapping/trace-config.json [--record | --check | --around <ring id> [--pad 8] | --platform --seed E,N --box E0,N0,E1,N1 [--tolerance 0.07]]');
   const config = json(flag('config'));
   const builds = config.courses.map(course => path.dirname(course.outDir).split(path.sep).join('/'));
   /* The record holds its outlines' checksum: a ring redrawn after the decks were measured leaves it stale, and the
@@ -164,7 +201,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(errors.length ? 1 : 0);
   }
   const heightAt = terrainReader(config.terrain);
-  if (flag('around')) {
+  if (argv.includes('--platform')) {
+    const numbers = name => (flag(name) ?? '').split(',').map(Number);
+    const seed = numbers('seed'), box = numbers('box');
+    if (seed.length !== 2 || box.length !== 4 || ![...seed, ...box].every(Number.isFinite)) throw new Error('--platform needs --seed E,N and --box E0,N0,E1,N1');
+    console.log(JSON.stringify(levelPlatform(heightAt, { seed, box, tolerance: Number(flag('tolerance') ?? 0.07) })));
+  } else if (flag('around')) {
     const id = flag('around'), pad = Number(flag('pad') ?? 8);
     const ring = builds.flatMap(b => json(`${b}/mapping/playing-surfaces.geojson`).features).find(f => f.id === id)?.geometry.coordinates[0];
     if (!ring) throw new Error(`no ring ${id} in this ground's outlines`);

@@ -1,12 +1,12 @@
 {
- "schemaVersion": 2,
+ "schemaVersion": 3,
  "slug": "angso",
- "reviewedOn": "2026-11-27",
- "reviewer": "Claude Opus 5.5 (first look): every tee deck, green and bunker on the 2025-04-24 photo beside the 2019-07-14 summer photo (render-ring-sheets.py), with the decks also on four photo years and the laser; greens and bunkers fit; doubts on decks 06-3, 07-2, 12-1 and 18-4 are in the walkthrough. Recorded again on the same outlines when the export stopped carrying the model's checksum.",
+ "reviewedOn": "2026-12-14",
+ "reviewer": "Claude Opus 5.5 (first look, 14 Dec 2026): the two redrawn bunkers of angsobuild on the 2025-04-24 photo, every panel",
  "photo": null,
  "seen": {
   "angso-bunker-01-1": [605562.22, 6604758.29, 41.73, 23.42, 605558.56, 6604754.4, 605565.92, 6604762.08],
-  "angso-bunker-01-2": [605585.59, 6604760, 44.07, 24.05, 605581.76, 6604756, 605589.28, 6604764],
+  "angso-bunker-01-2": [605585.07, 6604758.97, 60.51, 28.65, 605581.3, 6604753.9, 605589.28, 6604764],
   "angso-bunker-01-3": [605577.37, 6604734.41, 16.69, 15.34, 605575.36, 6604731.68, 605579.52, 6604737.28],
   "angso-bunker-01-4": [605627.12, 6604862.97, 46.75, 27.32, 605624.48, 6604857.28, 605629.92, 6604868.48],
   "angso-bunker-02-1": [605890.04, 6604686.93, 43.05, 26.34, 605884.48, 6604684.16, 605895.04, 6604690.08],
@@ -14,9 +14,9 @@
   "angso-bunker-03-1": [605730.31, 6604816.95, 21.77, 18.06, 605727.04, 6604814.72, 605733.92, 6604819.04],
   "angso-bunker-04-1": [605803.86, 6605218.32, 70.17, 33.41, 605800.32, 6605211.52, 605807.84, 6605224.96],
   "angso-bunker-06-1": [606023.8, 6605131.56, 132.83, 46.46, 606016.8, 6605124.16, 606031.36, 6605139.52],
-  "angso-bunker-06-2": [605999.62, 6605080.07, 167.31, 65.87, 605985.87, 6605073.44, 606010.81, 6605087.52],
+  "angso-bunker-06-2": [605999.47, 6605079.8, 155.67, 65.91, 605985.87, 6605073.44, 606010.81, 6605086.9],
   "angso-bunker-06-3": [605981.51, 6605068.59, 32.56, 20.76, 605978.19, 6605065.12, 605984.91, 6605071.84],
-  "angso-bunker-07-1": [605952.75, 6605656.83, 86.84, 43.21, 605945.92, 6605649.63, 605958.4, 6605664.67],
+  "angso-bunker-07-1": [605952.48, 6605656.42, 91.77, 45.3, 605945.9, 6605648, 605958.4, 6605664.67],
   "angso-bunker-07-2": [605887.53, 6605362.35, 48.59, 27.02, 605883.52, 6605357.22, 605891.2, 6605367.46],
   "angso-bunker-08-1": [605766.44, 6605503.29, 90.55, 39.2, 605759.68, 6605498.08, 605773.92, 6605508.16],
   "angso-bunker-09-1": [605642.88, 6605246.04, 30.37, 20.17, 605640, 6605242.56, 605646.08, 6605249.44],
@@ -48,7 +48,7 @@
   "angso-fairway-08-1": [605773.9, 6605592.44, 3737.01, 396.52, 605742.4, 6605495.49, 605807.36, 6605674.31],
   "angso-fairway-09-1": [605664.78, 6605274.02, 627.81, 93.4, 605652.74, 6605256.75, 605676.4, 6605292.25],
   "angso-fairway-10-1": [605584.19, 6605561.39, 13543.37, 819.34, 605551.2, 6605352.96, 605633.76, 6605734.56],
-  "angso-fairway-11-1": [605712.2, 6605984.67, 5126.75, 459.62, 605685.28, 6605873.12, 605761.12, 6606079.52],
+  "angso-fairway-11-1": [605714.51, 6605999.86, 4322.95, 377.72, 605685.28, 6605919.6, 605761.12, 6606079.52],
   "angso-fairway-12-1": [605510.38, 6606405.52, 2306.47, 272.48, 605459.09, 6606363.66, 605571.93, 6606428.3],
   "angso-fairway-13-1": [605393.93, 6606657.43, 3504.15, 520.51, 605314.4, 6606549.12, 605469.44, 6606753.12],
   "angso-fairway-14-1": [605315.95, 6606504.59, 3301.75, 381.4, 605266.88, 6606466.56, 605402.24, 6606565.44],
@@ -89,7 +89,7 @@
   "angso-mark-09-5": [605666.82, 6605289.87, 0, 0, 605666.82, 6605289.87, 605666.82, 6605289.87],
   "angso-mark-10-4": [605571.43, 6605383.77, 0, 0, 605571.43, 6605383.77, 605571.43, 6605383.77],
   "angso-mark-10-5": [605577.26, 6605443.98, 0, 0, 605577.26, 6605443.98, 605577.26, 6605443.98],
-  "angso-mark-11-5": [605702.21, 6605919.93, 0, 0, 605702.21, 6605919.93, 605702.21, 6605919.93],
+  "angso-mark-11-5": [605701.65, 6605921.91, 0, 0, 605701.65, 6605921.91, 605701.65, 6605921.91],
   "angso-mark-12-5": [605516.27, 6606400.13, 0, 0, 605516.27, 6606400.13, 605516.27, 6606400.13],
   "angso-mark-13-5": [605439.8, 6606588.65, 0, 0, 605439.8, 6606588.65, 605439.8, 6606588.65],
   "angso-mark-14-5": [605275.36, 6606555.52, 0, 0, 605275.36, 6606555.52, 605275.36, 6606555.52],
@@ -104,7 +104,7 @@
   "angso-tee-02-2": [605649.69, 6604662.42, 58.76, 31.74, 605643.2, 6604659.52, 605656.32, 6604665.12],
   "angso-tee-02-3": [605623.79, 6604661.85, 42.68, 26.22, 605618.88, 6604659.2, 605629.12, 6604664.64],
   "angso-tee-03-1": [605833.27, 6604791.18, 71.87, 34.53, 605827.04, 6604786.88, 605840, 6604795.52],
-  "angso-tee-03-2": [605881.22, 6604765.93, 221.75, 62.45, 605867.84, 6604758.08, 605892, 6604773.44],
+  "angso-tee-03-2": [605883.17, 6604768.24, 364.5, 73, 605872.5, 6604758.5, 605893.5, 6604777.5],
   "angso-tee-04-1": [605781.89, 6605003.99, 65.41, 31.98, 605777.92, 6604997.92, 605785.76, 6605010.08],
   "angso-tee-04-2": [605746.1, 6604922.66, 157.15, 94.32, 605735.04, 6604899.52, 605753.44, 6604940.8],
   "angso-tee-05-1": [605899.74, 6605262.14, 53.49, 27.59, 605896.48, 6605257.28, 605902.88, 6605267.04],
@@ -112,7 +112,7 @@
   "angso-tee-05-3": [605901.29, 6605169.83, 82.96, 35.02, 605897.28, 6605163.04, 605905.44, 6605175.84],
   "angso-tee-06-1": [606065.92, 6604921.1, 58.05, 29.53, 606062.08, 6604915.52, 606070.08, 6604926.4],
   "angso-tee-06-2": [606089.63, 6604897.9, 51.48, 27.31, 606084.8, 6604893.6, 606094.24, 6604902.56],
-  "angso-tee-06-3": [606098.76, 6604879.42, 50.92, 26.25, 606094.24, 6604875.36, 606103.2, 6604883.52],
+  "angso-tee-06-3": [606104.3, 6604879.23, 87.5, 38.94, 606098.5, 6604872.5, 606109.5, 6604886.5],
   "angso-tee-07-1": [605938.49, 6605252.08, 49.77, 27.95, 605934.72, 6605246.72, 605942.24, 6605257.44],
   "angso-tee-07-2": [606016.09, 6605219.08, 55.04, 28.64, 606011.2, 6605214.56, 606021.12, 6605223.52],
   "angso-tee-07-3": [606028.14, 6605197.81, 55.8, 28.09, 606024.32, 6605192.96, 606032.32, 6605202.88],
@@ -127,7 +127,7 @@
   "angso-tee-11-1": [605702.52, 6605879.75, 77.95, 35.29, 605699.2, 6605872.48, 605705.92, 6605887.04],
   "angso-tee-11-2": [605704.06, 6605814.58, 194.78, 81.08, 605700.8, 6605795.84, 605707.2, 6605834.24],
   "angso-tee-11-3": [605700.47, 6605775.63, 97.52, 37.61, 605696.32, 6605768.32, 605704.8, 6605783.2],
-  "angso-tee-12-1": [605569.26, 6606361.87, 76.7, 38.43, 605562.88, 6606355.04, 605575.2, 6606368.64],
+  "angso-tee-12-1": [605576.74, 6606362.24, 144.5, 48.94, 605572.5, 6606352.5, 605581.5, 6606372.5],
   "angso-tee-12-2": [605590.6, 6606335.12, 70.22, 39, 605584.32, 6606328.32, 605596.96, 6606342.08],
   "angso-tee-13-1": [605472.22, 6606546.66, 60.26, 31.35, 605468, 6606541.28, 605477.12, 6606552.64],
   "angso-tee-13-2": [605512.75, 6606497.2, 265.05, 86.96, 605502.24, 6606480, 605523.2, 6606516.64],
@@ -148,109 +148,3315 @@
   "angso-tee-18-1": [605304.46, 6605562.96, 72.77, 34.79, 605300.8, 6605556, 605308.32, 6605570.24],
   "angso-tee-18-2": [605326.84, 6605514.07, 72.96, 34.55, 605322.08, 6605507.52, 605331.52, 6605520.64],
   "angso-tee-18-3": [605356.17, 6605463.48, 60.07, 32.15, 605351.84, 6605457.44, 605360.64, 6605469.76],
-  "angso-tee-18-4": [605378.01, 6605432.77, 61.99, 31.48, 605374.56, 6605426.4, 605381.6, 6605439.2]
+  "angso-tee-18-4": [605381.5, 6605434.03, 75, 35.58, 605377.5, 6605427.5, 605385.5, 6605440.5]
+ },
+ "evidence": [
+  {
+   "manifestSha256": "0351dbe4acdef448015f918baf5c9f1bb2a067bbf2f741d95e088d8377e1b3e9",
+   "blind": false,
+   "reviewer": "Claude Opus 5.5 (first look, 14 Dec 2026): all nine ring sheets of angsobuild on the 2025-04-24 photo, every panel",
+   "reviewedOn": "2026-12-14",
+   "photos": [
+    {
+     "captured": "2025-04-24",
+     "files": [
+      {
+       "file": "north-2025.tif",
+       "sha256": "2164a2c61303ebe8606947c5698a7b324209552f29655e87f636109ff5b22c67"
+      },
+      {
+       "file": "south-2025.tif",
+       "sha256": "4cf00b7d438afa8a3dc014b181be6735331ecf6453ba45e34e380c8d49b15171"
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "angso-bunker-7241710c1e8331e1.jpg",
+     "sha256": "7241710c1e8331e106012e9831806c9ab29a5eda27c399279a450505bd950a34",
+     "panels": [
+      {
+       "id": "angso-bunker-01-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 136],
+       "bounds": [605547.84, 6604747.36, 605576.64, 6604769.12],
+       "seen": [605562.22, 6604758.29, 41.73, 23.42, 605558.56, 6604754.4, 605565.92, 6604762.08],
+       "shape": "bc/BDcUgDAPQhSorP7UNzILYf41/KNBK7fXJcuLeu0NShXzYwaKCluO4uCE4ucF1sgOsF/sHcnGi5ORE7DRhfqSFlru7fvHjk0eJ/L4nouT93Y4SvKeca6Fwro7X8DH+"
+      },
+      {
+       "id": "angso-bunker-01-3",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 123],
+       "bounds": [605563.0399999999, 6604724.640000001, 605591.84, 6604744.32],
+       "seen": [605577.37, 6604734.41, 16.69, 15.34, 605575.36, 6604731.68, 605579.52, 6604737.28],
+       "shape": "Xc/LDcAwCAPQhSor4d9Zouy/Rg8NUPX6hGyz1rKh6gqly2yIs8BpXy8bONkgkexwO+yg4htD6tqkubIVozgQcZgxqbMzeiKkh8xmq0YFJ9Nn3/+bvR8="
+      },
+      {
+       "id": "angso-bunker-01-4",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 158],
+       "bounds": [605612.7999999999, 6604850.240000001, 605641.6, 6604875.5200000005],
+       "seen": [605627.12, 6604862.97, 46.75, 27.32, 605624.48, 6604857.28, 605629.92, 6604868.48],
+       "shape": "bc9bCsAwCETRDZUhNTrRtYTsfxv9qHkU+nsYLtp7ZzGK4ZaLLOokRMf1MqGpDvWpjio/HGCqIWRrzLGgyW5Eri2wtKFObZBVNqgu3mmFeqbLccfBFTwi3xfHeAA="
+      },
+      {
+       "id": "angso-bunker-02-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 125],
+       "bounds": [605875.36, 6604677.12, 605904.16, 6604697.12],
+       "seen": [605890.04, 6604686.93, 43.05, 26.34, 605884.48, 6604684.16, 605895.04, 6604690.08],
+       "shape": "bZDRDQMxCEMXOlmEgg9mibL/GlXVQFrpfp+sZ8Ock+IRBouLFGMQEev6YkJt42aBZDEkN84BliGRWviFHU6BlCMNtz44HFJ1N1xP2tnj1ArrGeIYnZbj/lx1Zg82HlUZjnxKG6LV+kP/v7TWGw=="
+      },
+      {
+       "id": "angso-bunker-02-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 126],
+       "bounds": [605750.72, 6604632.32, 605779.52, 6604652.48],
+       "seen": [605765.21, 6604642.5, 51.51, 27.34, 605760, 6604639.36, 605770.24, 6604645.44],
+       "shape": "bc9RCsAgDAPQC41QbY32LOL9rzGY1g3m7yOkae+dUioFtIsUoxkSxzVZkZcWmIUSdtAG55+rIEdaUXKkHR7VAt8HK9gmq4Pt3dFss+70Z7VAd7csS/B8iD4PjnED"
+      },
+      {
+       "id": "angso-bunker-03-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605716.08, 6604807.28, 605744.88, 6604826.4799999995],
+       "seen": [605730.31, 6604816.95, 21.77, 18.06, 605727.04, 6604814.72, 605733.92, 6604819.04],
+       "shape": "Vc/BDQMxCETRhlYjFuwB12K5/zZyiIHk+jT62HtvynR1GB9SRryOpef5ciCuBiav2gsZlxdkJCsWa+3ZMMPSSjubPdcEfyLM9kQUC1rrogYs06MvqkNrbGytVxMjmv9/fs4H"
+      },
+      {
+       "id": "angso-bunker-04-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 172],
+       "bounds": [605789.6799999999, 6605204.48, 605818.48, 6605232],
+       "seen": [605803.86, 6605218.32, 70.17, 33.41, 605800.32, 6605211.52, 605807.84, 6605224.96],
+       "shape": "bdDRDcQwCAPQhSoLCBA6S5T916hOF2jU9vfJMk7GGE4WxGA53MlEGKrz+LNAdHGDR3Ka4vQ0g97s1eCIWCywSndEpglN3swB2Ur6WsfbvVzMDb24IbVKGbImMMOKf3czCo0P1m0CITt8e/Tz2+a8AA=="
+      },
+      {
+       "id": "angso-bunker-06-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 184],
+       "bounds": [606009.68, 6605117.12, 606038.4800000001, 6605146.56],
+       "seen": [606023.8, 6605131.56, 132.83, 46.46, 606016.8, 6605124.16, 606031.36, 6605139.52],
+       "shape": "bZHRCcQwDEMXKsKxHdmdpXT/NQ56sVOO+32EJ8m5rotCGQEepMxhA3ofX5gIXdQQXFgF9IUnrLEis3F6YYcXJrIoUYpENk1YBZ6Y1cME+ue1DViVDnDTUnSzE+69Q19pvUMQlaYBrsKaGC2ZiJWmhPY8gyyJzpdbeslzgH3RWqK+3YM42ZIXrR6x7/nzU/f9AQ=="
+      },
+      {
+       "id": "angso-bunker-06-3",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 130],
+       "bounds": [605967.15, 6605058.08, 605995.9500000001, 6605078.880000001],
+       "seen": [605981.51, 6605068.59, 32.56, 20.76, 605978.19, 6605065.12, 605984.91, 6605071.84],
+       "shape": "Vc/BDYAwDEPRhZCVNCRxZqm6/xpIQIq4vsOXPecM8UqCdkSISwrIddxMheTLCp7NhrDNo/VE6aNRGPzY6+WERfNANTtysyB9s3Y7C9oc6B1JaDcIGx//z6x1AQ=="
+      },
+      {
+       "id": "angso-bunker-07-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 152],
+       "bounds": [605872.96, 6605350.18, 605901.76, 6605374.5],
+       "seen": [605887.53, 6605362.35, 48.59, 27.02, 605883.52, 6605357.22, 605891.2, 6605367.46],
+       "shape": "bc9BCsAgDETRC5UhRpOMZxHvf40uNBbabh+fMBljuBhZYXq5i1VvUJ/XYkNJdlCTA9I2B9qpie6bDUzuAs1a0ZlckKcF5WnJpUYUfi9bQM8OR+ip7We0IFry+8U5bw=="
+      },
+      {
+       "id": "angso-bunker-08-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 151],
+       "bounds": [605752.4, 6605491.04, 605781.2000000001, 6605515.2],
+       "seen": [605766.44, 6605503.29, 90.55, 39.2, 605759.68, 6605498.08, 605773.92, 6605508.16],
+       "shape": "bdHrCcMwDATghcJhy3rOErL/GiXBklqaf+bjOCTrPE8dYhJwPlSHyBDodTyqA+xbDat4wnSzYxYvLK20c7Jg0maFUbJ1WhDFAa0wZYdNvFQYwf8bbPV0DOXmyI6F8cWUJbMWtwlNHfCczRFa2nvfIz3M4fBKc6ZvHt6/JJ2uDZXAW+P9p+9n30W5dqm0RE/NWNT8c9vr+gA="
+      },
+      {
+       "id": "angso-bunker-09-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 131],
+       "bounds": [605628.64, 6605235.52, 605657.4400000001, 6605256.48],
+       "seen": [605642.88, 6605246.04, 30.37, 20.17, 605640, 6605242.56, 605646.08, 6605249.44],
+       "shape": "bc/RCcQwDAPQhYpwHUV1ZgnZf43jILGPcr8PIctzTlkX7ZKsOwWuaxOGtgZuHXZEbB5gpgkW33644/lXIljkxYhKk5uJkeljDe1nRjY4ump0afValjZ/2/fjtT4="
+      },
+      {
+       "id": "angso-bunker-09-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 140],
+       "bounds": [605649.68, 6605220.159999999, 605678.4800000001, 6605242.56],
+       "seen": [605663.85, 6605231.45, 48, 26.22, 605659.68, 6605227.2, 605668.48, 6605235.52],
+       "shape": "bdDJDUMxCATQhr5GmGWwa7F+/23kEIMVKdcnGJa9NyVIweBDSqgpTN/nywOlhmSpgfNwQLw44N4cnZGQYkc2T5j2xMXLXtkDxj8hApnFjnUW1IlWRZ5oTbBZbnGi95DqPxCrr9MF3ubfB73vBw=="
+      },
+      {
+       "id": "angso-bunker-10-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.18200000000186264,
+       "pixels": [180, 200],
+       "bounds": [605598.5799999998, 6605717.8, 605631.3400000001, 6605754.2],
+       "seen": [605614.97, 6605735.86, 163.4, 58.43, 605608.32, 6605724.8, 605621.6, 6605747.2],
+       "shape": "bZJbCsUwCAU3VA6+YsxaSve/jQsXjaH0d5ioR3Pft9NwDky53GlMm5Dn+lMhREKHFWR4QoMf1CyxYHhX4LIJFok5kLLGLswTM111qLRLOYUq1oGj8BcjUHThleEkjiGymUz4ZtqqHxVkxxDDqnS02jaUTFFbk4HpTVV2Q2nquQlZ4B2EIPYOx9Bajx2jMbwyezOq5xNfdKHluju3qfvEitj3GbuTnbt5fZ3n+QE="
+      },
+      {
+       "id": "angso-bunker-11-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 127],
+       "bounds": [605720.5599999999, 6606055.2, 605749.36, 6606075.5200000005],
+       "seen": [605734.91, 6606065.46, 27.84, 19.09, 605731.84, 6606062.24, 605738.08, 6606068.48],
+       "shape": "Xc/LDcAwCAPQhSqL8nHYJcr+a/TQEKpenyxs5pyUGOaQvEihMOG5rpcDbDYtHtDigaPZNwKaHXbfbOBhblMEyxzRrF5suPVcOHUKK/XP5BtZdYRkp70n94r/32s9"
+      },
+      {
+       "id": "angso-bunker-11-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 147],
+       "bounds": [605751.36, 6606049.76, 605780.16, 6606073.279999999],
+       "seen": [605765.74, 6606061.58, 42.04, 24.76, 605762.56, 6606056.8, 605768.96, 6606066.24],
+       "shape": "ZdDLDcAwCAPQhSqLUnDILFH2X6OHhhCp1yfLfMYYFG98wLhIoZCQmNfHDi1WSyYi2XFrctqDInQuFUTpinogtjaELW6wY5gmsyoMrDBT6wzvcC2WFeaNttMK5145rPi4TuPf/b1ozhc="
+      },
+      {
+       "id": "angso-bunker-11-3",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605710.4, 6606035.4399999995, 605739.2000000001, 6606054.639999999],
+       "seen": [605724.76, 6606044.9, 22.25, 17.2, 605721.76, 6606042.56, 605727.84, 6606047.52],
+       "shape": "bc9hCsAgCIbhC8WHOTV3luj+1xhjaY3tXzzIq/XejbSxFDMykgblUR5TWOphoQ081cCy1CMh8O/s8eqewQzNsKDaD9/vjFAurGjBskbJpym2gHtevK3bfzzGBQ=="
+      },
+      {
+       "id": "angso-bunker-11-4",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605693.12, 6606025.44, 605721.92, 6606044.64],
+       "seen": [605707.39, 6606034.91, 17, 14.93, 605705.12, 6606032.64, 605709.92, 6606037.44],
+       "shape": "bc/RCQAhDAPQhSTUqmmdRdx/jfs4z8LR30dJ0rUWZZgYpBdSKM3Q+y4vOyovV/14Qv0ww6Ye6xhMThvUk2AFbx/hnvAAk4yBGo2mwTEOlREtwfPy//G9Hw=="
+      },
+      {
+       "id": "angso-bunker-11-5",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605723.12, 6606008.48, 605751.92, 6606027.68],
+       "seen": [605737.64, 6606018.11, 20.35, 17.29, 605734.4, 6606015.68, 605740.64, 6606020.48],
+       "shape": "bc/LDUAhCETRhl4mqDBoLcb+23gLP7hwe0Lg0nunmBei5I8UShZoHd9kRwtO3Nxgi1NDXqoC6tIKqQ/mtbqhcLGB10UPrro5+hJxhg0bHSdOERWeQ40n+bV3/j3GDw=="
+      },
+      {
+       "id": "angso-bunker-11-6",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 126],
+       "bounds": [605698.5599999999, 6605981.6, 605727.36, 6606001.76],
+       "seen": [605713, 6605991.87, 26.04, 18.67, 605709.92, 6605988.64, 605716, 6605994.72],
+       "shape": "bZDRCQAhDEMXOkKtbW1nEfdf4xC1wnG/j0cS0ns30lYKXB4z0ghB4/EsXGFJ1Q5V8KYVIocec0Zd03xjAieeYQu7I+y2sSe2tHeZB9Ik+M3NYRSIs4xR+drkOfgvQ5Bl3yPGeAE="
+      },
+      {
+       "id": "angso-bunker-12-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 139],
+       "bounds": [605461.12, 6606409.12, 605489.92, 6606431.36],
+       "seen": [605475.24, 6606420.12, 78.72, 34.41, 605468.8, 6606416.16, 605482.24, 6606424.32],
+       "shape": "ZdBRDoMhCAPgC/1pALXiWYz3v8ayDGHZXr8Y2rr3pow+Dc0eUtito9l5PjwgPbhhJE+YBxtm8sKwf3aFFlu/bJB7RLBYbBGpqyJdM1Id4hV5CyrryCSUyZrcUFojFVFP37tCufKt1xY6qnNe4PpeWOUkp1gDk3//+pwX"
+      },
+      {
+       "id": "angso-bunker-13-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 164],
+       "bounds": [605269.0399999999, 6606752.319999999, 605297.84, 6606778.56],
+       "seen": [605282.62, 6606765.3, 95.92, 38.34, 605277.6, 6606759.36, 605289.28, 6606771.52],
+       "shape": "bdHrCQQhDATghpZBY561yPbfxrF3xgh7fz/GgYxzTm1CFlC/VJuadQjd15e9I+gPDzj/WAOxWUCrRB2eahi61KCbHZGsaJujOriiPaOErc+rpR2myVzhDvK6xBZLwLPkuFsCI0vMq7ulGaqXuTQX0lELmSMHEhytxO8lDrZWS7y+5L4/"
+      },
+      {
+       "id": "angso-bunker-13-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 137],
+       "bounds": [605292.64, 6606730.24, 605321.4400000001, 6606752.16],
+       "seen": [605307.13, 6606741.1, 33.22, 21.47, 605304.48, 6606737.28, 605309.6, 6606745.12],
+       "shape": "Zc/RCcAgDIThhcoR9UziLOL+a5RSjdK+foSfS+9dpRYxCC9VUWNFyuN62aGLCV/aoBMLiv5VzlPOQHHY0aVPNpCLFZaDc0Qq8r5uEeGOtGPHZqaj/bwVqz34+/gYNw=="
+      },
+      {
+       "id": "angso-bunker-13-3",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 124],
+       "bounds": [605320.72, 6606744.640000001, 605349.52, 6606764.48],
+       "seen": [605335.26, 6606754.41, 32.35, 20.87, 605331.36, 6606751.68, 605338.88, 6606757.44],
+       "shape": "bdDRDcAgCATQhZqLChx0FuP+a/Sjok3b3xe4HPTeWUzE0A6y0M2hOo5biZhKnEwNlGRD6OZIVjzUM7khUh2cWMGlBsYPC1RXRF01MlZQW1qF8NshJ7kTnevcvf16whgX"
+      },
+      {
+       "id": "angso-bunker-14-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 169],
+       "bounds": [605387.0399999999, 6606443.360000001, 605415.84, 6606470.4],
+       "seen": [605400.78, 6606456.38, 95.12, 38.08, 605395.36, 6606450.4, 605407.52, 6606463.36],
+       "shape": "bdHZCcQwDATQhsIg63YtIf23sYRYciD7+xjksXSep5PJDEw+3MnVBeLX8fCE52JG5sNKA1w8MLiYYf6wTbQqVtbilXVksfWDSgFbPUzgOxylPcCgumyAtFi6sRF0Fw5vDf5+zwZSi2OnBZzFDuGuTJ2+6y925B+dr4UaUntzvid/t/y9yXX9AA=="
+      },
+      {
+       "id": "angso-bunker-15-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 121],
+       "bounds": [605268.08, 6606345.28, 605296.88, 6606364.64],
+       "seen": [605282.58, 6606354.73, 38, 24.6, 605277.6, 6606352.32, 605287.36, 6606357.6],
+       "shape": "bdDBDQMxCETRhlYjjGFga7Hcfxs5JLDWKtcn9DX2Wovimgq1ixROD3BfXzUMtpoVO279MTG1OCDVMMTBsyITmsWEF+sRcWj+4Ym05m4MxNNg7Ysbrs1W15GQ7CGj0hFgr5bjuD/E4b1D+t094vV1e38A"
+      },
+      {
+       "id": "angso-bunker-16-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 159],
+       "bounds": [605476.7999999999, 6606135.680000001, 605505.6, 6606161.12],
+       "seen": [605491.06, 6606148.48, 68.22, 33.01, 605485.92, 6606142.72, 605496.48, 6606154.08],
+       "shape": "bZDRDcUgDAMXqqwQnBBmQey/xlNVAlL7fk/W2ckYw8XYFXG5ixcjJOb1UINw4YquiR3MtMJ5cPGFBW2niaYPZmCrK1aWDvOkBbEKyWOOjp6KihTH2kA9ZXHLdtKzLewIDORJa9Y11FwRDd/B0VH0z3WyrzMF93mvf875Aw=="
+      },
+      {
+       "id": "angso-bunker-16-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 193],
+       "bounds": [605495.44, 6606148.319999999, 605524.24, 6606179.2],
+       "seen": [605509.41, 6606163.66, 74.06, 42.65, 605505.44, 6606155.36, 605514.24, 6606172.16],
+       "shape": "bZHRDYUwDAMXQlZSGiedBbH/Gk+IJuUJfk8nO26P46CYqUL6RgrVG5TnduMGJlZET7xjtIkFVnZHmzYHtC27J3YwEl+BExNetiCpoWejjGrk/sgQSEyscK7oXGPjr5HTNv+2ubbLQEvbsBd2WCtc2cLabr62i9V2C0Qs7Ky7l329w3vlo5JXTeKAZkhgfNzt17L3yvuHz/MH"
+      },
+      {
+       "id": "angso-bunker-17-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 127],
+       "bounds": [605403.6799999999, 6605726.72, 605432.48, 6605747.04],
+       "seen": [605418.07, 6605736.87, 43.8, 24.45, 605413.44, 6605733.76, 605422.72, 6605740],
+       "shape": "bdBLCgQxCATQCzWFf5OzhNz/GrPoGBno7UPK0rVWkBsnpjwR5Gm0n9cmhr2mEzEOC8OKB1KKBR6HE2bNeYI1wNEhtU8N42YTtJmKeUBqpSIrhON72rqJg6oJK+IWUWm91ySiI6RvvPXYPz/y/7y9fw=="
+      },
+      {
+       "id": "angso-bunker-18-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.1955999999959022,
+       "pixels": [180, 200],
+       "bounds": [605360.2360000004, 6605251.4, 605395.4439999996, 6605290.52],
+       "seen": [605377.32, 6605271.76, 159.81, 58.86, 605372.96, 6605258.4, 605382.72, 6605283.52],
+       "shape": "bZLZDQMhDEQbikbG4INaVtt/GxGKbUg2f+hpGB/j67qUpJtBX6ok7B3C9+tDJ4QL0wjsDWMEXs/EDAkTm/ADW5isKpuSB5VDTNCwtg4rNQVrUN/SHr46wQdu0YUq3PcoPfFA043T45jEHBxdyERtw9BCLI7SSu1IHFbiURZKyTrYq9rkP3igH3hmb3Zkso2NILrVmYkxtLpjzMxkfXyWND22MZAeXwPmDRCGP+lKMqk+r+X3tO77DQ=="
+      }
+     ]
+    },
+    {
+     "file": "angso-fairway-b77df1350ad0e0a5.jpg",
+     "sha256": "b77df1350ad0e0a5a2766444e68e19f9e0d7d15fc1415d26abac013b9e69a83b",
+     "panels": [
+      {
+       "id": "angso-fairway-01-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [217, 567],
+       "bounds": [605561.72, 6604745.959999999, 605648.52, 6604972.76],
+       "seen": [605607.79, 6604862.7, 5082.06, 471.05, 605568.8, 6604752.96, 605641.44, 6604965.76],
+       "shape": "ZZPbrcRACEMbWlnA8Kxltf23cZUEZiLd3yNkMJjv9+tkLgr2jztpuSH897nxYphsrDo4IdqYIdlYGdrYFkZDCflAtVP7kliOJQdnV4tj9yv0FJwHGrxLmUBbmLYwCWKE5SnN0hcz8KObefkfzKjGsVC7mh7mL9VrnIeaQGcEdmi3U4HMwKwzWS7GmnbMoMZCZwoKZGMK+GjTGtdRimxstfcWqcMW4rlpxNrHsyz0MsKPa8vVOw4LcBu0iK1hgpriIMRUr31U8+xTh+W+iIXAtRseJxZ7SxEFm45J7e6lmzLurl3QduKgxsJn5mMwl2Fo0dbQPE5qTWbfh7W6MtkZMJyVJsw7MXlSewetM3cGcZp1FPO5IOtolLyeh3PMlNRJHcf+qfs3Btt8hMbe3SU932P6Ct7RcNrW///87/cH"
+      },
+      {
+       "id": "angso-fairway-02-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [550, 174],
+       "bounds": [605666.16, 6604637.680000001, 605886.16, 6604707.28],
+       "seen": [605769.79, 6604667.87, 4555.88, 452.72, 605673.28, 6604644.8, 605879.04, 6604700.16],
+       "shape": "XVTbbQMxDFsoIGRZz1mC7L9Gkcai0/4SOpoiqXs+nyEetaGPCLEoQ70ev2AL1A7qMBs4oXVghccHTjmjmRzNpeg48MZM6vurgy7IDG+FHd4o2FGRtrHPdARqYDfUTCdqSMKRwy2Qmc5AGIXowJXws3fG7J1dmLXlA5UUF6kN1wOrUHIFcuA9XhbiCCtbCKJ9rChf9L3R831c2lY6UdHcjQQZWB8sRbAINyaPtissHTWrDWsKt1XoyA3FzTMpV1F0kXJNbxSNdV2g5+ETfimJQ5lPrcUgvBhyiWC8dEcwtoYdEt98MLPYV5fblCiSWLOE3ogj+lbtGmwB9rJpmvl9bQtbbLyZVGFRzGlcrnVfy7uI0IwvwdGbMtx5H+8bJHw9iq+oY9/pNJoRxWJ82v//It/lZ49lnvv7S3i9fgA="
+      },
+      {
+       "id": "angso-fairway-03-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [225, 120],
+       "bounds": [605729.175, 6604785.12, 605819.175, 6604833.12],
+       "seen": [605776.82, 6604808.21, 997.18, 170.02, 605736.28, 6604794.08, 605812.07, 6604824.16],
+       "shape": "ZdHLCcQwDATQhsKgv+RaQvpvY0lWcg65PswwGp/nGeRpiuVHBFmJgeM6HnaBr2bGaAi4/soFa00BNzpqtBiazboTFkM6lxnaXMSQVprcosRqpdrVigXUwaSIGmaYPpxrQSYjENbq+/H9IloNVG+5V1PmEEF4c0LmcRpo2hFsOBwUzTOFB9I+h6QV0vcWu5vRHHLv6VNDAzLbL+xsjT2S6Jz9/dXr+gE="
+      },
+      {
+       "id": "angso-fairway-04-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [180, 496],
+       "bounds": [605768.8600000001, 6605016.409999999, 605840.8600000001, 6605214.81],
+       "seen": [605803.89, 6605125.09, 4558.28, 412.02, 605779.92, 6605023.42, 605829.8, 6605207.8],
+       "shape": "ZZPbrQNBCEMbiqzhDbVE6b+Nq2Rgdq/298gyYOD9fvuySIW+3JctVkh+Xj9aBJXGAuXBAarGgdo014I0FYPlYIL7xmoweqrNoPLEbvC4TCo3DoMPNVDTNBgPriMuBY2aDEo/TItBY02F3BWJCGqNWRB7dGKCz5BsqD0NCYPHmxPGG6tADy7sRsgUix/UBTKBcMDaORh2CiokNk4Cy9W1DS7khE0K6q7LUSeRxNrevATCj1R5Bc7SFS6H6uBMZDQ2sA42LO2KdVM7pAMpwREXsttLP9uNEngPE3US+Z6Z9cKCbrgQXdH5diJrZvyGLVOyEtHrVT87iDJUe0vg1ki1mANxEmFEiymhNXhBu+2VsLiCMuvzS4gMDvAca2JdQfVZB/LEpFgt9bxFzdDGlvBjvJCNNRETUxSK+x2/GTzVskC3kv/+//P5Aw=="
+      }
+     ]
+    },
+    {
+     "file": "angso-fairway-388f6ab952dcc8b9.jpg",
+     "sha256": "388f6ab952dcc8b9381f1e86cbf0b132ecc4b493038d862d8574cac046201371",
+     "panels": [
+      {
+       "id": "angso-fairway-05-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [461, 750],
+       "bounds": [605875.24, 6604834, 606059.6399999999, 6605134],
+       "seen": [605953.49, 6604980.75, 8748.32, 697.48, 605882.36, 6604841.12, 606052.52, 6605126.88],
+       "shape": "ZZRbbiUgDEM3VFlJyHMtVfe/jRElgWru7xFybGL4/v52sixByZc7GYsj8+dr4yIBV2ODD3V4HMoFGZoobkp/JApmBxM/iYCvX0qZ0PxQplhQfdLS2Ao+p/eYFtG4PthQZyAtRQwWwdKDZSFHehHoBCcW1PhbieqJNEe1YL/jtOqPsG3/B6c9z54IOTjszYvqKFpuqBHJ6ihaZpPQiQjkB6shvDET+vCyzu20V2GHisK1sQSsB/ICz+mlqNYgaqYEP0nyLcVJFXaSZATGgxr4WEsPrIsDeqj5kzC5EnrrtWdjDebnTflhxfq0nKZPRBJpbcSeiAi0cdjzx4ZokbQbhgJ8YBlsllKB7BXSVbbKhPTVsYKmjRFYc/9rBlp5QLWXJRPGyuKWSRkyIpp3iUYQfXX07oG9F3e7q+X1/AmjFx757G2rPTADt9QUWNyl9mePaP4DIr8+9u2crhuxI4fOvowmyC4QN1t167/v3Lxf8ntumesq+O25ZQpWn468X8rG3i6Kb5QtUv7/T7MnZva3xHe3mQVqLHxf7ec/+PPzDw=="
+      },
+      {
+       "id": "angso-fairway-06-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [223, 450],
+       "bounds": [605954.0599999999, 6604963.92, 606043.2599999999, 6605143.92],
+       "seen": [605996.49, 6605056.1, 4821.02, 416.43, 605961.24, 6604971.04, 606036.08, 6605136.8],
+       "shape": "bZTrbcQwDIMXKgi9Lc1yuP3XKHyRnKDXf8EHhaAp2q/XKyhIDB4/EWS1GGTvnw9WQlhjGeZgaRawHBygvHAq/EwzqqdLwNFY9p8bOxFjHczQuDDvz8Yc8HVhIdTBhOQLK0HGNAVUGxfGCAn8grbGnlcVyi7s/sCBFo7tfyhBezh8THulw1s6EmGDBdQ2loJHJA3V2mtB8tYmaZzIg21cJ98aVWjl9LEXRA7tTOuxQypka+xjnfAMdPngHc3BCzK4cGhO0szrPyoPHxzIurDK5PHcFmtgakOGpU0deUwz3Fq67qjPXlh06uGVNQdnzunBZwHqjQWT6HJUU1qTktciSFO6dxiOXnjJ9M4rpGcpDTpLCYb08IqHhJ6mRz6mAzTFSyz5a4OsYMeczUnIaK6c1yrYOv0/nXn08b4tvq+fzN0i2FeViO5yUHQ5bId7b1ZB3piGFVj7OdBTja/35P3+BQ=="
+      },
+      {
+       "id": "angso-fairway-07-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [208, 962],
+       "bounds": [605873.6, 6605286.875, 605956.7999999999, 6605671.675000001],
+       "seen": [605916.71, 6605476.72, 10942.02, 796.29, 605880.64, 6605293.88, 605949.76, 6605664.67],
+       "shape": "bZXZjSQxDEMTGhC6j1gak38ai5q25N6d/X1wyTJJqV6vV5C3GlK+IsilDfL99UONwUMVVYMdPbhANjgg9oOVDLxFFHQwC0wP1trTIqDFOleqMpQPlkTUGxtBcrCgBjfcD+bCKe0Ni6EGjzeOhs5rWKDnxmyEXBynSBNqseN92IgRPTTA79LGAs/fWAS2pxN5sOrVT+jNTBH3fUckc4NNy+IjkoV/FMhR2tLQo4bUvMTKUas0jXbWAZ3m1EBv7BTXAI1RyTkgI4cm5JyWQNbFJyGuiZjnaB/x3BI1NxrhlPAGLZVJpEcj5jFm20cRhG/2zmO8CbaR7BEqiBB18TEgmFZsa5gd2h9pL9i7dEhd+SzPW0ITlrePY1hYgPl23efCx8etsaMRwci14BwNQ+Q1sS/ecblJCM8PyxU1bfTHFO24hBF0TzNOaSXkUprYhBBqJOWGXu1abqb/pzTbpy+5o6gbmyL4vOaO4uN57xjxyPRXQpg2IVbwaZDWXNe680wbBZe6008xS8G5boBJZ9/48+FimixYN/x0Uh1jjlWvZ9W6c569rlfLboWoXVrVdGf93Fe1rpvlxroqxwPT2KRW+QTYxKHTRin8bAs28GKeGTWSFbuK5kptXkEePOvwOfGrhibtnD+N5GxaQtp94Wxrv3F/1JvSJvAJK+0CUFWIXh9t/ht6o80xzijr3WaiZ0qVFLs+dyFKJyY3//4Cv7//AA=="
+      },
+      {
+       "id": "angso-fairway-08-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [198, 483],
+       "bounds": [605735.28, 6605488.300000001, 605814.48, 6605681.5],
+       "seen": [605773.9, 6605592.44, 3737.01, 396.52, 605742.4, 6605495.49, 605807.36, 6605674.31],
+       "shape": "ZZNbbkQxCEM3VFmQYB5rGc3+t1G1N5CR5vcIOcY4r9fLhZEFXT/uQo+NzffPPy6H+sGGrQ9OUVRPC5SNiTjTbpBoHNgHM0b7D4s92BJ2NaypXHof3Auxrr186PJGC/tMaqKOh8/9VD4wcZyJYg9dkEeXpbCWjgSfaaZitYlg78FQ7KaKPNR1sgiv8yApoDYN+HlwF7w1fPLkSpg13iOtgTV4MqIk2jSr3VnVXZz7+LAirA41x7LB2fZs4bwngjXDzQLlXwJUR3VENulzBSzbhHYxuBPSa3OhDrZAdRdpEz/zZkfeoAsye3c1GDVHYUygWfeCNyNW3jRc2odLwPgVvysRH5ddXcaNmNJYd8m33htG3EL/hdPNky60xdXIzt/p2G2vTbh9MI6sF7L3/vrd7/cv"
+      },
+      {
+       "id": "angso-fairway-09-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2475,
+       "pixels": [180, 200],
+       "bounds": [605642.295, 6605249.75, 605686.8450000001, 6605299.25],
+       "seen": [605664.78, 6605274.02, 627.81, 93.4, 605652.74, 6605256.75, 605676.4, 6605292.25],
+       "shape": "XdDLDQQhDAPQhkZWINiBWtD038YeSBhpr0+W89l7yyg1aD2SsS+D+D6HA6Hkjl4cjn50ToSX8oZng89iYRwNRxQOjHlUgt9igzLMhXXXIGaxEJcNlkszYNXNgVXdDaw0OyJLFF83HZ7pIOoWCoy8xaFeE//f9L4/"
+      }
+     ]
+    },
+    {
+     "file": "angso-fairway-f2518d3f895b9a82.jpg",
+     "sha256": "f2518d3f895b9a82e42358ec992a270ba1baa1edc23cbb8283f9d2a75bbba031",
+     "panels": [
+      {
+       "id": "angso-fairway-10-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [242, 989],
+       "bounds": [605544.08, 6605345.96, 605640.88, 6605741.56],
+       "seen": [605584.19, 6605561.39, 13543.37, 819.34, 605551.2, 6605352.96, 605633.76, 6605734.56],
+       "shape": "ZVTbrUMxCFvoCvE0YZaq+69x1SaQI/XXQrYxTl6vFzigSup/AEeaU+D9t+Gi0gMbiR7YjBIb1kXrDvvhUCZ4wzLDXNTM8lH5oqgclBfZ1sNykoGNeDMDV4+Z5FCEUp3hqCKsDVtQW2YhOcyS5G2OtW1ELUr9EYx8uItOIwIjCE6yw2FJOTBobR8hi3hd+DAzkz0EY1P74sfiQpvZweSrN8xO1K1oecPo8Fx1BKOsz+LsoxglrWirR1cdOUueMGJFy1kUDfoxdNBH+ml32KmtYc0wZHoUyI7ZUoYZ0yN7lCBSOmZnbow7Yxej0mtCD2yXN4NOPP7RbdQpDwylieLBnLcYcZrl5TdgRFcrhC8DtIlD110D3FcKjyniLtSG8XmLA58WYh5UhBJOhb63bVjOeuCaFj5QfWQZdg4NKwr98YDn7aTDBPBYb06K9Zno3NDmUH73WNmPMhkXrjruUjDvWnj+IvX7zGTcpdYI/v5c7/c/"
+      },
+      {
+       "id": "angso-fairway-12-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [318, 197],
+       "bounds": [605451.91, 6606356.58, 605579.11, 6606435.380000001],
+       "seen": [605510.38, 6606405.52, 2306.47, 272.48, 605459.09, 6606363.66, 605571.93, 6606428.3],
+       "shape": "ZdFBbgQxCETRC41KYKCAs7T6/teINIZkke2T9Q328zyU8Dzo8yGFfoi29/PlCrQOF0ZDFM3RRMawEroNg/rwKfhVdXiNuiDrsijqDIfh3IZVQjdNB+1yGpzDqehhGrhMQU2EhG3ECedEEr2nzaBzYyP6b5m681nzdxnvxGqCOpq947kcrDJgu2Ijl6MhPQ/SiC3/+4H3/QE="
+      },
+      {
+       "id": "angso-fairway-13-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [423, 545],
+       "bounds": [605307.32, 6606542.12, 605476.5199999999, 6606760.12],
+       "seen": [605393.93, 6606657.43, 3504.15, 520.51, 605314.4, 6606549.12, 605469.44, 6606753.12],
+       "shape": "ZZNhrsMwCIMv9GQlAQycZdr9r/G0FpJO+1d9omCD83q9OEymY8UfOegmmOv9d+FFaNEBbyqGUVgNqoVVwcJCSFebwHnjJRAWpqIGjoBGUTfIXczkwdE6GIbszklkFfvaxTq85dF8e9H5+b6xDnTxihbNpchSpxJYhUeiqbYMy4+poia4VVjMB3XkPc7cYK2CgqYTGzqsKB8imNCaZ346M4rNr7aNNY9n89PhUW2rTX81Vu/lGx2hjRessAeayr6URe6b6PLyxzGOk5ltkOce0pHj0t/T7aBkIKpOrU8hkftvI9gZjIFZkaD3fuVKRwXl+D0RZEQHQoy7wzW5w81egg/fmxTZC/bpj3eTJ/NE25MlvQa/1ld4+q7WeZpM7cen5xq/L/X9/gc="
+      }
+     ]
+    },
+    {
+     "file": "angso-fairway-5dac3035173858c1.jpg",
+     "sha256": "5dac3035173858c1e67c40c1f87ebf7a92c48dad19ed735753c39312fed02ad4",
+     "panels": [
+      {
+       "id": "angso-fairway-14-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [374, 283],
+       "bounds": [605259.76, 6606459.4, 605409.3600000001, 6606572.6],
+       "seen": [605315.95, 6606504.59, 3301.75, 381.4, 605266.88, 6606466.56, 605402.24, 6606565.44],
+       "shape": "ZZPrCcNADIMXKsJ3fs9Suv8aJcT2BfIvfCiKbCvf79dIt2+YfMzI1BQiv8+NE2yFm4WMVAN7cCBLKoFR50KUmgMUjTfipnsQw8tgOXI3dhSlhNtNmXTExNAS87KylUxYOTMTthRWREVjYVirN7Kt1bCsMEEbWwyO67Fw0MGKHoYjO5/EmmE4AxXEzzKE9uRznhmFCLxvbHHypUDL2uzkC0XuN3ZBxNvEuA8rvh4ryTFxfSzQIPHKzZtBlTsI0njRBIzrM+eQq7zD0ecNH485ucdkzhyl8xQhwE0tT2uu1xr7qR09sLWzyiOa+dRc+VTPoktqC619/Sm/3x8="
+      },
+      {
+       "id": "angso-fairway-15-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [226, 126],
+       "bounds": [605293.42, 6606359.385, 605383.82, 6606409.785],
+       "seen": [605330.95, 6606386.41, 1318.62, 188.56, 605300.49, 6606366.51, 605376.75, 6606402.66],
+       "shape": "XdHRDcQwCAPQhSqLQDDJLFX3X+M+zjSn+32KMDj3fdMyzDD3RRpjO4zP9eVCUFzw5lGYUiKn1AspDSyXRiFdPDGk8x08zRBLnIVwsYOdx0KON3CnuIhc4oQfLe2x9qskKqQLuzkJ9oEGRq9HlCavRHRgEFuva8HqHK4LuVD7lORqiUSOU6lpkQp4J5qhA8dP///f8jwf"
+      },
+      {
+       "id": "angso-fairway-16-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [307, 334],
+       "bounds": [605385, 6606147.840000001, 605507.8, 6606281.44],
+       "seen": [605452.81, 6606233.84, 2496.5, 361.19, 605392.16, 6606154.88, 605500.64, 6606274.4],
+       "shape": "XZPrbQRBCIMbiizeA7Wcrv82osvBsMrfT16vMczr9QpyI4HYTwSFHIO9f/4oMzSaKmywECwbSzOVZQwfbAqXL45CNHUBt28EZHw9ke0RhBp1OLg9/BOo8dlwmjfyOVcsvpFTkT0fP+IVg76Y6/Ph4MA3B6ch2sOJJjUfA+XiaI+Im6NyCmUvRA72Cc3uO0vx1MRuyFFnocVBN4flQXS8KJzxSMeZeNtHCjrGdT0Jyjv0rVOgXRwl+JZ/piHhwhQUDOlNKT0W6FestdPZueVb3OJME2f2Sju05D0OV8hgPhhq+0cK+OK5Rq29pIday1a969Z6nCOjLtZ7SrGNaMXj+mGT7/8Ler9/AQ=="
+      },
+      {
+       "id": "angso-fairway-17-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [180, 626],
+       "bounds": [605356.96, 6605765.52, 605428.96, 6606015.92],
+       "seen": [605393.22, 6605881.67, 6239.58, 505.99, 605370.4, 6605772.64, 605415.52, 6606008.8],
+       "shape": "bZRZjsMwDEMvVBDarOUsRe9/jUEmlpxB55cQnklRyfv9dlpaC2kvd3KiRH5el2rE8C06rMWFkktdVYHwlgvht5wJ72lmeN5yJGjICd0QzwM2u7WVyJENtglmKD9y7feUHuDjjg3yj2liSH5BMh8JFXQbyWAs+ZadvjynLTx2IbflVAU3gAW+h4WP/Jhme+Qey0l10I6NIIV+Lz8qHg8aKLdME48X1g2OtEdTAt6MCJScB3MzQo+NfRkrQgZxXZG2vCc1C9yvCUJa1n1wK4qRTUja4Wia1vA2lnya1hD01gqNDer1SE3Nl5rdx7ksDZ3FW01ijYW9d5fHcHSOjHUMR2L1BdV8DRrVOy5aU0jHK645K02a+1Y5qVN2krK5TE2bz2bV1P9YZv1GPdMbnAwbRswXWQLr4aIdxOkq9zT657/w+fwA"
+      },
+      {
+       "id": "angso-fairway-18-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.4,
+       "pixels": [180, 731],
+       "bounds": [605364.8, 6605126.12, 605436.8, 6605418.5200000005],
+       "seen": [605399.5, 6605263.37, 7095.4, 611.04, 605374.4, 6605133.12, 605427.2, 6605411.52],
+       "shape": "ZZRZbgQxCEQvFJXYzHKWUe5/jWimDXY0v090URS4X6+X09JaIPtxp2XMWPL788ZGhNyUsLypY/mDyRFdzAx9sFYdDV6Qh2bBrGmCHmmNRFMR5KauoMHREpbwb6oLnk0V+UyiIpCr3/asLGA/nrt6upG3NSlH65LubpKXh0NjYVJb4E2djkBgbWp6RVyojcUvv2NM6I5N9kK4DJRfxZx0DUfY1P+vqYuXnYafLg82OxpnFtYYH1rZi2JVeFOGDOTdULubdlkkpFtNPhqrz4dtmPUEy8eThncIHpguPEYjED7NUVs1A2MhffyXo76xfK7giNjGfPlImUORBRnT1Teh1petEZBdOyGGQ3flOtu8S92ubu/N7ls7e+t0JfWaLke4zmt+r8f7sGuCq9V3qeTzEuflK89+jQzeb4tn4PeN7Kcl16mStV/VvH4eI2x5hvss4cErTpSlrezX8ooQ23EESs7UWznzC1WegM/370d55fD/F/j7+wc="
+      }
+     ]
+    },
+    {
+     "file": "angso-green-caea906afe1704bb.jpg",
+     "sha256": "caea906afe1704bba568606408b86d2199fd1d7573f64959281aba4f70c2e9e7",
+     "panels": [
+      {
+       "id": "angso-green-01",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2243999999994412,
+       "pixels": [180, 200],
+       "bounds": [605543.804, 6604711.720000001, 605584.196, 6604756.6],
+       "seen": [605563.87, 6604734.24, 553.73, 89.63, 605552.16, 6604718.72, 605575.84, 6604749.6],
+       "shape": "bZLrCcQwDIMXOkTiV5xZSvdf4+CwHXPt3w8hWUqu67KhqgvkH7MhSwzu9+eHbSCpwySpYFvgDSnsHVvQRWAqD6bEgpVYsUqtcAlMkENDyxtaFoyIYwW/5PEEPSm1fosww4MEUnjAozdNbDoFLY6j8dxiOhad4cQLV55a7jk3POupYJw4KnG7mWEN180GKhPGTLXDjzVJrWEN68t2Kkhx66JSa7Q30fZScvL+/9F9fwE="
+      },
+      {
+       "id": "angso-green-02",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.21880000000004657,
+       "pixels": [200, 180],
+       "bounds": [605874.76, 6604683.668, 605918.52, 6604723.051999999],
+       "seen": [605898.03, 6604702.1, 411.93, 84.89, 605881.76, 6604690.72, 605911.52, 6604716],
+       "shape": "bdLRDcMwCATQhaIT2PgMs0TZf42qrcGpmt+n0wVwzvOkDPeOzoMUYzjcr+PLhPiHpyjMFods7mCmw9BsMVHhCS4MTH41RMCV1YYo7vBkqzlCiNkWVzSgaQOjLVaBr9m0I8OqGBkWDP6HZUJsV5vVfptnljDixnUkBkHbqzD5vkot/map2xE9u/vt0m1zQ+7u7rDsFsyWPMAH7cgK3Y/lisn6IB/0PdGu+P09rusF"
+      },
+      {
+       "id": "angso-green-03",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.22120000000111759,
+       "pixels": [200, 200],
+       "bounds": [605697.72, 6604811.24, 605741.9600000002, 6604855.48],
+       "seen": [605720.33, 6604832.8, 667.21, 95.07, 605704.8, 6604818.24, 605734.88, 6604848.48],
+       "shape": "ZZLZDcMwDEMXCghdluVZguy/RtFGkoPm94GgSNrneTqNSYY43MlCF8iu46YB9hsbw5OywFJspeQJlmQOKSwMs8RRzLDKNLDx49aE1jElSDkYYtOIDiaNGZoeOtHhVCHVTjHb2tpECfam4pjy9hDFkHc8IXj3dowMwmuXEUGKOfogByia9nRsrX048G7427Yeau10tjeludXfeQsPrHwsrSL/H+C6Pg=="
+      },
+      {
+       "id": "angso-green-04",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.22520000000018625,
+       "pixels": [180, 200],
+       "bounds": [605767.252, 6605202.92, 605807.7880000001, 6605247.959999999],
+       "seen": [605787.66, 6605226.24, 466.38, 81.82, 605778.24, 6605209.92, 605796.8, 6605240.96],
+       "shape": "bZJRCsUwCAQvVBY10ehZSu9/jUdpTCx9v4NM3DXneRrpcDrMSKUNhFzHwwRqEwe8J1ZM2glhSQPiXxyC7l9HKKh/XwyDJe5w3zgdDCuU5yIyXmqfDulo8meaCla0idkKbgiZWEoahiYmjFWULzdF6a8jbE2vNKXW6nYGp1t3nBErDscOPxw+O5FWph2Z/d5pU8laZbN13LuD3OL1D67rBw=="
+      },
+      {
+       "id": "angso-green-05",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2235999999998603,
+       "pixels": [200, 166],
+       "bounds": [606042.6, 6604808.321200001, 606087.32, 6604845.438800001],
+       "seen": [606063.89, 6604826.53, 472.61, 83.49, 606049.6, 6604815.36, 606080.32, 6604838.4],
+       "shape": "ZZLbCcUwDEMXKsLxO7OU7r/G5dLYCfT3oMiynPu+nZxswPNyJ01xTH+uFyvMF05o0QDnhzpBeNFAObjAiho8CweKSmtjgHRRLmabEbLeR4JWBJ4YrZ7IpWaHlXHuaCxI3WpZ2/E4TP4FvHhMNBUUDMym1DlGbAt3ZOGjiap4GMR3bdpStNriGNdwl8FUjDstS6e1XeVZhE6Ed229hc4aJnwcn6B9uc77+SnP8wM="
+      },
+      {
+       "id": "angso-green-06",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.22679999999993014,
+       "pixels": [200, 199],
+       "bounds": [605998.76, 6605130.8734, 606044.1199999999, 6605176.006599999],
+       "seen": [606020.02, 6605152.51, 698.7, 97.51, 606005.76, 6605137.92, 606037.12, 6605168.96],
+       "shape": "ZZLrCQRBCIMbOoLja7SWZftv4zhu1IX9+xFiNF7X5eS0CJs/7mTLHRT3548FWTggXHiDo3H6wUxIf6tZofH25o3QgwWkBwshjtoSXmoRrJPEHKtGisFLzfA22a3WBLeJd0B16NtD9WHNI2ZYL5nYg2cbhxVeM5GlvSUROpeqk0iM95p8spE8LXiLuTwelUlCyoN+l+8gTR/xdBojm2VizkfWtRtPkeQ90WyWoSnSnkGyO3ABv1P/n+G+vw=="
+      },
+      {
+       "id": "angso-green-07",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.26760000000242146,
+       "pixels": [180, 200],
+       "bounds": [605915.5159999998, 6605659.880000001, 605963.6840000004, 6605713.4],
+       "seen": [605940.47, 6605685.22, 515.1, 97.72, 605928.16, 6605666.88, 605951.04, 6605706.4],
+       "shape": "ZZLbCcQwDAQbOhZZkvWoJaT/No5wshS4vzAs68za13UZ7VSG88eMttNG8v354Q2OwgY91BHaYW2ccCvMiCi8CfHrsEzESe8F0sKGmI7kovKqDqQVJlAMlkqHgV//J5UOfqUNdaA7bAxXVbjAGzN2VTi1uCR2he20yj5jmNlYC0PL2hyd5vGzBDceEV+zEQfW+QvFtinRMenLkjXaC6uxtGEorF30rBHPKWNzOvKpO9i7IxXOs0ff4WtSOupOz+fgPM9DZpG/l3ffXw=="
+      },
+      {
+       "id": "angso-green-08",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.23240000000223518,
+       "pixels": [180, 200],
+       "bounds": [605731.7239999998, 6605454.92, 605773.5560000002, 6605501.4],
+       "seen": [605752.55, 6605478.04, 498.65, 84.32, 605741.76, 6605461.92, 605763.52, 6605494.4],
+       "shape": "VZLbDcQgDAQbOq2M8YtaovTfxokLtnO/I7PMGq7rMlKXwLKPGamsicH354d1wOJggSQVqBWlSOzwxIyZGUYweXAsWFKujFCsGp5QPnhPNKaT4YHIG22Aj54rSnohcnhAC++DDzZ/Ya8Mk7ZWgR8R427e+7DR1hKQxNs08S5W0SktszNeHsJIaYIXHbVT7wcQBmVvf2nMKh77XGt4r7qo1TpiP35X+f8I9/0F"
+      },
+      {
+       "id": "angso-green-09",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.20279999999969733,
+       "pixels": [200, 185],
+       "bounds": [605634.9199999999, 6605216.761, 605675.48, 6605254.278999999],
+       "seen": [605653.8, 6605236.68, 382.54, 76.73, 605641.92, 6605223.84, 605668.48, 6605247.2],
+       "shape": "XZLZDcMwDEMXCgjrtDJLkP3XKNLqCPr7QNMkoeu6fJmrgfhwX8a6cPp9/HCAPLEmM4JHMsMuqRmkpI6IwufgDU7qjIgWW3m44eS2plZvhCbmsfaARmfWGLWliQR0rDOG7Jczwwo7yCd0VRQFd/PdHtRV6j1veJeW7sGvHka9BQtCZ+TqwTohvuO2Sc+v0tm4/lMG50CyZiCljiFPolHX+LJfxv8ncN8f"
+      },
+      {
+       "id": "angso-green-10",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.21720000000204892,
+       "pixels": [186, 200],
+       "bounds": [605619.4803999999, 6605728.84, 605659.8796000002, 6605772.280000001],
+       "seen": [605639.33, 6605751.76, 449.42, 85.57, 605626.56, 6605735.84, 605652.8, 6605765.28],
+       "shape": "XZJBDgMxCAM/VFkLGELestr/f6OHAln1OkITG3Lfd1weFJCfiMtXODSfzw8TOwaLNk5IY0OysF9YWliOxBVW2BPKg7MosXRoMYHPcxu7MDfYAsY8x8QrcmfjwiiuKUKDRWFbKGob0QrjiC2wZ1iQtSPz01o3NGeaLdGFdiRmNuAdQ84+daF7kzA95ph+IzZpsesrnCIqnC/EaaKci7xaS99plvn/AZ7nCw=="
+      },
+      {
+       "id": "angso-green-11",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2459999999962747,
+       "pixels": [182, 200],
+       "bounds": [605744.3340000003, 6606065.48, 605789.1059999997, 6606114.68],
+       "seen": [605767.07, 6606089.95, 645.96, 99.67, 605751.36, 6606072.48, 605782.08, 6606107.68],
+       "shape": "ZZLrDcQwCIMXqizywJBZqu6/xim9ADrd308O2A73fVPUuLD6RQqbGOjP9WIbaIW1ByYaDyYk1QsyDx4YPNhbDRGMGOId4i+WRUwvNQ/dy4Puh1/s22ps9JzhVhttwkI94DNwgwaWw+gRRYxYMYETK/CEJk5z1kus5cJ6JVGNOsQGUtwRWi3HWtbMKp82DIbjqk73loMjnG6bWUUqLdsUWFBKhl6/6Szwqt/mrjC/NW+DjIX7CMLG3yE9zwc="
+      },
+      {
+       "id": "angso-green-12",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.25559999999997673,
+       "pixels": [200, 155],
+       "bounds": [605439.24, 6606418.671, 605490.3600000001, 6606458.289000001],
+       "seen": [605462.83, 6606437.09, 636.97, 102.89, 605446.24, 6606425.76, 605483.36, 6606451.2],
+       "shape": "bZLbrQNBCEMbiiyG99Sy2v7buEoywCq6v0fIGOzrupxMnbD85U6utsD360sFUpSQWdhhB+tGeOGNxQcHpHAseB6sxRRRo4TSjQTrl0qAC+dqXRHsMpeMPLpCiMbjmROuM13aHKDGBDna7OD258im1P4Eqo17Y9BI94sCVrrPFxl4PPc6F5D2dH/JH+beegdbtMjTnQnqbpuNRhjLVlSz4+aEloR6xyLTAvWJRWef+vw/ZqFW1msO+bSkKjCZGPd9GvA+xDpB3ZO3BTb/U8af5t73Hw=="
+      },
+      {
+       "id": "angso-green-13",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.22359999999869615,
+       "pixels": [187, 200],
+       "bounds": [605267.8134000001, 6606765.32, 605309.6265999998, 6606810.039999999],
+       "seen": [605289.48, 6606787.51, 548.2, 91.45, 605274.88, 6606772.32, 605302.56, 6606803.04],
+       "shape": "bZLrbQRBCIMbOlkMMDxqWV3/bUR3O8Amyt9PyGDj67qMNqdD9WVGFiQgfb9unIjCDOcbCy3YoQuqRRn7xp4JsX+wwXqakIWlRT4b6d7okbCiAS5qYB1McfB6aAx2R3Jhx+KDtc1wblhNM7JXCpIbS0+vSuQXjkBpPMzEHo09qYa0R691QVjWN7eCO7zwZMo+NwdPHq6IwjpWfEOOSDgsCtt8gNAaiXNyPtL4xnvwRrtWSA07OCaMNUWYMnHhIOoifPIX647Nb/828v3+AQ=="
+      },
+      {
+       "id": "angso-green-14",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2083999999985099,
+       "pixels": [181, 200],
+       "bounds": [605400.2598000001, 6606441.32, 605437.9801999999, 6606483],
+       "seen": [605418.77, 6606462.81, 467.66, 79.05, 605407.36, 6606448.32, 605430.88, 6606476],
+       "shape": "ZZLZDcMwDEMXKghL1uVZguy/RhFUR4D+PtOUSPu6LlsqZCD7mC0TV4Tcnx8+CElsyXgPE0QUduxyYFg58IEntgMpvBciEhtWjPpwYoZz4ZKuAtbX1ceVtYfpRi8snU3Xy5QgmUNiFqYAD96lJu14ckCNGWe8uwyaeLpnv3VQ4qfvojEeAW3ssMpN4Bhci5i8TZI9xzOu6vBXcGLsLNn3GJPA+f9d/37GfX8B"
+      },
+      {
+       "id": "angso-green-15",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.22679999999701977,
+       "pixels": [180, 200],
+       "bounds": [605267.1880000003, 6606308.2, 605308.0119999999, 6606353.56],
+       "seen": [605287.29, 6606332.34, 506.5, 89.02, 605275.04, 6606315.2, 605300.16, 6606346.56],
+       "shape": "XZLJjQQxCEUTan2ZHcdSqvzT6MMA9vT1Cf0FeJ7Hl3EyVn7cl4s6zN/PHzb4UNamid3YQFx4M4QLC6Q1tqEpgbNpYBeWRA7esMYOKg1ZC1SOIgg/0z28EHykubpwXDkU2VhgV2ptvMaRcyPKkeI4po/IGdXpTYbWTZqCZMjZ3TrDAW0cG6mF97/p7s18tpRrDsB2hSNQaXNeVY7lvaZIBM9OTxJHFZQrdhjE51zzH2FYOsedTwif2KonyOWod+zf33vfLw=="
+      },
+      {
+       "id": "angso-green-16",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.19320000000298024,
+       "pixels": [198, 200],
+       "bounds": [605489.2731999996, 6606116.68, 605527.5268000002, 6606155.32],
+       "seen": [605508.71, 6606136.59, 430.43, 74.98, 605496.32, 6606123.68, 605520.48, 6606148.32],
+       "shape": "XdHRDQMxCAPQhSqLgENgltPtv0bVNpC2v0/IOOS6Lpc5JTD84S4+GDC9H28eA1M3L3gUExGbJ7KnF8jNBvPihO9pSwQ3q4DFjjhaRczQEdELTTCbHb4X6vpaaMjdWolslg5RO4+R1fV+eGJUyIQ2K1Zxm3QNe+34MDMh/H8K8xzJHOxhh2kfSY9WMkcfmhnQYnbGq0fWJ/q5krCjz+j/f9/3Ew=="
+      },
+      {
+       "id": "angso-green-17",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2156000000005588,
+       "pixels": [190, 200],
+       "bounds": [605393.118, 6605735.719999999, 605434.0820000002, 6605778.84],
+       "seen": [605413.5, 6605757.11, 494.91, 85.72, 605400.16, 6605742.72, 605427.04, 6605771.84],
+       "shape": "bZLRDQMxCEMXqiwg4CSznG7/Naq2Aaqqv0/I2JjruijhsmHrQUrMqVh+P95YDcMKDyYOiB8skJV4gh/K+TW8cSToGHaoCXgkKEgFGyUcE542LOCJHbM0Zk8r4g/2hc0WmceeE94beYK7w1fb88QvT51QTxi3NqID22qadQ9tIwFLLKu1Z9sWwjKNwHKlRK2MAa1pL5Fg+5avA+7uQLTqpWKXiEBZ3SgbZ+vsS4nW/bjAwv0I3kmC9TUd8PfH7vsJ"
+      },
+      {
+       "id": "angso-green-18",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.26359999999869616,
+       "pixels": [180, 200],
+       "bounds": [605381.636, 6605068.360000001, 605429.0839999999, 6605121.08],
+       "seen": [605405.37, 6605094.22, 519.99, 94.64, 605396.96, 6605075.36, 605413.76, 6605114.08],
+       "shape": "bdJRDgMhCATQCzWTAVHgLJu9/zWabUW32f6ZF4IMehzHYDd2mL3GYBcxMM7Xlx3xh4VgTFYslV1MqBUrxmQOuG622YMNtEcTZv5nQ8SjN1Nu1Q3jq3G/scGLG/ptkJhKyNgRY7I7Shk1NH1ZX229oy2+Qi2OGo3cHRw6g7QM9GqSq7ql17MwdMVuOZA7YB+7WnRuYz/AxTVg2o33lZ/jZtf5LvrDs1rYkVqclVKYK86Vcv2Pxz5EGsz29n4/3nm+AQ=="
+      }
+     ]
+    },
+    {
+     "file": "angso-tee-1cb31cddf46f578b.jpg",
+     "sha256": "1cb31cddf46f578bc806bb85cbf7def487dded143896ea453575f00f3ea39ebf",
+     "panels": [
+      {
+       "id": "angso-tee-01-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 180],
+       "bounds": [605661.6, 6605089.76, 605690.4, 6605118.5600000005],
+       "seen": [605675.87, 6605104.24, 136.93, 43.2, 605669.6, 6605096.8, 605682.4, 6605111.52],
+       "shape": "bc/RDQMxCAPQhU6WocSEWaLsv0Y/Lpyqtr9PFjZrLXEoA5yXxGFmGL6vmyc8Hm6dhjjKQkSzo1Xg/BN2DDXzGLtKuAewEp1Kh+Ko0CeTPZZVYPeroN+iNLya8+Oz74f3fgM="
+      },
+      {
+       "id": "angso-tee-01-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.17240000000223518,
+       "pixels": [180, 200],
+       "bounds": [605635.7639999999, 6605042.6, 605666.7960000002, 6605077.08],
+       "seen": [605651.21, 6605059.74, 112.76, 48.95, 605647.2, 6605049.6, 605655.36, 6605070.08],
+       "shape": "bc9BCsAgDETRC8kQNRPjWcT7X6O0jbpod+ERPswYw4SmHb0kM6E0gfhMD1Ohr5pjI1EtlMjl/DKYjra5QD34PhdnSKS1w0K1geVPA1nRV1h9h01O+LNkzgs="
+      },
+      {
+       "id": "angso-tee-01-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 171],
+       "bounds": [605633.68, 6604974.720000001, 605662.4800000001, 6605002.08],
+       "seen": [605648.28, 6604988.26, 84.16, 35.71, 605643.68, 6604981.76, 605652.48, 6604995.04],
+       "shape": "Zc5BCsAwCETRC5UhNaPRs4Tc/xqlRdNFdvKQz8w5ralxQOUya4xQNK7rYxXQkzvsVHfYfm7wYqJLMh2lN0Y1SIQlCyrBDvsTu8z3To4949i81gM="
+      },
+      {
+       "id": "angso-tee-02-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2028000000002794,
+       "pixels": [200, 120],
+       "bounds": [605542.44, 6604645.352, 605583, 6604669.687999999],
+       "seen": [605562.65, 6604657.65, 134.37, 61.11, 605549.44, 6604654.4, 605576, 6604660.64],
+       "shape": "bc/bDcAgDEPRhZAVIDYwC2L/NSq1PD7o79GVo/TeZaQ3uAfJXGzIGuFlJjR9LJumuNNjFXUR5FMLUf2H5yKFnK4B8pxXREyTHWXFdFjdvGZpR4nVXo+N8QA="
+      },
+      {
+       "id": "angso-tee-02-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 123],
+       "bounds": [605635.36, 6604652.48, 605664.16, 6604672.16],
+       "seen": [605649.69, 6604662.42, 58.76, 31.74, 605643.2, 6604659.52, 605656.32, 6604665.12],
+       "shape": "bc/RCcAgEIPhhSScegk6i7j/GoXiqZS+foQfMsaQUe7oSpK5ROQy08s0WPthwnyxIytYqGVxAXXWDLZrbWirzQ5G2wntcd1aEYkMHdxhD/semfMB"
+      },
+      {
+       "id": "angso-tee-02-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 122],
+       "bounds": [605609.6, 6604652.16, 605638.4, 6604671.68],
+       "seen": [605623.79, 6604661.85, 42.68, 26.22, 605618.88, 6604659.2, 605629.12, 6604664.64],
+       "shape": "Vc/RCcAwCATQhcqhVg+dJWT/NUpLYts/eRynjjEoQS2IH6Q46VDO42EzZDbTNxPBxSeYmwtqiw3SnKidlk93oFY6CvZu9MZzZ/Weu6Lv0HzPM8Qn/X9mzgs="
+      },
+      {
+       "id": "angso-tee-03-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 142],
+       "bounds": [605819.12, 6604779.839999999, 605847.92, 6604802.56],
+       "seen": [605833.27, 6604791.18, 71.87, 34.53, 605827.04, 6604786.88, 605840, 6604795.52],
+       "shape": "Xc/LDcAwCAPQhSqLEgLOLFH2X6OHkI96fbKw6b27VGpA7HEXi2YgxzO5wVMrqqYWg3CH1RYTXPyCi02msSH8RLONftqKITQ5sNsEavuE7mnXYrkW/x8Z4wM="
+      },
+      {
+       "id": "angso-tee-04-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 164],
+       "bounds": [605767.4400000001, 6604990.88, 605796.2400000001, 6605017.12],
+       "seen": [605781.89, 6605003.99, 65.41, 31.98, 605777.92, 6604997.92, 605785.76, 6605010.08],
+       "shape": "Vc7bCcAwDEPRhYqQE8ePWUL2X6OUxg39PYhrzzmNw0OQ7TLjoBCMdb08oPoyE9IOu21+FsUdUWtCrFj2WjMdWRH3fVIzE58GWjU6+KW5zRF6uv+f17oB"
+      },
+      {
+       "id": "angso-tee-04-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2764000000013038,
+       "pixels": [180, 201],
+       "bounds": [605719.3639999998, 6604892.3818, 605769.1160000002, 6604947.938200001],
+       "seen": [605746.1, 6604922.66, 157.15, 94.32, 605735.04, 6604899.52, 605753.44, 6604940.8],
+       "shape": "VZHbDcQwCAQbila8jWuJ0n8bpyQG535Hq2GB8zyDfFgi7Iggm0bI63ioC2a8VCdcCitshdURnWbQwnLrFraE5cKCURILyErzgJTEDLxG8u0rzJjyYnLMlhC0MG+sA/zinJ/e6l2QaBfU6N3pnl54IgsHMneTUQUJ0gW13fy5iRlqd4Z12Hsb+aoDY2E1UO4D/v3mun4="
+      },
+      {
+       "id": "angso-tee-05-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 149],
+       "bounds": [605885.2799999999, 6605250.24, 605914.08, 6605274.08],
+       "seen": [605899.74, 6605262.14, 53.49, 27.59, 605896.48, 6605257.28, 605902.88, 6605267.04],
+       "shape": "Zc7RCcAwCIThhcqRiJ46S8j+a5RAEil9/ZD/HGOwWaQj5SGbCQmX+SzO1iGx2dH0sCAOGyT+bInQivTdNr/Xa9J5WfUwoRVhFFP3pKKzIt+/53wB"
+      },
+      {
+       "id": "angso-tee-05-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.21,
+       "pixels": [180, 200],
+       "bounds": [605880.9400000001, 6605208.04, 605918.7400000001, 6605250.04],
+       "seen": [605899.9, 6605228.99, 211.17, 65.81, 605895.52, 6605215.04, 605904.16, 6605243.04],
+       "shape": "ZdBRCkMhDETRDT0GE82YrEXc/zZKqYnQ93sYzMW1Fpt5TEw+ZDMdirGfr0ZriNSOVtzh47BgMnlAzroTXe/a9McaUH+vVeH+XgvhN4TnoliFeLD6hGkG+jHH1MtVYZDiDFbcF9ICNfv7nr0/"
+      },
+      {
+       "id": "angso-tee-05-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 168],
+       "bounds": [605886.96, 6605155.999999999, 605915.76, 6605182.88],
+       "seen": [605901.29, 6605169.83, 82.96, 35.02, 605897.28, 6605163.04, 605905.44, 6605175.84],
+       "shape": "bc7RCcAgDIThhcpxahKTWcT91yhCVCh9/fi5ZIxhVI8A5TGjlq5wmc/iYIPWH1bIrgX0yyVrC1S/I561CeyMEMWSG5js0bF1zV2tnheJeuLv23O+"
+      },
+      {
+       "id": "angso-tee-06-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 156],
+       "bounds": [606051.6799999999, 6604908.4799999995, 606080.48, 6604933.44],
+       "seen": [606065.92, 6604921.1, 58.05, 29.53, 606062.08, 6604915.52, 606070.08, 6604926.4],
+       "shape": "bc7BDcAgDEPRhZAVAjHJLIj916jUEtpDr0+W9eecFAoV4oWUHmoYXOVhQ9XNRE91tNQG+uYh56PGywxoMsFzQhg3G0yTG7xvduhZf/oqQn/4zl7rAg=="
+      },
+      {
+       "id": "angso-tee-06-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 144],
+       "bounds": [606075.12, 6604886.5600000005, 606103.92, 6604909.6],
+       "seen": [606089.63, 6604897.9, 51.48, 27.31, 606084.8, 6604893.6, 606094.24, 6604902.56],
+       "shape": "Zc7RCcAwCIThhcJhjD10lpD91yglxhb6+vHjOeekUJwQb6RYSEfX1TY7jioupoamegRGqUEtmRj6xjw8cGIPsDBqrr54TkTF9tkT+8X58lo3"
+      },
+      {
+       "id": "angso-tee-07-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 155],
+       "bounds": [605924.08, 6605239.68, 605952.88, 6605264.48],
+       "seen": [605938.49, 6605252.08, 49.77, 27.95, 605934.72, 6605246.72, 605942.24, 6605257.44],
+       "shape": "Vc/RCcAgDIThheTQmJxxFnH/NUoxsfT14/hD1lqsNrvBtZDVxAZUdznsMAYTHqoVzHHHlGSBJFdkQhumHNUM9Al6GDEy0N/LOUVjst21NfBGFCPCpnD/1v9P9n4A"
+      },
+      {
+       "id": "angso-tee-07-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 144],
+       "bounds": [606001.7599999999, 6605207.52, 606030.5599999999, 6605230.559999999],
+       "seen": [606016.09, 6605219.08, 55.04, 28.64, 606011.2, 6605214.56, 606021.12, 6605223.52],
+       "shape": "Xc/rCcAwCEbRhcqH79hZQvZfo5REKf0nB7nonDMoiBWSVwS5iMJlXZujTaMskbVKsDwsDJbNPFDLQqgGO8iqMVBq8C6/8+GA9hEMr/L9uYNxVBjW5f8jaz0="
+      },
+      {
+       "id": "angso-tee-07-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 150],
+       "bounds": [606013.9199999999, 6605185.92, 606042.72, 6605209.92],
+       "seen": [606028.14, 6605197.81, 55.8, 28.09, 606024.32, 6605192.96, 606032.32, 6605202.88],
+       "shape": "Vc7bCcAwDEPRhYpwZEd1ZgnZf41Cmwf9PVyEeu8yGSt0SVZpROa4Pk3k1pjoBXyxtAat1AlfXJE7NsRUB/fuDeVkomlxBXNvcGmc5QaLE/8ej/EA"
+      },
+      {
+       "id": "angso-tee-07-4",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 172],
+       "bounds": [605900.5599999999, 6605297.92, 605929.36, 6605325.4399999995],
+       "seen": [605914.88, 6605311.62, 73.65, 33.38, 605911.52, 6605304.96, 605918.4, 6605318.4],
+       "shape": "Vc/RDcAgCATQhZoLoiDMYtx/jaYpFPv7cjm4tZaSeGPouFRJepvQfb0qoFTDSJ1oHKrwL2wgC+5wLo4KcoyjQ0MVctzTqKBxNDM804L5cau0oXOx5HvPqmLLLc+Z6v4N3/sG"
+      },
+      {
+       "id": "angso-tee-08-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 134],
+       "bounds": [605786.16, 6605765.920000001, 605814.9600000001, 6605787.36],
+       "seen": [605800.47, 6605776.51, 43.3, 24.5, 605796.48, 6605772.96, 605804.64, 6605780.32],
+       "shape": "Vc7ZCQAhDATQhmSIMeaoRey/jUU89y88hpm01pSqhYMl6TidULinwU4ZOtUC9ahAV9gM+WHxxQK5FcFLGaGTx6DvcMFRxcYKkqun2BB8K/4/9/4B"
+      },
+      {
+       "id": "angso-tee-08-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 134],
+       "bounds": [605791.2, 6605754.88, 605820, 6605776.319999999],
+       "seen": [605805.65, 6605765.73, 36.53, 22.15, 605802.08, 6605761.92, 605809.12, 6605769.28],
+       "shape": "Xc7BCQAhDETRhpZBEzPGWsT+21hkTYS9Pv7hzzlZzEuDykMW6xwQX8/HHRbsYAseqMFEyXonhxXK4J0crhgSrKBnnSo3NvCq8WiH58f/eq0X"
+      },
+      {
+       "id": "angso-tee-08-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 156],
+       "bounds": [605795.36, 6605717.279999999, 605824.16, 6605742.24],
+       "seen": [605809.6, 6605729.9, 56.92, 28.83, 605806.24, 6605724.32, 605813.28, 6605735.2],
+       "shape": "Tc/bCcAwDEPRhYpw/FC8S8j+axRKHPf3cBH2WosSKfmQEtMCup+PxkDoUce8bNCKFYPFiqOaoPeG8XCgWsnbOqyGhYhuJ5vV73K2Zl/RG/839n4B"
+      },
+      {
+       "id": "angso-tee-09-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16439999999944122,
+       "pixels": [180, 200],
+       "bounds": [605673.2840000001, 6605343.4, 605702.876, 6605376.279999999],
+       "seen": [605688.15, 6605359.62, 134.57, 47.51, 605683.04, 6605350.4, 605693.12, 6605369.28],
+       "shape": "XY/RDUMxCAMXerIIxITMEmX/NapWwJP6ezJnc85xoYdj6eMuNN/QuM8Pb8FMGphNDaPCjllUsT2pQhsPRDq4MPQ1M9NUeKUjYKmmtDrYhfzeFTZIqe0dHQZqN65OT0TPa/P/3/d+AA=="
+      },
+      {
+       "id": "angso-tee-09-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 170],
+       "bounds": [605662.5599999999, 6605320.960000001, 605691.36, 6605348.16],
+       "seen": [605676.93, 6605334.56, 62.78, 32.32, 605673.44, 6605328, 605680.48, 6605341.12],
+       "shape": "bc7bCcAwDEPRhYKw40ecWUL2X6PQug6F/h4uSGstJ/PhzZ1MlMF9t9uCHpMJOwaNZAd78pggTWZI8YAm93hNUYRZpVQpjNATd/2Z+7zd+wI="
+      },
+      {
+       "id": "angso-tee-10-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 165],
+       "bounds": [605567.36, 6605319.68, 605596.16, 6605346.08],
+       "seen": [605581.63, 6605332.95, 95.87, 36.3, 605577.12, 6605326.72, 605586.4, 6605339.04],
+       "shape": "bc9RCgQxCAPQCw2ho9XoWUrvf42FoU677P4+QoxjDG9mDERc7s1UE63P6+FQRP/DBvpiR3qxo8IKiR1eWclDO+5iQkobstTBYgZsh7Xukbjlt/rgcweJlHd07Orvx+f8AA=="
+      },
+      {
+       "id": "angso-tee-10-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2947999999998137,
+       "pixels": [180, 201],
+       "bounds": [605516.668, 6605223.412599999, 605569.732, 6605282.667399999],
+       "seen": [605543.02, 6605253, 305.31, 99.35, 605534.4, 6605230.56, 605552, 6605275.52],
+       "shape": "ZZHbDcMwDAMXCgjrrcwSZP81ijSW7KK/B+JAStd1+TDTE8SH+zAOg/F9fLERbOGhhYsxpKMD5i/2XFhPRGFZBk1ovtgC1OnAVBuDvKh1OY3NIRVWgjalDouvHpJgnZjWQHHQrCfPgMKKCjNywcw2u/4rlNCGgGp3tq1G1ELB2bsHptnHdjuB1O1sC3tPiYHMdenfF973Bw=="
+      },
+      {
+       "id": "angso-tee-11-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 179],
+       "bounds": [605688.16, 6605865.4399999995, 605716.9600000001, 6605894.08],
+       "seen": [605702.52, 6605879.75, 77.95, 35.29, 605699.2, 6605872.48, 605705.92, 6605887.04],
+       "shape": "Zc/RDcQwCAPQhSqLI+CQWaLsv8Z9HNCq9/tk2bD3pvgUgcVFikcQdq6fKpypE9JsGNphiWJHhQf0xpXZuR4VDrNkx2DxQBQr2OkPJputByXN4NnAtVBzAbU/DX0c/Hr6nC8="
+      },
+      {
+       "id": "angso-tee-11-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.26200000000186263,
+       "pixels": [180, 200],
+       "bounds": [605680.4199999998, 6605788.84, 605727.5800000002, 6605841.24],
+       "seen": [605704.06, 6605814.58, 194.78, 81.08, 605700.8, 6605795.84, 605707.2, 6605834.24],
+       "shape": "bZDbDcMwDAMXCghJ1suzGNl/jQK1LTdIfw/EkdIYw8mCGppf7mTZFKL3NbFh04bwTR0hCxMqGyCdVAz6B3OH58FLwU9z5sQUMDlYloMYfsbxdEQPSJnbLoxuyNrBUK00l5qwCwndD+3r8O+kN2ZBvszJCfODY4VFoZUWaP2OfkY//3/fHw=="
+      },
+      {
+       "id": "angso-tee-11-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 181],
+       "bounds": [605686.16, 6605761.279999999, 605714.9600000001, 6605790.24],
+       "seen": [605700.47, 6605775.63, 97.52, 37.61, 605696.32, 6605768.32, 605704.8, 6605783.2],
+       "shape": "XdDBCQAxCETRhpYhMWbUWkL6b2NZ0AT2+g7fwbUW22Q4Jh+yTXOB7udTax1dUgekdKCww1iqGMnmt6DwRIVcTes3KpBUOiKrjMCUw0OKDbmWAdVSQuuawK+eYUTn5ciGBfw0fo/Y+wU="
+      },
+      {
+       "id": "angso-tee-12-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 174],
+       "bounds": [605576.2399999999, 6606321.28, 605605.0399999999, 6606349.12],
+       "seen": [605590.6, 6606335.12, 70.22, 39, 605584.32, 6606328.32, 605596.96, 6606342.08],
+       "shape": "ZdDrCcMwDATghcJh6+XTLMb7r1FC5Dqlfz+k46Q5ZzR3GnhFtFATNK7r0QGX4o4ozQaxR5XgHk6FVIY64stRJrBj2CyJlM0OVrAQKv/BQuSrxqhy2qGbeW8W2+sUR24e6DubdqYTtMM/71jrAw=="
+      },
+      {
+       "id": "angso-tee-13-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 159],
+       "bounds": [605458.16, 6606534.24, 605486.9600000001, 6606559.68],
+       "seen": [605472.22, 6606546.66, 60.26, 31.35, 605468, 6606541.28, 605477.12, 6606552.64],
+       "shape": "bc9RCgAhCATQC8WQppOdJbr/NRaWLFj29zHqOOdkdWMgClnprrBY5dVeEZdpyQ262QaGJjuYTJxwh+jWBj9hbhPwZ61ATwlBzisileOGHZbXToG4db+/rfUA"
+      },
+      {
+       "id": "angso-tee-13-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.2531999999983236,
+       "pixels": [180, 201],
+       "bounds": [605489.9320000001, 6606472.873400001, 605535.5079999998, 6606523.7666],
+       "seen": [605512.75, 6606497.2, 265.05, 86.96, 605502.24, 6606480, 605523.2, 6606516.64],
+       "shape": "XdHZDQMxCATQhlYjwIChltX230aUBHCU36fhML7v28mMFkwud3Jjh+tzfdkhOszeHEgvZngUMyMq/SlsVkQUE3TS0b01FVuKhaHFkeDhBSnV00ME5sXvumYqo561ITE5ibPZlCtGZcZPkhI+u851du+UiRi1ihopck52DkyJ7GeRnAOvH/7/jud5AQ=="
+      },
+      {
+       "id": "angso-tee-13-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16600000000093132,
+       "pixels": [180, 200],
+       "bounds": [605519.38, 6606440.84, 605549.2600000001, 6606474.039999999],
+       "seen": [605534.41, 6606457.51, 115.79, 49.92, 605527.04, 6606447.84, 605541.6, 6606467.04],
+       "shape": "VZDbDcQwCAQbilYY80otlvtvI8odYOV3tJpdWGsZqXJcZmRiBtnXD02CJHRQU0ZFFRxFFZx0wAoGKLPqkDIIwVKsE4MLD9ifyo27KSVzRE94ZYkDk88GKu/AtDO46wQR57oeF/CS8CvsS7wk7O02OZWfr+39AA=="
+      }
+     ]
+    },
+    {
+     "file": "angso-tee-fd56d495c7f32392.jpg",
+     "sha256": "fd56d495c7f32392631088e68d39bba795ef2ec9abee90c40d6be31b9e39a480",
+     "panels": [
+      {
+       "id": "angso-tee-14-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.23080000000074505,
+       "pixels": [180, 200],
+       "bounds": [605214.2679999999, 6606682.12, 605255.8120000002, 6606728.28],
+       "seen": [605235.08, 6606705.46, 161.52, 69.73, 605230.4, 6606689.12, 605239.68, 6606721.28],
+       "shape": "ZZDbDUQhCEQbupkAAmItxv7b2Gwuotn9PZnMa87pZNIYJo87eRcGy3pe3CBRWGJjRU81D3hhB3tig5VJB281QTcNUFqTwi8cL/YR6OXxjUncoHowaWKC6F+ix7jWGKTEcY2R7aEwP9NVsx9tJmi5hAylZDSvfacywc4b5yRC2nJcJX7/X+sD"
+      },
+      {
+       "id": "angso-tee-14-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 154],
+       "bounds": [605225.4400000001, 6606641.119999999, 605254.2400000001, 6606665.76],
+       "seen": [605239.74, 6606653.44, 45.13, 26.29, 605237.12, 6606648.16, 605242.56, 6606658.72],
+       "shape": "bc9RCsAgDAPQC43Q1hrrWcT7X2MwrA6230dI0zEGpVoJSFykkDVgPq+HXVBsc7NkRU8mOpMNlYsLuh3e3QKJ060r7QHNktcSD2S4NGheVNiP+pn3eWbOGw=="
+      },
+      {
+       "id": "angso-tee-14-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 162],
+       "bounds": [605233.6, 6606609.12, 605262.4, 6606635.04],
+       "seen": [605247.93, 6606622.16, 59.29, 29.91, 605244.48, 6606616.16, 605251.52, 6606628],
+       "shape": "Vc/BDcAwCAPAhSoLKDhklij7r9FHQ5p+T5YNYwxKmAe6XaSQ1sCc18sJ5eJtHa2MkOIQZC425GZFrGLtX/GR1gY79koJZSnRbIfdiwNWi1Lm8LIbNz+m75vtaPh/PecD"
+      },
+      {
+       "id": "angso-tee-15-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 127],
+       "bounds": [605347.12, 6606366.08, 605375.92, 6606386.4],
+       "seen": [605361.48, 6606376.22, 42.73, 24.91, 605356.96, 6606373.12, 605366.08, 6606379.36],
+       "shape": "bc/RCcAgDEXRheShxjzjLOL+a5RSk1LqXzjINZlzMqtoR6mJzJR+jys9bDDbbMi2mQWdmwf8MRukhgqdFaNGozZnInuaKDxEGtr7Yawnn/WUByYGo6Ge/t241gU="
+      },
+      {
+       "id": "angso-tee-15-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.17639999999955763,
+       "pixels": [200, 169],
+       "bounds": [605391.56, 6606392.6142, 605426.8399999999, 6606422.425799999],
+       "seen": [605409.24, 6606407.5, 158.21, 55.19, 605398.56, 6606399.68, 605419.84, 6606415.36],
+       "shape": "ZdDbCUQxCATQhi6DrxitJdz+21jCRsOyv0cZRtdaTkMzMPxxJzcyqLzPZiNGqWO2DpgdTpgVJ1i+zLXKColjhuHFDj7BPKDNtwUbpII5EVbBYL+s3jVS/rNpYjRLnxdVeI+PCqhZK1cz4c2EaI3TbT8uzoHEmH7595/v+wE="
+      },
+      {
+       "id": "angso-tee-15-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 126],
+       "bounds": [605428.08, 6606396.64, 605456.88, 6606416.8],
+       "seen": [605442.62, 6606406.64, 58.47, 30.69, 605436.16, 6606403.68, 605448.8, 6606409.76],
+       "shape": "Zc9RCsAgDAPQC0notI31LOL9rzHGbB3s9xHSdM5JMW3ExUIKVTroq7zscN/soG7Wil43DzDUMI725FOgnoZQwjL5XN6syKxmtsFzgmAw+TtYTkWrwUSLaXam/b5e6wY="
+      },
+      {
+       "id": "angso-tee-16-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.21719999999972062,
+       "pixels": [200, 120],
+       "bounds": [605237.16, 6606263.688000001, 605280.6, 6606289.752],
+       "seen": [605260.17, 6606276.26, 208.06, 68.34, 605244.16, 6606272.32, 605273.6, 6606281.12],
+       "shape": "bZHbCUQhDAUbuhw05mUtYv9tLMsa4178HcJkNGMMLUIsIH9Ui5IZTOfzwwbnhR1GCwuh0cbFAzNEL1j3tBfUcEtHW9NeUcOtfGEO9m0Ir9HVaw2czZw00hh+KGpgQtfc1xO3d9rJjlf84e+SC64oKWHPbz4kGs3MmdHQKfGOFviefp9wzg8="
+      },
+      {
+       "id": "angso-tee-16-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [189, 127],
+       "bounds": [605285.92, 6606271.68, 605316.16, 6606292],
+       "seen": [605301.13, 6606281.85, 67.49, 36.95, 605292.96, 6606278.72, 605309.12, 6606284.96],
+       "shape": "Xc/RCcAgDIThhcoREz2TWcT91yhFjdDXj+MnGWNQmoYh9CGF6hXV57O4o1wOLjYpUE82PdzArYaW6jjbgkiNWxaULHds7Y6e4y+3OSD1XBe4yry5wZhl5lgRhxWa/H98zhc="
+      },
+      {
+       "id": "angso-tee-16-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605307.52, 6606269.360000001, 605336.3200000001, 6606288.5600000005],
+       "seen": [605321.87, 6606278.88, 40.22, 30.82, 605315.04, 6606276.48, 605328.8, 6606281.44],
+       "shape": "Xc/JDUQhDAPQhr6sbJhQC6L/NuYABGmuT46TzDkpzZUfKbRURKxv20Czw4LBw+ZwFrtd7pDY3Ae80ok8mrB4yhvu0Oog8qaJyLexqvkO0QGrjkLWtn5rtdV8yl9uP7zWDw=="
+      },
+      {
+       "id": "angso-tee-17-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 162],
+       "bounds": [605404.4, 6606097.12, 605433.2000000001, 6606123.04],
+       "seen": [605418.85, 6606110.17, 53.84, 28.74, 605415.84, 6606104.16, 605421.76, 6606116],
+       "shape": "Vc9BDsAgCETRCzUThiLiWYz3v0YXRWm3L+QDc06XZuwYermLkw0e63p5ICzZ05TQSDOoFXdPJrQ0UQKVEHhmpcGstslmq2l2UM80d5o73D/3trpXEIf97OONoRX+P73WAw=="
+      },
+      {
+       "id": "angso-tee-17-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 190],
+       "bounds": [605417.92, 6606075.52, 605446.7200000001, 6606105.92],
+       "seen": [605432.25, 6606090.54, 120.6, 42.08, 605427.52, 6606082.56, 605437.12, 6606098.88],
+       "shape": "ZdBdCsAwCAPgC43QWavpWUrvf42xH21hrx8hRMcYVppKh9thVqx0QnQeD1dBlWQyWOHBDrdgg/LjhprsOCMtOLe06ct0UFc3vxJuM4IELQqko0tyjpO7LAqwaYswoclck+u65PeOOS8="
+      },
+      {
+       "id": "angso-tee-17-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 140],
+       "bounds": [605414.48, 6606047.2, 605443.28, 6606069.600000001],
+       "seen": [605428.8, 6606058.39, 35.9, 22.43, 605426.08, 6606054.24, 605431.68, 6606062.56],
+       "shape": "Vc/BDcAwCAPAhSqLEHDILFH2X6OPktJ+T5Ytr7UobjogdpFCoUJtXw9PaLzsTO6t0oIoZYY9qqM3aKqDUc1Mtc/eQC8eepjQ3HOCVixncMK1Sv5f9r4B"
+      },
+      {
+       "id": "angso-tee-17-4",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 179],
+       "bounds": [605385.2000000001, 6606013.119999999, 605414.0000000001, 6606041.76],
+       "seen": [605399.68, 6606027.2, 68.43, 35.01, 605396.16, 6606020.16, 605403.04, 6606034.72],
+       "shape": "XdDZCcQwDATQhsKgKyO7FuP+2wjLWo7J72MYHWMMyu29w3mRQvFAzOunIQq1rWnFhiw2dBY7JP5sHXzDVkrYUR3FdlTLMoEv855IblYWE762MMWhWuF4C+oMS7AVN0hbZyjuPe7zijkf"
+      },
+      {
+       "id": "angso-tee-18-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 177],
+       "bounds": [605290.16, 6605548.96, 605318.9600000001, 6605577.28],
+       "seen": [605304.46, 6605562.96, 72.77, 34.79, 605300.8, 6605556, 605308.32, 6605570.24],
+       "shape": "bdDRDcAgCATQhZoLKpx0FuP+azSpik3s78tBOFprFCuSwIsUM95Q7dfQAsuDqyAHG1Rn2sFgwn2yIfviZQkMQpl7zfEzb5FUHFQgGsP7qN0gfRoI9kkpn1pBPze8P+j9AQ=="
+      },
+      {
+       "id": "angso-tee-18-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 170],
+       "bounds": [605312.4, 6605500.48, 605341.2000000001, 6605527.68],
+       "seen": [605326.84, 6605514.07, 72.96, 34.55, 605322.08, 6605507.52, 605331.52, 6605520.64],
+       "shape": "ZdDdCcAgDATghcoR86uziPuvUYpGS/v6QXKX9N6dTFjAlzuZMUF4XFMNqptdkwNeJ5eKrQ3hSw3ii6Xk5sIoL7XF1KCvHS05YPwPpEDVUy8T6RlM1p1XkxiW3fwYnStiT38+McYN"
+      },
+      {
+       "id": "angso-tee-18-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 165],
+       "bounds": [605341.84, 6605450.399999999, 605370.64, 6605476.8],
+       "seen": [605356.17, 6605463.48, 60.07, 32.15, 605351.84, 6605457.44, 605360.64, 6605469.76],
+       "shape": "bc/BDcUwCAPQhSqLUnCcWaLsv8Y/tAmt9K9Plg1jDFpe6QgdpGWwI2IeNweSmxsXs9IN1GJVOsBVQqv0CVcx4+bs8Opo/mh7HVKLKZj+3GfY6uhLL2h3nNAzSEKv9Pf1OX8="
+      }
+     ]
+    },
+    {
+     "file": "angso-tee-mark-5ffcf1403c0d3f5c.jpg",
+     "sha256": "5ffcf1403c0d3f5c77ff18546d5910d931b619d18a70f495800f114e5fd58f7e",
+     "panels": [
+      {
+       "id": "angso-mark-01-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605620.58, 6604951.08, 605649.38, 6604970.279999999],
+       "seen": [605634.98, 6604960.68, 0, 0, 605634.98, 6604960.68, 605634.98, 6604960.68],
+       "shape": "izYzMDUzNtGztNAxMzMwsTQz0DOziAUA"
+      },
+      {
+       "id": "angso-mark-02-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605667.01, 6604655.12, 605695.81, 6604674.319999999],
+       "seen": [605681.41, 6604664.72, 0, 0, 605681.41, 6604664.72, 605681.41, 6604664.72],
+       "shape": "izYzMDWzMNQzMdQxMzMwMTMz0TM3igUA"
+      },
+      {
+       "id": "angso-mark-03-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605791.61, 6604788.74, 605820.41, 6604807.9399999995],
+       "seen": [605806.01, 6604798.34, 0, 0, 605806.01, 6604798.34, 605806.01, 6604798.34],
+       "shape": "izYzMLUwMNMzMNQxMzMwMbe00DM2iQUA"
+      },
+      {
+       "id": "angso-mark-04-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605771.07, 6605019.37, 605799.87, 6605038.569999999],
+       "seen": [605785.47, 6605028.97, 0, 0, 605785.47, 6605028.97, 605785.47, 6605028.97],
+       "shape": "izYzMDW3MNUzMdcxMzMwNTCy0LM0jwUA"
+      },
+      {
+       "id": "angso-mark-05-4",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605875.6799999999, 6605104.48, 605904.48, 6605123.68],
+       "seen": [605890.08, 6605114.08, 0, 0, 605890.08, 6605114.08, 605890.08, 6605114.08],
+       "shape": "izYzMLWwNNAzsNAxMzMwNTQ00TOwiAUA"
+      },
+      {
+       "id": "angso-mark-05-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605872.16, 6605056.800000001, 605900.9600000001, 6605076],
+       "seen": [605886.56, 6605066.4, 0, 0, 605886.56, 6605066.4, 605886.56, 6605066.4],
+       "shape": "izYzMLWwMNMzNdMxMzMwNTAz0zOJBQA="
+      },
+      {
+       "id": "angso-mark-06-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605999.51, 6604972.7700000005, 606028.31, 6604991.97],
+       "seen": [606013.91, 6604982.37, 0, 0, 606013.91, 6604982.37, 606013.91, 6604982.37],
+       "shape": "izYzMDMwNNazNNQxMzMwsbQw0jM2jwUA"
+      },
+      {
+       "id": "angso-mark-07-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605894.2899999999, 6605361.15, 605923.09, 6605380.35],
+       "seen": [605908.69, 6605370.75, 0, 0, 605908.69, 6605370.75, 605908.69, 6605370.75],
+       "shape": "izYzMLU0sNAzs9QxMzMwNTY30DM3jQUA"
+      },
+      {
+       "id": "angso-mark-08-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605785.34, 6605818.19, 605814.14, 6605837.39],
+       "seen": [605799.74, 6605827.79, 0, 0, 605799.74, 6605827.79, 605799.74, 6605827.79],
+       "shape": "izYzMDW3tNQzN9ExMzMwtTAy1zO3jAUA"
+      },
+      {
+       "id": "angso-mark-08-2",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605784.8099999999, 6605805.16, 605813.61, 6605824.359999999],
+       "seen": [605799.21, 6605814.76, 0, 0, 605799.21, 6605814.76, 605799.21, 6605814.76],
+       "shape": "izYzMDW3tNQzMtQxMzMwtTA00TM3iwUA"
+      },
+      {
+       "id": "angso-mark-08-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605776.58, 6605659.600000001, 605805.38, 6605678.8],
+       "seen": [605790.98, 6605669.2, 0, 0, 605790.98, 6605669.2, 605790.98, 6605669.2],
+       "shape": "izYzMDW3NNCztNAxMzMwNTOz1DOKBQA="
+      },
+      {
+       "id": "angso-mark-09-1",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605671.82, 6605371.19, 605700.62, 6605390.39],
+       "seen": [605686.22, 6605380.79, 0, 0, 605686.22, 6605380.79, 605686.22, 6605380.79],
+       "shape": "izYzMDWzMNMzMtIxMzMwNbYw0DO3jAUA"
+      },
+      {
+       "id": "angso-mark-09-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605652.4199999999, 6605280.2700000005, 605681.22, 6605299.47],
+       "seen": [605666.82, 6605289.87, 0, 0, 605666.82, 6605289.87, 605666.82, 6605289.87],
+       "shape": "izYzMDUzM9OzMNIxMzMwNbKw1LMwjwUA"
+      },
+      {
+       "id": "angso-mark-10-4",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605557.03, 6605374.17, 605585.8300000001, 6605393.369999999],
+       "seen": [605571.43, 6605383.77, 0, 0, 605571.43, 6605383.77, 605571.43, 6605383.77],
+       "shape": "izYzMDU1N9QzMdYxMzMwNbYw1jM3jwUA"
+      },
+      {
+       "id": "angso-mark-10-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605562.86, 6605434.380000001, 605591.66, 6605453.58],
+       "seen": [605577.26, 6605443.98, 0, 0, 605577.26, 6605443.98, 605577.26, 6605443.98],
+       "shape": "izYzMDU1N9czMtMxMzMwNTEx1rO0iAUA"
+      },
+      {
+       "id": "angso-mark-12-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605501.87, 6606390.53, 605530.67, 6606409.7299999995],
+       "seen": [605516.27, 6606400.13, 0, 0, 605516.27, 6606400.13, 605516.27, 6606400.13],
+       "shape": "izYzMDU1NNMzMtcxMzMwMzEw0DM0jgUA"
+      },
+      {
+       "id": "angso-mark-13-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605425.4, 6606579.050000001, 605454.2000000001, 6606598.25],
+       "seen": [605439.8, 6606588.65, 0, 0, 605439.8, 6606588.65, 605439.8, 6606588.65],
+       "shape": "izYzMDUxttSz0DEzMzAztbDQMzONBQA="
+      },
+      {
+       "id": "angso-mark-14-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605260.96, 6606545.92, 605289.76, 6606565.119999999],
+       "seen": [605275.36, 6606555.52, 0, 0, 605275.36, 6606555.52, 605275.36, 6606555.52],
+       "shape": "izYzMDUyN9UzNtMxMzMwMzU11TM1igUA"
+      },
+      {
+       "id": "angso-mark-15-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605317.58, 6606367.33, 605346.38, 6606386.529999999],
+       "seen": [605331.98, 6606376.93, 0, 0, 605331.98, 6606376.93, 605331.98, 6606376.93],
+       "shape": "izYzMDU2NtSztNAxMzMwMzY307M0jgUA"
+      },
+      {
+       "id": "angso-mark-16-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605389.26, 6606260.25, 605418.06, 6606279.449999999],
+       "seen": [605403.66, 6606269.85, 0, 0, 605403.66, 6606269.85, 605403.66, 6606269.85],
+       "shape": "izYzMDUxMNYzM9MxMzMwMzKz1LMwjQUA"
+      },
+      {
+       "id": "angso-mark-17-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605381.24, 6605956.75, 605410.04, 6605975.949999999],
+       "seen": [605395.64, 6605966.35, 0, 0, 605395.64, 6605966.35, 605395.64, 6605966.35],
+       "shape": "izYzMDW2NNUzM9ExMzMwtTQz0zM2jQUA"
+      },
+      {
+       "id": "angso-mark-18-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605378.71, 6605368.65, 605407.51, 6605387.85],
+       "seen": [605393.11, 6605378.25, 0, 0, 605393.11, 6605378.25, 605393.11, 6605378.25],
+       "shape": "izYzMDW2NNYzNNQxAzHNLfSMTGMB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "manifestSha256": "5d5ead6f9fcd66063051cbe2c18d43155a3ac037ac9e52b435347b4e1922eb88",
+   "blind": false,
+   "reviewer": "Claude Opus 5.5 (first look, 14 Dec 2026): the seven redrawn or moved rings of angsobuild on the 2025-04-24 photo, every panel",
+   "reviewedOn": "2026-12-14",
+   "photos": [
+    {
+     "captured": "2025-04-24",
+     "files": [
+      {
+       "file": "north-2025.tif",
+       "sha256": "2164a2c61303ebe8606947c5698a7b324209552f29655e87f636109ff5b22c67"
+      },
+      {
+       "file": "south-2025.tif",
+       "sha256": "4cf00b7d438afa8a3dc014b181be6735331ecf6453ba45e34e380c8d49b15171"
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "angso-bunker-0544fe97b4a97a82.jpg",
+     "sha256": "0544fe97b4a97a828e9d2ff06c07a7dc2a3e197e3e15f15e84a43bb029a854c3",
+     "panels": [
+      {
+       "id": "angso-bunker-07-1",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 192],
+       "bounds": [605937.75, 6605640.975, 605966.55, 6605671.695],
+       "seen": [605952.48, 6605656.42, 91.77, 45.3, 605945.9, 6605648, 605958.4, 6605664.67],
+       "shape": "VdBLDsQgDAPQC1VWyMckZ6l6/2vMogQ62yfLhtz3TYlyQv0iJRiKtOd6eSJ0MSHNMcBcPFHRrCi+TDklYWg1zNEayLVIB2fzxDxpq+aE9GIh52Hf77BdTXQ2PhUGbTb4rpBdMaD74/WaF9iUWKfwxDlQUwMxdqqnPbD6QqAn+X/y5/kB"
+      }
+     ]
+    },
+    {
+     "file": "angso-fairway-e380182d3f6dccaa.jpg",
+     "sha256": "e380182d3f6dccaa31cd28c90e05663d25e22e6e0a709749695c611fc50f9ed7",
+     "panels": [
+      {
+       "id": "angso-fairway-11-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.25,
+       "pixels": [360, 696],
+       "bounds": [605678.2, 6605912.56, 605768.2, 6606086.56],
+       "seen": [605714.51, 6605999.86, 4322.95, 377.72, 605685.28, 6605919.6, 605761.12, 6606079.52],
+       "shape": "ZdLbjcQwCAXQhkZXgHnWEk3/bawyAXul/J5cgQNc1+VkoQX/uJNTFEy+n59aImQzabMzeHgh/KRFH3YD7yICzYdtHdaF7LTy4aW7yOLTUhzWDxQaY0Qb3Z+bOZG/flbF8BwOqD4chpzCbDB52Am1i6xnHlaq8B0WcLMYat5MBWsV2KBtJKxBGuRC9/L6n7RBblqbMtD/JTnkPS2rJfudngbpqBZU32l3hAxXr9NqxuKl6C0QY9rdz/dmtjNa8gkvAuUZ1oRVznruacj7HCR6D07O56aW7yJByKmtij6piJnj64a/3z8="
+      }
+     ]
+    },
+    {
+     "file": "angso-tee-6fb3b6400e3aff5f.jpg",
+     "sha256": "6fb3b6400e3aff5f44a47c1721422f9722bba34ed179987fba394acf14be0e10",
+     "panels": [
+      {
+       "id": "angso-tee-03-2",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.175,
+       "pixels": [200, 189],
+       "bounds": [605865.5, 6604751.4625, 605900.5, 6604784.5375],
+       "seen": [605883.17, 6604768.24, 364.5, 73, 605872.5, 6604758.5, 605893.5, 6604777.5],
+       "shape": "fc/LCQAxCATQhkIwbvxsLWL/bSwhqBfZ64NxRjNjIBWcNJhhi+xJPi4+gYyFlAiJugJJE1/ssG6uDqmJnx2BWSRcCIlSO/Efz5vuHw=="
+      },
+      {
+       "id": "angso-tee-06-3",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 175],
+       "bounds": [606089.6, 6604865.5, 606118.4, 6604893.5],
+       "seen": [606104.3, 6604879.23, 87.5, 38.94, 606098.5, 6604872.5, 606109.5, 6604886.5],
+       "shape": "fc7BDQAhCETRhoyBVUashdB/GxsOgofNXl8mmW9mINDWLg2gqcpdvAUy8cG1CiXxKdz/iMKZR1I4EnN5J40vjE73Fw=="
+      },
+      {
+       "id": "angso-tee-12-1",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.17,
+       "pixels": [180, 200],
+       "bounds": [605561.7, 6606345.5, 605592.3, 6606379.5],
+       "seen": [605576.74, 6606362.24, 144.5, 48.94, 605572.5, 6606352.5, 605581.5, 6606372.5],
+       "shape": "bc/RCcAwCATQhUIwST3NLOL+axRaovnw93GcnpmBmGV2bgBhMTp7+xGBM3EXqBT4JI6DoApH0YmdqAflSkrg9RJXuALzes6EFvhtd38B"
+      },
+      {
+       "id": "angso-tee-18-4",
+       "kind": "tee",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 169],
+       "bounds": [605367.1, 6605420.48, 605395.9, 6605447.52],
+       "seen": [605381.5, 6605434.03, 75, 35.58, 605377.5, 6605427.5, 605385.5, 6605440.5],
+       "shape": "bc5BCsAwCETRC4VgY0btWcT7X6OUEu3C7WPgj7sLgVUnhghhs07E+NASOdHo4KqlcYdItAb5KlwHNzX1P9bPu8O3HvEA"
+      }
+     ]
+    },
+    {
+     "file": "angso-tee-mark-9423437f659f5256.jpg",
+     "sha256": "9423437f659f5256b6a82a68307d4e537dc91bb477202f8b0b2e620f1bf00efe",
+     "panels": [
+      {
+       "id": "angso-mark-11-5",
+       "kind": "tee-mark",
+       "geometryType": "Point",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 120],
+       "bounds": [605687.25, 6605912.3100000005, 605716.05, 6605931.51],
+       "seen": [605701.65, 6605921.91, 0, 0, 605701.65, 6605921.91, 605701.65, 6605921.91],
+       "shape": "izYzMDU3MNQzM9UxMzMwtTQy1LM0jAUA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "manifestSha256": "86da210b0ea1148d09e214e6e868be45bbb4bfb5cba1b0f42c93ff7949ed2faf",
+   "blind": false,
+   "reviewer": "Claude Opus 5.5 (first look, 14 Dec 2026): the two redrawn bunkers of angsobuild on the 2025-04-24 photo, every panel",
+   "reviewedOn": "2026-12-14",
+   "photos": [
+    {
+     "captured": "2025-04-24",
+     "files": [
+      {
+       "file": "north-2025.tif",
+       "sha256": "2164a2c61303ebe8606947c5698a7b324209552f29655e87f636109ff5b22c67"
+      },
+      {
+       "file": "south-2025.tif",
+       "sha256": "4cf00b7d438afa8a3dc014b181be6735331ecf6453ba45e34e380c8d49b15171"
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "angso-bunker-dae2b335c711c8f4.jpg",
+     "sha256": "dae2b335c711c8f4fb79ab8b65e4fc7c475bb50acb61e25b8300b5f9fd6937c0",
+     "panels": [
+      {
+       "id": "angso-bunker-01-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.16,
+       "pixels": [180, 151],
+       "bounds": [605570.89, 6604746.87, 605599.6900000001, 6604771.03],
+       "seen": [605585.07, 6604758.97, 60.51, 28.65, 605581.3, 6604753.9, 605589.28, 6604764],
+       "shape": "ZdDbCYBADETRhmTYPM3Wsmz/bfhhEhV/D2EuZK3lwywIpx/uQ08fiH3cytBEhnmpQiNZyxxcp4JoDpD3QusEcceEH+bctQC/NnLZHK9enRqk0JIUViTIkglmIWH+Lwnyz1C3A/7g51d7Xw=="
+      },
+      {
+       "id": "angso-bunker-06-2",
+       "kind": "bunker",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.1947000000003027,
+       "pixels": [200, 142],
+       "bounds": [605978.8700000001, 6605066.3463, 606017.81, 6605093.9936999995],
+       "seen": [605999.47, 6605079.8, 155.67, 65.91, 605985.87, 6605073.44, 606010.81, 6605086.9],
+       "shape": "ZdHrCQNBCATghsKgrs9ajuu/jUCiHiR/P4aRnb2uy8kqDRkvdzJKgd6vrzqMWw+ODydCNxzSXALxZoLmsINX7YNORJBGxhlUnEaDDDqq0VGDBTurmc1MyLmlKH/SwnuNtzngzRGoZYP3xTD4dJOAc3m3qIT3o8Ph+vfop8OqFNZ6oJtlVM8ZCppwFk5uc+34AZ6Swmz/+3/3/QY="
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "doubts": {
+  "angso-mark-08-1": {
+   "reason": "The mark stands under conifer crowns north of deck 1 with no mown deck anywhere under it.",
+   "resolution": null,
+   "fault": "Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's."
+  },
+  "angso-mark-08-2": {
+   "reason": "The mark stands under conifer crowns north of deck 1 with no mown deck anywhere under it.",
+   "resolution": null,
+   "fault": "Hole 8's Gul stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's."
+  },
+  "angso-mark-09-1": {
+   "reason": "The mark lies on cleared ground with logs behind the reviewed deck's end, not on a mown deck.",
+   "resolution": null,
+   "fault": "Hole 9's Vit (143 m) lies behind the reviewed deck, which ends at 137 m: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's."
+  },
+  "angso-tee-12-1": {
+   "reason": "The ring's north-west end lies on the path and the brook's bank, not on the mown deck east of the path.",
+   "resolution": "Redrawn on 14 Dec onto the laser's level platform east of the path (142 one-metre cells at 16.83 m, spread 0.13 m, slope 2.1%, deck-ground.mjs --platform, surface-redraws.json), clear of the path and the brook's bank; the first and the blind look of the new line raise no doubt, only the shade.",
+   "fault": null
+  },
+  "angso-tee-18-4": {
+   "reason": "The ring covers only the west half of the mown deck and takes in the bank beside it.",
+   "resolution": "Redrawn on 14 Dec onto the whole deck as the laser measures it: the level platform of 84 one-metre cells at 10.34 m (spread 0.11 m, slope 0.3%, deck-ground.mjs --platform, surface-redraws.json), inside the mown rectangle of the 2023 and 2025 photos; the first and the blind look of the new line both pass it.",
+   "fault": null
+  }
+ },
+ "cannotTell": {
+  "angso-tee-06-2": "Leafless crowns and their shadows lie over the ring on the 2025 photo, so no deck edge can be seen.",
+  "angso-tee-07-2": "Leafless crowns lie over its east side on the 2025 photo; the pale ground may be a deck but its edge cannot be seen.",
+  "angso-tee-12-1": "A conifer's shadow lies over the whole ring on the 2025 photo, so the deck's edge cannot be seen; the path now runs clear of it to the west."
+ },
+ "cannotTellAnswers": {
+  "angso-tee-06-2": {
+   "resolution": "Crowns hide the deck's edge on the photos, but the laser of 2021-03-20 measures the ground under the whole ring between 4.2 and 4.4 m, under deck-ground.mjs's 3% line: the ring stands on its level deck.",
+   "fault": null
+  },
+  "angso-tee-07-2": {
+   "resolution": null,
+   "fault": "Crowns hide the deck's edge on the photos, and the laser of 2021-03-20 shows the ring off its deck: most of it lies on a bank that falls 1.3 m westward from the level platform (4.0-4.1 m) at its east edge (E 606020-606030, N 6605206-6605220), and the ground under it slopes 15.6% (deck-ground.mjs). Redraw it on that platform, rebuild, and measure it again."
+  },
+  "angso-tee-12-1": {
+   "resolution": "Redrawn on 14 Dec onto the laser's level platform east of the path (142 one-metre cells at 16.83 m, slope 2.1%, deck-ground.mjs --platform, surface-redraws.json); the path runs clear of the ring to the west on the 2019 and 2025 photos, and the shaded deck edge shows on no photo year.",
+   "fault": null
+  }
  },
  "redrawn": [],
  "accepted": {},
  "second": {
-  "reviewer": "claude-opus-5-5 (agent), blind second look at the four Ängsö ring sheets",
-  "reviewedOn": "2026-11-27",
-  "sheets": [
-   "angso-tee-1.jpg",
-   "angso-tee-2.jpg",
-   "angso-green-1.jpg",
-   "angso-bunker-1.jpg"
-  ],
-  "looked": {
-   "angso-tee-1.jpg": 40,
-   "angso-tee-2.jpg": 12,
-   "angso-green-1.jpg": 18,
-   "angso-bunker-1.jpg": 33
-  },
+  "reviewer": "Claude Opus 5.5 (claude-opus-5-5) (agent), blind second look",
+  "reviewedOn": "2026-12-14",
   "unseen": [],
   "doubts": {
-   "angso-tee-01-1": {
-    "reason": "Years disagree: the 2025 photo shows a mown oval deck inside the ring, but the 2019 photo shows only tree crowns over the whole window and no deck.",
-    "resolution": "Hole 1's new back tee (Vit, since the 2023 card): forest on 2019-07-14, felled on 2021-04-14, a mown deck with its own path on 2023-05-11 and 2025-04-24. The ring follows the 2025 deck. The terrain under it is the felled slope the laser saw in March 2021 (4.4%), which the walkthrough keeps as the ground's age.",
+   "angso-fairway-09-1": {
+    "reason": "No mowing edge is visible along the oval: the same even turf continues outside it on the left and right, so the line does not follow a visible cut.",
+    "resolution": "The oval follows the mowing edge of the 2019-07-14 summer photo, where the fairway's striped short turf meets the longer semi-rough on both sides; on the leaf-off 2025-04-24 photo the dormant turf is one even tone inside and out, so no cut shows there.",
     "fault": null
    },
-   "angso-tee-01-2": {
-    "reason": "Years disagree: on the 2019 photo a long pale mown strip runs about 5 m west of the ring and the ring sits on plain turf, while on 2025 a narrow path runs there and the ring encloses a mown strip.",
-    "resolution": "The long strip east of the path was built after 2019: the pale strip 5 m west on 2019-07-14 is the old mown edge beside the path, the strip is cut on 2021-04-14, and it is mown with the path beside it on 2023-05-11 and 2025-04-24. The ring follows that deck, and the terrain under it is level (deck-ground.mjs).",
+   "angso-tee-04-2": {
+    "reason": "The ring is a strip about 40 m long and 5 m wide between the wood and the path, on pale rough-coloured ground crossed by tree shadows, with no mown deck visible inside it.",
+    "resolution": "A long strip tee between the wood and the path: the ring holds evenly mown pale turf on the 2019-07-14 and 2023-05-11 photos, and the laser finds it level (deck-ground.mjs lists it among the level decks); on the leaf-off 2025 photo tree shadows cross it.",
     "fault": null
    },
-   "angso-tee-01-3": {
-    "reason": "Years disagree: mown deck inside the ring on 2025, bare square pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
+   "angso-mark-08-1": {
+    "reason": "The point lies in woodland among crowns and their deep shadows, with no deck, clearing or mown turf visible at it.",
+    "resolution": null,
+    "fault": "Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's."
    },
-   "angso-tee-02-2": {
-    "reason": "Years disagree: mown oval deck on 2025, bare pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
+   "angso-mark-08-2": {
+    "reason": "The point lies in woodland among crowns and their deep shadows, with no deck, clearing or mown turf visible at it.",
+    "resolution": null,
+    "fault": "Hole 8's Gul stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's."
    },
-   "angso-tee-03-1": {
-    "reason": "Years disagree: mown deck with a dark rim on 2025, bare brown rectangular pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-04-1": {
-    "reason": "Years disagree: mown deck on 2025, bare rectangular pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-07-4": {
-    "reason": "Years disagree: mown oval deck on 2025, bare rectangular pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-11-1": {
-    "reason": "Years disagree: mown deck on 2025, bare pale pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-14-3": {
-    "reason": "Years disagree: mown deck on 2025, bare rectangular pad on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-15-1": {
-    "reason": "Years disagree: mown deck on 2025, a larger bare rounded-rectangular pad on 2019 with the ring in its west part (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-15-3": {
-    "reason": "Years disagree: mown oval deck on 2025, a bright white bare patch (bare pad or a cover) on 2019 (built or rebuilt between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
-   },
-   "angso-tee-16-3": {
-    "reason": "Years disagree: mown deck on 2025, a large bare earth pad much bigger than the deck on 2019 (built between).",
-    "resolution": "Rebuilt in the summer of 2019 (a bare deck on 2019-07-14) and mown on every photo since; the laser of 2021-03-20 measures the ground under the ring level (deck-ground.mjs), so the ring and the terrain both hold the rebuilt deck.",
-    "fault": null
+   "angso-mark-09-1": {
+    "reason": "The point lies on bare brown ground in a tree's shadow, with pale bars (timber or a fence) above it, and no deck or mown turf is visible.",
+    "resolution": null,
+    "fault": "Hole 9's Vit (143 m) lies behind the reviewed deck, which ends at 137 m: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's."
    },
    "angso-tee-18-4": {
     "reason": "Years disagree: mown deck on 2025, a bare grey rectangular pad on 2019 (built between).",
-    "resolution": null,
-    "fault": "Rebuilt in 2019 (a deck under construction on 2019-07-14); today's ring covers the west half of the deck and the bank beside it, and the terrain under it slopes 17.5%. Redraw the ring on the deck from the 2025 photo at full scale (lm-review-back9-tees.json), rebuild, and measure it again with deck-ground.mjs."
+    "resolution": "Redrawn on 14 Dec onto the whole deck as the laser measures it: the level platform of 84 one-metre cells at 10.34 m (spread 0.11 m, slope 0.3%, deck-ground.mjs --platform, surface-redraws.json), inside the mown rectangle of the 2023 and 2025 photos; the first and the blind look of the new line both pass it.",
+    "fault": null
    },
    "angso-tee-12-1": {
     "reason": "Years disagree: on 2019 a path runs through the ring's north-west end while on 2025 the path curves past south-west of it, and no deck edge shows inside the ring on either photo.",
-    "resolution": null,
-    "fault": "A path crosses the ring's north-west end on 2019-07-14 and runs past it on 2025-04-24, and the terrain under the ring slopes 11.1%: the ring takes in the path and the brook's bank as well as the deck. Redraw it on the deck east of the path from the 2025 photo at full scale (lm-review-back9-tees.json), rebuild, and measure it again with deck-ground.mjs."
-   },
-   "angso-green-07": {
-    "reason": "Years disagree: on 2019 the pale putting surface fills only the southern part of the ring and its northern third is darker turf, while on 2025 long tree shadows hide the edge there, so the north end may take in fringe.",
-    "resolution": "On the spring photos (2023-05-11 and 2025-04-24) the putting surface is one even colour the length of the ring, its narrow north lobe included; on 2019-07-14 the north third is darker because a tree's shadow lies across it, not because it is fringe (render at 50 m, all four years).",
+    "resolution": "Redrawn on 14 Dec onto the laser's level platform east of the path (142 one-metre cells at 16.83 m, spread 0.13 m, slope 2.1%, deck-ground.mjs --platform, surface-redraws.json), clear of the path and the brook's bank; the first and the blind look of the new line raise no doubt, only the shade.",
     "fault": null
    }
   },
   "cannotTell": {
-   "angso-tee-04-2": "A 40 m long, about 5 m wide strip seen in a 59 m window: neither photo shows a distinct mown deck edge along it, with tree shade along its west side, so I cannot confirm a deck.",
-   "angso-tee-06-2": "Leafless crowns cover its east half on 2025 (a cart parked beside it) and it lies in deep shade on 2019, so no deck edge can be seen.",
-   "angso-tee-06-3": "Leafless crowns lie over it on 2025 and deep shade on 2019; no deck edge is visible on either photo.",
-   "angso-tee-07-2": "Leafless crowns over its east side on 2025 and deep shade on 2019; the pale ground inside may be a deck, but its edge cannot be seen.",
-   "angso-bunker-01-2": "On 2025 a small pale patch adjoins the ring's south-west edge beside dark figures; it may be a missed lobe of sand or a cart, and the 2019 photo shows no patch there."
-  }
+   "angso-green-10": "A tree's dense shadow covers the right half of the green, so the line's lower-right edge cannot be checked against the putting surface.",
+   "angso-green-09": "The ring's upper-right tip runs into the dark crown and shadow of the tree beside the bunker, where the edge of the putting surface cannot be seen.",
+   "angso-tee-06-3": "The ring lies on a narrow mown green strip, but the strip carries on past both the north-west and south-east ends of the ring with no rim or change of cut, and bare crowns hang over its east edge, so I cannot see where the deck begins and ends or whether the ring covers all of it.",
+   "angso-tee-12-1": "The ring lies wholly in deep shadow from a leaf-off tree (there is a branch pattern across it), and its west edge runs along the edge of the shadow; no deck, rim or markers show inside, so I cannot judge whether the line fits a deck.",
+   "angso-mark-11-5": "The point lies on open, evenly mown turf about a metre inside the rounded south end of the neighbouring blue outline, and there is no deck, rim or pair of markers there; one pale speck about 6-7 m to the north-west might be a marker, but on this one photo the golfer's position cannot be fixed."
+  },
+  "cannotTellAnswers": {
+   "angso-green-10": {
+    "resolution": "On the 2023-05-11 photo the lower-right edge lies in sun, and the ring follows the putting surface's fine turf there; on 2025-04-24 a shadow hides that edge.",
+    "fault": null
+   },
+   "angso-green-09": {
+    "resolution": "On the 2019-07-14 and 2023-05-11 photos the putting surface's fine turf reaches the ring's upper-right tip; on 2025-04-24 shade hides the tip.",
+    "fault": null
+   },
+   "angso-tee-06-3": {
+    "resolution": "Redrawn on 14 Dec onto the laser's level platform (94 one-metre cells at 3.99 m, spread 0.13 m, slope 0.4%, deck-ground.mjs --platform, surface-redraws.json): the deck ends where the ground leaves that level, inside the mown strip the four photo years show; leafless crowns hide its rim on every year.",
+    "fault": null
+   },
+   "angso-tee-12-1": {
+    "resolution": "Redrawn on 14 Dec onto the laser's level platform east of the path (142 one-metre cells at 16.83 m, spread 0.13 m, slope 2.1%, deck-ground.mjs --platform, surface-redraws.json); the path runs clear of the ring on the 2019 and 2025 photos, and the shaded deck edge shows on no photo year.",
+    "fault": null
+   },
+   "angso-mark-11-5": {
+    "resolution": "Hole 11's orange is a fairway tee with no deck: the mark stands on the reviewed fairway at the club's card length of 189 m (tee-decisions.json, within 1.7 m of it), which fixes the golfer's place where no photo year can.",
+    "fault": null
+   }
+  },
+  "evidence": [
+   {
+    "manifestSha256": "8f9cbec05e309b81c33af4456c0c479fa4770209db8ba99ed8d001529dcfec24",
+    "blind": true,
+    "reviewer": "claude-opus-5-5 (agent), blind second look",
+    "reviewedOn": "2026-12-14",
+    "photos": [
+     {
+      "captured": "2025-04-24",
+      "files": [
+       {
+        "file": "north-2025.tif",
+        "sha256": "2164a2c61303ebe8606947c5698a7b324209552f29655e87f636109ff5b22c67"
+       },
+       {
+        "file": "south-2025.tif",
+        "sha256": "4cf00b7d438afa8a3dc014b181be6735331ecf6453ba45e34e380c8d49b15171"
+       }
+      ]
+     }
+    ],
+    "sheets": [
+     {
+      "file": "angso-bunker-4e4c664711b17d2d.jpg",
+      "sha256": "4e4c664711b17d2d86e8fabae971107f48c14acb682bcb5568cca7ff13e353c6",
+      "panels": [
+       {
+        "id": "angso-bunker-01-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 136],
+        "bounds": [605547.84, 6604747.36, 605576.64, 6604769.12],
+        "seen": [605562.22, 6604758.29, 41.73, 23.42, 605558.56, 6604754.4, 605565.92, 6604762.08],
+        "shape": "bc/BDcUgDAPQhSorP7UNzILYf41/KNBK7fXJcuLeu0NShXzYwaKCluO4uCE4ucF1sgOsF/sHcnGi5ORE7DRhfqSFlru7fvHjk0eJ/L4nouT93Y4SvKeca6Fwro7X8DH+"
+       },
+       {
+        "id": "angso-bunker-01-3",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 123],
+        "bounds": [605563.0399999999, 6604724.640000001, 605591.84, 6604744.32],
+        "seen": [605577.37, 6604734.41, 16.69, 15.34, 605575.36, 6604731.68, 605579.52, 6604737.28],
+        "shape": "Xc/LDcAwCAPQhSor4d9Zouy/Rg8NUPX6hGyz1rKh6gqly2yIs8BpXy8bONkgkexwO+yg4htD6tqkubIVozgQcZgxqbMzeiKkh8xmq0YFJ9Nn3/+bvR8="
+       },
+       {
+        "id": "angso-bunker-01-4",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 158],
+        "bounds": [605612.7999999999, 6604850.240000001, 605641.6, 6604875.5200000005],
+        "seen": [605627.12, 6604862.97, 46.75, 27.32, 605624.48, 6604857.28, 605629.92, 6604868.48],
+        "shape": "bc9bCsAwCETRDZUhNTrRtYTsfxv9qHkU+nsYLtp7ZzGK4ZaLLOokRMf1MqGpDvWpjio/HGCqIWRrzLGgyW5Eri2wtKFObZBVNqgu3mmFeqbLccfBFTwi3xfHeAA="
+       },
+       {
+        "id": "angso-bunker-02-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 125],
+        "bounds": [605875.36, 6604677.12, 605904.16, 6604697.12],
+        "seen": [605890.04, 6604686.93, 43.05, 26.34, 605884.48, 6604684.16, 605895.04, 6604690.08],
+        "shape": "bZDRDQMxCEMXOlmEgg9mibL/GlXVQFrpfp+sZ8Ock+IRBouLFGMQEev6YkJt42aBZDEkN84BliGRWviFHU6BlCMNtz44HFJ1N1xP2tnj1ArrGeIYnZbj/lx1Zg82HlUZjnxKG6LV+kP/v7TWGw=="
+       },
+       {
+        "id": "angso-bunker-02-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 126],
+        "bounds": [605750.72, 6604632.32, 605779.52, 6604652.48],
+        "seen": [605765.21, 6604642.5, 51.51, 27.34, 605760, 6604639.36, 605770.24, 6604645.44],
+        "shape": "bc9RCsAgDAPQC41QbY32LOL9rzGY1g3m7yOkae+dUioFtIsUoxkSxzVZkZcWmIUSdtAG55+rIEdaUXKkHR7VAt8HK9gmq4Pt3dFss+70Z7VAd7csS/B8iD4PjnED"
+       },
+       {
+        "id": "angso-bunker-03-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605716.08, 6604807.28, 605744.88, 6604826.4799999995],
+        "seen": [605730.31, 6604816.95, 21.77, 18.06, 605727.04, 6604814.72, 605733.92, 6604819.04],
+        "shape": "Vc/BDQMxCETRhlYjFuwB12K5/zZyiIHk+jT62HtvynR1GB9SRryOpef5ciCuBiav2gsZlxdkJCsWa+3ZMMPSSjubPdcEfyLM9kQUC1rrogYs06MvqkNrbGytVxMjmv9/fs4H"
+       },
+       {
+        "id": "angso-bunker-04-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 172],
+        "bounds": [605789.6799999999, 6605204.48, 605818.48, 6605232],
+        "seen": [605803.86, 6605218.32, 70.17, 33.41, 605800.32, 6605211.52, 605807.84, 6605224.96],
+        "shape": "bdDRDcQwCAPQhSoLCBA6S5T916hOF2jU9vfJMk7GGE4WxGA53MlEGKrz+LNAdHGDR3Ka4vQ0g97s1eCIWCywSndEpglN3swB2Ur6WsfbvVzMDb24IbVKGbImMMOKf3czCo0P1m0CITt8e/Tz2+a8AA=="
+       },
+       {
+        "id": "angso-bunker-06-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 184],
+        "bounds": [606009.68, 6605117.12, 606038.4800000001, 6605146.56],
+        "seen": [606023.8, 6605131.56, 132.83, 46.46, 606016.8, 6605124.16, 606031.36, 6605139.52],
+        "shape": "bZHRCcQwDEMXKsKxHdmdpXT/NQ56sVOO+32EJ8m5rotCGQEepMxhA3ofX5gIXdQQXFgF9IUnrLEis3F6YYcXJrIoUYpENk1YBZ6Y1cME+ue1DViVDnDTUnSzE+69Q19pvUMQlaYBrsKaGC2ZiJWmhPY8gyyJzpdbeslzgH3RWqK+3YM42ZIXrR6x7/nzU/f9AQ=="
+       },
+       {
+        "id": "angso-bunker-06-3",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 130],
+        "bounds": [605967.15, 6605058.08, 605995.9500000001, 6605078.880000001],
+        "seen": [605981.51, 6605068.59, 32.56, 20.76, 605978.19, 6605065.12, 605984.91, 6605071.84],
+        "shape": "Vc/BDYAwDEPRhZCVNCRxZqm6/xpIQIq4vsOXPecM8UqCdkSISwrIddxMheTLCp7NhrDNo/VE6aNRGPzY6+WERfNANTtysyB9s3Y7C9oc6B1JaDcIGx//z6x1AQ=="
+       },
+       {
+        "id": "angso-bunker-07-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 152],
+        "bounds": [605872.96, 6605350.18, 605901.76, 6605374.5],
+        "seen": [605887.53, 6605362.35, 48.59, 27.02, 605883.52, 6605357.22, 605891.2, 6605367.46],
+        "shape": "bc9BCsAgDETRC5UhRpOMZxHvf40uNBbabh+fMBljuBhZYXq5i1VvUJ/XYkNJdlCTA9I2B9qpie6bDUzuAs1a0ZlckKcF5WnJpUYUfi9bQM8OR+ip7We0IFry+8U5bw=="
+       },
+       {
+        "id": "angso-bunker-08-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 151],
+        "bounds": [605752.4, 6605491.04, 605781.2000000001, 6605515.2],
+        "seen": [605766.44, 6605503.29, 90.55, 39.2, 605759.68, 6605498.08, 605773.92, 6605508.16],
+        "shape": "bdHrCcMwDATghcJhy3rOErL/GiXBklqaf+bjOCTrPE8dYhJwPlSHyBDodTyqA+xbDat4wnSzYxYvLK20c7Jg0maFUbJ1WhDFAa0wZYdNvFQYwf8bbPV0DOXmyI6F8cWUJbMWtwlNHfCczRFa2nvfIz3M4fBKc6ZvHt6/JJ2uDZXAW+P9p+9n30W5dqm0RE/NWNT8c9vr+gA="
+       },
+       {
+        "id": "angso-bunker-09-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 131],
+        "bounds": [605628.64, 6605235.52, 605657.4400000001, 6605256.48],
+        "seen": [605642.88, 6605246.04, 30.37, 20.17, 605640, 6605242.56, 605646.08, 6605249.44],
+        "shape": "bc/RCcQwDAPQhYpwHUV1ZgnZf43jILGPcr8PIctzTlkX7ZKsOwWuaxOGtgZuHXZEbB5gpgkW33644/lXIljkxYhKk5uJkeljDe1nRjY4ump0afValjZ/2/fjtT4="
+       },
+       {
+        "id": "angso-bunker-09-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 140],
+        "bounds": [605649.68, 6605220.159999999, 605678.4800000001, 6605242.56],
+        "seen": [605663.85, 6605231.45, 48, 26.22, 605659.68, 6605227.2, 605668.48, 6605235.52],
+        "shape": "bdDJDUMxCATQhr5GmGWwa7F+/23kEIMVKdcnGJa9NyVIweBDSqgpTN/nywOlhmSpgfNwQLw44N4cnZGQYkc2T5j2xMXLXtkDxj8hApnFjnUW1IlWRZ5oTbBZbnGi95DqPxCrr9MF3ubfB73vBw=="
+       },
+       {
+        "id": "angso-bunker-10-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.18200000000186264,
+        "pixels": [180, 200],
+        "bounds": [605598.5799999998, 6605717.8, 605631.3400000001, 6605754.2],
+        "seen": [605614.97, 6605735.86, 163.4, 58.43, 605608.32, 6605724.8, 605621.6, 6605747.2],
+        "shape": "bZJbCsUwCAU3VA6+YsxaSve/jQsXjaH0d5ioR3Pft9NwDky53GlMm5Dn+lMhREKHFWR4QoMf1CyxYHhX4LIJFok5kLLGLswTM111qLRLOYUq1oGj8BcjUHThleEkjiGymUz4ZtqqHxVkxxDDqnS02jaUTFFbk4HpTVV2Q2nquQlZ4B2EIPYOx9Bajx2jMbwyezOq5xNfdKHluju3qfvEitj3GbuTnbt5fZ3n+QE="
+       },
+       {
+        "id": "angso-bunker-11-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 127],
+        "bounds": [605720.5599999999, 6606055.2, 605749.36, 6606075.5200000005],
+        "seen": [605734.91, 6606065.46, 27.84, 19.09, 605731.84, 6606062.24, 605738.08, 6606068.48],
+        "shape": "Xc/LDcAwCAPQhSqL8nHYJcr+a/TQEKpenyxs5pyUGOaQvEihMOG5rpcDbDYtHtDigaPZNwKaHXbfbOBhblMEyxzRrF5suPVcOHUKK/XP5BtZdYRkp70n94r/32s9"
+       },
+       {
+        "id": "angso-bunker-11-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 147],
+        "bounds": [605751.36, 6606049.76, 605780.16, 6606073.279999999],
+        "seen": [605765.74, 6606061.58, 42.04, 24.76, 605762.56, 6606056.8, 605768.96, 6606066.24],
+        "shape": "ZdDLDcAwCAPQhSqLUnDILFH2X6OHhhCp1yfLfMYYFG98wLhIoZCQmNfHDi1WSyYi2XFrctqDInQuFUTpinogtjaELW6wY5gmsyoMrDBT6wzvcC2WFeaNttMK5145rPi4TuPf/b1ozhc="
+       },
+       {
+        "id": "angso-bunker-11-3",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605710.4, 6606035.4399999995, 605739.2000000001, 6606054.639999999],
+        "seen": [605724.76, 6606044.9, 22.25, 17.2, 605721.76, 6606042.56, 605727.84, 6606047.52],
+        "shape": "bc9hCsAgCIbhC8WHOTV3luj+1xhjaY3tXzzIq/XejbSxFDMykgblUR5TWOphoQ081cCy1CMh8O/s8eqewQzNsKDaD9/vjFAurGjBskbJpym2gHtevK3bfzzGBQ=="
+       },
+       {
+        "id": "angso-bunker-11-4",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605693.12, 6606025.44, 605721.92, 6606044.64],
+        "seen": [605707.39, 6606034.91, 17, 14.93, 605705.12, 6606032.64, 605709.92, 6606037.44],
+        "shape": "bc/RCQAhDAPQhSTUqmmdRdx/jfs4z8LR30dJ0rUWZZgYpBdSKM3Q+y4vOyovV/14Qv0ww6Ye6xhMThvUk2AFbx/hnvAAk4yBGo2mwTEOlREtwfPy//G9Hw=="
+       },
+       {
+        "id": "angso-bunker-11-5",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605723.12, 6606008.48, 605751.92, 6606027.68],
+        "seen": [605737.64, 6606018.11, 20.35, 17.29, 605734.4, 6606015.68, 605740.64, 6606020.48],
+        "shape": "bc/LDUAhCETRhl4mqDBoLcb+23gLP7hwe0Lg0nunmBei5I8UShZoHd9kRwtO3Nxgi1NDXqoC6tIKqQ/mtbqhcLGB10UPrro5+hJxhg0bHSdOERWeQ40n+bV3/j3GDw=="
+       },
+       {
+        "id": "angso-bunker-11-6",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 126],
+        "bounds": [605698.5599999999, 6605981.6, 605727.36, 6606001.76],
+        "seen": [605713, 6605991.87, 26.04, 18.67, 605709.92, 6605988.64, 605716, 6605994.72],
+        "shape": "bZDRCQAhDEMXOkKtbW1nEfdf4xC1wnG/j0cS0ns30lYKXB4z0ghB4/EsXGFJ1Q5V8KYVIocec0Zd03xjAieeYQu7I+y2sSe2tHeZB9Ik+M3NYRSIs4xR+drkOfgvQ5Bl3yPGeAE="
+       },
+       {
+        "id": "angso-bunker-12-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 139],
+        "bounds": [605461.12, 6606409.12, 605489.92, 6606431.36],
+        "seen": [605475.24, 6606420.12, 78.72, 34.41, 605468.8, 6606416.16, 605482.24, 6606424.32],
+        "shape": "ZdBRDoMhCAPgC/1pALXiWYz3v8ayDGHZXr8Y2rr3pow+Dc0eUtito9l5PjwgPbhhJE+YBxtm8sKwf3aFFlu/bJB7RLBYbBGpqyJdM1Id4hV5CyrryCSUyZrcUFojFVFP37tCufKt1xY6qnNe4PpeWOUkp1gDk3//+pwX"
+       },
+       {
+        "id": "angso-bunker-13-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 164],
+        "bounds": [605269.0399999999, 6606752.319999999, 605297.84, 6606778.56],
+        "seen": [605282.62, 6606765.3, 95.92, 38.34, 605277.6, 6606759.36, 605289.28, 6606771.52],
+        "shape": "bdHrCQQhDATghpZBY561yPbfxrF3xgh7fz/GgYxzTm1CFlC/VJuadQjd15e9I+gPDzj/WAOxWUCrRB2eahi61KCbHZGsaJujOriiPaOErc+rpR2myVzhDvK6xBZLwLPkuFsCI0vMq7ulGaqXuTQX0lELmSMHEhytxO8lDrZWS7y+5L4/"
+       },
+       {
+        "id": "angso-bunker-13-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 137],
+        "bounds": [605292.64, 6606730.24, 605321.4400000001, 6606752.16],
+        "seen": [605307.13, 6606741.1, 33.22, 21.47, 605304.48, 6606737.28, 605309.6, 6606745.12],
+        "shape": "Zc/RCcAgDIThhcoR9UziLOL+a5RSjdK+foSfS+9dpRYxCC9VUWNFyuN62aGLCV/aoBMLiv5VzlPOQHHY0aVPNpCLFZaDc0Qq8r5uEeGOtGPHZqaj/bwVqz34+/gYNw=="
+       },
+       {
+        "id": "angso-bunker-13-3",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 124],
+        "bounds": [605320.72, 6606744.640000001, 605349.52, 6606764.48],
+        "seen": [605335.26, 6606754.41, 32.35, 20.87, 605331.36, 6606751.68, 605338.88, 6606757.44],
+        "shape": "bdDRDcAgCATQhZqLChx0FuP+a/Sjok3b3xe4HPTeWUzE0A6y0M2hOo5biZhKnEwNlGRD6OZIVjzUM7khUh2cWMGlBsYPC1RXRF01MlZQW1qF8NshJ7kTnevcvf16whgX"
+       },
+       {
+        "id": "angso-bunker-14-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 169],
+        "bounds": [605387.0399999999, 6606443.360000001, 605415.84, 6606470.4],
+        "seen": [605400.78, 6606456.38, 95.12, 38.08, 605395.36, 6606450.4, 605407.52, 6606463.36],
+        "shape": "bdHZCcQwDATQhsIg63YtIf23sYRYciD7+xjksXSep5PJDEw+3MnVBeLX8fCE52JG5sNKA1w8MLiYYf6wTbQqVtbilXVksfWDSgFbPUzgOxylPcCgumyAtFi6sRF0Fw5vDf5+zwZSi2OnBZzFDuGuTJ2+6y925B+dr4UaUntzvid/t/y9yXX9AA=="
+       },
+       {
+        "id": "angso-bunker-15-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 121],
+        "bounds": [605268.08, 6606345.28, 605296.88, 6606364.64],
+        "seen": [605282.58, 6606354.73, 38, 24.6, 605277.6, 6606352.32, 605287.36, 6606357.6],
+        "shape": "bdDBDQMxCETRhlYjjGFga7Hcfxs5JLDWKtcn9DX2Wovimgq1ixROD3BfXzUMtpoVO279MTG1OCDVMMTBsyITmsWEF+sRcWj+4Ym05m4MxNNg7Ysbrs1W15GQ7CGj0hFgr5bjuD/E4b1D+t094vV1e38A"
+       },
+       {
+        "id": "angso-bunker-16-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 159],
+        "bounds": [605476.7999999999, 6606135.680000001, 605505.6, 6606161.12],
+        "seen": [605491.06, 6606148.48, 68.22, 33.01, 605485.92, 6606142.72, 605496.48, 6606154.08],
+        "shape": "bZDRDcUgDAMXqqwQnBBmQey/xlNVAlL7fk/W2ckYw8XYFXG5ixcjJOb1UINw4YquiR3MtMJ5cPGFBW2niaYPZmCrK1aWDvOkBbEKyWOOjp6KihTH2kA9ZXHLdtKzLewIDORJa9Y11FwRDd/B0VH0z3WyrzMF93mvf875Aw=="
+       },
+       {
+        "id": "angso-bunker-16-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 193],
+        "bounds": [605495.44, 6606148.319999999, 605524.24, 6606179.2],
+        "seen": [605509.41, 6606163.66, 74.06, 42.65, 605505.44, 6606155.36, 605514.24, 6606172.16],
+        "shape": "bZHRDYUwDAMXQlZSGiedBbH/Gk+IJuUJfk8nO26P46CYqUL6RgrVG5TnduMGJlZET7xjtIkFVnZHmzYHtC27J3YwEl+BExNetiCpoWejjGrk/sgQSEyscK7oXGPjr5HTNv+2ubbLQEvbsBd2WCtc2cLabr62i9V2C0Qs7Ky7l329w3vlo5JXTeKAZkhgfNzt17L3yvuHz/MH"
+       },
+       {
+        "id": "angso-bunker-17-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 127],
+        "bounds": [605403.6799999999, 6605726.72, 605432.48, 6605747.04],
+        "seen": [605418.07, 6605736.87, 43.8, 24.45, 605413.44, 6605733.76, 605422.72, 6605740],
+        "shape": "bdBLCgQxCATQCzWFf5OzhNz/GrPoGBno7UPK0rVWkBsnpjwR5Gm0n9cmhr2mEzEOC8OKB1KKBR6HE2bNeYI1wNEhtU8N42YTtJmKeUBqpSIrhON72rqJg6oJK+IWUWm91ySiI6RvvPXYPz/y/7y9fw=="
+       },
+       {
+        "id": "angso-bunker-18-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.1955999999959022,
+        "pixels": [180, 200],
+        "bounds": [605360.2360000004, 6605251.4, 605395.4439999996, 6605290.52],
+        "seen": [605377.32, 6605271.76, 159.81, 58.86, 605372.96, 6605258.4, 605382.72, 6605283.52],
+        "shape": "bZLZDQMhDEQbikbG4INaVtt/GxGKbUg2f+hpGB/j67qUpJtBX6ok7B3C9+tDJ4QL0wjsDWMEXs/EDAkTm/ADW5isKpuSB5VDTNCwtg4rNQVrUN/SHr46wQdu0YUq3PcoPfFA043T45jEHBxdyERtw9BCLI7SSu1IHFbiURZKyTrYq9rkP3igH3hmb3Zkso2NILrVmYkxtLpjzMxkfXyWND22MZAeXwPmDRCGP+lKMqk+r+X3tO77DQ=="
+       }
+      ]
+     },
+     {
+      "file": "angso-fairway-2f9284c9f1c51e27.jpg",
+      "sha256": "2f9284c9f1c51e2769c0581ac07854f60b65364d2d99f2caaf533de1dc8feb9b",
+      "panels": [
+       {
+        "id": "angso-fairway-01-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [217, 567],
+        "bounds": [605561.72, 6604745.959999999, 605648.52, 6604972.76],
+        "seen": [605607.79, 6604862.7, 5082.06, 471.05, 605568.8, 6604752.96, 605641.44, 6604965.76],
+        "shape": "ZZPbrcRACEMbWlnA8Kxltf23cZUEZiLd3yNkMJjv9+tkLgr2jztpuSH897nxYphsrDo4IdqYIdlYGdrYFkZDCflAtVP7kliOJQdnV4tj9yv0FJwHGrxLmUBbmLYwCWKE5SnN0hcz8KObefkfzKjGsVC7mh7mL9VrnIeaQGcEdmi3U4HMwKwzWS7GmnbMoMZCZwoKZGMK+GjTGtdRimxstfcWqcMW4rlpxNrHsyz0MsKPa8vVOw4LcBu0iK1hgpriIMRUr31U8+xTh+W+iIXAtRseJxZ7SxEFm45J7e6lmzLurl3QduKgxsJn5mMwl2Fo0dbQPE5qTWbfh7W6MtkZMJyVJsw7MXlSewetM3cGcZp1FPO5IOtolLyeh3PMlNRJHcf+qfs3Btt8hMbe3SU932P6Ct7RcNrW///87/cH"
+       },
+       {
+        "id": "angso-fairway-02-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [550, 174],
+        "bounds": [605666.16, 6604637.680000001, 605886.16, 6604707.28],
+        "seen": [605769.79, 6604667.87, 4555.88, 452.72, 605673.28, 6604644.8, 605879.04, 6604700.16],
+        "shape": "XVTbbQMxDFsoIGRZz1mC7L9Gkcai0/4SOpoiqXs+nyEetaGPCLEoQ70ev2AL1A7qMBs4oXVghccHTjmjmRzNpeg48MZM6vurgy7IDG+FHd4o2FGRtrHPdARqYDfUTCdqSMKRwy2Qmc5AGIXowJXws3fG7J1dmLXlA5UUF6kN1wOrUHIFcuA9XhbiCCtbCKJ9rChf9L3R831c2lY6UdHcjQQZWB8sRbAINyaPtissHTWrDWsKt1XoyA3FzTMpV1F0kXJNbxSNdV2g5+ETfimJQ5lPrcUgvBhyiWC8dEcwtoYdEt98MLPYV5fblCiSWLOE3ogj+lbtGmwB9rJpmvl9bQtbbLyZVGFRzGlcrnVfy7uI0IwvwdGbMtx5H+8bJHw9iq+oY9/pNJoRxWJ82v//It/lZ49lnvv7S3i9fgA="
+       },
+       {
+        "id": "angso-fairway-03-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [225, 120],
+        "bounds": [605729.175, 6604785.12, 605819.175, 6604833.12],
+        "seen": [605776.82, 6604808.21, 997.18, 170.02, 605736.28, 6604794.08, 605812.07, 6604824.16],
+        "shape": "ZdHLCcQwDATQhsKgv+RaQvpvY0lWcg65PswwGp/nGeRpiuVHBFmJgeM6HnaBr2bGaAi4/soFa00BNzpqtBiazboTFkM6lxnaXMSQVprcosRqpdrVigXUwaSIGmaYPpxrQSYjENbq+/H9IloNVG+5V1PmEEF4c0LmcRpo2hFsOBwUzTOFB9I+h6QV0vcWu5vRHHLv6VNDAzLbL+xsjT2S6Jz9/dXr+gE="
+       },
+       {
+        "id": "angso-fairway-04-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [180, 496],
+        "bounds": [605768.8600000001, 6605016.409999999, 605840.8600000001, 6605214.81],
+        "seen": [605803.89, 6605125.09, 4558.28, 412.02, 605779.92, 6605023.42, 605829.8, 6605207.8],
+        "shape": "ZZPbrQNBCEMbiqzhDbVE6b+Nq2Rgdq/298gyYOD9fvuySIW+3JctVkh+Xj9aBJXGAuXBAarGgdo014I0FYPlYIL7xmoweqrNoPLEbvC4TCo3DoMPNVDTNBgPriMuBY2aDEo/TItBY02F3BWJCGqNWRB7dGKCz5BsqD0NCYPHmxPGG6tADy7sRsgUix/UBTKBcMDaORh2CiokNk4Cy9W1DS7khE0K6q7LUSeRxNrevATCj1R5Bc7SFS6H6uBMZDQ2sA42LO2KdVM7pAMpwREXsttLP9uNEngPE3US+Z6Z9cKCbrgQXdH5diJrZvyGLVOyEtHrVT87iDJUe0vg1ki1mANxEmFEiymhNXhBu+2VsLiCMuvzS4gMDvAca2JdQfVZB/LEpFgt9bxFzdDGlvBjvJCNNRETUxSK+x2/GTzVskC3kv/+//P5Aw=="
+       }
+      ]
+     },
+     {
+      "file": "angso-fairway-95a73e2628adef96.jpg",
+      "sha256": "95a73e2628adef9607a855ba7aec7db658d91710b327b6502144a92dad03d5a3",
+      "panels": [
+       {
+        "id": "angso-fairway-05-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [461, 750],
+        "bounds": [605875.24, 6604834, 606059.6399999999, 6605134],
+        "seen": [605953.49, 6604980.75, 8748.32, 697.48, 605882.36, 6604841.12, 606052.52, 6605126.88],
+        "shape": "ZZRbbiUgDEM3VFlJyHMtVfe/jRElgWru7xFybGL4/v52sixByZc7GYsj8+dr4yIBV2ODD3V4HMoFGZoobkp/JApmBxM/iYCvX0qZ0PxQplhQfdLS2Ao+p/eYFtG4PthQZyAtRQwWwdKDZSFHehHoBCcW1PhbieqJNEe1YL/jtOqPsG3/B6c9z54IOTjszYvqKFpuqBHJ6ihaZpPQiQjkB6shvDET+vCyzu20V2GHisK1sQSsB/ICz+mlqNYgaqYEP0nyLcVJFXaSZATGgxr4WEsPrIsDeqj5kzC5EnrrtWdjDebnTflhxfq0nKZPRBJpbcSeiAi0cdjzx4ZokbQbhgJ8YBlsllKB7BXSVbbKhPTVsYKmjRFYc/9rBlp5QLWXJRPGyuKWSRkyIpp3iUYQfXX07oG9F3e7q+X1/AmjFx757G2rPTADt9QUWNyl9mePaP4DIr8+9u2crhuxI4fOvowmyC4QN1t167/v3Lxf8ntumesq+O25ZQpWn468X8rG3i6Kb5QtUv7/T7MnZva3xHe3mQVqLHxf7ec/+PPzDw=="
+       },
+       {
+        "id": "angso-fairway-06-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [223, 450],
+        "bounds": [605954.0599999999, 6604963.92, 606043.2599999999, 6605143.92],
+        "seen": [605996.49, 6605056.1, 4821.02, 416.43, 605961.24, 6604971.04, 606036.08, 6605136.8],
+        "shape": "bZTrbcQwDIMXKgi9Lc1yuP3XKHyRnKDXf8EHhaAp2q/XKyhIDB4/EWS1GGTvnw9WQlhjGeZgaRawHBygvHAq/EwzqqdLwNFY9p8bOxFjHczQuDDvz8Yc8HVhIdTBhOQLK0HGNAVUGxfGCAn8grbGnlcVyi7s/sCBFo7tfyhBezh8THulw1s6EmGDBdQ2loJHJA3V2mtB8tYmaZzIg21cJ98aVWjl9LEXRA7tTOuxQypka+xjnfAMdPngHc3BCzK4cGhO0szrPyoPHxzIurDK5PHcFmtgakOGpU0deUwz3Fq67qjPXlh06uGVNQdnzunBZwHqjQWT6HJUU1qTktciSFO6dxiOXnjJ9M4rpGcpDTpLCYb08IqHhJ6mRz6mAzTFSyz5a4OsYMeczUnIaK6c1yrYOv0/nXn08b4tvq+fzN0i2FeViO5yUHQ5bId7b1ZB3piGFVj7OdBTja/35P3+BQ=="
+       },
+       {
+        "id": "angso-fairway-07-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [208, 962],
+        "bounds": [605873.6, 6605286.875, 605956.7999999999, 6605671.675000001],
+        "seen": [605916.71, 6605476.72, 10942.02, 796.29, 605880.64, 6605293.88, 605949.76, 6605664.67],
+        "shape": "bZXZjSQxDEMTGhC6j1gak38ai5q25N6d/X1wyTJJqV6vV5C3GlK+IsilDfL99UONwUMVVYMdPbhANjgg9oOVDLxFFHQwC0wP1trTIqDFOleqMpQPlkTUGxtBcrCgBjfcD+bCKe0Ni6EGjzeOhs5rWKDnxmyEXBynSBNqseN92IgRPTTA79LGAs/fWAS2pxN5sOrVT+jNTBH3fUckc4NNy+IjkoV/FMhR2tLQo4bUvMTKUas0jXbWAZ3m1EBv7BTXAI1RyTkgI4cm5JyWQNbFJyGuiZjnaB/x3BI1NxrhlPAGLZVJpEcj5jFm20cRhG/2zmO8CbaR7BEqiBB18TEgmFZsa5gd2h9pL9i7dEhd+SzPW0ITlrePY1hYgPl23efCx8etsaMRwci14BwNQ+Q1sS/ecblJCM8PyxU1bfTHFO24hBF0TzNOaSXkUprYhBBqJOWGXu1abqb/pzTbpy+5o6gbmyL4vOaO4uN57xjxyPRXQpg2IVbwaZDWXNe680wbBZe6008xS8G5boBJZ9/48+FimixYN/x0Uh1jjlWvZ9W6c569rlfLboWoXVrVdGf93Fe1rpvlxroqxwPT2KRW+QTYxKHTRin8bAs28GKeGTWSFbuK5kptXkEePOvwOfGrhibtnD+N5GxaQtp94Wxrv3F/1JvSJvAJK+0CUFWIXh9t/ht6o80xzijr3WaiZ0qVFLs+dyFKJyY3//4Cv7//AA=="
+       },
+       {
+        "id": "angso-fairway-08-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [198, 483],
+        "bounds": [605735.28, 6605488.300000001, 605814.48, 6605681.5],
+        "seen": [605773.9, 6605592.44, 3737.01, 396.52, 605742.4, 6605495.49, 605807.36, 6605674.31],
+        "shape": "ZZNbbkQxCEM3VFmQYB5rGc3+t1G1N5CR5vcIOcY4r9fLhZEFXT/uQo+NzffPPy6H+sGGrQ9OUVRPC5SNiTjTbpBoHNgHM0b7D4s92BJ2NaypXHof3Auxrr186PJGC/tMaqKOh8/9VD4wcZyJYg9dkEeXpbCWjgSfaaZitYlg78FQ7KaKPNR1sgiv8yApoDYN+HlwF7w1fPLkSpg13iOtgTV4MqIk2jSr3VnVXZz7+LAirA41x7LB2fZs4bwngjXDzQLlXwJUR3VENulzBSzbhHYxuBPSa3OhDrZAdRdpEz/zZkfeoAsye3c1GDVHYUygWfeCNyNW3jRc2odLwPgVvysRH5ddXcaNmNJYd8m33htG3EL/hdPNky60xdXIzt/p2G2vTbh9MI6sF7L3/vrd7/cv"
+       },
+       {
+        "id": "angso-fairway-09-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2475,
+        "pixels": [180, 200],
+        "bounds": [605642.295, 6605249.75, 605686.8450000001, 6605299.25],
+        "seen": [605664.78, 6605274.02, 627.81, 93.4, 605652.74, 6605256.75, 605676.4, 6605292.25],
+        "shape": "XdDLDQQhDAPQhkZWINiBWtD038YeSBhpr0+W89l7yyg1aD2SsS+D+D6HA6Hkjl4cjn50ToSX8oZng89iYRwNRxQOjHlUgt9igzLMhXXXIGaxEJcNlkszYNXNgVXdDaw0OyJLFF83HZ7pIOoWCoy8xaFeE//f9L4/"
+       }
+      ]
+     },
+     {
+      "file": "angso-fairway-84af60c81e92c2d2.jpg",
+      "sha256": "84af60c81e92c2d2921d10589cbef45542e46caac4258d49fd6953be28243661",
+      "panels": [
+       {
+        "id": "angso-fairway-10-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [242, 989],
+        "bounds": [605544.08, 6605345.96, 605640.88, 6605741.56],
+        "seen": [605584.19, 6605561.39, 13543.37, 819.34, 605551.2, 6605352.96, 605633.76, 6605734.56],
+        "shape": "ZVTbrUMxCFvoCvE0YZaq+69x1SaQI/XXQrYxTl6vFzigSup/AEeaU+D9t+Gi0gMbiR7YjBIb1kXrDvvhUCZ4wzLDXNTM8lH5oqgclBfZ1sNykoGNeDMDV4+Z5FCEUp3hqCKsDVtQW2YhOcyS5G2OtW1ELUr9EYx8uItOIwIjCE6yw2FJOTBobR8hi3hd+DAzkz0EY1P74sfiQpvZweSrN8xO1K1oecPo8Fx1BKOsz+LsoxglrWirR1cdOUueMGJFy1kUDfoxdNBH+ml32KmtYc0wZHoUyI7ZUoYZ0yN7lCBSOmZnbow7Yxej0mtCD2yXN4NOPP7RbdQpDwylieLBnLcYcZrl5TdgRFcrhC8DtIlD110D3FcKjyniLtSG8XmLA58WYh5UhBJOhb63bVjOeuCaFj5QfWQZdg4NKwr98YDn7aTDBPBYb06K9Zno3NDmUH73WNmPMhkXrjruUjDvWnj+IvX7zGTcpdYI/v5c7/c/"
+       },
+       {
+        "id": "angso-fairway-12-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [318, 197],
+        "bounds": [605451.91, 6606356.58, 605579.11, 6606435.380000001],
+        "seen": [605510.38, 6606405.52, 2306.47, 272.48, 605459.09, 6606363.66, 605571.93, 6606428.3],
+        "shape": "ZdFBbgQxCETRC41KYKCAs7T6/teINIZkke2T9Q328zyU8Dzo8yGFfoi29/PlCrQOF0ZDFM3RRMawEroNg/rwKfhVdXiNuiDrsijqDIfh3IZVQjdNB+1yGpzDqehhGrhMQU2EhG3ECedEEr2nzaBzYyP6b5m681nzdxnvxGqCOpq947kcrDJgu2Ijl6MhPQ/SiC3/+4H3/QE="
+       },
+       {
+        "id": "angso-fairway-13-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [423, 545],
+        "bounds": [605307.32, 6606542.12, 605476.5199999999, 6606760.12],
+        "seen": [605393.93, 6606657.43, 3504.15, 520.51, 605314.4, 6606549.12, 605469.44, 6606753.12],
+        "shape": "ZZNhrsMwCIMv9GQlAQycZdr9r/G0FpJO+1d9omCD83q9OEymY8UfOegmmOv9d+FFaNEBbyqGUVgNqoVVwcJCSFebwHnjJRAWpqIGjoBGUTfIXczkwdE6GIbszklkFfvaxTq85dF8e9H5+b6xDnTxihbNpchSpxJYhUeiqbYMy4+poia4VVjMB3XkPc7cYK2CgqYTGzqsKB8imNCaZ346M4rNr7aNNY9n89PhUW2rTX81Vu/lGx2hjRessAeayr6URe6b6PLyxzGOk5ltkOce0pHj0t/T7aBkIKpOrU8hkftvI9gZjIFZkaD3fuVKRwXl+D0RZEQHQoy7wzW5w81egg/fmxTZC/bpj3eTJ/NE25MlvQa/1ld4+q7WeZpM7cen5xq/L/X9/gc="
+       }
+      ]
+     },
+     {
+      "file": "angso-fairway-7e9061a49995828e.jpg",
+      "sha256": "7e9061a49995828edfbffbda30ba11ed13d48bdb6adf4c45dd75048f97a01986",
+      "panels": [
+       {
+        "id": "angso-fairway-14-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [374, 283],
+        "bounds": [605259.76, 6606459.4, 605409.3600000001, 6606572.6],
+        "seen": [605315.95, 6606504.59, 3301.75, 381.4, 605266.88, 6606466.56, 605402.24, 6606565.44],
+        "shape": "ZZPrCcNADIMXKsJ3fs9Suv8aJcT2BfIvfCiKbCvf79dIt2+YfMzI1BQiv8+NE2yFm4WMVAN7cCBLKoFR50KUmgMUjTfipnsQw8tgOXI3dhSlhNtNmXTExNAS87KylUxYOTMTthRWREVjYVirN7Kt1bCsMEEbWwyO67Fw0MGKHoYjO5/EmmE4AxXEzzKE9uRznhmFCLxvbHHypUDL2uzkC0XuN3ZBxNvEuA8rvh4ryTFxfSzQIPHKzZtBlTsI0njRBIzrM+eQq7zD0ecNH485ucdkzhyl8xQhwE0tT2uu1xr7qR09sLWzyiOa+dRc+VTPoktqC619/Sm/3x8="
+       },
+       {
+        "id": "angso-fairway-15-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [226, 126],
+        "bounds": [605293.42, 6606359.385, 605383.82, 6606409.785],
+        "seen": [605330.95, 6606386.41, 1318.62, 188.56, 605300.49, 6606366.51, 605376.75, 6606402.66],
+        "shape": "XdHRDcQwCAPQhSqLQDDJLFX3X+M+zjSn+32KMDj3fdMyzDD3RRpjO4zP9eVCUFzw5lGYUiKn1AspDSyXRiFdPDGk8x08zRBLnIVwsYOdx0KON3CnuIhc4oQfLe2x9qskKqQLuzkJ9oEGRq9HlCavRHRgEFuva8HqHK4LuVD7lORqiUSOU6lpkQp4J5qhA8dP///f8jwf"
+       },
+       {
+        "id": "angso-fairway-16-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [307, 334],
+        "bounds": [605385, 6606147.840000001, 605507.8, 6606281.44],
+        "seen": [605452.81, 6606233.84, 2496.5, 361.19, 605392.16, 6606154.88, 605500.64, 6606274.4],
+        "shape": "XZPrbQRBCIMbiizeA7Wcrv82osvBsMrfT16vMczr9QpyI4HYTwSFHIO9f/4oMzSaKmywECwbSzOVZQwfbAqXL45CNHUBt28EZHw9ke0RhBp1OLg9/BOo8dlwmjfyOVcsvpFTkT0fP+IVg76Y6/Ph4MA3B6ch2sOJJjUfA+XiaI+Im6NyCmUvRA72Cc3uO0vx1MRuyFFnocVBN4flQXS8KJzxSMeZeNtHCjrGdT0Jyjv0rVOgXRwl+JZ/piHhwhQUDOlNKT0W6FestdPZueVb3OJME2f2Sju05D0OV8hgPhhq+0cK+OK5Rq29pIday1a969Z6nCOjLtZ7SrGNaMXj+mGT7/8Ler9/AQ=="
+       },
+       {
+        "id": "angso-fairway-17-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [180, 626],
+        "bounds": [605356.96, 6605765.52, 605428.96, 6606015.92],
+        "seen": [605393.22, 6605881.67, 6239.58, 505.99, 605370.4, 6605772.64, 605415.52, 6606008.8],
+        "shape": "bZRZjsMwDEMvVBDarOUsRe9/jUEmlpxB55cQnklRyfv9dlpaC2kvd3KiRH5el2rE8C06rMWFkktdVYHwlgvht5wJ72lmeN5yJGjICd0QzwM2u7WVyJENtglmKD9y7feUHuDjjg3yj2liSH5BMh8JFXQbyWAs+ZadvjynLTx2IbflVAU3gAW+h4WP/Jhme+Qey0l10I6NIIV+Lz8qHg8aKLdME48X1g2OtEdTAt6MCJScB3MzQo+NfRkrQgZxXZG2vCc1C9yvCUJa1n1wK4qRTUja4Wia1vA2lnya1hD01gqNDer1SE3Nl5rdx7ksDZ3FW01ijYW9d5fHcHSOjHUMR2L1BdV8DRrVOy5aU0jHK645K02a+1Y5qVN2krK5TE2bz2bV1P9YZv1GPdMbnAwbRswXWQLr4aIdxOkq9zT657/w+fwA"
+       },
+       {
+        "id": "angso-fairway-18-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.4,
+        "pixels": [180, 731],
+        "bounds": [605364.8, 6605126.12, 605436.8, 6605418.5200000005],
+        "seen": [605399.5, 6605263.37, 7095.4, 611.04, 605374.4, 6605133.12, 605427.2, 6605411.52],
+        "shape": "ZZRZbgQxCEQvFJXYzHKWUe5/jWimDXY0v090URS4X6+X09JaIPtxp2XMWPL788ZGhNyUsLypY/mDyRFdzAx9sFYdDV6Qh2bBrGmCHmmNRFMR5KauoMHREpbwb6oLnk0V+UyiIpCr3/asLGA/nrt6upG3NSlH65LubpKXh0NjYVJb4E2djkBgbWp6RVyojcUvv2NM6I5N9kK4DJRfxZx0DUfY1P+vqYuXnYafLg82OxpnFtYYH1rZi2JVeFOGDOTdULubdlkkpFtNPhqrz4dtmPUEy8eThncIHpguPEYjED7NUVs1A2MhffyXo76xfK7giNjGfPlImUORBRnT1Teh1petEZBdOyGGQ3flOtu8S92ubu/N7ls7e+t0JfWaLke4zmt+r8f7sGuCq9V3qeTzEuflK89+jQzeb4tn4PeN7Kcl16mStV/VvH4eI2x5hvss4cErTpSlrezX8ooQ23EESs7UWznzC1WegM/370d55fD/F/j7+wc="
+       }
+      ]
+     },
+     {
+      "file": "angso-green-db4f8b88d56f7bff.jpg",
+      "sha256": "db4f8b88d56f7bff886acbd858c3ce0c0deae0ccce6b2c004d006b7d7c9ea7cd",
+      "panels": [
+       {
+        "id": "angso-green-01",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2243999999994412,
+        "pixels": [180, 200],
+        "bounds": [605543.804, 6604711.720000001, 605584.196, 6604756.6],
+        "seen": [605563.87, 6604734.24, 553.73, 89.63, 605552.16, 6604718.72, 605575.84, 6604749.6],
+        "shape": "bZLrCcQwDIMXOkTiV5xZSvdf4+CwHXPt3w8hWUqu67KhqgvkH7MhSwzu9+eHbSCpwySpYFvgDSnsHVvQRWAqD6bEgpVYsUqtcAlMkENDyxtaFoyIYwW/5PEEPSm1fosww4MEUnjAozdNbDoFLY6j8dxiOhad4cQLV55a7jk3POupYJw4KnG7mWEN180GKhPGTLXDjzVJrWEN68t2Kkhx66JSa7Q30fZScvL+/9F9fwE="
+       },
+       {
+        "id": "angso-green-02",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.21880000000004657,
+        "pixels": [200, 180],
+        "bounds": [605874.76, 6604683.668, 605918.52, 6604723.051999999],
+        "seen": [605898.03, 6604702.1, 411.93, 84.89, 605881.76, 6604690.72, 605911.52, 6604716],
+        "shape": "bdLRDcMwCATQhaIT2PgMs0TZf42qrcGpmt+n0wVwzvOkDPeOzoMUYzjcr+PLhPiHpyjMFods7mCmw9BsMVHhCS4MTH41RMCV1YYo7vBkqzlCiNkWVzSgaQOjLVaBr9m0I8OqGBkWDP6HZUJsV5vVfptnljDixnUkBkHbqzD5vkot/map2xE9u/vt0m1zQ+7u7rDsFsyWPMAH7cgK3Y/lisn6IB/0PdGu+P09rusF"
+       },
+       {
+        "id": "angso-green-03",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.22120000000111759,
+        "pixels": [200, 200],
+        "bounds": [605697.72, 6604811.24, 605741.9600000002, 6604855.48],
+        "seen": [605720.33, 6604832.8, 667.21, 95.07, 605704.8, 6604818.24, 605734.88, 6604848.48],
+        "shape": "ZZLZDcMwDEMXCghdluVZguy/RtFGkoPm94GgSNrneTqNSYY43MlCF8iu46YB9hsbw5OywFJspeQJlmQOKSwMs8RRzLDKNLDx49aE1jElSDkYYtOIDiaNGZoeOtHhVCHVTjHb2tpECfam4pjy9hDFkHc8IXj3dowMwmuXEUGKOfogByia9nRsrX048G7427Yeau10tjeludXfeQsPrHwsrSL/H+C6Pg=="
+       },
+       {
+        "id": "angso-green-04",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.22520000000018625,
+        "pixels": [180, 200],
+        "bounds": [605767.252, 6605202.92, 605807.7880000001, 6605247.959999999],
+        "seen": [605787.66, 6605226.24, 466.38, 81.82, 605778.24, 6605209.92, 605796.8, 6605240.96],
+        "shape": "bZJRCsUwCAQvVBY10ehZSu9/jUdpTCx9v4NM3DXneRrpcDrMSKUNhFzHwwRqEwe8J1ZM2glhSQPiXxyC7l9HKKh/XwyDJe5w3zgdDCuU5yIyXmqfDulo8meaCla0idkKbgiZWEoahiYmjFWULzdF6a8jbE2vNKXW6nYGp1t3nBErDscOPxw+O5FWph2Z/d5pU8laZbN13LuD3OL1D67rBw=="
+       },
+       {
+        "id": "angso-green-05",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2235999999998603,
+        "pixels": [200, 166],
+        "bounds": [606042.6, 6604808.321200001, 606087.32, 6604845.438800001],
+        "seen": [606063.89, 6604826.53, 472.61, 83.49, 606049.6, 6604815.36, 606080.32, 6604838.4],
+        "shape": "ZZLbCcUwDEMXKsLxO7OU7r/G5dLYCfT3oMiynPu+nZxswPNyJ01xTH+uFyvMF05o0QDnhzpBeNFAObjAiho8CweKSmtjgHRRLmabEbLeR4JWBJ4YrZ7IpWaHlXHuaCxI3WpZ2/E4TP4FvHhMNBUUDMym1DlGbAt3ZOGjiap4GMR3bdpStNriGNdwl8FUjDstS6e1XeVZhE6Ed229hc4aJnwcn6B9uc77+SnP8wM="
+       },
+       {
+        "id": "angso-green-06",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.22679999999993014,
+        "pixels": [200, 199],
+        "bounds": [605998.76, 6605130.8734, 606044.1199999999, 6605176.006599999],
+        "seen": [606020.02, 6605152.51, 698.7, 97.51, 606005.76, 6605137.92, 606037.12, 6605168.96],
+        "shape": "ZZLrCQRBCIMbOoLja7SWZftv4zhu1IX9+xFiNF7X5eS0CJs/7mTLHRT3548FWTggXHiDo3H6wUxIf6tZofH25o3QgwWkBwshjtoSXmoRrJPEHKtGisFLzfA22a3WBLeJd0B16NtD9WHNI2ZYL5nYg2cbhxVeM5GlvSUROpeqk0iM95p8spE8LXiLuTwelUlCyoN+l+8gTR/xdBojm2VizkfWtRtPkeQ90WyWoSnSnkGyO3ABv1P/n+G+vw=="
+       },
+       {
+        "id": "angso-green-07",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.26760000000242146,
+        "pixels": [180, 200],
+        "bounds": [605915.5159999998, 6605659.880000001, 605963.6840000004, 6605713.4],
+        "seen": [605940.47, 6605685.22, 515.1, 97.72, 605928.16, 6605666.88, 605951.04, 6605706.4],
+        "shape": "ZZLbCcQwDAQbOhZZkvWoJaT/No5wshS4vzAs68za13UZ7VSG88eMttNG8v354Q2OwgY91BHaYW2ccCvMiCi8CfHrsEzESe8F0sKGmI7kovKqDqQVJlAMlkqHgV//J5UOfqUNdaA7bAxXVbjAGzN2VTi1uCR2he20yj5jmNlYC0PL2hyd5vGzBDceEV+zEQfW+QvFtinRMenLkjXaC6uxtGEorF30rBHPKWNzOvKpO9i7IxXOs0ff4WtSOupOz+fgPM9DZpG/l3ffXw=="
+       },
+       {
+        "id": "angso-green-08",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.23240000000223518,
+        "pixels": [180, 200],
+        "bounds": [605731.7239999998, 6605454.92, 605773.5560000002, 6605501.4],
+        "seen": [605752.55, 6605478.04, 498.65, 84.32, 605741.76, 6605461.92, 605763.52, 6605494.4],
+        "shape": "VZLbDcQgDAQbOq2M8YtaovTfxokLtnO/I7PMGq7rMlKXwLKPGamsicH354d1wOJggSQVqBWlSOzwxIyZGUYweXAsWFKujFCsGp5QPnhPNKaT4YHIG22Aj54rSnohcnhAC++DDzZ/Ya8Mk7ZWgR8R427e+7DR1hKQxNs08S5W0SktszNeHsJIaYIXHbVT7wcQBmVvf2nMKh77XGt4r7qo1TpiP35X+f8I9/0F"
+       },
+       {
+        "id": "angso-green-09",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.20279999999969733,
+        "pixels": [200, 185],
+        "bounds": [605634.9199999999, 6605216.761, 605675.48, 6605254.278999999],
+        "seen": [605653.8, 6605236.68, 382.54, 76.73, 605641.92, 6605223.84, 605668.48, 6605247.2],
+        "shape": "XZLZDcMwDEMXCgjrtDJLkP3XKNLqCPr7QNMkoeu6fJmrgfhwX8a6cPp9/HCAPLEmM4JHMsMuqRmkpI6IwufgDU7qjIgWW3m44eS2plZvhCbmsfaARmfWGLWliQR0rDOG7Jczwwo7yCd0VRQFd/PdHtRV6j1veJeW7sGvHka9BQtCZ+TqwTohvuO2Sc+v0tm4/lMG50CyZiCljiFPolHX+LJfxv8ncN8f"
+       },
+       {
+        "id": "angso-green-10",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.21720000000204892,
+        "pixels": [186, 200],
+        "bounds": [605619.4803999999, 6605728.84, 605659.8796000002, 6605772.280000001],
+        "seen": [605639.33, 6605751.76, 449.42, 85.57, 605626.56, 6605735.84, 605652.8, 6605765.28],
+        "shape": "XZJBDgMxCAM/VFkLGELestr/f6OHAln1OkITG3Lfd1weFJCfiMtXODSfzw8TOwaLNk5IY0OysF9YWliOxBVW2BPKg7MosXRoMYHPcxu7MDfYAsY8x8QrcmfjwiiuKUKDRWFbKGob0QrjiC2wZ1iQtSPz01o3NGeaLdGFdiRmNuAdQ84+daF7kzA95ph+IzZpsesrnCIqnC/EaaKci7xaS99plvn/AZ7nCw=="
+       },
+       {
+        "id": "angso-green-11",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2459999999962747,
+        "pixels": [182, 200],
+        "bounds": [605744.3340000003, 6606065.48, 605789.1059999997, 6606114.68],
+        "seen": [605767.07, 6606089.95, 645.96, 99.67, 605751.36, 6606072.48, 605782.08, 6606107.68],
+        "shape": "ZZLrDcQwCIMXqizywJBZqu6/xim9ADrd308O2A73fVPUuLD6RQqbGOjP9WIbaIW1ByYaDyYk1QsyDx4YPNhbDRGMGOId4i+WRUwvNQ/dy4Puh1/s22ps9JzhVhttwkI94DNwgwaWw+gRRYxYMYETK/CEJk5z1kus5cJ6JVGNOsQGUtwRWi3HWtbMKp82DIbjqk73loMjnG6bWUUqLdsUWFBKhl6/6Szwqt/mrjC/NW+DjIX7CMLG3yE9zwc="
+       },
+       {
+        "id": "angso-green-12",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.25559999999997673,
+        "pixels": [200, 155],
+        "bounds": [605439.24, 6606418.671, 605490.3600000001, 6606458.289000001],
+        "seen": [605462.83, 6606437.09, 636.97, 102.89, 605446.24, 6606425.76, 605483.36, 6606451.2],
+        "shape": "bZLbrQNBCEMbiiyG99Sy2v7buEoywCq6v0fIGOzrupxMnbD85U6utsD360sFUpSQWdhhB+tGeOGNxQcHpHAseB6sxRRRo4TSjQTrl0qAC+dqXRHsMpeMPLpCiMbjmROuM13aHKDGBDna7OD258im1P4Eqo17Y9BI94sCVrrPFxl4PPc6F5D2dH/JH+beegdbtMjTnQnqbpuNRhjLVlSz4+aEloR6xyLTAvWJRWef+vw/ZqFW1msO+bSkKjCZGPd9GvA+xDpB3ZO3BTb/U8af5t73Hw=="
+       },
+       {
+        "id": "angso-green-13",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.22359999999869615,
+        "pixels": [187, 200],
+        "bounds": [605267.8134000001, 6606765.32, 605309.6265999998, 6606810.039999999],
+        "seen": [605289.48, 6606787.51, 548.2, 91.45, 605274.88, 6606772.32, 605302.56, 6606803.04],
+        "shape": "bZLrbQRBCIMbOlkMMDxqWV3/bUR3O8Amyt9PyGDj67qMNqdD9WVGFiQgfb9unIjCDOcbCy3YoQuqRRn7xp4JsX+wwXqakIWlRT4b6d7okbCiAS5qYB1McfB6aAx2R3Jhx+KDtc1wblhNM7JXCpIbS0+vSuQXjkBpPMzEHo09qYa0R691QVjWN7eCO7zwZMo+NwdPHq6IwjpWfEOOSDgsCtt8gNAaiXNyPtL4xnvwRrtWSA07OCaMNUWYMnHhIOoifPIX647Nb/828v3+AQ=="
+       },
+       {
+        "id": "angso-green-14",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2083999999985099,
+        "pixels": [181, 200],
+        "bounds": [605400.2598000001, 6606441.32, 605437.9801999999, 6606483],
+        "seen": [605418.77, 6606462.81, 467.66, 79.05, 605407.36, 6606448.32, 605430.88, 6606476],
+        "shape": "ZZLZDcMwDEMXKghL1uVZguy/RhFUR4D+PtOUSPu6LlsqZCD7mC0TV4Tcnx8+CElsyXgPE0QUduxyYFg58IEntgMpvBciEhtWjPpwYoZz4ZKuAtbX1ceVtYfpRi8snU3Xy5QgmUNiFqYAD96lJu14ckCNGWe8uwyaeLpnv3VQ4qfvojEeAW3ssMpN4Bhci5i8TZI9xzOu6vBXcGLsLNn3GJPA+f9d/37GfX8B"
+       },
+       {
+        "id": "angso-green-15",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.22679999999701977,
+        "pixels": [180, 200],
+        "bounds": [605267.1880000003, 6606308.2, 605308.0119999999, 6606353.56],
+        "seen": [605287.29, 6606332.34, 506.5, 89.02, 605275.04, 6606315.2, 605300.16, 6606346.56],
+        "shape": "XZLJjQQxCEUTan2ZHcdSqvzT6MMA9vT1Cf0FeJ7Hl3EyVn7cl4s6zN/PHzb4UNamid3YQFx4M4QLC6Q1tqEpgbNpYBeWRA7esMYOKg1ZC1SOIgg/0z28EHykubpwXDkU2VhgV2ptvMaRcyPKkeI4po/IGdXpTYbWTZqCZMjZ3TrDAW0cG6mF97/p7s18tpRrDsB2hSNQaXNeVY7lvaZIBM9OTxJHFZQrdhjE51zzH2FYOsedTwif2KonyOWod+zf33vfLw=="
+       },
+       {
+        "id": "angso-green-16",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.19320000000298024,
+        "pixels": [198, 200],
+        "bounds": [605489.2731999996, 6606116.68, 605527.5268000002, 6606155.32],
+        "seen": [605508.71, 6606136.59, 430.43, 74.98, 605496.32, 6606123.68, 605520.48, 6606148.32],
+        "shape": "XdHRDQMxCAPQhSqLgENgltPtv0bVNpC2v0/IOOS6Lpc5JTD84S4+GDC9H28eA1M3L3gUExGbJ7KnF8jNBvPihO9pSwQ3q4DFjjhaRczQEdELTTCbHb4X6vpaaMjdWolslg5RO4+R1fV+eGJUyIQ2K1Zxm3QNe+34MDMh/H8K8xzJHOxhh2kfSY9WMkcfmhnQYnbGq0fWJ/q5krCjz+j/f9/3Ew=="
+       },
+       {
+        "id": "angso-green-17",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2156000000005588,
+        "pixels": [190, 200],
+        "bounds": [605393.118, 6605735.719999999, 605434.0820000002, 6605778.84],
+        "seen": [605413.5, 6605757.11, 494.91, 85.72, 605400.16, 6605742.72, 605427.04, 6605771.84],
+        "shape": "bZLRDQMxCEMXqiwg4CSznG7/Naq2Aaqqv0/I2JjruijhsmHrQUrMqVh+P95YDcMKDyYOiB8skJV4gh/K+TW8cSToGHaoCXgkKEgFGyUcE542LOCJHbM0Zk8r4g/2hc0WmceeE94beYK7w1fb88QvT51QTxi3NqID22qadQ9tIwFLLKu1Z9sWwjKNwHKlRK2MAa1pL5Fg+5avA+7uQLTqpWKXiEBZ3SgbZ+vsS4nW/bjAwv0I3kmC9TUd8PfH7vsJ"
+       },
+       {
+        "id": "angso-green-18",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.26359999999869616,
+        "pixels": [180, 200],
+        "bounds": [605381.636, 6605068.360000001, 605429.0839999999, 6605121.08],
+        "seen": [605405.37, 6605094.22, 519.99, 94.64, 605396.96, 6605075.36, 605413.76, 6605114.08],
+        "shape": "bdJRDgMhCATQCzWTAVHgLJu9/zWabUW32f6ZF4IMehzHYDd2mL3GYBcxMM7Xlx3xh4VgTFYslV1MqBUrxmQOuG622YMNtEcTZv5nQ8SjN1Nu1Q3jq3G/scGLG/ptkJhKyNgRY7I7Shk1NH1ZX229oy2+Qi2OGo3cHRw6g7QM9GqSq7ql17MwdMVuOZA7YB+7WnRuYz/AxTVg2o33lZ/jZtf5LvrDs1rYkVqclVKYK86Vcv2Pxz5EGsz29n4/3nm+AQ=="
+       }
+      ]
+     },
+     {
+      "file": "angso-tee-65eaa39f6a3e567d.jpg",
+      "sha256": "65eaa39f6a3e567d3e8547eb84a83c265a973297055ff0b4b55bcfa3b2d6adca",
+      "panels": [
+       {
+        "id": "angso-tee-01-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 180],
+        "bounds": [605661.6, 6605089.76, 605690.4, 6605118.5600000005],
+        "seen": [605675.87, 6605104.24, 136.93, 43.2, 605669.6, 6605096.8, 605682.4, 6605111.52],
+        "shape": "bc/RDQMxCAPQhU6WocSEWaLsv0Y/Lpyqtr9PFjZrLXEoA5yXxGFmGL6vmyc8Hm6dhjjKQkSzo1Xg/BN2DDXzGLtKuAewEp1Kh+Ko0CeTPZZVYPeroN+iNLya8+Oz74f3fgM="
+       },
+       {
+        "id": "angso-tee-01-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.17240000000223518,
+        "pixels": [180, 200],
+        "bounds": [605635.7639999999, 6605042.6, 605666.7960000002, 6605077.08],
+        "seen": [605651.21, 6605059.74, 112.76, 48.95, 605647.2, 6605049.6, 605655.36, 6605070.08],
+        "shape": "bc9BCsAgDETRC8kQNRPjWcT7X6O0jbpod+ERPswYw4SmHb0kM6E0gfhMD1Ohr5pjI1EtlMjl/DKYjra5QD34PhdnSKS1w0K1geVPA1nRV1h9h01O+LNkzgs="
+       },
+       {
+        "id": "angso-tee-01-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 171],
+        "bounds": [605633.68, 6604974.720000001, 605662.4800000001, 6605002.08],
+        "seen": [605648.28, 6604988.26, 84.16, 35.71, 605643.68, 6604981.76, 605652.48, 6604995.04],
+        "shape": "Zc5BCsAwCETRC5UhNaPRs4Tc/xqlRdNFdvKQz8w5ralxQOUya4xQNK7rYxXQkzvsVHfYfm7wYqJLMh2lN0Y1SIQlCyrBDvsTu8z3To4949i81gM="
+       },
+       {
+        "id": "angso-tee-02-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2028000000002794,
+        "pixels": [200, 120],
+        "bounds": [605542.44, 6604645.352, 605583, 6604669.687999999],
+        "seen": [605562.65, 6604657.65, 134.37, 61.11, 605549.44, 6604654.4, 605576, 6604660.64],
+        "shape": "bc/bDcAgDEPRhZAVIDYwC2L/NSq1PD7o79GVo/TeZaQ3uAfJXGzIGuFlJjR9LJumuNNjFXUR5FMLUf2H5yKFnK4B8pxXREyTHWXFdFjdvGZpR4nVXo+N8QA="
+       },
+       {
+        "id": "angso-tee-02-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 123],
+        "bounds": [605635.36, 6604652.48, 605664.16, 6604672.16],
+        "seen": [605649.69, 6604662.42, 58.76, 31.74, 605643.2, 6604659.52, 605656.32, 6604665.12],
+        "shape": "bc/RCcAgEIPhhSScegk6i7j/GoXiqZS+foQfMsaQUe7oSpK5ROQy08s0WPthwnyxIytYqGVxAXXWDLZrbWirzQ5G2wntcd1aEYkMHdxhD/semfMB"
+       },
+       {
+        "id": "angso-tee-02-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 122],
+        "bounds": [605609.6, 6604652.16, 605638.4, 6604671.68],
+        "seen": [605623.79, 6604661.85, 42.68, 26.22, 605618.88, 6604659.2, 605629.12, 6604664.64],
+        "shape": "Vc/RCcAwCATQhcqhVg+dJWT/NUpLYts/eRynjjEoQS2IH6Q46VDO42EzZDbTNxPBxSeYmwtqiw3SnKidlk93oFY6CvZu9MZzZ/Weu6Lv0HzPM8Qn/X9mzgs="
+       },
+       {
+        "id": "angso-tee-03-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 142],
+        "bounds": [605819.12, 6604779.839999999, 605847.92, 6604802.56],
+        "seen": [605833.27, 6604791.18, 71.87, 34.53, 605827.04, 6604786.88, 605840, 6604795.52],
+        "shape": "Xc/LDcAwCAPQhSqLEgLOLFH2X6OHkI96fbKw6b27VGpA7HEXi2YgxzO5wVMrqqYWg3CH1RYTXPyCi02msSH8RLONftqKITQ5sNsEavuE7mnXYrkW/x8Z4wM="
+       },
+       {
+        "id": "angso-tee-04-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 164],
+        "bounds": [605767.4400000001, 6604990.88, 605796.2400000001, 6605017.12],
+        "seen": [605781.89, 6605003.99, 65.41, 31.98, 605777.92, 6604997.92, 605785.76, 6605010.08],
+        "shape": "Vc7bCcAwDEPRhYqQE8ePWUL2X6OUxg39PYhrzzmNw0OQ7TLjoBCMdb08oPoyE9IOu21+FsUdUWtCrFj2WjMdWRH3fVIzE58GWjU6+KW5zRF6uv+f17oB"
+       },
+       {
+        "id": "angso-tee-04-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2764000000013038,
+        "pixels": [180, 201],
+        "bounds": [605719.3639999998, 6604892.3818, 605769.1160000002, 6604947.938200001],
+        "seen": [605746.1, 6604922.66, 157.15, 94.32, 605735.04, 6604899.52, 605753.44, 6604940.8],
+        "shape": "VZHbDcQwCAQbila8jWuJ0n8bpyQG535Hq2GB8zyDfFgi7Iggm0bI63ioC2a8VCdcCitshdURnWbQwnLrFraE5cKCURILyErzgJTEDLxG8u0rzJjyYnLMlhC0MG+sA/zinJ/e6l2QaBfU6N3pnl54IgsHMneTUQUJ0gW13fy5iRlqd4Z12Hsb+aoDY2E1UO4D/v3mun4="
+       },
+       {
+        "id": "angso-tee-05-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 149],
+        "bounds": [605885.2799999999, 6605250.24, 605914.08, 6605274.08],
+        "seen": [605899.74, 6605262.14, 53.49, 27.59, 605896.48, 6605257.28, 605902.88, 6605267.04],
+        "shape": "Zc7RCcAwCIThhcqRiJ46S8j+a5RAEil9/ZD/HGOwWaQj5SGbCQmX+SzO1iGx2dH0sCAOGyT+bInQivTdNr/Xa9J5WfUwoRVhFFP3pKKzIt+/53wB"
+       },
+       {
+        "id": "angso-tee-05-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.21,
+        "pixels": [180, 200],
+        "bounds": [605880.9400000001, 6605208.04, 605918.7400000001, 6605250.04],
+        "seen": [605899.9, 6605228.99, 211.17, 65.81, 605895.52, 6605215.04, 605904.16, 6605243.04],
+        "shape": "ZdBRCkMhDETRDT0GE82YrEXc/zZKqYnQ93sYzMW1Fpt5TEw+ZDMdirGfr0ZriNSOVtzh47BgMnlAzroTXe/a9McaUH+vVeH+XgvhN4TnoliFeLD6hGkG+jHH1MtVYZDiDFbcF9ICNfv7nr0/"
+       },
+       {
+        "id": "angso-tee-05-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 168],
+        "bounds": [605886.96, 6605155.999999999, 605915.76, 6605182.88],
+        "seen": [605901.29, 6605169.83, 82.96, 35.02, 605897.28, 6605163.04, 605905.44, 6605175.84],
+        "shape": "bc7RCcAgDIThhcpxahKTWcT91yhCVCh9/fi5ZIxhVI8A5TGjlq5wmc/iYIPWH1bIrgX0yyVrC1S/I561CeyMEMWSG5js0bF1zV2tnheJeuLv23O+"
+       },
+       {
+        "id": "angso-tee-06-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 156],
+        "bounds": [606051.6799999999, 6604908.4799999995, 606080.48, 6604933.44],
+        "seen": [606065.92, 6604921.1, 58.05, 29.53, 606062.08, 6604915.52, 606070.08, 6604926.4],
+        "shape": "bc7BDcAgDEPRhZAVAjHJLIj916jUEtpDr0+W9eecFAoV4oWUHmoYXOVhQ9XNRE91tNQG+uYh56PGywxoMsFzQhg3G0yTG7xvduhZf/oqQn/4zl7rAg=="
+       },
+       {
+        "id": "angso-tee-06-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 144],
+        "bounds": [606075.12, 6604886.5600000005, 606103.92, 6604909.6],
+        "seen": [606089.63, 6604897.9, 51.48, 27.31, 606084.8, 6604893.6, 606094.24, 6604902.56],
+        "shape": "Zc7RCcAwCIThhcJhjD10lpD91yglxhb6+vHjOeekUJwQb6RYSEfX1TY7jioupoamegRGqUEtmRj6xjw8cGIPsDBqrr54TkTF9tkT+8X58lo3"
+       },
+       {
+        "id": "angso-tee-07-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 155],
+        "bounds": [605924.08, 6605239.68, 605952.88, 6605264.48],
+        "seen": [605938.49, 6605252.08, 49.77, 27.95, 605934.72, 6605246.72, 605942.24, 6605257.44],
+        "shape": "Vc/RCcAgDIThheTQmJxxFnH/NUoxsfT14/hD1lqsNrvBtZDVxAZUdznsMAYTHqoVzHHHlGSBJFdkQhumHNUM9Al6GDEy0N/LOUVjst21NfBGFCPCpnD/1v9P9n4A"
+       },
+       {
+        "id": "angso-tee-07-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 144],
+        "bounds": [606001.7599999999, 6605207.52, 606030.5599999999, 6605230.559999999],
+        "seen": [606016.09, 6605219.08, 55.04, 28.64, 606011.2, 6605214.56, 606021.12, 6605223.52],
+        "shape": "Xc/rCcAwCEbRhcqH79hZQvZfo5REKf0nB7nonDMoiBWSVwS5iMJlXZujTaMskbVKsDwsDJbNPFDLQqgGO8iqMVBq8C6/8+GA9hEMr/L9uYNxVBjW5f8jaz0="
+       },
+       {
+        "id": "angso-tee-07-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 150],
+        "bounds": [606013.9199999999, 6605185.92, 606042.72, 6605209.92],
+        "seen": [606028.14, 6605197.81, 55.8, 28.09, 606024.32, 6605192.96, 606032.32, 6605202.88],
+        "shape": "Vc7bCcAwDEPRhYpwZEd1ZgnZf41Cmwf9PVyEeu8yGSt0SVZpROa4Pk3k1pjoBXyxtAat1AlfXJE7NsRUB/fuDeVkomlxBXNvcGmc5QaLE/8ej/EA"
+       },
+       {
+        "id": "angso-tee-07-4",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 172],
+        "bounds": [605900.5599999999, 6605297.92, 605929.36, 6605325.4399999995],
+        "seen": [605914.88, 6605311.62, 73.65, 33.38, 605911.52, 6605304.96, 605918.4, 6605318.4],
+        "shape": "Vc/RDcAgCATQhZoLoiDMYtx/jaYpFPv7cjm4tZaSeGPouFRJepvQfb0qoFTDSJ1oHKrwL2wgC+5wLo4KcoyjQ0MVctzTqKBxNDM804L5cau0oXOx5HvPqmLLLc+Z6v4N3/sG"
+       },
+       {
+        "id": "angso-tee-08-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 134],
+        "bounds": [605786.16, 6605765.920000001, 605814.9600000001, 6605787.36],
+        "seen": [605800.47, 6605776.51, 43.3, 24.5, 605796.48, 6605772.96, 605804.64, 6605780.32],
+        "shape": "Vc7ZCQAhDATQhmSIMeaoRey/jUU89y88hpm01pSqhYMl6TidULinwU4ZOtUC9ahAV9gM+WHxxQK5FcFLGaGTx6DvcMFRxcYKkqun2BB8K/4/9/4B"
+       },
+       {
+        "id": "angso-tee-08-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 134],
+        "bounds": [605791.2, 6605754.88, 605820, 6605776.319999999],
+        "seen": [605805.65, 6605765.73, 36.53, 22.15, 605802.08, 6605761.92, 605809.12, 6605769.28],
+        "shape": "Xc7BCQAhDETRhpZBEzPGWsT+21hkTYS9Pv7hzzlZzEuDykMW6xwQX8/HHRbsYAseqMFEyXonhxXK4J0crhgSrKBnnSo3NvCq8WiH58f/eq0X"
+       },
+       {
+        "id": "angso-tee-08-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 156],
+        "bounds": [605795.36, 6605717.279999999, 605824.16, 6605742.24],
+        "seen": [605809.6, 6605729.9, 56.92, 28.83, 605806.24, 6605724.32, 605813.28, 6605735.2],
+        "shape": "Tc/bCcAwDEPRhYpw/FC8S8j+axRKHPf3cBH2WosSKfmQEtMCup+PxkDoUce8bNCKFYPFiqOaoPeG8XCgWsnbOqyGhYhuJ5vV73K2Zl/RG/839n4B"
+       },
+       {
+        "id": "angso-tee-09-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16439999999944122,
+        "pixels": [180, 200],
+        "bounds": [605673.2840000001, 6605343.4, 605702.876, 6605376.279999999],
+        "seen": [605688.15, 6605359.62, 134.57, 47.51, 605683.04, 6605350.4, 605693.12, 6605369.28],
+        "shape": "XY/RDUMxCAMXerIIxITMEmX/NapWwJP6ezJnc85xoYdj6eMuNN/QuM8Pb8FMGphNDaPCjllUsT2pQhsPRDq4MPQ1M9NUeKUjYKmmtDrYhfzeFTZIqe0dHQZqN65OT0TPa/P/3/d+AA=="
+       },
+       {
+        "id": "angso-tee-09-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 170],
+        "bounds": [605662.5599999999, 6605320.960000001, 605691.36, 6605348.16],
+        "seen": [605676.93, 6605334.56, 62.78, 32.32, 605673.44, 6605328, 605680.48, 6605341.12],
+        "shape": "bc7bCcAwDEPRhYKw40ecWUL2X6PQug6F/h4uSGstJ/PhzZ1MlMF9t9uCHpMJOwaNZAd78pggTWZI8YAm93hNUYRZpVQpjNATd/2Z+7zd+wI="
+       },
+       {
+        "id": "angso-tee-10-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 165],
+        "bounds": [605567.36, 6605319.68, 605596.16, 6605346.08],
+        "seen": [605581.63, 6605332.95, 95.87, 36.3, 605577.12, 6605326.72, 605586.4, 6605339.04],
+        "shape": "bc9RCgQxCAPQCw2ho9XoWUrvf42FoU677P4+QoxjDG9mDERc7s1UE63P6+FQRP/DBvpiR3qxo8IKiR1eWclDO+5iQkobstTBYgZsh7Xukbjlt/rgcweJlHd07Orvx+f8AA=="
+       },
+       {
+        "id": "angso-tee-10-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2947999999998137,
+        "pixels": [180, 201],
+        "bounds": [605516.668, 6605223.412599999, 605569.732, 6605282.667399999],
+        "seen": [605543.02, 6605253, 305.31, 99.35, 605534.4, 6605230.56, 605552, 6605275.52],
+        "shape": "ZZHbDcMwDAMXCgjrrcwSZP81ijSW7KK/B+JAStd1+TDTE8SH+zAOg/F9fLERbOGhhYsxpKMD5i/2XFhPRGFZBk1ovtgC1OnAVBuDvKh1OY3NIRVWgjalDouvHpJgnZjWQHHQrCfPgMKKCjNywcw2u/4rlNCGgGp3tq1G1ELB2bsHptnHdjuB1O1sC3tPiYHMdenfF973Bw=="
+       },
+       {
+        "id": "angso-tee-11-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 179],
+        "bounds": [605688.16, 6605865.4399999995, 605716.9600000001, 6605894.08],
+        "seen": [605702.52, 6605879.75, 77.95, 35.29, 605699.2, 6605872.48, 605705.92, 6605887.04],
+        "shape": "Zc/RDcQwCAPQhSqLI+CQWaLsv8Z9HNCq9/tk2bD3pvgUgcVFikcQdq6fKpypE9JsGNphiWJHhQf0xpXZuR4VDrNkx2DxQBQr2OkPJputByXN4NnAtVBzAbU/DX0c/Hr6nC8="
+       },
+       {
+        "id": "angso-tee-11-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.26200000000186263,
+        "pixels": [180, 200],
+        "bounds": [605680.4199999998, 6605788.84, 605727.5800000002, 6605841.24],
+        "seen": [605704.06, 6605814.58, 194.78, 81.08, 605700.8, 6605795.84, 605707.2, 6605834.24],
+        "shape": "bZDbDcMwDAMXCghJ1suzGNl/jQK1LTdIfw/EkdIYw8mCGppf7mTZFKL3NbFh04bwTR0hCxMqGyCdVAz6B3OH58FLwU9z5sQUMDlYloMYfsbxdEQPSJnbLoxuyNrBUK00l5qwCwndD+3r8O+kN2ZBvszJCfODY4VFoZUWaP2OfkY//3/fHw=="
+       },
+       {
+        "id": "angso-tee-11-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 181],
+        "bounds": [605686.16, 6605761.279999999, 605714.9600000001, 6605790.24],
+        "seen": [605700.47, 6605775.63, 97.52, 37.61, 605696.32, 6605768.32, 605704.8, 6605783.2],
+        "shape": "XdDBCQAxCETRhpYhMWbUWkL6b2NZ0AT2+g7fwbUW22Q4Jh+yTXOB7udTax1dUgekdKCww1iqGMnmt6DwRIVcTes3KpBUOiKrjMCUw0OKDbmWAdVSQuuawK+eYUTn5ciGBfw0fo/Y+wU="
+       },
+       {
+        "id": "angso-tee-12-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 174],
+        "bounds": [605576.2399999999, 6606321.28, 605605.0399999999, 6606349.12],
+        "seen": [605590.6, 6606335.12, 70.22, 39, 605584.32, 6606328.32, 605596.96, 6606342.08],
+        "shape": "ZdDrCcMwDATghcJh6+XTLMb7r1FC5Dqlfz+k46Q5ZzR3GnhFtFATNK7r0QGX4o4ozQaxR5XgHk6FVIY64stRJrBj2CyJlM0OVrAQKv/BQuSrxqhy2qGbeW8W2+sUR24e6DubdqYTtMM/71jrAw=="
+       },
+       {
+        "id": "angso-tee-13-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 159],
+        "bounds": [605458.16, 6606534.24, 605486.9600000001, 6606559.68],
+        "seen": [605472.22, 6606546.66, 60.26, 31.35, 605468, 6606541.28, 605477.12, 6606552.64],
+        "shape": "bc9RCgAhCATQC8WQppOdJbr/NRaWLFj29zHqOOdkdWMgClnprrBY5dVeEZdpyQ262QaGJjuYTJxwh+jWBj9hbhPwZ61ATwlBzisileOGHZbXToG4db+/rfUA"
+       },
+       {
+        "id": "angso-tee-13-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.2531999999983236,
+        "pixels": [180, 201],
+        "bounds": [605489.9320000001, 6606472.873400001, 605535.5079999998, 6606523.7666],
+        "seen": [605512.75, 6606497.2, 265.05, 86.96, 605502.24, 6606480, 605523.2, 6606516.64],
+        "shape": "XdHZDQMxCATQhlYjwIChltX230aUBHCU36fhML7v28mMFkwud3Jjh+tzfdkhOszeHEgvZngUMyMq/SlsVkQUE3TS0b01FVuKhaHFkeDhBSnV00ME5sXvumYqo561ITE5ibPZlCtGZcZPkhI+u851du+UiRi1ihopck52DkyJ7GeRnAOvH/7/jud5AQ=="
+       },
+       {
+        "id": "angso-tee-13-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16600000000093132,
+        "pixels": [180, 200],
+        "bounds": [605519.38, 6606440.84, 605549.2600000001, 6606474.039999999],
+        "seen": [605534.41, 6606457.51, 115.79, 49.92, 605527.04, 6606447.84, 605541.6, 6606467.04],
+        "shape": "VZDbDcQwCAQbilYY80otlvtvI8odYOV3tJpdWGsZqXJcZmRiBtnXD02CJHRQU0ZFFRxFFZx0wAoGKLPqkDIIwVKsE4MLD9ifyo27KSVzRE94ZYkDk88GKu/AtDO46wQR57oeF/CS8CvsS7wk7O02OZWfr+39AA=="
+       }
+      ]
+     },
+     {
+      "file": "angso-tee-c27584e96eb2c819.jpg",
+      "sha256": "c27584e96eb2c819d297475d622c0f2b539dfdae3b6ad5f1f6855f449b0342a4",
+      "panels": [
+       {
+        "id": "angso-tee-14-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.23080000000074505,
+        "pixels": [180, 200],
+        "bounds": [605214.2679999999, 6606682.12, 605255.8120000002, 6606728.28],
+        "seen": [605235.08, 6606705.46, 161.52, 69.73, 605230.4, 6606689.12, 605239.68, 6606721.28],
+        "shape": "ZZDbDUQhCEQbupkAAmItxv7b2Gwuotn9PZnMa87pZNIYJo87eRcGy3pe3CBRWGJjRU81D3hhB3tig5VJB281QTcNUFqTwi8cL/YR6OXxjUncoHowaWKC6F+ix7jWGKTEcY2R7aEwP9NVsx9tJmi5hAylZDSvfacywc4b5yRC2nJcJX7/X+sD"
+       },
+       {
+        "id": "angso-tee-14-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 154],
+        "bounds": [605225.4400000001, 6606641.119999999, 605254.2400000001, 6606665.76],
+        "seen": [605239.74, 6606653.44, 45.13, 26.29, 605237.12, 6606648.16, 605242.56, 6606658.72],
+        "shape": "bc9RCsAgDAPQC43Q1hrrWcT7X2MwrA6230dI0zEGpVoJSFykkDVgPq+HXVBsc7NkRU8mOpMNlYsLuh3e3QKJ060r7QHNktcSD2S4NGheVNiP+pn3eWbOGw=="
+       },
+       {
+        "id": "angso-tee-14-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 162],
+        "bounds": [605233.6, 6606609.12, 605262.4, 6606635.04],
+        "seen": [605247.93, 6606622.16, 59.29, 29.91, 605244.48, 6606616.16, 605251.52, 6606628],
+        "shape": "Vc/BDcAwCAPAhSoLKDhklij7r9FHQ5p+T5YNYwxKmAe6XaSQ1sCc18sJ5eJtHa2MkOIQZC425GZFrGLtX/GR1gY79koJZSnRbIfdiwNWi1Lm8LIbNz+m75vtaPh/PecD"
+       },
+       {
+        "id": "angso-tee-15-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 127],
+        "bounds": [605347.12, 6606366.08, 605375.92, 6606386.4],
+        "seen": [605361.48, 6606376.22, 42.73, 24.91, 605356.96, 6606373.12, 605366.08, 6606379.36],
+        "shape": "bc/RCcAgDEXRheShxjzjLOL+a5RSk1LqXzjINZlzMqtoR6mJzJR+jys9bDDbbMi2mQWdmwf8MRukhgqdFaNGozZnInuaKDxEGtr7Yawnn/WUByYGo6Ge/t241gU="
+       },
+       {
+        "id": "angso-tee-15-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.17639999999955763,
+        "pixels": [200, 169],
+        "bounds": [605391.56, 6606392.6142, 605426.8399999999, 6606422.425799999],
+        "seen": [605409.24, 6606407.5, 158.21, 55.19, 605398.56, 6606399.68, 605419.84, 6606415.36],
+        "shape": "ZdDbCUQxCATQhi6DrxitJdz+21jCRsOyv0cZRtdaTkMzMPxxJzcyqLzPZiNGqWO2DpgdTpgVJ1i+zLXKColjhuHFDj7BPKDNtwUbpII5EVbBYL+s3jVS/rNpYjRLnxdVeI+PCqhZK1cz4c2EaI3TbT8uzoHEmH7595/v+wE="
+       },
+       {
+        "id": "angso-tee-15-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 126],
+        "bounds": [605428.08, 6606396.64, 605456.88, 6606416.8],
+        "seen": [605442.62, 6606406.64, 58.47, 30.69, 605436.16, 6606403.68, 605448.8, 6606409.76],
+        "shape": "Zc9RCsAgDAPQC0notI31LOL9rzHGbB3s9xHSdM5JMW3ExUIKVTroq7zscN/soG7Wil43DzDUMI725FOgnoZQwjL5XN6syKxmtsFzgmAw+TtYTkWrwUSLaXam/b5e6wY="
+       },
+       {
+        "id": "angso-tee-16-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.21719999999972062,
+        "pixels": [200, 120],
+        "bounds": [605237.16, 6606263.688000001, 605280.6, 6606289.752],
+        "seen": [605260.17, 6606276.26, 208.06, 68.34, 605244.16, 6606272.32, 605273.6, 6606281.12],
+        "shape": "bZHbCUQhDAUbuhw05mUtYv9tLMsa4178HcJkNGMMLUIsIH9Ui5IZTOfzwwbnhR1GCwuh0cbFAzNEL1j3tBfUcEtHW9NeUcOtfGEO9m0Ir9HVaw2czZw00hh+KGpgQtfc1xO3d9rJjlf84e+SC64oKWHPbz4kGs3MmdHQKfGOFviefp9wzg8="
+       },
+       {
+        "id": "angso-tee-16-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [189, 127],
+        "bounds": [605285.92, 6606271.68, 605316.16, 6606292],
+        "seen": [605301.13, 6606281.85, 67.49, 36.95, 605292.96, 6606278.72, 605309.12, 6606284.96],
+        "shape": "Xc/RCcAgDIThhcoREz2TWcT91yhFjdDXj+MnGWNQmoYh9CGF6hXV57O4o1wOLjYpUE82PdzArYaW6jjbgkiNWxaULHds7Y6e4y+3OSD1XBe4yry5wZhl5lgRhxWa/H98zhc="
+       },
+       {
+        "id": "angso-tee-16-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605307.52, 6606269.360000001, 605336.3200000001, 6606288.5600000005],
+        "seen": [605321.87, 6606278.88, 40.22, 30.82, 605315.04, 6606276.48, 605328.8, 6606281.44],
+        "shape": "Xc/JDUQhDAPQhr6sbJhQC6L/NuYABGmuT46TzDkpzZUfKbRURKxv20Czw4LBw+ZwFrtd7pDY3Ae80ok8mrB4yhvu0Oog8qaJyLexqvkO0QGrjkLWtn5rtdV8yl9uP7zWDw=="
+       },
+       {
+        "id": "angso-tee-17-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 162],
+        "bounds": [605404.4, 6606097.12, 605433.2000000001, 6606123.04],
+        "seen": [605418.85, 6606110.17, 53.84, 28.74, 605415.84, 6606104.16, 605421.76, 6606116],
+        "shape": "Vc9BDsAgCETRCzUThiLiWYz3v0YXRWm3L+QDc06XZuwYermLkw0e63p5ICzZ05TQSDOoFXdPJrQ0UQKVEHhmpcGstslmq2l2UM80d5o73D/3trpXEIf97OONoRX+P73WAw=="
+       },
+       {
+        "id": "angso-tee-17-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 190],
+        "bounds": [605417.92, 6606075.52, 605446.7200000001, 6606105.92],
+        "seen": [605432.25, 6606090.54, 120.6, 42.08, 605427.52, 6606082.56, 605437.12, 6606098.88],
+        "shape": "ZdBdCsAwCAPgC43QWavpWUrvf42xH21hrx8hRMcYVppKh9thVqx0QnQeD1dBlWQyWOHBDrdgg/LjhprsOCMtOLe06ct0UFc3vxJuM4IELQqko0tyjpO7LAqwaYswoclck+u65PeOOS8="
+       },
+       {
+        "id": "angso-tee-17-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 140],
+        "bounds": [605414.48, 6606047.2, 605443.28, 6606069.600000001],
+        "seen": [605428.8, 6606058.39, 35.9, 22.43, 605426.08, 6606054.24, 605431.68, 6606062.56],
+        "shape": "Vc/BDcAwCAPAhSqLEHDILFH2X6OPktJ+T5Ytr7UobjogdpFCoUJtXw9PaLzsTO6t0oIoZYY9qqM3aKqDUc1Mtc/eQC8eepjQ3HOCVixncMK1Sv5f9r4B"
+       },
+       {
+        "id": "angso-tee-17-4",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 179],
+        "bounds": [605385.2000000001, 6606013.119999999, 605414.0000000001, 6606041.76],
+        "seen": [605399.68, 6606027.2, 68.43, 35.01, 605396.16, 6606020.16, 605403.04, 6606034.72],
+        "shape": "XdDZCcQwDATQhsKgKyO7FuP+2wjLWo7J72MYHWMMyu29w3mRQvFAzOunIQq1rWnFhiw2dBY7JP5sHXzDVkrYUR3FdlTLMoEv855IblYWE762MMWhWuF4C+oMS7AVN0hbZyjuPe7zijkf"
+       },
+       {
+        "id": "angso-tee-18-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 177],
+        "bounds": [605290.16, 6605548.96, 605318.9600000001, 6605577.28],
+        "seen": [605304.46, 6605562.96, 72.77, 34.79, 605300.8, 6605556, 605308.32, 6605570.24],
+        "shape": "bdDRDcAgCATQhZoLKpx0FuP+azSpik3s78tBOFprFCuSwIsUM95Q7dfQAsuDqyAHG1Rn2sFgwn2yIfviZQkMQpl7zfEzb5FUHFQgGsP7qN0gfRoI9kkpn1pBPze8P+j9AQ=="
+       },
+       {
+        "id": "angso-tee-18-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 170],
+        "bounds": [605312.4, 6605500.48, 605341.2000000001, 6605527.68],
+        "seen": [605326.84, 6605514.07, 72.96, 34.55, 605322.08, 6605507.52, 605331.52, 6605520.64],
+        "shape": "ZdDdCcAgDATghcoR86uziPuvUYpGS/v6QXKX9N6dTFjAlzuZMUF4XFMNqptdkwNeJ5eKrQ3hSw3ii6Xk5sIoL7XF1KCvHS05YPwPpEDVUy8T6RlM1p1XkxiW3fwYnStiT38+McYN"
+       },
+       {
+        "id": "angso-tee-18-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 165],
+        "bounds": [605341.84, 6605450.399999999, 605370.64, 6605476.8],
+        "seen": [605356.17, 6605463.48, 60.07, 32.15, 605351.84, 6605457.44, 605360.64, 6605469.76],
+        "shape": "bc/BDcUwCAPQhSqLUnCcWaLsv8Y/tAmt9K9Plg1jDFpe6QgdpGWwI2IeNweSmxsXs9IN1GJVOsBVQqv0CVcx4+bs8Opo/mh7HVKLKZj+3GfY6uhLL2h3nNAzSEKv9Pf1OX8="
+       }
+      ]
+     },
+     {
+      "file": "angso-tee-mark-70b1a08054d017dd.jpg",
+      "sha256": "70b1a08054d017ddeeb103448ccc933f359823f4bdad8ba12bd8327bc65d7e93",
+      "panels": [
+       {
+        "id": "angso-mark-01-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605620.58, 6604951.08, 605649.38, 6604970.279999999],
+        "seen": [605634.98, 6604960.68, 0, 0, 605634.98, 6604960.68, 605634.98, 6604960.68],
+        "shape": "izYzMDUzNtGztNAxMzMwsTQz0DOziAUA"
+       },
+       {
+        "id": "angso-mark-02-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605667.01, 6604655.12, 605695.81, 6604674.319999999],
+        "seen": [605681.41, 6604664.72, 0, 0, 605681.41, 6604664.72, 605681.41, 6604664.72],
+        "shape": "izYzMDWzMNQzMdQxMzMwMTMz0TM3igUA"
+       },
+       {
+        "id": "angso-mark-03-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605791.61, 6604788.74, 605820.41, 6604807.9399999995],
+        "seen": [605806.01, 6604798.34, 0, 0, 605806.01, 6604798.34, 605806.01, 6604798.34],
+        "shape": "izYzMLUwMNMzMNQxMzMwMbe00DM2iQUA"
+       },
+       {
+        "id": "angso-mark-04-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605771.07, 6605019.37, 605799.87, 6605038.569999999],
+        "seen": [605785.47, 6605028.97, 0, 0, 605785.47, 6605028.97, 605785.47, 6605028.97],
+        "shape": "izYzMDW3MNUzMdcxMzMwNTCy0LM0jwUA"
+       },
+       {
+        "id": "angso-mark-05-4",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605875.6799999999, 6605104.48, 605904.48, 6605123.68],
+        "seen": [605890.08, 6605114.08, 0, 0, 605890.08, 6605114.08, 605890.08, 6605114.08],
+        "shape": "izYzMLWwNNAzsNAxMzMwNTQ00TOwiAUA"
+       },
+       {
+        "id": "angso-mark-05-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605872.16, 6605056.800000001, 605900.9600000001, 6605076],
+        "seen": [605886.56, 6605066.4, 0, 0, 605886.56, 6605066.4, 605886.56, 6605066.4],
+        "shape": "izYzMLWwMNMzNdMxMzMwNTAz0zOJBQA="
+       },
+       {
+        "id": "angso-mark-06-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605999.51, 6604972.7700000005, 606028.31, 6604991.97],
+        "seen": [606013.91, 6604982.37, 0, 0, 606013.91, 6604982.37, 606013.91, 6604982.37],
+        "shape": "izYzMDMwNNazNNQxMzMwsbQw0jM2jwUA"
+       },
+       {
+        "id": "angso-mark-07-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605894.2899999999, 6605361.15, 605923.09, 6605380.35],
+        "seen": [605908.69, 6605370.75, 0, 0, 605908.69, 6605370.75, 605908.69, 6605370.75],
+        "shape": "izYzMLU0sNAzs9QxMzMwNTY30DM3jQUA"
+       },
+       {
+        "id": "angso-mark-08-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605785.34, 6605818.19, 605814.14, 6605837.39],
+        "seen": [605799.74, 6605827.79, 0, 0, 605799.74, 6605827.79, 605799.74, 6605827.79],
+        "shape": "izYzMDW3tNQzN9ExMzMwtTAy1zO3jAUA"
+       },
+       {
+        "id": "angso-mark-08-2",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605784.8099999999, 6605805.16, 605813.61, 6605824.359999999],
+        "seen": [605799.21, 6605814.76, 0, 0, 605799.21, 6605814.76, 605799.21, 6605814.76],
+        "shape": "izYzMDW3tNQzMtQxMzMwtTA00TM3iwUA"
+       },
+       {
+        "id": "angso-mark-08-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605776.58, 6605659.600000001, 605805.38, 6605678.8],
+        "seen": [605790.98, 6605669.2, 0, 0, 605790.98, 6605669.2, 605790.98, 6605669.2],
+        "shape": "izYzMDW3NNCztNAxMzMwNTOz1DOKBQA="
+       },
+       {
+        "id": "angso-mark-09-1",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605671.82, 6605371.19, 605700.62, 6605390.39],
+        "seen": [605686.22, 6605380.79, 0, 0, 605686.22, 6605380.79, 605686.22, 6605380.79],
+        "shape": "izYzMDWzMNMzMtIxMzMwNbYw0DO3jAUA"
+       },
+       {
+        "id": "angso-mark-09-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605652.4199999999, 6605280.2700000005, 605681.22, 6605299.47],
+        "seen": [605666.82, 6605289.87, 0, 0, 605666.82, 6605289.87, 605666.82, 6605289.87],
+        "shape": "izYzMDUzM9OzMNIxMzMwNbKw1LMwjwUA"
+       },
+       {
+        "id": "angso-mark-10-4",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605557.03, 6605374.17, 605585.8300000001, 6605393.369999999],
+        "seen": [605571.43, 6605383.77, 0, 0, 605571.43, 6605383.77, 605571.43, 6605383.77],
+        "shape": "izYzMDU1N9QzMdYxMzMwNbYw1jM3jwUA"
+       },
+       {
+        "id": "angso-mark-10-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605562.86, 6605434.380000001, 605591.66, 6605453.58],
+        "seen": [605577.26, 6605443.98, 0, 0, 605577.26, 6605443.98, 605577.26, 6605443.98],
+        "shape": "izYzMDU1N9czMtMxMzMwNTEx1rO0iAUA"
+       },
+       {
+        "id": "angso-mark-12-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605501.87, 6606390.53, 605530.67, 6606409.7299999995],
+        "seen": [605516.27, 6606400.13, 0, 0, 605516.27, 6606400.13, 605516.27, 6606400.13],
+        "shape": "izYzMDU1NNMzMtcxMzMwMzEw0DM0jgUA"
+       },
+       {
+        "id": "angso-mark-13-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605425.4, 6606579.050000001, 605454.2000000001, 6606598.25],
+        "seen": [605439.8, 6606588.65, 0, 0, 605439.8, 6606588.65, 605439.8, 6606588.65],
+        "shape": "izYzMDUxttSz0DEzMzAztbDQMzONBQA="
+       },
+       {
+        "id": "angso-mark-14-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605260.96, 6606545.92, 605289.76, 6606565.119999999],
+        "seen": [605275.36, 6606555.52, 0, 0, 605275.36, 6606555.52, 605275.36, 6606555.52],
+        "shape": "izYzMDUyN9UzNtMxMzMwMzU11TM1igUA"
+       },
+       {
+        "id": "angso-mark-15-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605317.58, 6606367.33, 605346.38, 6606386.529999999],
+        "seen": [605331.98, 6606376.93, 0, 0, 605331.98, 6606376.93, 605331.98, 6606376.93],
+        "shape": "izYzMDU2NtSztNAxMzMwMzY307M0jgUA"
+       },
+       {
+        "id": "angso-mark-16-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605389.26, 6606260.25, 605418.06, 6606279.449999999],
+        "seen": [605403.66, 6606269.85, 0, 0, 605403.66, 6606269.85, 605403.66, 6606269.85],
+        "shape": "izYzMDUxMNYzM9MxMzMwMzKz1LMwjQUA"
+       },
+       {
+        "id": "angso-mark-17-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605381.24, 6605956.75, 605410.04, 6605975.949999999],
+        "seen": [605395.64, 6605966.35, 0, 0, 605395.64, 6605966.35, 605395.64, 6605966.35],
+        "shape": "izYzMDW2NNUzM9ExMzMwtTQz0zM2jQUA"
+       },
+       {
+        "id": "angso-mark-18-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605378.71, 6605368.65, 605407.51, 6605387.85],
+        "seen": [605393.11, 6605378.25, 0, 0, 605393.11, 6605378.25, 605393.11, 6605378.25],
+        "shape": "izYzMDW2NNYzNNQxAzHNLfSMTGMB"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "manifestSha256": "0a8864828e7fcbb1aa0066ea6592b05bf9530076e416f5ec3231e0d9b0418c44",
+    "blind": true,
+    "reviewer": "claude-opus-5-5 (agent), blind second look",
+    "reviewedOn": "2026-12-14",
+    "photos": [
+     {
+      "captured": "2025-04-24",
+      "files": [
+       {
+        "file": "north-2025.tif",
+        "sha256": "2164a2c61303ebe8606947c5698a7b324209552f29655e87f636109ff5b22c67"
+       },
+       {
+        "file": "south-2025.tif",
+        "sha256": "4cf00b7d438afa8a3dc014b181be6735331ecf6453ba45e34e380c8d49b15171"
+       }
+      ]
+     }
+    ],
+    "sheets": [
+     {
+      "file": "angso-bunker-a58be308f605b17d.jpg",
+      "sha256": "a58be308f605b17d46059265717c82cf2f6b6b2c9e0dd54b462b0806234d8c94",
+      "panels": [
+       {
+        "id": "angso-bunker-07-1",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 192],
+        "bounds": [605937.75, 6605640.975, 605966.55, 6605671.695],
+        "seen": [605952.48, 6605656.42, 91.77, 45.3, 605945.9, 6605648, 605958.4, 6605664.67],
+        "shape": "VdBLDsQgDAPQC1VWyMckZ6l6/2vMogQ62yfLhtz3TYlyQv0iJRiKtOd6eSJ0MSHNMcBcPFHRrCi+TDklYWg1zNEayLVIB2fzxDxpq+aE9GIh52Hf77BdTXQ2PhUGbTb4rpBdMaD74/WaF9iUWKfwxDlQUwMxdqqnPbD6QqAn+X/y5/kB"
+       }
+      ]
+     },
+     {
+      "file": "angso-fairway-fad689930f6b6592.jpg",
+      "sha256": "fad689930f6b65921742ab06cb09ad37c85f2fe1a3625aee39c979ad88ed951f",
+      "panels": [
+       {
+        "id": "angso-fairway-11-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.25,
+        "pixels": [360, 696],
+        "bounds": [605678.2, 6605912.56, 605768.2, 6606086.56],
+        "seen": [605714.51, 6605999.86, 4322.95, 377.72, 605685.28, 6605919.6, 605761.12, 6606079.52],
+        "shape": "ZdLbjcQwCAXQhkZXgHnWEk3/bawyAXul/J5cgQNc1+VkoQX/uJNTFEy+n59aImQzabMzeHgh/KRFH3YD7yICzYdtHdaF7LTy4aW7yOLTUhzWDxQaY0Qb3Z+bOZG/flbF8BwOqD4chpzCbDB52Am1i6xnHlaq8B0WcLMYat5MBWsV2KBtJKxBGuRC9/L6n7RBblqbMtD/JTnkPS2rJfudngbpqBZU32l3hAxXr9NqxuKl6C0QY9rdz/dmtjNa8gkvAuUZ1oRVznruacj7HCR6D07O56aW7yJByKmtij6piJnj64a/3z8="
+       }
+      ]
+     },
+     {
+      "file": "angso-tee-927a5437dc83aa39.jpg",
+      "sha256": "927a5437dc83aa39e78cdf6282d52d02f6dada5cb50bd98ace7efc52d8d5e59a",
+      "panels": [
+       {
+        "id": "angso-tee-03-2",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.175,
+        "pixels": [200, 189],
+        "bounds": [605865.5, 6604751.4625, 605900.5, 6604784.5375],
+        "seen": [605883.17, 6604768.24, 364.5, 73, 605872.5, 6604758.5, 605893.5, 6604777.5],
+        "shape": "fc/LCQAxCATQhkIwbvxsLWL/bSwhqBfZ64NxRjNjIBWcNJhhi+xJPi4+gYyFlAiJugJJE1/ssG6uDqmJnx2BWSRcCIlSO/Efz5vuHw=="
+       },
+       {
+        "id": "angso-tee-06-3",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 175],
+        "bounds": [606089.6, 6604865.5, 606118.4, 6604893.5],
+        "seen": [606104.3, 6604879.23, 87.5, 38.94, 606098.5, 6604872.5, 606109.5, 6604886.5],
+        "shape": "fc7BDQAhCETRhoyBVUashdB/GxsOgofNXl8mmW9mINDWLg2gqcpdvAUy8cG1CiXxKdz/iMKZR1I4EnN5J40vjE73Fw=="
+       },
+       {
+        "id": "angso-tee-12-1",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.17,
+        "pixels": [180, 200],
+        "bounds": [605561.7, 6606345.5, 605592.3, 6606379.5],
+        "seen": [605576.74, 6606362.24, 144.5, 48.94, 605572.5, 6606352.5, 605581.5, 6606372.5],
+        "shape": "bc/RCcAwCATQhUIwST3NLOL+axRaovnw93GcnpmBmGV2bgBhMTp7+xGBM3EXqBT4JI6DoApH0YmdqAflSkrg9RJXuALzes6EFvhtd38B"
+       },
+       {
+        "id": "angso-tee-18-4",
+        "kind": "tee",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 169],
+        "bounds": [605367.1, 6605420.48, 605395.9, 6605447.52],
+        "seen": [605381.5, 6605434.03, 75, 35.58, 605377.5, 6605427.5, 605385.5, 6605440.5],
+        "shape": "bc5BCsAwCETRC4VgY0btWcT7X6OUEu3C7WPgj7sLgVUnhghhs07E+NASOdHo4KqlcYdItAb5KlwHNzX1P9bPu8O3HvEA"
+       }
+      ]
+     },
+     {
+      "file": "angso-tee-mark-71ec66f84f6cf5b5.jpg",
+      "sha256": "71ec66f84f6cf5b5126ce4e2c36596e89203ec77eaf0fb1a46cee288581d1f5b",
+      "panels": [
+       {
+        "id": "angso-mark-11-5",
+        "kind": "tee-mark",
+        "geometryType": "Point",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 120],
+        "bounds": [605687.25, 6605912.3100000005, 605716.05, 6605931.51],
+        "seen": [605701.65, 6605921.91, 0, 0, 605701.65, 6605921.91, 605701.65, 6605921.91],
+        "shape": "izYzMDU3MNQzM9UxMzMwtTQy1LM0jAUA"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "manifestSha256": "9f7c9932a591966764e5f6b583c9cede6a12c651e576c7d77fffc45c28864c99",
+    "blind": true,
+    "reviewer": "Claude Opus 5.5 (claude-opus-5-5) (agent), blind second look",
+    "reviewedOn": "2026-12-14",
+    "photos": [
+     {
+      "captured": "2025-04-24",
+      "files": [
+       {
+        "file": "north-2025.tif",
+        "sha256": "2164a2c61303ebe8606947c5698a7b324209552f29655e87f636109ff5b22c67"
+       },
+       {
+        "file": "south-2025.tif",
+        "sha256": "4cf00b7d438afa8a3dc014b181be6735331ecf6453ba45e34e380c8d49b15171"
+       }
+      ]
+     }
+    ],
+    "sheets": [
+     {
+      "file": "angso-bunker-3eae7dd03829a76a.jpg",
+      "sha256": "3eae7dd03829a76aa84e7ff7e008425101bbdbd56cf7bc42f71be112d9422d0a",
+      "panels": [
+       {
+        "id": "angso-bunker-01-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.16,
+        "pixels": [180, 151],
+        "bounds": [605570.89, 6604746.87, 605599.6900000001, 6604771.03],
+        "seen": [605585.07, 6604758.97, 60.51, 28.65, 605581.3, 6604753.9, 605589.28, 6604764],
+        "shape": "ZdDbCYBADETRhmTYPM3Wsmz/bfhhEhV/D2EuZK3lwywIpx/uQ08fiH3cytBEhnmpQiNZyxxcp4JoDpD3QusEcceEH+bctQC/NnLZHK9enRqk0JIUViTIkglmIWH+Lwnyz1C3A/7g51d7Xw=="
+       },
+       {
+        "id": "angso-bunker-06-2",
+        "kind": "bunker",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.1947000000003027,
+        "pixels": [200, 142],
+        "bounds": [605978.8700000001, 6605066.3463, 606017.81, 6605093.9936999995],
+        "seen": [605999.47, 6605079.8, 155.67, 65.91, 605985.87, 6605073.44, 606010.81, 6605086.9],
+        "shape": "ZdHrCQNBCATghsKgrs9ajuu/jUCiHiR/P4aRnb2uy8kqDRkvdzJKgd6vrzqMWw+ODydCNxzSXALxZoLmsINX7YNORJBGxhlUnEaDDDqq0VGDBTurmc1MyLmlKH/SwnuNtzngzRGoZYP3xTD4dJOAc3m3qIT3o8Ph+vfop8OqFNZ6oJtlVM8ZCppwFk5uc+34AZ6Swmz/+3/3/QY="
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }
