@@ -96,6 +96,8 @@ The background exporter refreshes the fixed release file `johannesberg-facilitie
 
 The 14 December rebuild stands each mansard dormer on the lower slope 0.3 m behind its wall, under the roof break; gives each curved facade gable a body reaching back into the roof; and closes a roof cut by its plan mask with wall-coloured faces (`cap_cut` in `roof_clip.py`). The second blind look had seen the dormers past the eaves, the gables as floating discs and the cut as pale wedges at the manor's wing.
 
+The 15 December rebuild (`v6-2026-12-15`) stands each range-shelter post up to the underside of the shed roof over it. Cut at the eave, the two posts under the roof's high side had stopped 0.16 m short, and the two under its low side had passed 0.19 m into the slab; the blind look of the hard-ground build saw the gap in both modes. `compare-facility-glb.mjs` found 21 of 22 buildings identical and the shelter's 40 post triangles moved.
+
 Run the focused runtime tests, then build and serve the app:
 
 ```powershell

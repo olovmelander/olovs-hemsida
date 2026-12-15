@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "scene": "Johannesberg | Facilities architecture 2026-09-10 v5-2026-12-14",
-  "blendPath": "johannesbergbuild/cache/facilities-model/johannesberg-facilities-v5-2026-12-14-library.blend",
-  "blendSha256": "194156dde081c8afd399e30af78a38ccbe5a4ac9bce97841a28d745437264644",
-  "implementationSha256": "a1bfb8d753db45f7d490119d03043d41a6ee39af08c7f3a2b5aeb62e743870de",
+  "scene": "Johannesberg | Facilities architecture 2026-09-10 v6-2026-12-15",
+  "blendPath": "johannesbergbuild/cache/facilities-model/johannesberg-facilities-v6-2026-12-15-library.blend",
+  "blendSha256": "369ce62f548e68585f2fbd5644afa8f27da5ae2a4810d086348f42f8df7e4e1d",
+  "implementationSha256": "e84bf4129523628dc9d2cfdbd5b31d5241a140048ca136ced15c51f25cdd6397",
   "specSha256": "32ca04886709afec4e869e7a07e4162b52605b028a240fec7cc437f03687d651",
   "facilities": [
     {
@@ -1137,10 +1137,10 @@
     }
   ],
   "cameras": {
-    "clubhouse-front": "Johannesberg | Facilities architecture 2026-09-10 v5-2026-12-14 clubhouse-front",
-    "clubhouse-rear": "Johannesberg | Facilities architecture 2026-09-10 v5-2026-12-14 clubhouse-rear",
-    "estate-overview": "Johannesberg | Facilities architecture 2026-09-10 v5-2026-12-14 estate-overview",
-    "manor-front": "Johannesberg | Facilities architecture 2026-09-10 v5-2026-12-14 manor-front"
+    "clubhouse-front": "Johannesberg | Facilities architecture 2026-09-10 v6-2026-12-15 clubhouse-front",
+    "clubhouse-rear": "Johannesberg | Facilities architecture 2026-09-10 v6-2026-12-15 clubhouse-rear",
+    "estate-overview": "Johannesberg | Facilities architecture 2026-09-10 v6-2026-12-15 estate-overview",
+    "manor-front": "Johannesberg | Facilities architecture 2026-09-10 v6-2026-12-15 manor-front"
   },
   "totalTriangles": 63679,
   "existingScenesAndSelectionPreserved": true,

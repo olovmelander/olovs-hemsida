@@ -1,11 +1,11 @@
 {
   "passed": true,
   "facilities": 22,
-  "gridGlbSha256": "dcc78b733a010a5c55977c7ceb5e801e43ba2d05a2d3e996dd75856f20b90896",
+  "gridGlbSha256": "fd422ab0cc98b443a4d692ebb18a9e271826359c3088a2c07b4a95dfc28b3ee5",
   "publishedAsset": {
-    "url": "models/johannesberg/facilities-73ca2af17a72fbdee370b66845975fb5fe8ad72d3965802151ae661620d340af.glb",
-    "bytes": 4107672,
-    "sha256": "73ca2af17a72fbdee370b66845975fb5fe8ad72d3965802151ae661620d340af"
+    "url": "models/johannesberg/facilities-9fa47e787323738a408d1fa0502b9a6b1252b38f322ba73c701e3d7d6d93fa27.glb",
+    "bytes": 4107736,
+    "sha256": "9fa47e787323738a408d1fa0502b9a6b1252b38f322ba73c701e3d7d6d93fa27"
   },
   "manifestPath": "apps/golf/public/models/johannesberg/facilities-v1.json",
   "maximumFloatStorageErrorMetres": 3.051622638849949e-05,
@@ -30,5 +30,5 @@
   "noPhotographicTextures": true,
   "absoluteRh2000Facilities": 19,
   "terrainAnchoredFacilities": 3,
-  "modelBuildReportSha256": "e7ed1c79d45c53c77fe29f43a3119d903b8bd9cec3ef8acf88f388a4a43d2123"
+  "modelBuildReportSha256": "890cef042e8580ff885fdc4de89ccfabb5d596095bd9c863b219f6830f666a38"
 }
