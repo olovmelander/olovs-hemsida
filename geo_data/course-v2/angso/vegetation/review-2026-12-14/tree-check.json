@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-check",
+ "groundId": "angso",
+ "round": "r1",
+ "attempt": 1,
+ "checkedOn": "2026-12-15",
+ "gate": {
+  "id": "tree-check",
+  "drawnThatStand": 0.9,
+  "standingThatAreDrawn": 0.9,
+  "status": "PASS",
+  "reasons": [],
+  "measured": {
+   "drawnThatStand": 0.966,
+   "standingThatAreDrawn": 0.962,
+   "drawnThatStandAtWorst": 0.7,
+   "standingThatAreDrawnAtWorst": 0.932,
+   "drawnSettled": 58,
+   "drawnSheets": 80,
+   "heldStanding": 187,
+   "heldSheets": 347,
+   "drawnPopulation": 4874
+  }
+ },
+ "sources": {
+  "laser": "2021-03-20",
+  "leafOff": "2021-04-14",
+  "presence": "2023-05-11"
+ },
+ "population": {
+  "drawn": 4874,
+  "held": 347,
+  "earlier": {
+   "not-tree": 4,
+   "unclear": 20,
+   "absent": 4,
+   "tree": 26
+  },
+  "unreadable": 0,
+  "otherDrawn": 12
+ },
+ "sample": {
+  "seed": 20261213,
+  "sheets": 427,
+  "batches": 9,
+  "keySha256": "d94c5510c055b8bbf314facef2e3e414693b3d07e9562d3e02d9119382ae7794"
+ },
+ "readings": {
+  "batch-1-one.json": "530719ba90da65d2504829959f74ed63dca5a8fdaa25380bd5a7d53f8ac2f5a4",
+  "batch-1-two.json": "37932fdcbfee8e3e05f3916cddeea1ee1ce682907f5d825f2832e0dbc9d568c6",
+  "batch-2-one.json": "5d19e41b987b72f6e9f8d66b01ccbb31822dd4a7cc88977403b9088cbd973c64",
+  "batch-2-two.json": "bbad3581498ac16e408f8a2c720fed5fb272e527c3f3bf3c88345c00fb824547",
+  "batch-3-one.json": "a49d2b8df6759793afb6b88ab2296eb229018d5ef2bf050bc5f8e73730a07363",
+  "batch-3-two.json": "eed83cc79970adc3efc7de9b23ea805332ed360dd86638c9bed620cc17a0107f",
+  "batch-4-one.json": "c1c7b93b2765db4ebfad042a1bdf3f8f9c04ad6124d980f454ef7b3d6585def9",
+  "batch-4-two.json": "9852de9dfc50b757001c6d6f39b30b1c5e442cc4a2e7c16bc5ce74e2a1f521ff",
+  "batch-5-one.json": "9ef32bf006e1109c647822e1584e6ff84211a71857ad8607dc03630f98c52378",
+  "batch-5-two.json": "c517722f4ec65d4a1c5dee9f62a60fd049cb9c524a249bb4d995b1ce5b6e8367",
+  "batch-6-one.json": "d5728f4a825423f8913b234d1702751a1849636c994212fca814f28a16b5633c",
+  "batch-6-two.json": "0d10a1964ae178e7be488d6e09bf7a6f64883270043692aaae4c1ea607275998",
+  "batch-7-one.json": "ddc216d704baf1a394a59e99da563259e79b73047eb7953034247f4aa7f23064",
+  "batch-7-two.json": "2a88b2e98cd56b9195ecd8dc40c171b5fe8bff7ee181fc709def2d4ba323c5a6",
+  "batch-8-one.json": "42ef12bf7b6089a9d423f34af97adaa885279788836437fc24a0c464d23e84cd",
+  "batch-8-two.json": "37ca0275f0d03203f793accb915b93ea58a7d70621aea79dcd23eb0569e2d495",
+  "batch-9-one.json": "d6f14bf3b75a8b1f3f78c09875ffdb3df6ab331d594e1bc1e1ec490a05281713",
+  "batch-9-two.json": "55c8b7c91c606bfd189512846c70bd232b23f830aba035b0d8c06c6d058ae0e4"
+ },
+ "result": {
+  "drawnPopulation": 4874,
+  "drawn": {
+   "sheets": 80,
+   "settled": 58,
+   "stand": 56,
+   "absent": 1,
+   "notTree": 1
+  },
+  "held": {
+   "sheets": 347,
+   "settled": 209,
+   "stand": 187,
+   "absent": 15,
+   "notTree": 7,
+   "earlierUnsettled": 20
+  },
+  "sheets": 427,
+  "readersAgree": 385
+ },
+ "corrections": {
+  "found": {
+   "removed": 2,
+   "returned": 164,
+   "heldGone": 22
+  },
+  "leftToOwnRule": [
+   "tree-angso-026552",
+   "tree-angso-042214",
+   "tree-angso-039978",
+   "tree-angso-020786",
+   "tree-angso-028100",
+   "tree-angso-017604",
+   "tree-angso-034406",
+   "tree-angso-041843",
+   "tree-angso-030846",
+   "tree-angso-022019",
+   "tree-angso-022028",
+   "tree-angso-037405",
+   "tree-angso-022327",
+   "tree-angso-041406",
+   "tree-angso-044550",
+   "tree-angso-023498",
+   "tree-angso-031982",
+   "tree-angso-042050",
+   "tree-angso-025359",
+   "tree-angso-024234",
+   "tree-angso-022083",
+   "tree-angso-038894",
+   "tree-angso-023107"
+  ],
+  "needsLook": [],
+  "entered": {
+   "removed": 0,
+   "returned": 164,
+   "heldGone": 22
+  },
+  "conflictsWithEarlierReview": [
+   "tree-angso-041720",
+   "tree-angso-041569"
+  ]
+ },
+ "table": {
+  "read": {
+   "path": "geo_data/course-v2/angso/vegetation/review-2026-12-14/candidates.csv",
+   "sha256": "759fa1dccb47cd393d9780fcd8fb727246b17058802271e3fa81ab4e4b3d0998"
+  },
+  "released": {
+   "path": "geo_data/course-v2/angso/vegetation/review-2026-12-14/candidates.csv",
+   "sha256": "004d5096e04d8dbf2ed39985bea1c6e429aec56d150868349d68b8944943fe1a"
+  }
+ }
+}

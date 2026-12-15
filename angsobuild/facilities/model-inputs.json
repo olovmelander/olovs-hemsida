@@ -6,10 +6,10 @@
   ],
   "originHeightRH2000": 8.0,
   "raster": {
-    "path": "packages/course-geo/toolchain/.cache/acquisition/angso-terrain-window/terrain-1m.f32",
+    "path": "packages/course-geo/toolchain/.cache/acquisition/angso-terrain-window-reissue-2026-09-14/terrain-1m.f32",
     "format": "row-major little-endian Float32, north-up",
     "bytes": 67141636,
-    "sha256": "7ce336cbca2b1810d43786ce87121f592c8cb21a494fde2625f8bae92d33b64a"
+    "sha256": "d810d06bb671dedf0ffa5f9b1cd10f4a24e711906bb77e83a750ee7aea1099c7"
   },
   "lattice": {
     "horizontalCrs": "EPSG:3006",
@@ -2256,68 +2256,6 @@
       "geometryStatus": "image-interpreted-surface-edge",
       "identificationStatus": "club-site-map-C-D",
       "notes": "Visible contiguous hardstanding; plot numbers and present occupancy must come from site map. April 2025 photo visibly has fewer occupied pads; edge under parked cars uncertain by 1–2 m.",
-      "tracedRingPixels": [
-        [
-          206,
-          271
-        ],
-        [
-          242,
-          239
-        ],
-        [
-          282,
-          266
-        ],
-        [
-          302,
-          300
-        ],
-        [
-          308,
-          497
-        ],
-        [
-          342,
-          562
-        ],
-        [
-          381,
-          592
-        ],
-        [
-          409,
-          768
-        ],
-        [
-          390,
-          819
-        ],
-        [
-          374,
-          869
-        ],
-        [
-          389,
-          951
-        ],
-        [
-          210,
-          967
-        ],
-        [
-          179,
-          840
-        ],
-        [
-          179,
-          581
-        ],
-        [
-          166,
-          362
-        ]
-      ],
       "sourceImageSha256": "1a497c0d0f08d2748fd796e521c07eea20e389abc62b322e5ac0bac203458b60",
       "ringEPSG3006": [
         [
@@ -2329,7 +2267,7 @@
           6605251.84
         ],
         [
-          605480.0,
+          605480,
           6605247.52
         ],
         [
@@ -2369,16 +2307,44 @@
           6605135.36
         ],
         [
-          605463.52,
-          6605155.68
+          605471.5,
+          6605142.0
         ],
         [
-          605463.52,
-          6605197.12
+          605471.5,
+          6605149.0
         ],
         [
-          605461.44,
-          6605232.16
+          605470.0,
+          6605156.0
+        ],
+        [
+          605469.5,
+          6605163.0
+        ],
+        [
+          605468.5,
+          6605170.0
+        ],
+        [
+          605468.0,
+          6605177.0
+        ],
+        [
+          605467.5,
+          6605190.0
+        ],
+        [
+          605467.0,
+          6605204.0
+        ],
+        [
+          605465.5,
+          6605218.0
+        ],
+        [
+          605464.0,
+          6605232.0
         ]
       ],
       "ringBlenderXY": [
@@ -2431,89 +2397,120 @@
           -4.64
         ],
         [
-          -66.48,
-          15.68
+          -58.5,
+          2.0
         ],
         [
-          -66.48,
-          57.12
+          -58.5,
+          9.0
         ],
         [
-          -68.56,
-          92.16
+          -60.0,
+          16.0
+        ],
+        [
+          -60.5,
+          23.0
+        ],
+        [
+          -61.5,
+          30.0
+        ],
+        [
+          -62.0,
+          37.0
+        ],
+        [
+          -62.5,
+          50.0
+        ],
+        [
+          -63.0,
+          64.0
+        ],
+        [
+          -64.5,
+          78.0
+        ],
+        [
+          -66.0,
+          92.0
         ]
       ],
-      "ringLegacyXZ": [
-        [
-          -227.159,
-          194.013
-        ],
-        [
-          -221.271,
-          189.06
-        ],
-        [
-          -215.009,
-          193.555
-        ],
-        [
-          -211.97,
-          199.08
-        ],
-        [
-          -211.896,
-          230.599
-        ],
-        [
-          -206.763,
-          241.143
-        ],
-        [
-          -200.674,
-          246.114
-        ],
-        [
-          -196.995,
-          274.374
-        ],
-        [
-          -200.256,
-          282.442
-        ],
-        [
-          -203.033,
-          290.363
-        ],
-        [
-          -201.008,
-          303.538
-        ],
-        [
-          -229.642,
-          305.292
-        ],
-        [
-          -234.019,
-          284.851
-        ],
-        [
-          -232.858,
-          243.448
-        ],
-        [
-          -233.95,
-          208.38
-        ]
-      ],
-      "areaSquareMetres": 3102.53,
       "heightMetres": null,
+      "outlineRevision": {
+        "decidedOn": "2026-12-15",
+        "why": "The north car park's west edge was traced along the road's edge, and took in the grass verge and its row of young trees between the road and the gravel: about 3 m wide at the north end, 4-5 m along the middle and 6-7 m beside the entrance (the blind look at hard-ground sheet t605440_6605056, 15 December 2026). On the 2023 and 2025 spring photos, with a 5 m grid over them and brightness profiles across the edge every 7 m, the gravel begins at the east foot of the tree row; the west edge is moved there. Every other vertex is as traced.",
+        "tracedRingEPSG3006": [
+          [
+            605467.84,
+            6605246.72
+          ],
+          [
+            605473.6,
+            6605251.84
+          ],
+          [
+            605480.0,
+            6605247.52
+          ],
+          [
+            605483.2,
+            6605242.08
+          ],
+          [
+            605484.16,
+            6605210.56
+          ],
+          [
+            605489.6,
+            6605200.16
+          ],
+          [
+            605495.84,
+            6605195.36
+          ],
+          [
+            605500.32,
+            6605167.2
+          ],
+          [
+            605497.28,
+            6605159.04
+          ],
+          [
+            605494.72,
+            6605151.04
+          ],
+          [
+            605497.12,
+            6605137.92
+          ],
+          [
+            605468.48,
+            6605135.36
+          ],
+          [
+            605463.52,
+            6605155.68
+          ],
+          [
+            605463.52,
+            6605197.12
+          ],
+          [
+            605461.44,
+            6605232.16
+          ]
+        ]
+      },
       "nodeName": "S01",
       "sourceBuildingIds": [],
       "groundAnchorLocal": [
-        -215.100207,
-        245.750067
+        -218.697869,
+        252.519918
       ],
-      "groundAnchorRh2000M": 6.966396,
+      "groundAnchorRh2000M": 6.937521,
       "footprintLocal": [
         [
           -227.159002,
@@ -2564,16 +2561,44 @@
           305.291655
         ],
         [
-          -234.019301,
-          284.850537
+          -226.444261,
+          298.742394
         ],
         [
-          -232.857764,
-          243.447573
+          -226.248045,
+          291.74865
         ],
         [
-          -233.950032,
-          208.380484
+          -227.547787,
+          284.712784
+        ],
+        [
+          -227.850225,
+          277.705
+        ],
+        [
+          -228.65132,
+          270.683175
+        ],
+        [
+          -228.953762,
+          263.675391
+        ],
+        [
+          -229.088021,
+          250.672969
+        ],
+        [
+          -229.194249,
+          236.671442
+        ],
+        [
+          -230.297801,
+          222.641834
+        ],
+        [
+          -231.401361,
+          208.612226
         ]
       ],
       "placement": "absolute-rh2000",
@@ -2586,20 +2611,92 @@
           "index": 2,
           "ring": [
             [
-              -235,
-              196
+              -227.2,
+              194
+            ],
+            [
+              -221.3,
+              189.1
+            ],
+            [
+              -215,
+              193.6
+            ],
+            [
+              -212,
+              199.1
+            ],
+            [
+              -211.9,
+              230.6
+            ],
+            [
+              -206.8,
+              241.1
+            ],
+            [
+              -200.7,
+              246.1
+            ],
+            [
+              -197,
+              274.4
+            ],
+            [
+              -200.3,
+              282.4
             ],
             [
               -203,
-              200
+              290.4
             ],
             [
-              -202,
-              297
+              -201,
+              303.5
             ],
             [
-              -235,
-              305
+              -229.6,
+              305.3
+            ],
+            [
+              -226.4,
+              298.7
+            ],
+            [
+              -226.2,
+              291.7
+            ],
+            [
+              -227.5,
+              284.7
+            ],
+            [
+              -227.9,
+              277.7
+            ],
+            [
+              -228.7,
+              270.7
+            ],
+            [
+              -229,
+              263.7
+            ],
+            [
+              -229.1,
+              250.7
+            ],
+            [
+              -229.2,
+              236.7
+            ],
+            [
+              -230.3,
+              222.6
+            ],
+            [
+              -231.4,
+              208.6
             ]
           ]
         }
@@ -2613,48 +2710,6 @@
       "geometryStatus": "image-interpreted-surface-edge",
       "identificationStatus": "club-site-map-C",
       "notes": "Asphalt/gravel parking surface outline, excluding road; internal painted bays and obstructions require separate observation.",
-      "tracedRingPixels": [
-        [
-          208,
-          966
-        ],
-        [
-          389,
-          951
-        ],
-        [
-          409,
-          1000
-        ],
-        [
-          410,
-          1209
-        ],
-        [
-          385,
-          1243
-        ],
-        [
-          252,
-          1249
-        ],
-        [
-          214,
-          1280
-        ],
-        [
-          173,
-          1221
-        ],
-        [
-          195,
-          1123
-        ],
-        [
-          216,
-          1045
-        ]
-      ],
       "sourceImageSha256": "1a497c0d0f08d2748fd796e521c07eea20e389abc62b322e5ac0bac203458b60",
       "ringEPSG3006": [
         [
@@ -2686,16 +2741,16 @@
           6605085.28
         ],
         [
-          605462.56,
-          6605094.72
+          605470.3,
+          6605094.7
         ],
         [
-          605466.08,
+          605470.6,
           6605110.4
         ],
         [
-          605469.44,
-          6605122.88
+          605470.6,
+          6605122.9
         ]
       ],
       "ringBlenderXY": [
@@ -2728,69 +2783,72 @@
           -54.72
         ],
         [
-          -67.44,
-          -45.28
+          -59.7,
+          -45.3
         ],
         [
-          -63.92,
+          -59.4,
           -29.6
         ],
         [
-          -60.56,
-          -17.12
+          -59.4,
+          -17.1
         ]
       ],
-      "ringLegacyXZ": [
-        [
-          -229.957,
-          305.123
-        ],
-        [
-          -201.008,
-          303.538
-        ],
-        [
-          -198.036,
-          311.461
-        ],
-        [
-          -198.814,
-          344.876
-        ],
-        [
-          -202.956,
-          350.199
-        ],
-        [
-          -224.205,
-          350.56
-        ],
-        [
-          -230.408,
-          355.345
-        ],
-        [
-          -236.685,
-          345.729
-        ],
-        [
-          -232.735,
-          330.162
-        ],
-        [
-          -229.035,
-          317.787
-        ]
-      ],
-      "areaSquareMetres": 1563.71,
       "heightMetres": null,
+      "outlineRevision": {
+        "decidedOn": "2026-12-15",
+        "why": "The south car park's west edge was traced on the road's shoulder, 4-8 m west of the gravel, and took in the raised grass verge and its row of trees (the blind look at hard-ground sheet t605440_6605056, 15 December 2026). On the 2023 and 2025 spring photos, with a 5 m grid over them, the gravel and the cars parked along it begin at E 605470.3-605470.6 from the entrance down to the south-west corner; the three west vertices are moved there. Every other vertex is as traced.",
+        "tracedRingEPSG3006": [
+          [
+            605468.16,
+            6605135.52
+          ],
+          [
+            605497.12,
+            6605137.92
+          ],
+          [
+            605500.32,
+            6605130.08
+          ],
+          [
+            605500.48,
+            6605096.64
+          ],
+          [
+            605496.48,
+            6605091.2
+          ],
+          [
+            605475.2,
+            6605090.24
+          ],
+          [
+            605469.12,
+            6605085.28
+          ],
+          [
+            605462.56,
+            6605094.72
+          ],
+          [
+            605466.08,
+            6605110.4
+          ],
+          [
+            605469.44,
+            6605122.88
+          ]
+        ]
+      },
       "nodeName": "S02",
       "sourceBuildingIds": [],
       "groundAnchorLocal": [
-        -218.383937,
-        331.477967
+        -217.045569,
+        331.515656
       ],
-      "groundAnchorRh2000M": 6.489019,
+      "groundAnchorRh2000M": 6.488451,
       "footprintLocal": [
         [
           -229.956886,
@@ -2821,16 +2879,16 @@
           355.344872
         ],
         [
-          -236.685314,
-          345.729106
+          -228.96685,
+          345.966425
         ],
         [
-          -232.735363,
-          330.161956
+          -228.227593,
+          330.28888
         ],
         [
-          -229.034641,
-          317.787459
+          -227.877215,
+          317.800051
         ]
       ],
       "placement": "absolute-rh2000",
@@ -2844,19 +2902,43 @@
           "ring": [
             [
               -230,
-              308
+              305.1
             ],
             [
-              -200,
-              308
+              -201,
+              303.5
             ],
             [
-              -200,
-              349
+              -198,
+              311.5
             ],
             [
-              -230,
-              349
+              -198.8,
+              344.9
+            ],
+            [
+              -203,
+              350.2
+            ],
+            [
+              -224.2,
+              350.6
+            ],
+            [
+              -230.4,
+              355.3
+            ],
+            [
+              -229,
+              346
+            ],
+            [
+              -228.2,
+              330.3
+            ],
+            [
+              -227.9,
+              317.8
             ]
           ]
         }
@@ -3870,16 +3952,20 @@
   ],
   "sourceInputs": [
     {
-      "path": "geo_data/course-v2/angso/acquisition/terrain-window.json",
-      "sha256": "7dc707ec930c37ac53f9209e6870aea3fbf94ab385b7a33969ca8d389b7eb6cc"
+      "path": "geo_data/course-v2/angso/acquisition/terrain-window-reissue-2026-09-14.json",
+      "sha256": "fd235c17a24114bfe7640c5055732761c92a87b564cc8d75f4e58b88952ac20b"
     },
     {
       "path": "angsobuild/facilities/orthophoto-reference.json",
-      "sha256": "365c1dfb80e1a211af8c2e68a3dfe69e341d9552451b9a3be2be7d2f50cb38f9"
+      "sha256": "867cf38ca10dea07ec0dceb56737b2a97c229cfe0d308827ebd1dcc5ad04ca78"
+    },
+    {
+      "path": "angsobuild/facilities/outline-revisions.json",
+      "sha256": "9165f4447b86f8446fc6243a2a99af7996fdf595350a3de88497244496045ebf"
     },
     {
       "path": "angsobuild/facilities/height-reference.json",
-      "sha256": "4de39e3524ef705d71411ff62ee4372b5a1824a46be14ea2efdfbac39ec58134"
+      "sha256": "3892cbf201becfe71f6d0bb849ac7563c42f6d39cd33aaa135b099e83a94e133"
     },
     {
       "path": "angsobuild/facilities/photo-sources.json",
@@ -3887,8 +3973,8 @@
     },
     {
       "path": "angsobuild/facilities/prepare-model-inputs.py",
-      "sha256": "9d7d656c2b6da4667fe113e77cc053a848cb6ce1bfd3b645546c27f3944fc940"
+      "sha256": "6daad69f3dad40c6a9401ab91fdef77a58504f78fdbe22af2a87d8ccbe613f9a"
     }
   ],
-  "notes": "Original 1m RH2000 ground; architectural openings and wall offsets remain model interpretations."
+  "notes": "Lantmateriet 1m RH2000 ground, the 14 September 2026 re-issue of tile 660_60; architectural openings and wall offsets remain model interpretations."
 }

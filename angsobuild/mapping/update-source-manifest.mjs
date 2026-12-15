@@ -49,10 +49,15 @@ for (const entry of entries) {
   if (index < 0) manifest.artifacts.push(artifact); else manifest.artifacts[index] = artifact;
 }
 for (const artifact of manifest.artifacts) {
-  if (['legacy-course-model','legacy-marking','migration-course-model-epsg3006','migration-residual-report'].includes(artifact.id)) {
+  /* legacy-surface-traces: the hand traces the builder reads, which since 15 December also hold the 17th's pond, read off
+     Lantmäteriet's photos by the near-play water survey, and the car parks' gravel */
+  if (['legacy-course-model','legacy-marking','legacy-surface-traces','migration-course-model-epsg3006','migration-residual-report'].includes(artifact.id)) {
     artifact.sha256 = sha256File(path.join(ROOT,artifact.path));
     if (!artifact.derivedFrom.includes('imagery-lm-ortho')) artifact.derivedFrom.push('imagery-lm-ortho');
   }
+  /* the laser's shore, reed belts and the fields clipped to them, re-traced on 15 December when the tracer stopped
+     closing a loop with a chord where two cells meet at a corner; still the laser's alone */
+  if (artifact.id === 'legacy-laser-water') artifact.sha256 = sha256File(path.join(ROOT,artifact.path));
 }
 manifest.artifacts.find(a => a.id==='legacy-course-model').notes = 'Composite compatibility model with explicit Lantmateriet image-reviewed playing boundaries and pond edges. Terrain retains its measured RH 2000 source. Published scorecard values are separate from physical route length; guide-matched representative tee references retain evidence and explicit unresolved identities.';
 manifest.artifacts.find(a => a.id==='legacy-marking').notes = 'Rule-derived penalty/OB stakes regenerated around reviewed pond and fairway geometry. Stake positions remain inferred from club rules and legacy woodland evidence, not surveyed.';

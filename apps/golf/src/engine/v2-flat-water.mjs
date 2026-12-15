@@ -26,9 +26,21 @@ function finite(value, label) {
    rule refuses Tjusta's two, and fields 0.7 to 6.6 km out at Bro Hof (4, by Mälaren's
    shore meadows at 0.9-1.0 m), Ängsö (1), Tortuna (4), Upsala (4) and Visby (21); it
    keeps every other flat, and no lake a pack maps. Only farmland: a park, a meadow, a
-   residential block or a wood may hold a pond the mapper left in it. */
-export { FIELD_KINDS, mappedFields } from './mapped-fields.mjs';
+   residential block or a wood may hold a pond the mapper left in it.
+
+   WHAT IS MAPPED AS WETLAND IS NOT A LAKE EITHER (15 December). Mälaren's shore meadows
+   and alder carr at Ängsö lie 6 to 14 cm above the lake, level for hectares, and were
+   drawn as four lakes beside the 5th to 7th with the alders standing in them and the
+   mask's stepped shores (the blind looks of 15 December), though the lake's own outline,
+   traced off the photos and the laser, leaves them out. A pack's wetland (`veg.wetland`:
+   marsh, reeds, a builder's not-water rings) is waterlogged ground, not open water, so a
+   flat lying mostly on it is refused as a field is. Measured on every ground the same
+   day, the rule refuses Ängsö's seven (four beside play), Upsala's two beside its traced
+   pond (outside its outline, at its level) and nine level mires 1 to 2.4 km out at
+   Ribbingsfors; it keeps every other flat, and no lake a pack maps. */
+export { FIELD_KINDS, mappedFields, mappedWetlands } from './mapped-fields.mjs';
 export const FIELD_SHARE_MAXIMUM = 0.5;
+export const WETLAND_SHARE_MAXIMUM = 0.5;
 
 function bbox(ring) {
   let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
@@ -75,6 +87,9 @@ export function detectFlatWater({
   /* field rings and polygons with interior islands (`mappedFields`), in the frame of `knownBodies` */
   fields = [],
   fieldShareMaximum = FIELD_SHARE_MAXIMUM,
+  /* wetland rings and polygons (`mappedWetlands`), in the same frame */
+  wetlands = [],
+  wetlandShareMaximum = WETLAND_SHARE_MAXIMUM,
 } = {}) {
   const { width, height, spacing, x0, z0, heights } = raster;
   finite(spacing, 'raster.spacing'); finite(x0, 'raster.x0'); finite(z0, 'raster.z0');
@@ -144,11 +159,14 @@ export function detectFlatWater({
   /* cells inside a body the model already draws are left to that body; the
      component takes the body's level so the two sheets meet without a step */
   const known = knownBodies.filter(body => body.ring?.length >= 3).map(body => ({ ...body, bb: bbox(body.ring) }));
-  const fieldRings = fields.map(field => Array.isArray(field) ? { ring: field } : field)
-    .filter(field => field?.ring?.length >= 3).map(field => ({ ...field, bb: bbox(field.ring) }));
+  const areas = list => list.map(area => Array.isArray(area) ? { ring: area } : area)
+    .filter(area => area?.ring?.length >= 3).map(area => ({ ...area, bb: bbox(area.ring) }));
+  const fieldRings = areas(fields), wetlandRings = areas(wetlands);
+  const inArea = (lx, lz) => area => lx >= area.bb.x0 && lx <= area.bb.x1 && lz >= area.bb.z0 && lz <= area.bb.z1 &&
+    pointInPolygon(lx, lz, area, inRingIndexed);
   const mask = new Uint8Array(width * height);
   const covered = new Map();
-  const onField = new Map();
+  const onField = new Map(), onWetland = new Map();
   for (let row = 0; row < height; row++) {
     for (let column = 0; column < width; column++) {
       const i = row * width + column;
@@ -168,29 +186,35 @@ export function detectFlatWater({
         continue;
       }
       mask[i] = 1;
-      if (fieldRings.some(field => lx >= field.bb.x0 && lx <= field.bb.x1 && lz >= field.bb.z0 && lz <= field.bb.z1 &&
-          pointInPolygon(lx, lz, field, inRingIndexed))) onField.set(component.id, (onField.get(component.id) ?? 0) + 1);
+      const at = inArea(lx, lz);
+      if (fieldRings.some(at)) onField.set(component.id, (onField.get(component.id) ?? 0) + 1);
+      if (wetlandRings.some(at)) onWetland.set(component.id, (onWetland.get(component.id) ?? 0) + 1);
     }
   }
-  /* a flat lying mostly on a mapped field is that field, not a lake */
-  const refusedOnField = [];
+  /* a flat lying mostly on a mapped field is that field, not a lake, and one lying mostly
+     on mapped wetland is that wetland */
+  const refusedOnField = [], refusedOnWetland = [];
   for (const component of kept.values()) {
     const uncovered = component.cells - (covered.get(component.id)?.cells ?? 0);
     const share = uncovered ? (onField.get(component.id) ?? 0) / uncovered : 0;
-    if (!(share > fieldShareMaximum)) continue;
+    const wetShare = uncovered ? (onWetland.get(component.id) ?? 0) / uncovered : 0;
+    const onFieldRefused = share > fieldShareMaximum;
+    if (!onFieldRefused && !(wetShare > wetlandShareMaximum)) continue;
     kept.delete(component.id);
-    refusedOnField.push(Object.freeze({
+    const refused = share => ({
       cells: uncovered,
       hectares: +(uncovered * spacing * spacing / 10000).toFixed(2),
       medianHeight: component.medianHeight,
-      fieldShare: +share.toFixed(3),
+      ...share,
       bounds: Object.freeze({
         x0: x0 + component.minColumn * spacing, x1: x0 + (component.maxColumn + 1) * spacing,
         z0: z0 + component.minRow * spacing, z1: z0 + (component.maxRow + 1) * spacing,
       }),
-    }));
+    });
+    if (onFieldRefused) refusedOnField.push(Object.freeze(refused({ fieldShare: +share.toFixed(3) })));
+    else refusedOnWetland.push(Object.freeze(refused({ wetlandShare: +wetShare.toFixed(3) })));
   }
-  if (refusedOnField.length) for (let i = 0; i < mask.length; i++) if (mask[i] && !kept.has(label[i])) mask[i] = 0;
+  if (refusedOnField.length || refusedOnWetland.length) for (let i = 0; i < mask.length; i++) if (mask[i] && !kept.has(label[i])) mask[i] = 0;
   const result = [...kept.values()].map(component => {
     const overlap = covered.get(component.id);
     return Object.freeze({
@@ -224,6 +248,8 @@ export function detectFlatWater({
     }))),
     /* level flats on land mapped as fields (`fields`): refused, and named */
     refusedOnField: Object.freeze(refusedOnField),
+    /* and on land mapped as wetland (`wetlands`) */
+    refusedOnWetland: Object.freeze(refusedOnWetland),
   });
 }
 

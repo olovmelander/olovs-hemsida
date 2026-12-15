@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "passed": true,
-  "scene": "Angso | Facility architecture v4",
-  "revision": 4,
-  "blendPath": "angsobuild/cache/facilities-model-2026-09-10/angso-facilities-v4.blend",
-  "blendSha256": "f71cc6e8d768ade51b4d9af452e5c445ffc7e20e95c0b90c6f96dd7c74f54a87",
+  "scene": "Angso | Facility architecture v11",
+  "revision": 11,
+  "blendPath": "angsobuild/cache/facilities-model-2026-09-10/angso-facilities-v11.blend",
+  "blendSha256": "8c8fc29578d682750aaeaa06edb89a7e3c2569b8ce75c408b8adae1164ae4906",
   "originEPSG3006": [
     605530.0,
     6605140.0
@@ -81,7 +81,7 @@
           "rooflights": 0,
           "chimneys": 2
         },
-        "editableMeshGroups": 50,
+        "editableMeshGroups": 52,
         "sourcePhotos": [
           "clubhouse-courtyard",
           "restaurant-entrance",
@@ -91,7 +91,7 @@
         "horizontalBasis": "2025 orthophoto roof outline; wall inset estimated",
         "limitations": "2021/2025 evidence epochs differ; hidden joinery and exact floor/eave elevations inferred"
       },
-      "blenderNodeName": "ANG MODEL 4 | B01"
+      "blenderNodeName": "ANG MODEL 11 | B01"
     },
     {
       "id": "B03",
@@ -157,7 +157,7 @@
         "horizontalBasis": "2025 orthophoto roof outline; wall inset estimated",
         "limitations": "2021/2025 evidence epochs differ; hidden joinery and exact floor/eave elevations inferred"
       },
-      "blenderNodeName": "ANG MODEL 4 | B03"
+      "blenderNodeName": "ANG MODEL 11 | B03"
     },
     {
       "id": "B04",
@@ -228,7 +228,7 @@
           "rooflights": 3,
           "chimneys": 0
         },
-        "editableMeshGroups": 43,
+        "editableMeshGroups": 45,
         "sourcePhotos": [
           "annex-exterior",
           "clubhouse-courtyard",
@@ -237,7 +237,7 @@
         "horizontalBasis": "2025 orthophoto roof outline; wall inset estimated",
         "limitations": "2021/2025 evidence epochs differ; hidden joinery and exact floor/eave elevations inferred"
       },
-      "blenderNodeName": "ANG MODEL 4 | B04"
+      "blenderNodeName": "ANG MODEL 11 | B04"
     },
     {
       "id": "B04a",
@@ -293,7 +293,7 @@
         "horizontalBasis": "2025 orthophoto roof outline; wall inset estimated",
         "limitations": "2021/2025 evidence epochs differ; hidden joinery and exact floor/eave elevations inferred"
       },
-      "blenderNodeName": "ANG MODEL 4 | B04a"
+      "blenderNodeName": "ANG MODEL 11 | B04a"
     },
     {
       "id": "S06",
@@ -412,7 +412,7 @@
           ]
         ]
       ],
-      "blenderNodeName": "ANG MODEL 4 | S06"
+      "blenderNodeName": "ANG MODEL 11 | S06"
     },
     {
       "id": "B05",
@@ -454,11 +454,11 @@
         "details": [
           "Open canopy construction and picnic tables are conservative interpretations; roof plane follows low laser support."
         ],
-        "vertices": 504,
-        "triangles": 756,
-        "meshes": 6
+        "vertices": 664,
+        "triangles": 996,
+        "meshes": 7
       },
-      "blenderNodeName": "ANG MODEL 4 | B05"
+      "blenderNodeName": "ANG MODEL 11 | B05"
     },
     {
       "id": "B06",
@@ -500,11 +500,11 @@
         "details": [
           "Open canopy construction and picnic tables are conservative interpretations; roof plane follows low laser support."
         ],
-        "vertices": 504,
-        "triangles": 756,
-        "meshes": 6
+        "vertices": 656,
+        "triangles": 984,
+        "meshes": 7
       },
-      "blenderNodeName": "ANG MODEL 4 | B06"
+      "blenderNodeName": "ANG MODEL 11 | B06"
     },
     {
       "id": "B07",
@@ -546,11 +546,11 @@
         "details": [
           "Cart use documented by club map; six structural bays and three sample carts are scale reconstructions, not a current fleet inventory."
         ],
-        "vertices": 1208,
-        "triangles": 1812,
-        "meshes": 10
+        "vertices": 1488,
+        "triangles": 2232,
+        "meshes": 11
       },
-      "blenderNodeName": "ANG MODEL 4 | B07"
+      "blenderNodeName": "ANG MODEL 11 | B07"
     },
     {
       "id": "B08",
@@ -596,7 +596,7 @@
         "triangles": 1008,
         "meshes": 9
       },
-      "blenderNodeName": "ANG MODEL 4 | B08"
+      "blenderNodeName": "ANG MODEL 11 | B08"
     },
     {
       "id": "B09",
@@ -644,7 +644,7 @@
         "triangles": 1310,
         "meshes": 6
       },
-      "blenderNodeName": "ANG MODEL 4 | B09"
+      "blenderNodeName": "ANG MODEL 11 | B09"
     },
     {
       "id": "B10",
@@ -690,7 +690,7 @@
         "triangles": 2486,
         "meshes": 8
       },
-      "blenderNodeName": "ANG MODEL 4 | B10"
+      "blenderNodeName": "ANG MODEL 11 | B10"
     },
     {
       "id": "B11",
@@ -734,11 +734,11 @@
         "details": [
           "Tiny shallow roof follows 2021 laser support; facade opening approximate and no facility function assigned."
         ],
-        "vertices": 432,
-        "triangles": 648,
-        "meshes": 8
+        "vertices": 544,
+        "triangles": 816,
+        "meshes": 9
       },
-      "blenderNodeName": "ANG MODEL 4 | B11"
+      "blenderNodeName": "ANG MODEL 11 | B11"
     },
     {
       "id": "B12",
@@ -784,7 +784,7 @@
         "triangles": 2688,
         "meshes": 11
       },
-      "blenderNodeName": "ANG MODEL 4 | B12"
+      "blenderNodeName": "ANG MODEL 11 | B12"
     },
     {
       "id": "B13",
@@ -836,7 +836,7 @@
         "triangles": 3734,
         "meshes": 5
       },
-      "blenderNodeName": "ANG MODEL 4 | B13"
+      "blenderNodeName": "ANG MODEL 11 | B13"
     },
     {
       "id": "S07",
@@ -938,7 +938,7 @@
           ]
         ]
       ],
-      "blenderNodeName": "ANG MODEL 4 | S07"
+      "blenderNodeName": "ANG MODEL 11 | S07"
     },
     {
       "id": "S01",
@@ -948,10 +948,10 @@
       "nodeName": "S01",
       "sourceBuildingIds": [],
       "groundAnchorLocal": [
-        -215.100207,
-        245.750067
+        -218.697869,
+        252.519918
       ],
-      "groundAnchorRh2000M": 6.966396,
+      "groundAnchorRh2000M": 6.937521,
       "footprintLocal": [
         [
           -227.159002,
@@ -1002,16 +1002,44 @@
           305.291655
         ],
         [
-          -234.019301,
-          284.850537
+          -226.444261,
+          298.742394
         ],
         [
-          -232.857764,
-          243.447573
+          -226.248045,
+          291.74865
         ],
         [
-          -233.950032,
-          208.380484
+          -227.547787,
+          284.712784
+        ],
+        [
+          -227.850225,
+          277.705
+        ],
+        [
+          -228.65132,
+          270.683175
+        ],
+        [
+          -228.953762,
+          263.675391
+        ],
+        [
+          -229.088021,
+          250.672969
+        ],
+        [
+          -229.194249,
+          236.671442
+        ],
+        [
+          -230.297801,
+          222.641834
+        ],
+        [
+          -231.401361,
+          208.612226
         ]
       ],
       "placement": "absolute-rh2000",
@@ -1024,20 +1052,92 @@
           "index": 2,
           "ring": [
             [
-              -235,
-              196
+              -227.2,
+              194
+            ],
+            [
+              -221.3,
+              189.1
+            ],
+            [
+              -215,
+              193.6
+            ],
+            [
+              -212,
+              199.1
+            ],
+            [
+              -211.9,
+              230.6
+            ],
+            [
+              -206.8,
+              241.1
+            ],
+            [
+              -200.7,
+              246.1
+            ],
+            [
+              -197,
+              274.4
+            ],
+            [
+              -200.3,
+              282.4
             ],
             [
               -203,
-              200
+              290.4
             ],
             [
-              -202,
-              297
+              -201,
+              303.5
             ],
             [
-              -235,
-              305
+              -229.6,
+              305.3
+            ],
+            [
+              -226.4,
+              298.7
+            ],
+            [
+              -226.2,
+              291.7
+            ],
+            [
+              -227.5,
+              284.7
+            ],
+            [
+              -227.9,
+              277.7
+            ],
+            [
+              -228.7,
+              270.7
+            ],
+            [
+              -229,
+              263.7
+            ],
+            [
+              -229.1,
+              250.7
+            ],
+            [
+              -229.2,
+              236.7
+            ],
+            [
+              -230.3,
+              222.6
+            ],
+            [
+              -231.4,
+              208.6
             ]
           ]
         }
@@ -1093,16 +1193,58 @@
             -4.64
           ],
           [
-            -66.48,
-            15.68
+            -58.5,
+            2.0
           ],
           [
-            -66.48,
-            57.12
+            -58.5,
+            9.0
           ],
           [
-            -68.56,
-            92.16
+            -60.0,
+            16.0
+          ],
+          [
+            -60.5,
+            23.0
+          ],
+          [
+            -61.5,
+            30.0
+          ],
+          [
+            -62.0,
+            37.0
+          ],
+          [
+            -62.5,
+            50.0
+          ],
+          [
+            -63.0,
+            64.0
+          ],
+          [
+            -64.5,
+            78.0
+          ],
+          [
+            -66.0,
+            92.0
+          ]
+        ],
+        [
+          [
+            -32.720000000000006,
+            19.04000000000002
+          ],
+          [
+            -35.28,
+            11.04000000000002
+          ],
+          [
+            -32.88,
+            -2.079999999999984
           ]
         ],
         [
@@ -1358,7 +1500,7 @@
           ]
         ]
       ],
-      "blenderNodeName": "ANG MODEL 4 | S01"
+      "blenderNodeName": "ANG MODEL 11 | S01"
     },
     {
       "id": "S02",
@@ -1368,10 +1510,10 @@
       "nodeName": "S02",
       "sourceBuildingIds": [],
       "groundAnchorLocal": [
-        -218.383937,
-        331.477967
+        -217.045569,
+        331.515656
       ],
-      "groundAnchorRh2000M": 6.489019,
+      "groundAnchorRh2000M": 6.488451,
       "footprintLocal": [
         [
           -229.956886,
@@ -1402,16 +1544,16 @@
           355.344872
         ],
         [
-          -236.685314,
-          345.729106
+          -228.96685,
+          345.966425
         ],
         [
-          -232.735363,
-          330.161956
+          -228.227593,
+          330.28888
         ],
         [
-          -229.034641,
-          317.787459
+          -227.877215,
+          317.800051
         ]
       ],
       "placement": "absolute-rh2000",
@@ -1425,19 +1567,43 @@
           "ring": [
             [
               -230,
-              308
+              305.1
             ],
             [
-              -200,
-              308
+              -201,
+              303.5
             ],
             [
-              -200,
-              349
+              -198,
+              311.5
             ],
             [
-              -230,
-              349
+              -198.8,
+              344.9
+            ],
+            [
+              -203,
+              350.2
+            ],
+            [
+              -224.2,
+              350.6
+            ],
+            [
+              -230.4,
+              355.3
+            ],
+            [
+              -229,
+              346
+            ],
+            [
+              -228.2,
+              330.3
+            ],
+            [
+              -227.9,
+              317.8
             ]
           ]
         }
@@ -1473,16 +1639,16 @@
             -54.72
           ],
           [
-            -67.44,
-            -45.28
+            -59.7,
+            -45.3
           ],
           [
-            -63.92,
+            -59.4,
             -29.6
           ],
           [
-            -60.56,
-            -17.12
+            -59.4,
+            -17.1
           ]
         ],
         [
@@ -1978,7 +2144,7 @@
           ]
         ]
       ],
-      "blenderNodeName": "ANG MODEL 4 | S02"
+      "blenderNodeName": "ANG MODEL 11 | S02"
     },
     {
       "id": "S04",
@@ -2080,7 +2246,7 @@
           ]
         ]
       ],
-      "blenderNodeName": "ANG MODEL 4 | S04"
+      "blenderNodeName": "ANG MODEL 11 | S04"
     },
     {
       "id": "S05",
@@ -2134,7 +2300,7 @@
           ]
         ]
       ],
-      "blenderNodeName": "ANG MODEL 4 | S05"
+      "blenderNodeName": "ANG MODEL 11 | S05"
     }
   ],
   "modeling": {
@@ -2160,7 +2326,7 @@
             "rooflights": 0,
             "chimneys": 2
           },
-          "editableMeshGroups": 50,
+          "editableMeshGroups": 52,
           "sourcePhotos": [
             "clubhouse-courtyard",
             "restaurant-entrance",
@@ -2223,7 +2389,7 @@
             "rooflights": 3,
             "chimneys": 0
           },
-          "editableMeshGroups": 43,
+          "editableMeshGroups": 45,
           "sourcePhotos": [
             "annex-exterior",
             "clubhouse-courtyard",
@@ -2308,9 +2474,9 @@
           "details": [
             "Open canopy construction and picnic tables are conservative interpretations; roof plane follows low laser support."
           ],
-          "vertices": 504,
-          "triangles": 756,
-          "meshes": 6
+          "vertices": 664,
+          "triangles": 996,
+          "meshes": 7
         },
         {
           "id": "B06",
@@ -2320,9 +2486,9 @@
           "details": [
             "Open canopy construction and picnic tables are conservative interpretations; roof plane follows low laser support."
           ],
-          "vertices": 504,
-          "triangles": 756,
-          "meshes": 6
+          "vertices": 656,
+          "triangles": 984,
+          "meshes": 7
         },
         {
           "id": "B07",
@@ -2332,9 +2498,9 @@
           "details": [
             "Cart use documented by club map; six structural bays and three sample carts are scale reconstructions, not a current fleet inventory."
           ],
-          "vertices": 1208,
-          "triangles": 1812,
-          "meshes": 10
+          "vertices": 1488,
+          "triangles": 2232,
+          "meshes": 11
         },
         {
           "id": "B08",
@@ -2380,9 +2546,9 @@
           "details": [
             "Tiny shallow roof follows 2021 laser support; facade opening approximate and no facility function assigned."
           ],
-          "vertices": 432,
-          "triangles": 648,
-          "meshes": 8
+          "vertices": 544,
+          "triangles": 816,
+          "meshes": 9
         },
         {
           "id": "B12",
@@ -2423,6 +2589,11 @@
           "geometry": "orthophoto traced draped hardstanding; no invented painted parking layout"
         },
         {
+          "id": "S01-edge",
+          "geometry": "the traced edge straightened across one bend, on the photos",
+          "evidence": "hard-ground sheet t605440_6605056: one gravel surface from the car park to the terrace path"
+        },
+        {
           "id": "S01-fittings",
           "visiblePads": 14,
           "chargingPosts": 7,
@@ -2445,40 +2616,40 @@
     }
   },
   "existingScenesPreserved": true,
-  "activeScenePreserved": "Tortuna facility | entry-outbuilding",
+  "activeScenePreserved": "Scene",
   "currentFilePreserved": true,
   "selectionPreserved": true,
   "cameras": {
-    "courtyard": "ANG MODEL 4 | Courtyard",
-    "restaurant-rear": "ANG MODEL 4 | Restaurant rear",
-    "campus": "ANG MODEL 4 | Campus",
-    "range": "ANG MODEL 4 | Range",
-    "kiosk-carts": "ANG MODEL 4 | Kiosk and cart shelter",
-    "northern": "ANG MODEL 4 | Northern service context"
+    "courtyard": "ANG MODEL 11 | Courtyard",
+    "restaurant-rear": "ANG MODEL 11 | Restaurant rear",
+    "campus": "ANG MODEL 11 | Campus",
+    "range": "ANG MODEL 11 | Range",
+    "kiosk-carts": "ANG MODEL 11 | Kiosk and cart shelter",
+    "northern": "ANG MODEL 11 | Northern service context"
   },
   "counts": {
     "facilities": 19,
-    "meshObjects": 255,
-    "vertices": 51807
+    "meshObjects": 264,
+    "vertices": 52407
   },
   "sourceInputs": [
     {
       "path": "angsobuild/facilities/model-inputs.json",
-      "sha256": "33a7989d64798e766a80f99bf394ad38da5643c3dfce109af792b6d3571fe35c"
+      "sha256": "bb23c2a1711bb8d95e10ad513e472630e85b80cf7f02aaf4b3d05862e127b996"
     },
     {
       "path": "angsobuild/facilities/model_clubhouse.py",
-      "sha256": "c9f0c262b4d3d7efc37cf161355fc76f127c105505b5c233ac9cf00d8c00c031"
+      "sha256": "9a94329949d28728034ae236a412093fe78694dc07b127addd5d64813f1d5b43"
     },
     {
       "path": "angsobuild/facilities/model_facilities.py",
-      "sha256": "c0fed2f2881c29776b6908fff326338f3413e90231c64438f0fad44631c4f447"
+      "sha256": "0fd17d2ccc5fc76dc29a454d4c18a9c73211b7ed6cb20a43c8cf26016f0190c4"
     },
     {
       "path": "angsobuild/facilities/build_facility_models.py",
-      "sha256": "51d8d304e79be0f4e1c50b9b6332a33916b986bebdb7a8acffc5e2da6f52cf61"
+      "sha256": "de3b2f61111b3a47bdcf3ab800c62a312dcbcb6460656ed2c1328ddbf2b01718"
     }
   ],
   "normalBlendDocument": true,
-  "libraryBackup": "angsobuild/cache/facilities-model-2026-09-10/angso-facilities-v4.library.blend"
+  "libraryBackup": "angsobuild/cache/facilities-model-2026-09-10/angso-facilities-v11.library.blend"
 }

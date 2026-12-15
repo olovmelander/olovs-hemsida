@@ -39,17 +39,24 @@ describe('water in the ditches', () => {
     expect(before.left + before.right).toBeGreaterThan(5);
   });
 
-  it('keeps a ditch whole over one sample read a little shallow, and not over a shallower stretch', () => {
+  it('keeps a ditch whole over a short stretch read shallow, and not over a long one or one with no cut', () => {
     /* the banks over x = 99-101 stand 0.2 m over the floor: one 2 m sample of the line, its floor level with the rest */
-    const low = (lo, hi) => (x, z) => (x > lo && x < hi ? Math.min(ground(x, z), 9.6 - 0.01 * x) : ground(x, z));
+    const low = (lo, hi, top = 9.6) => (x, z) => (x > lo && x < hi ? Math.min(ground(x, z), top - 0.01 * x) : ground(x, z));
     const dip = low(99, 101);
     const whole = readChannel(line, 1.5, dip);
     expect(whole.find(s => Math.abs(s.x - 100) < 0.5).wet).toBe(true);
     expect(whole.filter(s => s.x > 70 && s.x < 118).every(s => s.wet)).toBe(true);
-    /* over 3 samples it is a stretch the laser shows filled, and stays dry */
-    const filled = low(97, 103);
-    expect(readChannel(line, 1.5, filled).find(s => Math.abs(s.x - 98) < 0.5).wet).toBe(false);
-    expect(readChannel(line, 1.5, filled).find(s => Math.abs(s.x - 100) < 0.5).wet).toBe(false);
+    /* over 6 m and over 12 m too, as in front of Ängsö's 9th green (15 December) */
+    for (const [lo, hi] of [[97, 103], [93, 105]]) {
+      const shallow = readChannel(line, 1.5, low(lo, hi));
+      expect(shallow.filter(s => s.x > 70 && s.x < 118).every(s => s.wet)).toBe(true);
+      /* the before, ?ditchgaps=1: the lone sample alone */
+      expect(readChannel(line, 1.5, low(lo, hi), { bridgeMetres: 2 }).find(s => Math.abs(s.x - 100) < 0.5).wet).toBe(false);
+    }
+    /* longer than 12 m it is a stretch the laser shows filled, and stays dry */
+    expect(readChannel(line, 1.5, low(85, 105)).find(s => Math.abs(s.x - 96) < 0.5).wet).toBe(false);
+    /* and with banks under half the rule's cut (a pipe at grade) it stays dry however short */
+    expect(readChannel(line, 1.5, low(97, 103, 9.5)).find(s => Math.abs(s.x - 100) < 0.5).wet).toBe(false);
   });
 
   it('leaves a ditch to the lake it runs into', () => {

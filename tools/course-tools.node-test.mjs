@@ -12,7 +12,7 @@ import { validatedNewPreparation, preliminaryResult, checkGroundQuality } from '
 import { crossingInputs, crossingReview } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { routingDrawProof, buildingDrawProof, surveyedChannelDrawProof } from './course-draw-proof.mjs';
-import { treeDrawProof, readTreeRaster, clearsTrees } from './course-tree-draw-proof.mjs';
+import { treeDrawProof, readTreeRaster, clearsTrees, ownCampusTreeRule, PLAYER_SPECIES } from './course-tree-draw-proof.mjs';
 import { treePlacementRecord } from './bake-map-tree-placement.mjs';
 import { withoutDetail } from './bake-map-buildings.mjs';
 import { compilePack } from '../packages/course-pack/compile-pack.mjs';
@@ -58,6 +58,32 @@ test('a club building clears trees by either receipt name, and Ängsö gets its 
   assert.ok(receipt.facilities.filter(clearsTrees).map(f => f.id).includes('B07'));
   const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models/map-tree-placement/angso.json'), 'utf8'));
   assert.equal(record.version, 1);
+});
+
+test("the phone map leaves out what Ängsö's own campus keeps out: a trunk on its paving, a crown under a roof", () => {
+  // the player's species order, which ghibli-tree-assets.mjs states and imports three to do so
+  const assets = fs.readFileSync(path.join(ROOT, 'apps/golf/src/engine/ghibli-tree-assets.mjs'), 'utf8');
+  assert.deepEqual(JSON.parse(assets.match(/GHIBLI_SPECIES = (\[[^\]]*\])/)[1].replaceAll("'", '"')), [...PLAYER_SPECIES]);
+  const publicRoot = path.join(ROOT, 'apps/golf/public');
+  const receipt = name => JSON.parse(fs.readFileSync(path.join(publicRoot, `models/${name}/facilities-v1.json`), 'utf8'));
+  // the shared campus receipts' players keep the footprint alone
+  assert.equal(ownCampusTreeRule({ facility: receipt('tjusta'), publicRoot, groundId: 'tjusta' }), null);
+  const angso = receipt('angso'), rule = ownCampusTreeRule({ facility: angso, publicRoot, groundId: 'angso' });
+  const facility = id => angso.facilities.find(f => f.id === id);
+  // a point 2 m outside the long shelter's wall, away from its footprint's middle
+  const ring = facility('B12').footprintLocal, mid = ring.reduce((c, p) => [c[0] + p[0] / ring.length, c[1] + p[1] / ring.length], [0, 0]);
+  const out = [ring[0][0] + (ring[0][0] - mid[0]) / Math.hypot(ring[0][0] - mid[0], ring[0][1] - mid[1]) * 2,
+    ring[0][1] + (ring[0][1] - mid[1]) / Math.hypot(ring[0][0] - mid[0], ring[0][1] - mid[1]) * 2];
+  const tree = { y: facility('B12').groundAnchorRh2000M, height: 15, radius: 3 };
+  // a spruce's skirt hangs under the roof; a pine of the same size carries its crown over it
+  assert.equal(rule(...out, { ...tree, species: PLAYER_SPECIES.indexOf('gran') }), 'campus exclusion B12 roof');
+  assert.equal(rule(...out, { ...tree, species: PLAYER_SPECIES.indexOf('tall') }), null);
+  assert.equal(rule(...out, { ...tree, radius: 1, species: PLAYER_SPECIES.indexOf('gran') }), null);
+  // a trunk on the car park's paving, and one within 0.3 m of a wall
+  const paving = facility('S01').groundSurfaceRingsLocal[0];
+  const inside = paving.reduce((c, p) => [c[0] + p[0] / paving.length, c[1] + p[1] / paving.length], [0, 0]);
+  assert.match(rule(...inside, { ...tree, species: 0 }) ?? '', /^campus exclusion S01-ground-/);
+  assert.equal(rule(...ring[0], { ...tree, height: 3, species: 1 }), 'campus exclusion B12');
 });
 
 test('reference boots require both qualities and actual backends for Tjusta and both Bro Hof routings', async () => {

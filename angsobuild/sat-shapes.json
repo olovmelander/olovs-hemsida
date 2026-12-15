@@ -5018,6 +5018,77 @@
        -638.3
       ]
      ]
+    },
+    {
+     "id": "survey-h17-1",
+     "kind": "pond",
+     "ring": [
+      [
+       -241.7,
+       -583.1
+      ],
+      [
+       -242.4,
+       -587.3
+      ],
+      [
+       -244.6,
+       -590.9
+      ],
+      [
+       -248.1,
+       -593.4
+      ],
+      [
+       -252.3,
+       -594.3
+      ],
+      [
+       -256.5,
+       -593.6
+      ],
+      [
+       -260.1,
+       -591.3
+      ],
+      [
+       -262.5,
+       -587.9
+      ],
+      [
+       -263.5,
+       -583.7
+      ],
+      [
+       -262.7,
+       -579.5
+      ],
+      [
+       -260.5,
+       -575.9
+      ],
+      [
+       -257,
+       -573.4
+      ],
+      [
+       -252.9,
+       -572.5
+      ],
+      [
+       -248.7,
+       -573.2
+      ],
+      [
+       -245.1,
+       -575.5
+      ],
+      [
+       -242.6,
+       -578.9
+      ]
+     ],
+     "note": "The pond left of the 17th, 16 m from its line beside the cart path, read as standing water on the 2021, 2023 and 2025 photos (Ängsö's water survey, tools/water-trace.mjs near-play-water.json, 375 m2 at E605420.5 N6606023.5, the laser level within 0.09 m across it) and in the club's own words: 'Vatten hela vänstersidan' (guide-notes.json). A seed of its measured area round the survey's point (15 December); the water trace finds its shore from the photos and the laser."
     }
    ],
    "centerline": [
@@ -5576,55 +5647,151 @@
     "notes": "The practice ground SSW of the clubhouse, traced off Esri z18 orthoimagery. The hitting line is the paved tee path at the field's NORTH end, running ESE from about (-190,365) to the covered bays at (-130,384) -- the range shed is an OSM building and is left OUTSIDE this ring. Four white circular distance targets confirm the field is a range: (-157,425), (-190,445), (-163,481), (-206,516), measured at 40/67/97/139 m square off that tee line. The NW and SW edges are the OSM tertiary road w1026847411/w81658536 offset 14 m into the field -- the road registers on the imagery to 3 m, so it is a better edge than an eyeballed one. The notch on the west side at z 519-585 walks around the spruce clump that occupies x -308..-250 there. The south end is where mown turf gives out: a greenness profile down the field holds 20-33 to z~630 and drops to 12-19 below it."
    }
   ],
-  "note": "OSM maps no golf=driving_range at Ängsö; this ring is the only record of it. scenery.parking is traced off z18 tiles (tools/sat-mosaic.mjs hub crop): the club's own car park and caravan ground by the clubhouse, which OSM never mapped.",
+  "note": "OSM maps no golf=driving_range at Ängsö; this ring is the only record of it. scenery.parking is traced off z18 tiles (tools/sat-mosaic.mjs hub crop): the club's own car park and caravan ground by the clubhouse, which OSM never mapped. scenery.paths is read off the 2023 and 2025 orthophotos: a path OSM never mapped, continuous on the photos where the hard-ground trace sees it only in the open.",
   "parking": [
    {
     "id": "trace-parking-main",
     "ring": [
      [
-      -235,
-      196
+      -227.2,
+      194
+     ],
+     [
+      -221.3,
+      189.1
+     ],
+     [
+      -215,
+      193.6
+     ],
+     [
+      -212,
+      199.1
+     ],
+     [
+      -211.9,
+      230.6
+     ],
+     [
+      -206.8,
+      241.1
+     ],
+     [
+      -200.7,
+      246.1
+     ],
+     [
+      -197,
+      274.4
+     ],
+     [
+      -200.3,
+      282.4
      ],
      [
       -203,
-      200
+      290.4
      ],
      [
-      -202,
-      297
+      -201,
+      303.5
      ],
      [
-      -235,
-      305
+      -229.6,
+      305.3
+     ],
+     [
+      -226.4,
+      298.7
+     ],
+     [
+      -226.2,
+      291.7
+     ],
+     [
+      -227.5,
+      284.7
+     ],
+     [
+      -227.9,
+      277.7
+     ],
+     [
+      -228.7,
+      270.7
+     ],
+     [
+      -229,
+      263.7
+     ],
+     [
+      -229.1,
+      250.7
+     ],
+     [
+      -229.2,
+      236.7
+     ],
+     [
+      -230.3,
+      222.6
+     ],
+     [
+      -231.4,
+      208.6
      ]
     ],
-    "surface": "asphalt",
+    "surface": "gravel",
     "confidence": "high",
-    "notes": "the club car park west of the clubhouse courtyard, full of cars in the z18 tiles (2026-09-05 crop hub.png); OSM has only the campsite lots 700 m south"
+    "notes": "the club car park west of the clubhouse courtyard, full of cars in the z18 tiles (2026-09-05 crop hub.png); OSM has only the campsite lots 700 m south. Gravel, not asphalt (15 December 2026): pale grey with tyre tracks on Lantmäteriet's 2019, 2023 and 2025 photos (hard-ground sheet t605440_6605056), as the campus model's traced car park S01 has it; only the access road west of it is asphalt. Tagged asphalt, it painted the ground under the campus's gravel dark, and a sliver of that showed where the campus's edge bends in by the restaurant's terrace (the blind look's dark slab, white in winter). Outline (15 December 2026): the campus model's observed outline of S01 (angsobuild/facilities/orthophoto-traces.json, traced on Lantmäteriet's 2025 photo at 0.16 m), which the detailed course draws in this car park's place. The four-corner outline off the z18 tiles missed the gravel between the lots and along the road, so the two modes painted two different car parks (the blind look of 15 December, b01). Its west edge is moved off the road verge onto the gravel's edge, with the campus model's S01 (angsobuild/facilities/outline-revisions.json, 15 December 2026)."
    },
    {
     "id": "trace-parking-south",
     "ring": [
      [
       -230,
-      308
+      305.1
      ],
      [
-      -200,
-      308
+      -201,
+      303.5
      ],
      [
-      -200,
-      349
+      -198,
+      311.5
      ],
      [
-      -230,
-      349
+      -198.8,
+      344.9
+     ],
+     [
+      -203,
+      350.2
+     ],
+     [
+      -224.2,
+      350.6
+     ],
+     [
+      -230.4,
+      355.3
+     ],
+     [
+      -229,
+      346
+     ],
+     [
+      -228.2,
+      330.3
+     ],
+     [
+      -227.9,
+      317.8
      ]
     ],
-    "surface": "asphalt",
-    "confidence": "medium",
-    "notes": "the overflow rows south of the main lot, beside the road"
+    "surface": "gravel",
+    "confidence": "high",
+    "notes": "the overflow rows south of the main lot, beside the road. Gravel, not asphalt (15 December 2026): as the main lot, on the 2019, 2023 and 2025 photos, and as the campus model's south car park S02 has it. Outline (15 December 2026): the campus model's observed outline of S02 (angsobuild/facilities/orthophoto-traces.json, traced on Lantmäteriet's 2025 photo at 0.16 m), which the detailed course draws in this car park's place. The four-corner outline off the z18 tiles missed the gravel between the lots and along the road, so the two modes painted two different car parks (the blind look of 15 December, b01). Its west edge is moved off the road verge onto the gravel's edge, with the campus model's S02 (angsobuild/facilities/outline-revisions.json, 15 December 2026)."
    },
    {
     "id": "trace-caravans",
@@ -5650,6 +5817,65 @@
     "vehicles": "motorhome",
     "confidence": "high",
     "notes": "the caravan and motorhome ground north-east of the car park -- the \"caravan area\" the 10th's routing note starts beside; rows of white vans in the tiles"
+   }
+  ],
+  "paths": [
+   {
+    "id": "trace-path-hole-9",
+    "line": [
+     [
+      12.5,
+      71
+     ],
+     [
+      8.7,
+      77.3
+     ],
+     [
+      2,
+      89.6
+     ],
+     [
+      -2.7,
+      103.7
+     ],
+     [
+      -9.6,
+      119.6
+     ],
+     [
+      -14.2,
+      130.8
+     ],
+     [
+      -23.4,
+      142.4
+     ],
+     [
+      -36.3,
+      158.1
+     ],
+     [
+      -50.3,
+      170.9
+     ],
+     [
+      -62.1,
+      182.4
+     ],
+     [
+      -74.1,
+      192.6
+     ],
+     [
+      -81,
+      195.1
+     ]
+    ],
+    "surface": "gravel",
+    "widthMetres": 2,
+    "confidence": "high",
+    "notes": "The gravel path along hole 9, from beside its upper tee down the west side of the fairway and past the green to the curving path west of it: one continuous light path on the 2023 and 2025 spring photos, 2 m wide by their profiles (median 1.9 and 2.1 m), its centreline within a metre of this line all the way. OSM maps none of it, and the hard-ground trace keeps it only where it lies open to the sky, so under the crowns it broke into pieces (the blind look of 15 December 2026, h09 and h09-approach). Read off the photos in EPSG:3006 and put into this frame by pyproj (15 December). A small timber footbridge carries it over the stream above the green (E605644 N6605275), where the mapped stream does not reach."
    }
   ]
  }

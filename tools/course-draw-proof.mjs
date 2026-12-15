@@ -317,7 +317,8 @@ export function preparedWaterDrawProof({ meta, vectors, publicRoot, pictures, fr
   }
   for (const fault of waterModesDisagree({ slug: meta.slug, reaches, lakes })) errors.push(`lake at ${fault.first}: ${fault.why}`);
   return { errors, lakes: reaches.length, outlineOnly: known.length - reaches.length, islandSamples,
-    fieldFlatsKeptDry: prepared.flatWater.refusedOnField?.length ?? 0, nearMetres: MODES_AGREE.nearMetres, farMetres: MODES_AGREE.farMetres };
+    fieldFlatsKeptDry: prepared.flatWater.refusedOnField?.length ?? 0,
+    wetlandFlatsKeptDry: prepared.flatWater.refusedOnWetland?.length ?? 0, nearMetres: MODES_AGREE.nearMetres, farMetres: MODES_AGREE.farMetres };
 }
 
 /* A reproducible interior point with a measured margin from the traced bank.

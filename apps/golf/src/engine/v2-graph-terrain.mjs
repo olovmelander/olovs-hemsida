@@ -408,7 +408,7 @@ export class V2GraphTerrainAdapter {
    * are the model's water rings in legacy world coordinates with their
    * levels; the result is in grid space and is also kept on the adapter.
    */
-  detectFlatWater(knownBodies = [], { lod, quantizationAware = false, fields = [] } = {}) {
+  detectFlatWater(knownBodies = [], { lod, quantizationAware = false, fields = [], wetlands = [] } = {}) {
     if (lod !== undefined && !this.ringTiles?.has(lod)) throw new Error(`ring level ${lod} is not loaded`);
     const tiles = lod === undefined ? waterRingTiles(this.ringTiles) : this.ringTiles.get(lod);
     const raster = rasterFromRingTiles(tiles, {
@@ -420,6 +420,7 @@ export class V2GraphTerrainAdapter {
       knownBodies,
       quantizationAware,
       fields,
+      wetlands,
       toLegacy: (x, z) => this.bridge.toLegacy(x, z),
     });
     this.knownBodies = knownBodies;

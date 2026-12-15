@@ -150,5 +150,5 @@ result = {
     },
     'sourceFileUnchangedByAudit': True,
 }
-(HERE/'model-file-audit.json').write_text(json.dumps(result, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
+(HERE/'model-file-audit.json').write_text(json.dumps(result, indent=2, ensure_ascii=False)+'\n', encoding='utf-8',newline='\n')
 print('ANGSO_MODEL_FILE_AUDIT '+json.dumps(result, ensure_ascii=False))

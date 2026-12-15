@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "groundId": "angso",
+  "reviewId": "review-2026-12-14",
+  "round": "r1",
+  "state": "declared-windows",
+  "crs": "EPSG:3006",
+  "note": "Scoring rectangles drawn by seed on 2026-12-15 (scripts/draw-windows.mjs: the rule is written in its header and was fixed before the draw), from the pit-free CHM, the April 2021 photo and the woods stage records only, before any detector under test ran. Calibration windows lie on holes 1-4 and 12-16, held-out (evaluation) windows on holes 5-11, 17 and 18, never within 15 m of each other. Strata near play follow the detect census; one closed conifer and one edge window per role lie in the woodland beyond 90 m. The draw's reserves (cache window-draw-r1.json) replace a drawn window only when it is dropped on its panels, before any annotation, as not interpretable crown by crown; such windows are listed under dropped with the reason.",
+  "matchingRule": {
+    "kind": "one-to-one, most pairs",
+    "radiusMetres": 4,
+    "pairing": "most-pairs",
+    "declaredBeforeScoring": true,
+    "assignment": "most pairs, one-to-one within 4 m (tools/tree-pipeline/pairing.mjs), declared before anything is marked; every crown is counted one by one"
+  },
+  "minimumScoredHeightMetres": 3,
+  "uncertainGround": {
+    "path": "geo_data/course-v2/angso/vegetation/review-2026-12-14/uncertain-ground.json",
+    "sha256": "c6ee1f1403e2ba958bb1e3115a13e5eec33a2f126f7f180fda6f6fe7afa40007"
+  },
+  "woodsRule": "Not declared (no matchingRule.woods). The owner's rule of 7 December 2026 judges groups, edges and woods as canopy (as-canopy), but an as-canopy round can only be frozen with a woodland qualification read by two independent source readers (tools/tree-pipeline/woodland-qualification.mjs), and this agent has no second reader to start; writing both readings itself would pretend a review happened. So this round counts every crown one by one, the stricter measure for groups and edges. The woods are still drawn by the rule (woods stage, trees.json woods.rounds r1), and this file pins its uncertain ground before anything is marked, so the rule is fixed before the reference exists. Since the owner's decision of 13 December 2026 the ground's trees are released on the tree check, which reads single trees beside play outside the woods by rule.",
+  "declaredBeforeScoring": {
+    "rule": "agent (Claude), 2026-12-15: one detector, r1 typed (the type-aware detector, coordinate descent from TYPED_DEFAULTS), is tuned on the calibration windows only and scored once on the evaluation windows, together with the published September placement (published records with and without their stand trees) and the 1 m published-method detector, which decide nothing. No refined, fused or split round: the photo crown detector needs the GPU, which is not this session's. If r1 reaches precision and recall of at least 0.9 on at least 30 scored crowns the gate passes; otherwise it is missed, and that is what is reported. The decision reads the detector on the held-out windows; the decided candidates are a secondary number.",
+    "strata": "recall by stratum (isolated, group, edge, closed), by type and by height is reported with the totals, and per window; near play and woodland separately",
+    "secondary": "the decided candidates (after the holds, the bank rule and the reviews) are scored on the evaluation windows as a secondary number, which decides nothing"
+  },
+  "windows": [
+    {
+      "id": "C03-h13-edge",
+      "role": "calibration",
+      "holes": [
+        "angso/13"
+      ],
+      "bbox": [
+        605457.5,
+        6606505.5,
+        605497.5,
+        6606545.5
+      ],
+      "square": "e560-n2320",
+      "bucket": "near/edge",
+      "setting": "beside play, 6 m from the line of hole 13; 34 apexes of 3 m and more (isolated 0, group 14, edge 20, closed 0; leaf-off conifer-like 1, leafless 33); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C04-h1-edge",
+      "role": "calibration",
+      "holes": [
+        "angso/1"
+      ],
+      "bbox": [
+        605617.5,
+        6605065.5,
+        605657.5,
+        6605105.5
+      ],
+      "square": "e720-n880",
+      "bucket": "near/edge",
+      "setting": "beside play, 31 m from the line of hole 1; 28 apexes of 3 m and more (isolated 2, group 11, edge 15, closed 0; leaf-off conifer-like 3, leafless 21); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C05-h4-edge",
+      "role": "calibration",
+      "holes": [
+        "angso/4"
+      ],
+      "bbox": [
+        605737.5,
+        6605025.5,
+        605777.5,
+        6605065.5
+      ],
+      "square": "e840-n840",
+      "bucket": "near/edge",
+      "setting": "beside play, 32 m from the line of hole 4; 40 apexes of 3 m and more (isolated 1, group 10, edge 19, closed 10; leaf-off conifer-like 0, leafless 39); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C06-h15-group",
+      "role": "calibration",
+      "holes": [
+        "angso/15"
+      ],
+      "bbox": [
+        605377.5,
+        6606345.5,
+        605417.5,
+        6606385.5
+      ],
+      "square": "e480-n2160",
+      "bucket": "near/group",
+      "setting": "beside play, 23 m from the line of hole 15; 20 apexes of 3 m and more (isolated 4, group 15, edge 1, closed 0; leaf-off conifer-like 0, leafless 19); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C08-h1-group",
+      "role": "calibration",
+      "holes": [
+        "angso/1"
+      ],
+      "bbox": [
+        605537.5,
+        6604905.5,
+        605577.5,
+        6604945.5
+      ],
+      "square": "e640-n720",
+      "bucket": "near/group",
+      "setting": "beside play, 63 m from the line of hole 1; 15 apexes of 3 m and more (isolated 0, group 10, edge 5, closed 0; leaf-off conifer-like 0, leafless 13); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C09-h16-isolated",
+      "role": "calibration",
+      "holes": [
+        "angso/16"
+      ],
+      "bbox": [
+        605337.5,
+        6606185.5,
+        605377.5,
+        6606225.5
+      ],
+      "square": "e440-n2000",
+      "bucket": "near/isolated",
+      "setting": "beside play, 70 m from the line of hole 16; 13 apexes of 3 m and more (isolated 7, group 5, edge 1, closed 0; leaf-off conifer-like 2, leafless 11); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C10-h1-isolated",
+      "role": "calibration",
+      "holes": [
+        "angso/1"
+      ],
+      "bbox": [
+        605337.5,
+        6604825.5,
+        605377.5,
+        6604865.5
+      ],
+      "square": "e440-n640",
+      "bucket": "near/isolated",
+      "setting": "beside play, 234 m from the line of hole 1; 10 apexes of 3 m and more (isolated 5, group 2, edge 3, closed 0; leaf-off conifer-like 2, leafless 6); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C11-h1-isolated",
+      "role": "calibration",
+      "holes": [
+        "angso/1"
+      ],
+      "bbox": [
+        605417.5,
+        6604825.5,
+        605457.5,
+        6604865.5
+      ],
+      "square": "e520-n640",
+      "bucket": "near/isolated",
+      "setting": "beside play, 159 m from the line of hole 1; 19 apexes of 3 m and more (isolated 9, group 7, edge 3, closed 0; leaf-off conifer-like 5, leafless 13); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C12-h13-wood-closed",
+      "role": "calibration",
+      "holes": [
+        "angso/13"
+      ],
+      "bbox": [
+        605265,
+        6607033,
+        605290,
+        6607058
+      ],
+      "square": "e360-n2840",
+      "bucket": "woodland/closed-conifer",
+      "setting": "woodland, 258 m from the line of hole 13; 40 apexes of 3 m and more (isolated 1, group 4, edge 17, closed 18; leaf-off conifer-like 30, leafless 3); uncertain ground 0% and woods by rule 9% of the square; scoring rectangle the central 25 m of the 40 m square"
+    },
+    {
+      "id": "C13-h16-wood-edge",
+      "role": "calibration",
+      "holes": [
+        "angso/16"
+      ],
+      "bbox": [
+        605097.5,
+        6606065.5,
+        605137.5,
+        6606105.5
+      ],
+      "square": "e200-n1880",
+      "bucket": "woodland/edge",
+      "setting": "woodland, 239 m from the line of hole 16; 28 apexes of 3 m and more (isolated 0, group 9, edge 19, closed 0; leaf-off conifer-like 1, leafless 24); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H01-h6-closed",
+      "role": "evaluation",
+      "holes": [
+        "angso/6"
+      ],
+      "bbox": [
+        606025,
+        6605113,
+        606050,
+        6605138
+      ],
+      "square": "e1120-n920",
+      "bucket": "near/closed",
+      "setting": "beside play, 32 m from the line of hole 6; 15 apexes of 3 m and more (isolated 0, group 0, edge 6, closed 9; leaf-off conifer-like 0, leafless 15); uncertain ground 9% and woods by rule 0% of the square; scoring rectangle the central 25 m of the 40 m square"
+    },
+    {
+      "id": "H03-h8-closed",
+      "role": "evaluation",
+      "holes": [
+        "angso/8"
+      ],
+      "bbox": [
+        605785,
+        6605553,
+        605810,
+        6605578
+      ],
+      "square": "e880-n1360",
+      "bucket": "near/closed",
+      "setting": "beside play, 26 m from the line of hole 8; 25 apexes of 3 m and more (isolated 0, group 0, edge 11, closed 14; leaf-off conifer-like 20, leafless 2); uncertain ground 0% and woods by rule 21% of the square; scoring rectangle the central 25 m of the 40 m square"
+    },
+    {
+      "id": "H04-h18-edge",
+      "role": "evaluation",
+      "holes": [
+        "angso/18"
+      ],
+      "bbox": [
+        605337.5,
+        6605545.5,
+        605377.5,
+        6605585.5
+      ],
+      "square": "e440-n1360",
+      "bucket": "near/edge",
+      "setting": "beside play, 46 m from the line of hole 18; 50 apexes of 3 m and more (isolated 0, group 1, edge 31, closed 18; leaf-off conifer-like 9, leafless 31); uncertain ground 13% and woods by rule 8% of the square"
+    },
+    {
+      "id": "H05-h8-edge",
+      "role": "evaluation",
+      "holes": [
+        "angso/8"
+      ],
+      "bbox": [
+        605737.5,
+        6605625.5,
+        605777.5,
+        6605665.5
+      ],
+      "square": "e840-n1440",
+      "bucket": "near/edge",
+      "setting": "beside play, 28 m from the line of hole 8; 11 apexes of 3 m and more (isolated 0, group 5, edge 6, closed 0; leaf-off conifer-like 6, leafless 4); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H06-h11-edge",
+      "role": "evaluation",
+      "holes": [
+        "angso/11"
+      ],
+      "bbox": [
+        605777.5,
+        6606105.5,
+        605817.5,
+        6606145.5
+      ],
+      "square": "e880-n1920",
+      "bucket": "near/edge",
+      "setting": "beside play, 47 m from the line of hole 11; 41 apexes of 3 m and more (isolated 1, group 19, edge 20, closed 1; leaf-off conifer-like 4, leafless 34); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H07-h11-edge",
+      "role": "evaluation",
+      "holes": [
+        "angso/11"
+      ],
+      "bbox": [
+        605777.5,
+        6606145.5,
+        605817.5,
+        6606185.5
+      ],
+      "square": "e880-n1960",
+      "bucket": "near/edge",
+      "setting": "beside play, 81 m from the line of hole 11; 75 apexes of 3 m and more (isolated 0, group 25, edge 48, closed 2; leaf-off conifer-like 0, leafless 75); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H08-h18-group",
+      "role": "evaluation",
+      "holes": [
+        "angso/18"
+      ],
+      "bbox": [
+        605297.5,
+        6605385.5,
+        605337.5,
+        6605425.5
+      ],
+      "square": "e400-n1200",
+      "bucket": "near/group",
+      "setting": "beside play, 62 m from the line of hole 18; 24 apexes of 3 m and more (isolated 5, group 16, edge 3, closed 0; leaf-off conifer-like 1, leafless 22); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H09-h11-group",
+      "role": "evaluation",
+      "holes": [
+        "angso/11"
+      ],
+      "bbox": [
+        605817.5,
+        6606065.5,
+        605857.5,
+        6606105.5
+      ],
+      "square": "e920-n1880",
+      "bucket": "near/group",
+      "setting": "beside play, 71 m from the line of hole 11; 10 apexes of 3 m and more (isolated 1, group 9, edge 0, closed 0; leaf-off conifer-like 0, leafless 10); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H10-h5-group",
+      "role": "evaluation",
+      "holes": [
+        "angso/5"
+      ],
+      "bbox": [
+        605817.5,
+        6604985.5,
+        605857.5,
+        6605025.5
+      ],
+      "square": "e920-n800",
+      "bucket": "near/group",
+      "setting": "beside play, 56 m from the line of hole 5; 6 apexes of 3 m and more (isolated 1, group 5, edge 0, closed 0; leaf-off conifer-like 0, leafless 5); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H11-h6-isolated",
+      "role": "evaluation",
+      "holes": [
+        "angso/6"
+      ],
+      "bbox": [
+        605937.5,
+        6604985.5,
+        605977.5,
+        6605025.5
+      ],
+      "square": "e1040-n800",
+      "bucket": "near/isolated",
+      "setting": "beside play, 36 m from the line of hole 6; 13 apexes of 3 m and more (isolated 9, group 4, edge 0, closed 0; leaf-off conifer-like 3, leafless 5); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H12-h17-isolated",
+      "role": "evaluation",
+      "holes": [
+        "angso/17"
+      ],
+      "bbox": [
+        605457.5,
+        6606025.5,
+        605497.5,
+        6606065.5
+      ],
+      "square": "e560-n1840",
+      "bucket": "near/isolated",
+      "setting": "beside play, 69 m from the line of hole 17; 27 apexes of 3 m and more (isolated 10, group 9, edge 8, closed 0; leaf-off conifer-like 1, leafless 25); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "H13-h11-wood-closed",
+      "role": "evaluation",
+      "holes": [
+        "angso/11"
+      ],
+      "bbox": [
+        605985,
+        6606313,
+        606010,
+        6606338
+      ],
+      "square": "e1080-n2120",
+      "bucket": "woodland/closed-conifer",
+      "setting": "woodland, 330 m from the line of hole 11; 79 apexes of 3 m and more (isolated 0, group 0, edge 10, closed 69; leaf-off conifer-like 79, leafless 0); uncertain ground 0% and woods by rule 54% of the square; scoring rectangle the central 25 m of the 40 m square"
+    },
+    {
+      "id": "H14-h11-wood-edge",
+      "role": "evaluation",
+      "holes": [
+        "angso/11"
+      ],
+      "bbox": [
+        606097.5,
+        6606465.5,
+        606137.5,
+        6606505.5
+      ],
+      "square": "e1200-n2280",
+      "bucket": "woodland/edge",
+      "setting": "woodland, 528 m from the line of hole 11; 22 apexes of 3 m and more (isolated 0, group 8, edge 14, closed 0; leaf-off conifer-like 12, leafless 7); uncertain ground 0% and woods by rule 0% of the square"
+    },
+    {
+      "id": "C14-h2-closed",
+      "role": "calibration",
+      "holes": [
+        "angso/2"
+      ],
+      "bbox": [
+        605465,
+        6604673,
+        605490,
+        6604698
+      ],
+      "square": "e560-n480",
+      "bucket": "near/closed",
+      "setting": "beside play, 82 m from the line of hole 2; 55 apexes of 3 m and more (isolated 0, group 15, edge 8, closed 32; leaf-off conifer-like 3, leafless 47); uncertain ground 27% and woods by rule 4% of the square; scoring rectangle the central 25 m of the 40 m square; reserve 1 of its bucket, taken in the draw's order when C01-h2-closed was dropped"
+    },
+    {
+      "id": "C15-h15-closed",
+      "role": "calibration",
+      "holes": [
+        "angso/15"
+      ],
+      "bbox": [
+        605225,
+        6606313,
+        605250,
+        6606338
+      ],
+      "square": "e320-n2120",
+      "bucket": "near/closed",
+      "setting": "beside play, 50 m from the line of hole 15; 60 apexes of 3 m and more (isolated 0, group 5, edge 18, closed 37; leaf-off conifer-like 10, leafless 33); uncertain ground 46% and woods by rule 0% of the square; scoring rectangle the central 25 m of the 40 m square; reserve 2 of its bucket, taken in the draw's order when C02-h3-closed was dropped"
+    },
+    {
+      "id": "C16-h1-group",
+      "role": "calibration",
+      "holes": [
+        "angso/1"
+      ],
+      "bbox": [
+        605417.5,
+        6604705.5,
+        605457.5,
+        6604745.5
+      ],
+      "square": "e520-n520",
+      "bucket": "near/group",
+      "setting": "beside play, 127 m from the line of hole 1; 38 apexes of 3 m and more (isolated 8, group 18, edge 12, closed 0; leaf-off conifer-like 0, leafless 37); uncertain ground 1% and woods by rule 0% of the square; reserve 1 of its bucket, taken in the draw's order when C07-h16-group was dropped"
+    },
+    {
+      "id": "H15-h10-closed",
+      "role": "evaluation",
+      "holes": [
+        "angso/10"
+      ],
+      "bbox": [
+        605585,
+        6605593,
+        605610,
+        6605618
+      ],
+      "square": "e680-n1400",
+      "bucket": "near/closed",
+      "setting": "beside play, 11 m from the line of hole 10; 36 apexes of 3 m and more (isolated 0, group 0, edge 13, closed 23; leaf-off conifer-like 0, leafless 36); uncertain ground 17% and woods by rule 0% of the square; scoring rectangle the central 25 m of the 40 m square; reserve 1 of its bucket, taken in the draw's order when H02-h18-closed was dropped"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "C01-h2-closed",
+      "role": "calibration",
+      "holes": [
+        "angso/2"
+      ],
+      "bbox": [
+        605705,
+        6604673,
+        605730,
+        6604698
+      ],
+      "square": "e800-n480",
+      "bucket": "near/closed",
+      "setting": "beside play, 18 m from the line of hole 2; 60 apexes of 3 m and more (isolated 0, group 3, edge 9, closed 48; leaf-off conifer-like 1, leafless 57); uncertain ground 38% and woods by rule 0% of the square; scoring rectangle the central 25 m of the 40 m square",
+      "reason": "a closed grove of leafless broadleaves (57 of 60 apexes leafless): in the April 2021 photo the crowns are one lattice of bare branches and in the May 2023 photo one leafing mass, so no crown can be told from its neighbour in either photo; 38% of the square is uncertain ground besides. Dropped on its panels on 15 December 2026, before any annotation was written and before anything was scored; replaced by reserve 1 of the bucket (C14-h2-closed). Agent-led interpretation (Claude).",
+      "replacedBy": "C14-h2-closed"
+    },
+    {
+      "id": "C02-h3-closed",
+      "role": "calibration",
+      "holes": [
+        "angso/3"
+      ],
+      "bbox": [
+        605745,
+        6604833,
+        605770,
+        6604858
+      ],
+      "square": "e840-n640",
+      "bucket": "near/closed",
+      "setting": "beside play, 26 m from the line of hole 3; 33 apexes of 3 m and more (isolated 3, group 8, edge 9, closed 13; leaf-off conifer-like 3, leafless 28); uncertain ground 0% and woods by rule 0% of the square; scoring rectangle the central 25 m of the 40 m square",
+      "reason": "a closed thicket of young broadleaves 5-9 m tall: the laser gives many shallow tops and neither photo separates one crown from the next. Dropped on its panels on 15 December 2026, before any annotation was written and before anything was scored; replaced by reserve 2 of the bucket (C15-h15-closed). Agent-led interpretation (Claude).",
+      "replacedBy": "C15-h15-closed"
+    },
+    {
+      "id": "C07-h16-group",
+      "role": "calibration",
+      "holes": [
+        "angso/16"
+      ],
+      "bbox": [
+        605537.5,
+        6606145.5,
+        605577.5,
+        6606185.5
+      ],
+      "square": "e640-n1960",
+      "bucket": "near/group",
+      "setting": "beside play, 52 m from the line of hole 16; 87 apexes of 3 m and more (isolated 1, group 58, edge 28, closed 0; leaf-off conifer-like 7, leafless 70); uncertain ground 0% and woods by rule 0% of the square",
+      "reason": "dense young mixed woodland 3-12 m tall (87 apexes in the square): a thicket whose crowns neither photo separates. Dropped on its panels on 15 December 2026, before any annotation was written and before anything was scored; replaced by reserve 1 of the bucket (C16-h1-group). Agent-led interpretation (Claude).",
+      "replacedBy": "C16-h1-group"
+    },
+    {
+      "id": "H02-h18-closed",
+      "role": "evaluation",
+      "holes": [
+        "angso/18"
+      ],
+      "bbox": [
+        605345,
+        6605513,
+        605370,
+        6605538
+      ],
+      "square": "e440-n1320",
+      "bucket": "near/closed",
+      "setting": "beside play, 25 m from the line of hole 18; 58 apexes of 3 m and more (isolated 2, group 10, edge 22, closed 24; leaf-off conifer-like 0, leafless 52); uncertain ground 30% and woods by rule 0% of the square; scoring rectangle the central 25 m of the 40 m square",
+      "reason": "a closed grove of leafless broadleaves, partly on uncertain ground: one lattice of bare branches in April 2021 and one leafing mass in May 2023, with no crown separable. Dropped on its panels on 15 December 2026, before any annotation was written and before anything was scored; replaced by reserve 1 of the bucket (H15-h10-closed). Agent-led interpretation (Claude).",
+      "replacedBy": "H15-h10-closed"
+    }
+  ]
+}

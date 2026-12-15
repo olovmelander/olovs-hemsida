@@ -14,9 +14,9 @@
     "mPerLon": 56375.41
   },
   "asset": {
-    "url": "models/angso/facilities-03ec1d92965315bef789d2fab2a3ab33f7d8c4d48c4be2a81830139860cc1ce6.glb",
-    "sha256": "03ec1d92965315bef789d2fab2a3ab33f7d8c4d48c4be2a81830139860cc1ce6",
-    "bytes": 4050992
+    "url": "models/angso/facilities-0c2c63b3e157e674749aa65062cd4070ff807b2fdab98b68f8cc3b9cea7ae26e.glb",
+    "sha256": "0c2c63b3e157e674749aa65062cd4070ff807b2fdab98b68f8cc3b9cea7ae26e",
+    "bytes": 4228272
   },
   "facilities": [
     {
@@ -89,7 +89,7 @@
           "rooflights": 0,
           "chimneys": 2
         },
-        "editableMeshGroups": 50,
+        "editableMeshGroups": 52,
         "sourcePhotos": [
           "clubhouse-courtyard",
           "restaurant-entrance",
@@ -240,7 +240,7 @@
           "rooflights": 3,
           "chimneys": 0
         },
-        "editableMeshGroups": 43,
+        "editableMeshGroups": 45,
         "sourcePhotos": [
           "annex-exterior",
           "clubhouse-courtyard",
@@ -447,7 +447,8 @@
         ]
       ],
       "footprintEvidence": "Authored site geometry bounds; source image outline retained separately",
-      "appearance": "reference-based-model-with-estimated-hidden-details"
+      "appearance": "reference-based-model-with-estimated-hidden-details",
+      "mapSourceMesh": true
     },
     {
       "id": "B05",
@@ -489,9 +490,9 @@
         "details": [
           "Open canopy construction and picnic tables are conservative interpretations; roof plane follows low laser support."
         ],
-        "vertices": 504,
-        "triangles": 756,
-        "meshes": 6
+        "vertices": 664,
+        "triangles": 996,
+        "meshes": 7
       },
       "groundSurfaceRingsLocal": [],
       "appearance": "reference-based-model-with-estimated-hidden-details",
@@ -537,9 +538,9 @@
         "details": [
           "Open canopy construction and picnic tables are conservative interpretations; roof plane follows low laser support."
         ],
-        "vertices": 504,
-        "triangles": 756,
-        "meshes": 6
+        "vertices": 656,
+        "triangles": 984,
+        "meshes": 7
       },
       "groundSurfaceRingsLocal": [],
       "appearance": "reference-based-model-with-estimated-hidden-details",
@@ -585,9 +586,9 @@
         "details": [
           "Cart use documented by club map; six structural bays and three sample carts are scale reconstructions, not a current fleet inventory."
         ],
-        "vertices": 1208,
-        "triangles": 1812,
-        "meshes": 10
+        "vertices": 1488,
+        "triangles": 2232,
+        "meshes": 11
       },
       "groundSurfaceRingsLocal": [],
       "appearance": "reference-based-model-with-estimated-hidden-details",
@@ -781,9 +782,9 @@
         "details": [
           "Tiny shallow roof follows 2021 laser support; facade opening approximate and no facility function assigned."
         ],
-        "vertices": 432,
-        "triangles": 648,
-        "meshes": 8
+        "vertices": 544,
+        "triangles": 816,
+        "meshes": 9
       },
       "groundSurfaceRingsLocal": [],
       "appearance": "reference-based-model-with-estimated-hidden-details",
@@ -1020,13 +1021,13 @@
       "nodeName": "S01",
       "sourceBuildingIds": [],
       "groundAnchorLocal": [
-        -215.100207,
-        245.750067
+        -218.697869,
+        252.519918
       ],
-      "groundAnchorRh2000M": 6.966396,
+      "groundAnchorRh2000M": 6.937521,
       "footprintLocal": [
         [
-          -234.0193043,
+          -231.4013605,
           189.0595502
         ],
         [
@@ -1038,7 +1039,7 @@
           305.2916546
         ],
         [
-          -234.0193043,
+          -231.4013605,
           305.2916546
         ]
       ],
@@ -1052,20 +1053,92 @@
           "index": 2,
           "ring": [
             [
-              -235,
-              196
+              -227.2,
+              194
+            ],
+            [
+              -221.3,
+              189.1
+            ],
+            [
+              -215,
+              193.6
+            ],
+            [
+              -212,
+              199.1
+            ],
+            [
+              -211.9,
+              230.6
+            ],
+            [
+              -206.8,
+              241.1
+            ],
+            [
+              -200.7,
+              246.1
+            ],
+            [
+              -197,
+              274.4
+            ],
+            [
+              -200.3,
+              282.4
             ],
             [
               -203,
-              200
+              290.4
             ],
             [
-              -202,
-              297
+              -201,
+              303.5
             ],
             [
-              -235,
-              305
+              -229.6,
+              305.3
+            ],
+            [
+              -226.4,
+              298.7
+            ],
+            [
+              -226.2,
+              291.7
+            ],
+            [
+              -227.5,
+              284.7
+            ],
+            [
+              -227.9,
+              277.7
+            ],
+            [
+              -228.7,
+              270.7
+            ],
+            [
+              -229,
+              263.7
+            ],
+            [
+              -229.1,
+              250.7
+            ],
+            [
+              -229.2,
+              236.7
+            ],
+            [
+              -230.3,
+              222.6
+            ],
+            [
+              -231.4,
+              208.6
             ]
           ]
         }
@@ -1121,16 +1194,58 @@
             305.2916548
           ],
           [
-            -234.0193009,
-            284.850537
+            -226.4442614,
+            298.7423941
           ],
           [
-            -232.8577645,
-            243.4475726
+            -226.2480449,
+            291.7486503
           ],
           [
-            -233.9500317,
-            208.3804841
+            -227.5477868,
+            284.7127843
+          ],
+          [
+            -227.8502254,
+            277.7049999
+          ],
+          [
+            -228.65132,
+            270.6831751
+          ],
+          [
+            -228.9537616,
+            263.6753909
+          ],
+          [
+            -229.0880206,
+            250.6729694
+          ],
+          [
+            -229.1942493,
+            236.6714419
+          ],
+          [
+            -230.297801,
+            222.6418338
+          ],
+          [
+            -231.4013605,
+            208.6122263
+          ]
+        ],
+        [
+          [
+            -200.2560436,
+            282.4416592
+          ],
+          [
+            -203.0334466,
+            290.3626013
+          ],
+          [
+            -201.0077706,
+            303.5382836
           ]
         ],
         [
@@ -1436,16 +1551,44 @@
           305.291655
         ],
         [
-          -234.019301,
-          284.850537
+          -226.444261,
+          298.742394
         ],
         [
-          -232.857764,
-          243.447573
+          -226.248045,
+          291.74865
         ],
         [
-          -233.950032,
-          208.380484
+          -227.547787,
+          284.712784
+        ],
+        [
+          -227.850225,
+          277.705
+        ],
+        [
+          -228.65132,
+          270.683175
+        ],
+        [
+          -228.953762,
+          263.675391
+        ],
+        [
+          -229.088021,
+          250.672969
+        ],
+        [
+          -229.194249,
+          236.671442
+        ],
+        [
+          -230.297801,
+          222.641834
+        ],
+        [
+          -231.401361,
+          208.612226
         ]
       ],
       "footprintEvidence": "Authored site geometry bounds; source image outline retained separately",
@@ -1459,13 +1602,13 @@
       "nodeName": "S02",
       "sourceBuildingIds": [],
       "groundAnchorLocal": [
-        -218.383937,
-        331.477967
+        -217.045569,
+        331.515656
       ],
-      "groundAnchorRh2000M": 6.489019,
+      "groundAnchorRh2000M": 6.488451,
       "footprintLocal": [
         [
-          -236.6853167,
+          -230.4076894,
           192.1820841
         ],
         [
@@ -1477,7 +1620,7 @@
           389.7586788
         ],
         [
-          -236.6853167,
+          -230.4076894,
           389.7586788
         ]
       ],
@@ -1492,19 +1635,43 @@
           "ring": [
             [
               -230,
-              308
+              305.1
             ],
             [
-              -200,
-              308
+              -201,
+              303.5
             ],
             [
-              -200,
-              349
+              -198,
+              311.5
             ],
             [
-              -230,
-              349
+              -198.8,
+              344.9
+            ],
+            [
+              -203,
+              350.2
+            ],
+            [
+              -224.2,
+              350.6
+            ],
+            [
+              -230.4,
+              355.3
+            ],
+            [
+              -229,
+              346
+            ],
+            [
+              -228.2,
+              330.3
+            ],
+            [
+              -227.9,
+              317.8
             ]
           ]
         }
@@ -1540,16 +1707,16 @@
             355.3448718
           ],
           [
-            -236.6853143,
-            345.7291056
+            -228.9668499,
+            345.966425
           ],
           [
-            -232.7353625,
-            330.1619563
+            -228.2275928,
+            330.2888797
           ],
           [
-            -229.0346411,
-            317.787459
+            -227.8772155,
+            317.8000508
           ]
         ],
         [
@@ -2075,16 +2242,16 @@
           355.344872
         ],
         [
-          -236.685314,
-          345.729106
+          -228.96685,
+          345.966425
         ],
         [
-          -232.735363,
-          330.161956
+          -228.227593,
+          330.28888
         ],
         [
-          -229.034641,
-          317.787459
+          -227.877215,
+          317.800051
         ]
       ],
       "footprintEvidence": "Authored site geometry bounds; source image outline retained separately",
@@ -2282,10 +2449,11 @@
         ]
       ],
       "footprintEvidence": "Authored site geometry bounds; source image outline retained separately",
-      "appearance": "reference-based-model-with-estimated-hidden-details"
+      "appearance": "reference-based-model-with-estimated-hidden-details",
+      "mapSourceMesh": true
     }
   ],
-  "sourceBlendSha256": "f71cc6e8d768ade51b4d9af452e5c445ffc7e20e95c0b90c6f96dd7c74f54a87",
+  "sourceBlendSha256": "8c8fc29578d682750aaeaa06edb89a7e3c2569b8ce75c408b8adae1164ae4906",
   "referenceDates": {
     "orthophoto": "2025-04-24",
     "laserCampaign": [

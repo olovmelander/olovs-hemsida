@@ -1,7 +1,7 @@
 /* Authored Ängsö facilities use east/up/south legacy plan coordinates and
  * absolute RH2000 heights. Only a complete, verified installation replaces
  * source buildings; failed loads retain the original course environment. */
-import { applyAngsoGroundMaterials } from './angso-ground-materials.mjs';
+import { hideAngsoDrapedGround } from './angso-ground-materials.mjs';
 
 export const ANGSO_FACILITY_REPLACEMENTS = Object.freeze({
   B01: 'w516709523', B03: 'w516709525', B04: 'w516709524',
@@ -226,7 +226,7 @@ export async function loadAngsoFacilities({ THREE, scene, courseSlug, buildings,
     current();
     root.name = 'Ängsö authored facilities';
     root.userData = { ...root.userData, groundId: 'angso', assetSha256: hash, facilityCount: manifest.facilities.length };
-    report.groundSurfaceMaterials = applyAngsoGroundMaterials(root, detailTexture);
+    report.drapedGroundRemoved = hideAngsoDrapedGround(root);
     scene.add(root); root.updateMatrixWorld(true);
     for (const facility of manifest.facilities) {
       for (const source of facility.sourceBuildingIds) replacedBuildingIds.add(source);

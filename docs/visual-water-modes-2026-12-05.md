@@ -251,6 +251,43 @@ Tjusta's first review sheets showed two faults that are not in the outlines.
   its mapped width plus 0.5 m from its line (`STREAM_WATER.widthReachMetres`).
   `?ditchwidth=before` is the before.
 
+## Lakes on shore meadows (15 December)
+
+Ängsö's blind looks saw lakes with stepped shores and alders standing in them east of the
+5th, 6th and 7th. They were four flats on Mälaren's shore meadows and alder carr, 6 to 14 cm
+above the lake and level for 0.5 to 3 ha. Mälaren's traced outline, read off the photos and
+the laser, leaves them out, but the flat-water finder draws a flat no ring covers as a lake.
+
+A flat is now refused also when more than half of its uncovered cells lie on the pack's mapped
+wetland (`veg.wetland`: marsh, reed beds, a builder's not-water rings; `WETLAND_SHARE_MAXIMUM`,
+`mappedWetlands`), by the same count as the farmland rule. Wetland is waterlogged ground, not
+open water. Both modes read the pack's wetland (surroundings carry none), and refused flats are
+listed in the prepared water's `refusedOnWetland`. `?wetflats=0` is the before.
+
+Measured on every ground the same day, the rule refuses seven flats at Ängsö (four beside
+play), two at Upsala beside its traced pond (outside the pond's outline, at its level) and nine
+level mires 1 to 2.4 km out at Ribbingsfors. It keeps every other flat, and no lake a pack maps.
+
+## Creeks across short shallow stretches (15 December)
+
+Ängsö's second blind look saw its creeks as pools in a row, and from above as dashes: in front
+of the 9th green, along the 10th, 12th, 13th and 18th. A channel takes water where its banks stand
+0.25 m over its floor (`STREAM_WATER.minimumCutMetres`), and the laser's 1 m ground reads a narrow
+creek shallower than that in places: 0.19 to 0.22 m for 8 m and 4 m in front of the 9th green.
+Since 6 December one such sample between two wet ones was joined to them (behind Tjusta's 12th
+green). Now a dry stretch of up to 12 m is (`bridgeMetres`, six samples), where every sample is
+still cut half the rule's depth (0.125 m), none is a crossing (a floor jumping 0.3 m out of its
+neighbours) and none is a lake's water. A longer stretch stays dry, and so does one cut less than
+that, which is a pipe at grade under a path or a fairway, or a filled ditch.
+
+Measured on every course on 15 December (`readChannel` on the published ground), most of the dry
+gaps between two wet runs that keep a channel are 4 to 12 m. The rule draws 1 to 5% more water and
+joins the runs: Ängsö 4,774 m in 39 runs to 4,828 m in 32, Tjusta 8,411 m in 68 to 8,571 m in 61,
+Upsala 12,368 m in 133 to 13,066 m in 86, Bro Hof 7,376 m in 126 to 7,704 m in 102. Ängsö's 15
+gaps left are crossings, channels cut under 0.125 m, and one stretch of 30 m. `?ditchgaps=1` is
+the before, the lone sample alone. The rule is shared: every course is baked again, and Tjusta,
+the reference ground, looked at.
+
 ## For a ground, new or upgraded
 
 - Nothing to set. The water is stood from the published ground in both modes.

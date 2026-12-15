@@ -83,6 +83,34 @@ class Parts:
         self.box(name+' walls', ((x0+x1)/2, (y0+y1)/2, (floor+eave)/2),
                  (x1-x0, y1-y0, eave-floor), mat)
 
+    @staticmethod
+    def under_roof(roof):
+        """The height 3 cm under a roof's plane at (x, y): `roof` is its four corners as given to mesh(), (x0, y0), (x1, y0),
+        (x1, y1), (x0, y1) with their heights, the roof's own rectangle with its overhang."""
+        (ax, ay, z00), (bx, _, z10), (_, by, z11), (_, _, z01) = roof
+        def at(x, y):
+            t, u = (x-ax)/(bx-ax), (y-ay)/(by-ay)
+            return z00*(1-t)*(1-u)+z10*t*(1-u)+z11*t*u+z01*(1-t)*u-.03
+        return at
+
+    def roof_infill(self, name, x0, x1, y0, y1, top, roof, mat='red'):
+        # A wall box is flat-topped. Under a sloping roof each wall is filled from its top up to the roof, or the
+        # roof stands over an open triangle: the glazed extension's ends, the south-west return's sides and the
+        # annex's lean-to were open from September until 15 December 2026 (the blind look's terrace view).
+        under = self.under_roof(roof)
+        for p, q in [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]:
+            hp, hq = under(*p)-top, under(*q)-top
+            if hp <= .005 and hq <= .005:
+                continue
+            if min(hp, hq) <= .005:
+                f = hp/(hp-hq)
+                cut = (p[0]+(q[0]-p[0])*f, p[1]+(q[1]-p[1])*f)
+                p, hp, q, hq = (p, hp, cut, 0.) if hp > hq else (cut, 0., q, hq)
+            pts = [(p[0], p[1], top), (q[0], q[1], top)]
+            pts += [(q[0], q[1], top+hq)] if hq > .005 else []
+            pts += [(p[0], p[1], top+hp)] if hp > .005 else []
+            self.mesh(name+' gable infill', pts, [tuple(range(len(pts)))], mat)
+
     def battens(self, x0, x1, y, z0, z1, spacing=.24, axis='x'):
         count = max(1, int((x1-x0)/spacing))
         for i in range(count+1):
@@ -191,8 +219,12 @@ class Parts:
                  (x+width/2, yf, eave), (x-width/2, yf, eave),
                  (x, yf, ridge), (x-width/2, y_side, eave),
                  (x+width/2, y_side, eave), (x, y_ridge, ridge)]
-        self.mesh('Dormer timber faces', verts, [(0, 1, 2, 3), (3, 2, 4),
-                  (0, 3, 5), (1, 6, 2)], 'red' if large else 'dormer_dark')
+        # The photographs show red dormer fronts with white casings and dark cheeks (photo-sources.json). The front, its
+        # gable and the cheeks all take the facade's red: the cheek is dark in the photographs because it stands in the
+        # shade of its own eave, which the renderer's shadow gives. Painted the dark timber, fronts and then cheeks read
+        # as holes in the roof in the blind looks of 15 December (b04, b04a, b05, b06).
+        self.mesh('Dormer timber faces', verts, [(0, 1, 2, 3), (3, 2, 4)], 'red')
+        self.mesh('Dormer cheeks', verts, [(0, 3, 5), (1, 6, 2)], 'red')
         # Two roof cheeks meeting the existing main roof; independent for editing.
         dormer_roof = 'roof_dark' if self.fid == 'B01' and side == 1 else 'roof_tile'
         self.mesh('Dormer roofing', [(x-width/2-.15, yf+side*.16, eave+.07),
@@ -200,6 +232,17 @@ class Parts:
                   (x-width/2-.15, y_side, eave+.07), (x, y_ridge, ridge+.08),
                   (x+width/2+.15, y_side, eave+.07)],
                   [(0, 1, 4, 3), (1, 2, 5, 4)], dormer_roof)
+        # Tile rolls down each slope, as on the main roofs: a plain dormer roof read as an untextured hip in the looks.
+        tiles = dormer_roof == 'roof_tile'
+        front, back = yf+side*.16, y_side
+        rows = max(2, int(abs(back-front)/(.29 if tiles else .58)))
+        for xe in (x-width/2-.15, x+width/2+.15):
+            for j in range(rows+1):
+                t = j/rows
+                self.beam('Tile rolls' if tiles else 'Roof standing seams',
+                          (xe, front+(back-front)*t, eave+.095),
+                          (x, front+(y_ridge-front)*t, ridge+.105),
+                          .044 if tiles else .025, 'tile_highlight' if tiles else 'roof_seam', .038)
         for xx in (x-width/2-.15, x+width/2+.15):
             self.beam('Dormer white bargeboards', (xx, yf+side*.18, eave+.06),
                       (x, yf+side*.18, ridge+.09), .13, 'white')
@@ -282,9 +325,9 @@ def _restaurant(ctx):
     # only part of B01's composite plan. Its shallow plane is present in LiDAR.
     rx0, rx1, ry0, ry1 = -20.05, 11.00, 5.17, 10.18
     b.wallbox('Northwest glazed extension', rx0, rx1, ry0, ry1, floor, 2.72)
-    b.mesh('Northwest shallow roof', [(rx0-.18, ry0-.15, 3.55),
-           (rx1+.18, ry0-.15, 3.55), (rx1+.18, ry1+.16, 2.72),
-           (rx0-.18, ry1+.16, 2.72)], [(0, 1, 2, 3)], 'roof_dark')
+    shallow = [(rx0-.18, ry0-.15, 3.55), (rx1+.18, ry0-.15, 3.55), (rx1+.18, ry1+.16, 2.72), (rx0-.18, ry1+.16, 2.72)]
+    b.mesh('Northwest shallow roof', shallow, [(0, 1, 2, 3)], 'roof_dark')
+    b.roof_infill('Northwest glazed extension', rx0, rx1, ry0, ry1, 2.72, shallow)
     b.beam('Glazed extension front fascia', (rx0-.2, ry1+.18, 2.67),
            (rx1+.2, ry1+.18, 2.67), .18, 'white')
     # Long continuous white glazing is the strongest feature in the drone view.
@@ -298,10 +341,14 @@ def _restaurant(ctx):
     b.trim_corners(rx0, rx1, ry0, ry1, floor, 2.72)
     # Low southwest service return follows the stepped outline.
     sx0, sx1, sy0, sy1 = -20.05, -12.40, -.55, 5.18
-    b.wallbox('Southwest return', sx0, sx1, sy0, sy1, floor, 2.90)
-    b.mesh('Southwest return roof', [(sx0-.22, sy0-.2, 2.86),
-           (sx1+.12, sy0-.2, 3.30), (sx1+.12, sy1, 3.48),
-           (sx0-.22, sy1, 2.97)], [(0, 1, 2, 3)], 'roof_dark')
+    # Its roof comes down to 2.86 m at the west corner, under the walls' old 2.90 m top: the wall cap stood 2.4 cm
+    # through the roof there, a red triangle on the dark roof (the blind look of 15 December 2026, s06). The walls
+    # now stop under the roof's lowest corner and are filled up to it.
+    low = [(sx0-.22, sy0-.2, 2.86), (sx1+.12, sy0-.2, 3.30), (sx1+.12, sy1, 3.48), (sx0-.22, sy1, 2.97)]
+    stop = min(2.90, min(b.under_roof(low)(x, y) for x in (sx0, sx1) for y in (sy0, sy1))-.02)
+    b.wallbox('Southwest return', sx0, sx1, sy0, sy1, floor, stop)
+    b.mesh('Southwest return roof', low, [(0, 1, 2, 3)], 'roof_dark')
+    b.roof_infill('Southwest return', sx0, sx1, sy0, sy1, stop, low)
     b.battens(sx0, sx1, sy0-.03, floor+.1, 2.78)
     b.opening(-16.5, sy0, floor+.15, 1.2, 2.2, side=-1, door=True)
     for yy in (1.2, 3.6):
@@ -465,9 +512,9 @@ def _annex(ctx):
     # Small east roof projection in the 2025 trace is a lean-to, not another floor.
     ex0, ex1, ey0, ey1 = 2.4, x1-.25, half-.24, half+1.30
     b.wallbox('East annex shallow projection', ex0, ex1, ey0, ey1, floor, 2.95, 'white_wall')
-    b.mesh('East annex projection roof', [(ex0-.15, ey0-.05, 3.69),
-           (ex1+.15, ey0-.05, 3.69), (ex1+.15, ey1+.13, 2.99),
-           (ex0-.15, ey1+.13, 2.99)], [(0, 1, 2, 3)], 'roof_dark')
+    lean = [(ex0-.15, ey0-.05, 3.69), (ex1+.15, ey0-.05, 3.69), (ex1+.15, ey1+.13, 2.99), (ex0-.15, ey1+.13, 2.99)]
+    b.mesh('East annex projection roof', lean, [(0, 1, 2, 3)], 'roof_dark')
+    b.roof_infill('East annex shallow projection', ex0, ex1, ey0, ey1, 2.95, lean, 'white_wall')
     return b.finish({'label': 'Changing rooms and lodging annex', 'ridgeRH2000': round(ridge+8, 3),
                      'eaveRH2000': eave+8, 'roofPlanMetres': [round(length, 2), round(width, 2)],
                      'reconstructedFeatures': ['white lower facade and red timber upper band',
@@ -549,7 +596,10 @@ def build(ctx):
         ('wood_light', (.45, .31, .12), .90),
         ('brick', (.43, .135, .055), .96),
         ('brick_mortar', (.25, .19, .145), .95),
-        ('terrace_paving', (.48, .49, .44), .96),
+        # The terrace's paving at the display colour September's review set it to (angso-ground-materials.mjs retoned
+        # the pale export to sRGB 0x6c6d67 in Detaljerad 3D alone, and Lätt 3D drew the export: grey against pale
+        # blue-white in the blind look of 15 December 2026). Both modes now read this one colour.
+        ('terrace_paving', (.150, .153, .136), .96),
     ]:
         ctx.material(name, rgb, roughness=rough)
     reports = [_restaurant(ctx), _reception(ctx),

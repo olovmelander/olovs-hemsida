@@ -6,6 +6,7 @@ Runtime meshes are batched per facility/material and contain no source imagery.
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -29,8 +30,12 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 # December 2026). Every part is kept: leaving out the parts under 3 m (as Johannesberg's windows need) took the
 # railings' posts and the dormers' fronts and kept their bars and roofs, which the second look of 15 December saw
 # floating beside the clubhouse and lying on its roofs as bare pyramids.
+# The two raised timber and paved terraces (the kiosk's S05, the restaurant's railed S06) are site pieces that stand
+# on the ground, not ground: Lätt 3D left them off, and the third look of 15 December saw the kiosk's deck in the
+# detailed view only. The draped site pieces (car parks, yards, the range strip) stay the map's own ground layers.
+RAISED_SITE=('S05','S06')
 def map_flags(record):
-    if record['kind'] not in ('building','canopy'):return {}
+    if record['kind'] not in ('building','canopy') and record['id'] not in RAISED_SITE:return {}
     return {'mapSourceMesh':True}
 
 
@@ -79,8 +84,10 @@ for key,name in report['cameras'].items():
 projection_input=OUT/f'projection-input-v{report["revision"]}.json'
 projection_output=OUT/f'projection-output-v{report["revision"]}.json'
 projection_input.write_text(json.dumps({'vertices':vertices,'groundSurfaceRingsBlenderXY':{
-    f['id']:f.get('groundSurfaceRingsBlenderXY',[]) for f in report['facilities']}},separators=(',',':')),encoding='utf-8')
-process=subprocess.run([str(ROOT/'geobuild/cache/ortho-venv/Scripts/python.exe'),str(HERE/'project-model-vertices.py'),
+    f['id']:f.get('groundSurfaceRingsBlenderXY',[]) for f in report['facilities']}},separators=(',',':')),encoding='utf-8',newline='\n')
+# The PROJ environment the rest of the pipeline names (COURSE_GEO_PYPROJ_PYTHON), else the September venv.
+projector=os.environ.get('COURSE_GEO_PYPROJ_PYTHON') or str(ROOT/'geobuild/cache/ortho-venv/Scripts/python.exe')
+process=subprocess.run([projector,str(HERE/'project-model-vertices.py'),
                         str(projection_input),str(projection_output)],capture_output=True,text=True)
 assert process.returncode==0,process.stderr
 print(process.stdout)
@@ -132,7 +139,7 @@ bpy.ops.wm.save_as_mainfile(filepath=str(stage),compress=True)
 assert sha(source)==report['blendSha256'];stage.replace(source)
 report['blendSha256']=sha(source);report['normalBlendDocument']=True
 report['libraryBackup']=backup.relative_to(ROOT).as_posix()
-report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 facilities=[]
 for facility in report['facilities']:
     record={k:v for k,v in facility.items() if k not in ('blenderNodeName','groundSurfaceRingsBlenderXY')}
@@ -158,10 +165,10 @@ manifest={'schemaVersion':1,'groundId':'angso','courseSlugs':['angso'],
           'referenceDates':{'orthophoto':'2025-04-24','laserCampaign':['2021-03-08','2021-04-01']},
           'sourceAttribution':'Ortofoto Nedladdning and Laserdata Nedladdning skog © Lantmäteriet, bearbetad information, CC BY 4.0',
           'limitations':'Eaves, wall offsets, openings and hidden details include estimates. Proposed range development excluded.'}
-(PUBLIC/'facilities-v1.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+(PUBLIC/'facilities-v1.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 result={'passed':True,'blendPath':report['blendPath'],'blendSha256':sha(source),'asset':manifest['asset'],
         'facilities':facility_stats,'triangles':sum(f['triangles'] for f in facility_stats),'materialBatches':len(batches),
         'exportVertices':len(vertices),'referenceImagesExported':False,'exactHorizontalProjection':True,
         'previews':previews,'sourceSceneRetainsEditableComponents':True,'liveBlenderScenePreserved':True}
-(HERE/'model-export-validation.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+(HERE/'model-export-validation.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps({k:v for k,v in result.items() if k not in ('facilities','previews')}))

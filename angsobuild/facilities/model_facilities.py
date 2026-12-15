@@ -89,11 +89,25 @@ class Parts:
                  for dz in (-thickness,0) for u,v in corners]
         self.add(material, verts, [(0,3,2,1),(4,5,6,7),(0,1,5,4),
                                     (1,2,6,5),(2,3,7,6),(3,0,4,7)])
-        for i in range(int(self.length/seams)+1):
-            u = -self.length/2+i*seams
-            self.beam((u,-self.width/2,height_at(u,-self.width/2)+.012),
-                      (u,self.width/2,height_at(u,self.width/2)+.012),
-                      .022,.025,'roof_seam' if material != 'roof_tile' else 'tile_detail')
+        if material == 'roof_tile':
+            # Tile rolls down the slope and courses across it, as on the clubhouse's roofs (model_clubhouse.py): the
+            # 2 cm lines drawn here before were under a pixel from the course, and the courtyard canopies read as a
+            # plain orange plate in the looks of 15 December.
+            n = max(1, int(self.length/.29))
+            for i in range(n+1):
+                u = -self.length/2+self.length*i/n
+                self.beam((u,-self.width/2,height_at(u,-self.width/2)+.025),
+                          (u,self.width/2,height_at(u,self.width/2)+.025),.044,.038,'tile_highlight')
+            rows = max(2, int(self.width/.38))
+            for j in range(1, rows):
+                v = -self.width/2+self.width*j/rows
+                self.beam((-self.length/2,v,height_at(-self.length/2,v)+.029),
+                          (self.length/2,v,height_at(self.length/2,v)+.029),.022,.029,'tile_shadow')
+        else:
+            for i in range(int(self.length/seams)+1):
+                u = -self.length/2+i*seams
+                self.beam((u,-self.width/2,height_at(u,-self.width/2)+.012),
+                          (u,self.width/2,height_at(u,self.width/2)+.012),.022,.025,'roof_seam')
         for v in (-self.width/2,self.width/2):
             self.beam((-self.length/2,v,height_at(-self.length/2,v)-.08),
                       (self.length/2,v,height_at(self.length/2,v)-.08),.12,.18,'white')
@@ -403,6 +417,15 @@ def build(ctx):
         result['site'].append({'id':fid,'geometry':'orthophoto traced draped hardstanding; no invented painted parking layout'})
 
     ctx.begin_facility('S01')
+    # S01's traced edge bends 2.6 m in beside the restaurant's terrace (its corner at campus pixel (374,869)), where
+    # the 2019, 2023 and 2025 photos show one gravel surface running on to the terrace's approach path (hard-ground
+    # sheet t605440_6605056); the trace's own note gives its edge under parked cars as uncertain by 1-2 m. The ground
+    # left between the car park and the path showed as a dark wedge in summer and a white one in winter (the blind
+    # looks of 15 December). The traced outline stays as recorded; the model lays the car park's gravel across the
+    # bend to the straight edge between its neighbouring corners, where the path's paving already meets it.
+    _surface(ctx,'S01 | car park edge by the terrace',[(390,819),(374,869),(389,951)],'campus_gravel',.12)
+    result['site'].append({'id':'S01-edge','geometry':'the traced edge straightened across one bend, on the photos',
+                           'evidence':'hard-ground sheet t605440_6605056: one gravel surface from the car park to the terrace path'})
     pad_parts=Parts(ctx,'S01 camper/charging fittings',(0,0,1,1,0))
     # Eight hard pads individually visible east of the north hardstanding.
     for x,y in [(435,326),(441,368),(447,410),(451,453),
