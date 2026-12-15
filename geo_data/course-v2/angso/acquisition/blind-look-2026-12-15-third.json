@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "groundId": "angso",
+ "measuredOn": "2026-12-15",
+ "purpose": "Measurements answering Ängsö's third blind course review of 15 December (after the phone map kept every part of the club's buildings). Private A/B pictures stay in ignored output.",
+ "winterPlay": {
+  "view": "angso-winter-play: the 1st's tee camera in Vinter, det=1, high quality, 1280x720",
+  "camera": {
+   "position": [
+    -46.8,
+    8,
+    371.4
+   ],
+   "look": [
+    -111.2,
+    6.2,
+    618.7
+   ]
+  },
+  "groundAheadMetres": {
+   "0": 6.1,
+   "2": 6.01,
+   "4": 5.98,
+   "6": 6.3,
+   "8": 6.48,
+   "12": 6.44,
+   "20": 6.44,
+   "28": 6.35,
+   "30": 6.03,
+   "34": 5.68,
+   "note": "V3D.probeH along the view line, 0 m across"
+  },
+  "reading": "The raised teeing ground's back bank rises 0.45-0.5 m between 4 and 8 m ahead of the camera, facing away from winter's low sun ahead of the view; in its shade the snow takes the sky's blue.",
+  "switchesTested": {
+   "measure": "mean blue minus red over x 400-900, y 520-660",
+   "base": 39.59,
+   "cloudshadows0": 39.61,
+   "groundwear0": 39.58,
+   "turfgrain0": 39.58,
+   "groundrelief0": 39.58,
+   "mow0": 38.38
+  }
+ },
+ "mapTreesOverRoofs": {
+  "sheets": [
+   "angso-site-b07-map",
+   "angso-site-b12-map"
+  ],
+  "detailedRule": "apps/golf/src/engine/scenery/angso.js isFacilityTreeObstruction: a tree is left out when its trunk is within 0.3 m of a club building or inside the campus paving (groundSurfaceRingsLocal), or when its crown (trunk within radius + 0.25 m of the footprint) hangs lower than the building's roof top while its top stands above the floor",
+  "mapRecordRule": "tools/course-tree-draw-proof.mjs and bake-map-tree-placement.mjs leave out only trees whose trunk stands within 0.2 m of a footprint (footAt) and records a facility names, so trees beside the shelters whose crowns hang over the roofs, and trees on the paving, still stand on the phone map",
+  "needs": "the roof top of each facility node (the facility GLB's bounds, as Box3.setFromObject reads them) and each species' crown base in the drawn tier (spec.placement.base or the crown mesh's lowest point), so the replay can cut exactly the trees the detailed player cuts"
+ },
+ "hutB08Deck": {
+  "sheet": "angso-site-b08-map",
+  "mapRecord": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json, building B08 openMesh",
+  "reading": "The hut's record holds 672 vertices, 232 of them within 0.25 m of its reference level (its floor and the deck in front of the door), so the deck's faces are recorded; the phone map's picture shows none in front of the door, so either the map's ground stands over the planks there or the map leaves those faces out. Not yet measured which."
+ }
+}

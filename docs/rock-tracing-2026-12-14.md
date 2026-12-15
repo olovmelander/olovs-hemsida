@@ -49,6 +49,10 @@ The photo and laser work is `packages/course-geo/mapping/trace-rock.py`; it need
   unmapped gravel lot, a fenced court, a dirt pile and lawns in a building's shade round Johannesberg's manor, so
   lichen rock must also **stand up out of the ground**: the laser's ground model there lies 0.3 m above itself
   opened by a 16 m square (a glacier-scoured outcrop, a boulder or a clearance cairn).
+- **The newest summer is a leaf-on photo.** Lichen rock and outcrops are read from the newest year with a leaf-on
+  photo, never a leaf-out one: Ängsö's newest, of May 2023, shows a broadleaf wood's bare grey crowns, and read as
+  newest it took 958 areas (63,770 m²), mostly crowns. A leaf-out year still checks bare rock as every other year
+  does, which can only take rock away (15 December; Johannesberg's and Tjusta's newest is a leaf-on 2025).
 - **A slab is rock as a whole.** A gravel lot or yard, a court or a farm yard's stacks are as bright and grey as a
   slab, so every slab must be mottled across as granite is with its cracks and lichen (the spread of the summer
   photo's brightness over 1.1 m: granite 0.07-0.14, a gravel yard 0.02-0.035, grass 0.04), and grey in the spring
@@ -193,8 +197,38 @@ Worth a look later, not in this release:
 - **What fixed it.** Johannesberg draws its granite in the grey its ground review measured. Tjusta now takes the
   same grey: its traced rock reads a median of 90, 90, 86 on the 2025 photo, against Johannesberg's 87, 91, 86
   (`output/rock-proto/rock-colour.py`, the median inside the outlines).
-- **Still open.** Ängsö's, Bro Hof's and Upsala's mapped rock and every course's steep-slope rock are still drawn
-  in the blue-grey.
+- **Still open.** Bro Hof's and Upsala's mapped rock, and the steep-slope rock of every course without a measured grey,
+  are still drawn in the blue-grey. Ängsö's granite reads 81, 80, 82 on its 2019 photo and takes the same grey
+  (15 December).
 - **Before the next ground's rock is released,** do one of two things:
   - set the palette's rock to a measured granite grey (a shared change, with a full bake);
   - or give that ground its measured colour in its scenery module, as Tjusta has it.
+
+## Ängsö, 15 December
+
+Ängsö's photos are a leaf-on summer of 2019, a leaf-off spring of 2021, a leaf-out May of 2023 and a leaf-off April of
+2025; its laser scan is of 2021-03-20.
+
+| | Ängsö |
+|---|---|
+| Rock areas | 14 |
+| Rock | 924 m² |
+| Stones (from the laser) | 65 (3) |
+| Sheets | 5 |
+| Decisions (`notRock`) | 80 |
+| Last blind look: doubts, cannot-tells | 0, 2 |
+| Known faults | 1 |
+
+- **The rule that changed.** With the leaf-out May of 2023 read as its newest summer, the tracer took a broadleaf
+  wood's bare grey crowns as lichen rock: 958 areas, 63,770 m². It now reads lichen rock and outcrops from the newest
+  leaf-on year (2019), which left 267 areas on 71 sheets.
+- **The decisions.** On the first look at all 71 sheets the colour tests had taken canopy gaps in the woods, ground
+  felled since 2019, gardens and yards, and paths and the edges of play: 66 sheets are `notRock` boxes, and two small
+  rings take out a path and a cottage. What is left is the grey stones of two grazed meadows and three outcrops, on 5
+  sheets. The first blind look's two doubts and ten cannot-tells were also decided as `notRock` and traced again. That
+  was a second round, which the rule above advises against, since most were natural patches in shade. The second
+  blind look doubted nothing; its two cannot-tells were answered once, by the laser and as a known fault.
+- **Known fault.** One 36 m² outline on a reddish-brown mound in a grazed meadow (sheet t605312_6605952) may be a
+  heather-covered knoll or a clearance cairn rather than bare rock.
+- **The colour.** The granite reads 81, 80, 82 on the 2019 photo, a neutral grey, and takes Johannesberg's grey in
+  `scenery/angso.js`, as Tjusta's does.

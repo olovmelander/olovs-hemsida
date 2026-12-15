@@ -24,7 +24,9 @@ node tools/hard-ground-trace.mjs --ground <id> --apply [--write]           # the
 
 The rebuild runs it as its `hard-ground` step, after `rock` and before the stages (`tools/course-rebuild.mjs`); its
 quality step checks that every model carries the record and every pack draws it. A ground published by its own
-builder emits its packs after the apply (Johannesberg: `emit-pack.mjs` for each layout).
+builder emits its packs after the apply (Johannesberg: `emit-pack.mjs` for each layout). A builder that writes its model afresh takes
+the record itself, at its end: Ängsö's `reconcile.mjs` applies a looked record whose doubts are all answered, so an
+apply run after it is not lost at the next reconcile (15 December).
 
 The driver gathers the job from the published ground: each layout's builder model with any trace applied before
 taken out again, compiled as its pack is; the club's zone (its facility footprints, its range and practice greens,
@@ -47,6 +49,12 @@ The photo tool's docstring has each rule and its parameters. In short:
   laser keeps crowns and roofs out. Its highest return leaves whole rows of 1 m cells empty between scan lines, a
   third of them over Johannesberg's clubhouse, so each empty cell is filled from its neighbours first. A leaf-off photo cannot tell dormant grass from gravel: only the
   newest leaf-on photo decides.
+- **A facility's site is the club's ground, drawn by its campus.** A facility footprint of kind `site` (a car park's
+  hardstanding, a terrace, the range's mat strip, modelled with the campus) joins the zone as the club's ground and
+  is left alone as hard ground mapped already, never as a roof. A mapped car park a facility stands in for
+  (`sourceParkingIndices`) is never replaced: Ängsö's campus checks those car parks at load and falls back whole
+  when one has moved (`angso-facilities.test.mjs`). Traced as open ground on 15 December, the sites gave the trace
+  both clubhouse car parks, and the campus fell back.
 - **Never on ground mapped as something else:** buildings, played surfaces, the range, water and ditches, sand, the
   traced rock, hard ground already mapped (Johannesberg's reviewed yards), and the ground's `notHard` decisions.
 - **A car is hard ground, and so is the ground up to a wall.** Holes the size of a car are filled. A forecourt runs to
@@ -64,8 +72,12 @@ The photo tool's docstring has each rule and its parameters. In short:
   yard as traced; a decided ring (a row of bays along a road) takes every piece of the traced ground inside it, so a
   row that a tree's shade or the road's own corridor cuts in two is still one decision (the first blind look found the
   east track's upper bays with no car park). Detaljerad 3D parks
-  its cars there by its own rule. The mapped car parks in the zone are replaced only when the ground has decided its
-  own.
+  its cars there by its own rule. The mapped car parks round the club are replaced only once the ground has said where
+  its cars park: by decided car parks, or by a campus that draws the club's own (Ängsö). Round the club means more
+  than half inside the zone of the club's buildings, practice ground and decisions, not the car parks' own 20 m: that
+  reach holds every mapped car park, and it dropped two of Ängsö's a kilometre north of the clubhouse (15 December;
+  Johannesberg's three are replaced either way). A car park on grass (Ängsö's motorhomes on the range's east lawn) is
+  never replaced, nor read as a sample of bare ground: it is no hard ground for the trace to see.
 
 What was tried and dropped:
 - **Reading each parked car off the photo.** A row of cars and their shadows is one dark mass, and a white car is cut
@@ -83,7 +95,7 @@ beside it: `zone`, `notHard`, `warmHard` and `parking`, each with an id, the dat
 
 `--apply --write` writes the looked record into each layout's builder model (`<build>/course-model.json`):
 - the areas as hardstanding (`scenery.mappedFeatures`, `prov: 'hard-ground-trace'`);
-- the decided car parks as its parking (`infra.parking`), in place of the mapped car parks in the zone;
+- the decided car parks as its parking (`infra.parking`), in place of the mapped car parks round the club;
 - the ways' moved lines and read surfaces.
 
 What it replaces is kept in the model's `hardGroundTrace` stamp. Applying again, or after a new trace, therefore
@@ -98,7 +110,8 @@ with what is drawn (gravel yellow, asphalt blue, mapped ways red, moved ways cya
 the same photo bare, and an older photo. The second look is the `ring-reviewer` agent on the blind sheets: the photo
 with the hard ground in magenta, the ways in cyan and the car parks in yellow, beside the bare photo. Both sheets
 outline in orange the hard ground the ground had mapped already, which the trace leaves alone: without it both blind
-looks of 14 December doubted Johannesberg's mapped farmyards as missing. Its doubts bind:
+looks of 14 December doubted Johannesberg's mapped farmyards as missing. The blind sheet also draws, thin and orange, the mapped ways the trace
+leaves where they are: without them the blind look of 15 December doubted Ängsö's mapped roads and tracks as missing. Its doubts bind:
 answer each with a decision and a trace again, or with `--resolve` or `--fault`.
 
 A sheet is signed by what its own tile holds: the traced pixels by material, and the ways and car parks clipped to it.
@@ -136,6 +149,46 @@ Known faults (the doctor lists them):
 - the 15 m footpath from the hotel car park's bicycle rack is left as grass: the laser has crowns over half of it,
   and the rest is greener than the bare cut. A `warmHard` ring cannot help there (it waives the warmth test only),
   and no ruling paints ground the photo test cannot see.
+
+The republish moved both packs, and with them the pin of the phone map's tree record
+(`models/map-tree-placement/<slug>.json`). A record whose pin has moved is not used, so the map planted without
+its omissions and seats, and the blind course review found a pine through the range shelter's roof (the laser's
+return from that roof, which both modes keep out). The rebuild baked that record only on grounds with layer
+decisions; it now bakes it on every ground that has one. Run the rebuild's whole `quality` step after an apply,
+never a hand list of its commands: its gate (`check-course-quality.mjs --phase before-bake`) named every tree the
+stale record let through.
+
+## Ängsö, 15 December
+
+What a golfer sees round the clubhouse, the range and the camping ground beside them:
+
+| | Before (the builder's) | Traced |
+|---|---|---|
+| Hard ground (yards, paths, forecourts) | the campus model's own paving round the clubhouse, 8,344 m² in its six sites' rings, and around it the builder's mapped roads on grass | the campus's paving kept as it is, and 26 areas, 8,948 m², all gravel, round it: the paths round the clubhouse lawn and to the range, the yard at the clubhouse's north-east corner, the lane beside the north car park |
+| Car parks | 5 mapped car parks: the two the campus paves itself, two from OpenStreetMap a kilometre north, and the motorhomes' grass car park on the range's east lawn | all five kept as they are: no car park round the club is traced, and the trace takes none out |
+| Ways | as mapped | 13 of 67 moved onto the photo's; 4 roads redrawn as gravel |
+
+The newest leaf-on photo is of 2019, so the trace reads that summer; the 2025 photo, on the sheets, shows what changed.
+Five rules were put right on the way (all above): the campus model's `site` footprints were first taken as roofs; then,
+traced as open ground, they gave the trace both clubhouse car parks, which the campus checks at load, so the whole campus
+fell back (found by the full test run); then, taken whole as mapped ground, a site's frame (the south site's is 35,458 m²,
+of which the campus paves 3,632) hid the roads and paths round the clubhouse lawn, which a blind look found. And the car
+parks round the club were judged by a zone that held every mapped car park, so the two to the north were dropped, and
+the motorhomes' grass car park was taken out and served as a sample of bare ground. The blind sheets also did not draw
+the mapped ways the trace leaves where they are.
+
+The ground's judgement: 7 `notHard` rings (caravans on the range lawn, by a shed and at the camping ground, a fence
+along the south car park, the range building's dark roof and a slab beside it, and a strip where a building stands since
+2019). No car-park decisions: the campus draws the club's car parks, and the two points first decided for them were
+taken out.
+
+Six blind looks: two at all 28 sheets of the first trace, one at the five its rulings changed, one at the 18 that changed
+when the sites became the campus's, one at the eight that changed when only their paving did, and one at the 19 whose
+edges moved when the grass car park stopped being a sample of bare ground. The doubts the rulings
+did not settle were answered by the 2025 photo (the north car park, a materials yard in 2019, has marked bays now), by the
+club's zone (the yards of private houses and the camping ground lie outside it), by the mapped ways the blind sheets had
+not shown, and as known faults. Known faults: most of the course's cart paths are not mapped, so they stay rough; the
+mapped footpath to the clubhouse's north-east corner and the camping ground's service track lie 8-15 m off the photo's.
 
 A look that is shown only the sheets that changed keeps what was said of the others: their open doubts and the
 answers to what could not be told there (`keepUnnamedSheets` in `ring-review.mjs`, for the rock's looks as well).

@@ -17,23 +17,23 @@ the laser under every deck, a blind second look, and a decision file for every t
 | Greens, tee decks, fairways, bunkers | 18, 52, 18, 33 |
 | Waste areas | none |
 | Tee marks against the card | 90 marks, median 0.1 m, 75 within 5 m, worst 19.9 m (hole 14, Vit) |
-| Outlines looked at ring by ring | 2026-11-27: 144 rings, 0 redrawn |
-| A second, blind look at them | 2026-11-27: 15 doubts, 13 stand, 2 kept as faults; 5 it could not judge |
-| Tee decks on level ground in the terrain | 37 of 52 measured |
+| Outlines looked at ring by ring | 2026-12-14: 144 rings, 0 redrawn |
+| A second, blind look at them | 2026-12-14: 7 doubts, 4 stand, 3 kept as faults; 5 it could not judge |
+| Tee decks on level ground in the terrain | 40 of 52 measured |
 | Posters, prepared data, scorecard | 5, 4 of 4, yes |
 
 - **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2020-02-24 to 2021-04-10, photo 2025-04-24, laser 2021-03-20), 14 lakes and ponds, 17 creeks and ditches, 0 bridges. Generation `0327367adaf0`.
-- **The ground's age:** where the course is newer than the terrain under it, by what was measured. Ängsö 1 (1 bunker built or reshaped since the 2019-07-14 photo, 1 deck not on level ground); Ängsö 6 (1 bunker built or reshaped since the 2019-07-14 photo, 2 decks not on level ground). Tee decks only: Ängsö 2 (1), Ängsö 7 (2), Ängsö 8 (2), Ängsö 11 (1), Ängsö 12 (1), Ängsö 13 (1), Ängsö 14 (1), Ängsö 15 (1), Ängsö 18 (2). A deck that is not level is newer than the terrain or off its deck; both photo years say which. The older photo cannot say for 12 bunkers in shade.
-- **Sand:** the 2025-04-24 photo was read round every hole against the model's 33 bunkers and waste areas: 3 of them hold little sand or have sand outside their line, and 69 areas of bright sand are not in the model, 69 of those on nothing the map holds. Each has a verdict; 2 are kept as a fault.
-- **Trees:** automatic (234 object tiles, 256 stand tiles); not placed one by one.
+- **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tee decks only: Ängsö 1 (1), Ängsö 2 (1), Ängsö 6 (1), Ängsö 7 (2), Ängsö 8 (2), Ängsö 11 (1), Ängsö 13 (1), Ängsö 14 (1), Ängsö 15 (1), Ängsö 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
+- **Sand:** the 2025-04-24 photo was read round every hole against the model's 33 bunkers and waste areas: 3 of them hold little sand or have sand outside their line, and 69 areas of bright sand are not in the model, 69 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
+- **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning.; benchmark unavailable for r1. Its review has written no summary yet.
 - **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,653 triangles.
 - **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84653 exceeds advisory budget 80000.
-- **Release:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
+- **Release:** admitted on the blind review of 2026-12-15.
+- **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
-  - `angso-tee-18-4`: Rebuilt in 2019 (a deck under construction on 2019-07-14); today's ring covers the west half of the deck and the bank beside it, and the terrain under it slopes 17.5%. Redraw the ring on the deck from the 2025 photo at full scale (lm-review-back9-tees.json), rebuild, and measure it again with deck-ground.mjs.
-  - `angso-tee-12-1`: A path crosses the ring's north-west end on 2019-07-14 and runs past it on 2025-04-24, and the terrain under the ring slopes 11.1%: the ring takes in the path and the brook's bank as well as the deck. Redraw it on the deck east of the path from the 2025 photo at full scale (lm-review-back9-tees.json), rebuild, and measure it again with deck-ground.mjs.
-  - `sand-006`: A bunker of 38 m2 by a green east of hole 1's tees that belongs to no hole: a practice green and its bunker, on both photo years. The model has no practice green or bunker at all (scenery.greens and scenery.bunkers are empty). Add the practice area to the model's scenery from the 2025 photo, then rebuild the ground's surfaces.
-  - `sand-068`: A kidney-shaped bunker of 81 m2 by the clubhouse, 72 m from the 18th green, on both photo years: the practice bunker. Not in the model, which has no practice bunker. Add it to the model's scenery from the 2025 photo, then rebuild the ground's surfaces.
+  - `angso-mark-08-1`: Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
+  - `angso-mark-08-2`: Hole 8's Gul stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
+  - `angso-mark-09-1`: Hole 9's Vit (143 m) lies behind the reviewed deck, which ends at 137 m: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.
 <!-- /generated:summary -->
 
 ## What is known not to be right
@@ -48,20 +48,19 @@ the laser under every deck, a blind second look, and a decision file for every t
   photo years, and hole 9's Vit (143 m) lies behind the reviewed deck, which ends at 137 m. They stay September's
   unresolved virtual points and draw no tee markers. What would fix it: read the laser for a level platform at their
   card lengths (`deck-ground.mjs --around`), or the rounds (`tools/rounds-evidence.mjs`), whose extract is the owner's.
-- **Fifteen tee decks are not level in the terrain** (`deck-ground.json`; Bro Hof's decks mostly slope under 2%):
+- **Twelve tee decks are not level in the terrain** (`deck-ground.json`, 40 of 52 level; Bro Hof's decks mostly slope
+  under 2%):
   - newer than the terrain: hole 1's Vit (deck 1, the new back tee, 4.4%, built on ground felled after the laser of
     2021-03-20);
-  - the ring is off its deck, and both are kept as faults by the second look: 12-1 (Blå/Röd, 11.1%: the ring takes in a
-    path and the brook's bank) and 18-4 (Röd, 17.5%: the ring covers the west half of the deck and its bank);
-  - unsorted: 02-1 (Vit/Gul, 3.1%), 06-1 (Röd, 9.9%), 06-3 (Vit, 18.9%), 07-2 (Gul, 15.6%), 07-3 (Vit, 5.8%), 08-1 (no
-    colour, 6.6%), 08-2 (Blå, 3.9%), 11-3 (Vit, 2.5%), 13-3 (Vit, 2.1%), 14-2 (Blå, 5.8%), 15-2 (Gul/Blå, 2%), 18-1 (Vit,
-    12.6%). 06-2, 06-3 and 07-2 lie under crowns that the second look could not see through.
+  - unsorted: 02-1 (Vit/Gul, 3.1%), 06-1 (Röd, 9.9%), 07-2 (Gul, 15.6%), 07-3 (Vit, 5.8%), 08-1 (no colour, 6.6%), 08-2
+    (Blå, 3.9%), 11-3 (Vit, 2.5%), 13-3 (Vit, 2.1%), 14-2 (Blå, 5.8%), 15-2 (Gul/Blå, 2%), 18-1 (Vit, 12.6%). 07-2 lies
+    under crowns that the second look could not see through.
 
   Ängsö's decks keep the measured ground (`preserveTerrain`), so a ring that takes in a bank is drawn as a tilted tee.
-  What would fix it: redraw each ring that is off its deck in its review fragment (`lm-review-back9-tees.json` for 12-1 and 18-4)
-  from the 2025 photo at full scale (both need the pinned photo windows, which `lm-ortho-acquire.py` fetches again:
-  their pixels reproduce exactly, their TIFF containers do not, see below), and reshape the ground under a deck that is
-  newer than the terrain, which is a new ground generation and a bake.
+  What would fix it: read each deck's level platform off the laser (`deck-ground.mjs --platform`) and redraw its ring
+  in `angsobuild/mapping/surface-redraws.json`, as 12-1, 18-4, 03-2 and 06-3 were on 15 December, where the photos
+  show the deck on it; reshape the ground under a deck that is newer than the terrain, which is a new ground generation
+  and a bake.
 - **Six marks stand at the end of a deck too short for their card:** hole 1 Blå +9.6 m (the south end of the long strip),
   6 Röd +6.3 m, 13 Vit -5.2 m, 9 Blå +5.0 m, 8 Blå +4.8 m and 6 Blå +4.5 m. Each deck is the one the photos and the card
   agree on; the club's marker is somewhere on it.
@@ -79,14 +78,57 @@ the laser under every deck, a blind second look, and a decision file for every t
   segments that leave no good shot out: 64 of 334, 40 of the 6th's fence and all 24 of the 16th's right fence. Every
   other white run stands, the white-and-black stakes between the 5th and 6th among them. What would fix it: trace the
   fence itself from the photo (it shows as a line through the wood) and draw its stakes there.
-- **The practice area is missing.** The sand audit found two bunkers that belong to no hole, on both photo years: a 38 m2
-  bunker by a practice green east of hole 1's tees (`sand-006`) and an 81 m2 practice bunker by the clubhouse (`sand-068`).
-  The model has no practice green or bunker at all (`scenery.greens` and `scenery.bunkers` are empty). What would fix it:
-  add the practice area to the model's scenery from the 2025 photo, then rebuild the ground's surfaces. The audit reads
-  Ängsö's own tan sand (`sand` in `angsobuild/mapping/trace-config.json`, measured on the 33 bunkers); on the April photo
-  gravel, roofs and dormant ground share its colour, so it also named 67 areas that are not sand, each with its verdict.
-- **`angso-bunker-01-2`:** a small pale patch touches its south-west edge on the 2025 photo, beside what look like people;
-  the second look could not tell a missed piece of sand from a golf cart, and the 2019 photo shows nothing there.
+- **Most of the cart paths are not mapped, so they are drawn as rough.** The builder's map has 7 paths, 44 tracks and 16
+  roads, and few of the course's gravel cart paths are among them. The hard-ground trace draws only the club's own
+  ground and the mapped ways it follows out, so the cart paths beside holes far from the clubhouse stay rough (the blind
+  look of 15 December found four: past a green, beside a fairway in two places, and toward a forward tee); one past a
+  green inside the club's zone is drawn in four gravel pieces where it is open. What would fix it: trace the unmapped
+  cart paths beside play, from the photos and the laser, as the hard ground is traced. Where a traced way reaches the
+  end of the club's 150 m it ends in the rough (beside the 9th and left of the 18th green, the second look).
+- **Four small hard-ground misdraws, all minor:** the mapped footpath from the north to the clubhouse ends at its
+  north-east corner, about 15 m from where the photo's path meets the building, and the camping ground's service track
+  w519173720 is mapped about 8 m north of the red gravel road it serves, and a 15 m wedge stands where an unmapped field
+  track north of the range meets the club's zone. The campus model's own path by the practice green runs about 10 m
+  past the photo's bend onto grass (the blind look of 15 December saw it; the trace leaves the campus's paving alone). The yards of private houses and the camping
+  ground beyond the club's zone are left as the builder drew them, by rule.
+- **Dark dormers, open gables and a car park's edge in Detaljerad 3D.** The annex's small dormers are built with their
+  timber faces, front and cheeks, in the campus model's dark cladding (`model_clubhouse.py` `dormer()`, `dormer_dark`), so
+  in shade the fronts read black; an open gable end shows its roof's dark underside; and the large car park's draped
+  surface stands above the ground at its west edge as a dark skirt (the blind look of 15 December). What would fix it:
+  rebuild the campus models (`angsobuild/facilities/build_facility_models.py`) with the fronts and gable ends in the red
+  cladding. The builder pins its terrain input by checksum (`model-inputs.json`), and Lantmäteriet re-issued tile 660_60
+  on 14 September 2026, so the rebuild waits for the owner to approve re-pinning it.
+- **Dark columns among the far trees** on the 1st and right of the range (the blind look of 15 December): dark brown
+  shapes about twice a trunk's width, 60 to 150 m out, most likely one species' impostor drawn without its leaves.
+  Shared tree drawing, not Ängsö's data; the graphics change of 15 December did not add them (measured on Tjusta). What
+  would fix it: draw the 1st's approach with `?distanthero=0`, `?treeset=v1` and `?treemesh=full` to see which switch
+  changes them, then fix that drawing. The second look of 15 December found the same far band behind the 11th green
+  drawn as pale, washed-out crowns.
+- **The creeks show as pools and, from above, as dashes in Detaljerad 3D** (the second blind look of 15 December: in
+  front of the 9th green, along the 10th, 12th, 13th and 18th). The creeks traced off the laser are cut less than 0.25 m
+  deep in places (0.19-0.22 m for 8 m and 4 m in front of the 9th green), and every course draws a channel's water only
+  where its cut reaches 0.25 m (`stream-water.mjs`): 19 of the 20 dry gaps on Ängsö's creeks are this, one is a
+  crossing. Lätt 3D strokes the whole line. What would fix it: carry a creek's water across short shallow gaps, a shared
+  rule (every course baked again and Tjusta reviewed), or measure the shallow channels on the ground.
+- **Water over the shore wood west of the 5th and over a wet meadow south-east of the 7th:** Mälaren's bay is drawn past
+  its shore onto the shore plain where the alders stand, with the far sheet's blocky edge, and a level flat the laser
+  found in a wet meadow is drawn as a pond with its trees standing in it (the second blind look of 15 December; both
+  were in the first look's pictures). Neither is a traced body. What would fix it: trace the bay's shore
+  (`water-trace.mjs`) and decide the meadow not water (`water-decisions.json`).
+- **In Vinter the fairways' mowing stripes show through the snow** (shared): the mown passes tilt the ground's lighting
+  normal, and under winter's low sun that lights the snow in stripes (`?mow=0` takes them away; measured on the 1st). The
+  graphics session's fix fades the tilt by the snow's share (`snow.mjs`), released after Ängsö.
+- **On the phone map, trees beside the long shelter and the range shelter reach over their roofs** (the third blind
+  look of 15 December). Detaljerad 3D leaves out a tree whose crown hangs over a club building below its roof, or that
+  stands on the campus paving (`isFacilityTreeObstruction` in `scenery/angso.js`); the phone map's tree record leaves
+  out only trees whose trunk stands inside a building. What would fix it: replay the whole rule in the map's tree record
+  (`course-tree-draw-proof.mjs`), with each building's roof top from its model and each species' crown base.
+- **Hut B08's deck is missing on the phone map,** though its faces are in the map's building record; not yet measured
+  whether the map's ground stands over it or the faces are left out.
+- **The courtyard canopies' roofs (B05, B06) are a plain orange without the tiles** of the clubhouse beside them, and
+  one gable face draws black in shade: to be put right when the campus models are rebuilt.
+- **One rock outline may not be rock:** 36 m² on a reddish-brown mound in a grazed meadow (rock sheet t605312_6605952),
+  perhaps a heather-covered knoll or a clearance cairn.
 - **The trees are automatic,** the campus model is 84,653 triangles against an advisory 80,000, and the release is advisory
   with its frame pending control approval and the legacy imagery's rights open.
 
@@ -99,7 +141,18 @@ the laser under every deck, a blind second look, and a decision file for every t
   until tonight; Röd on the fairway at 386 m.
 - **Holes 13, 17 and 18 from Ora** (`tee=5`): the orange tees moved 20 to 34 m forward to their card lengths.
 - **Holes 5 and 14:** the lines that read long, and the most likely place for the next fault.
-- **Decks 12-1 and 18-4,** and the twelve unsorted decks above: a tee drawn on a bank shows as a tilted tee.
+- **Decks 12-1, 18-4, 03-2 and 06-3,** redrawn on their laser platforms on 15 December, and the eleven unsorted decks
+  above: a tee drawn on a bank shows as a tilted tee.
+- **The practice ground by the clubhouse:** the practice green and its two bunkers, new on 15 December, and the
+  car parks and forecourt round the clubhouse, drawn by the campus model, and the traced paths and roads round them.
+- **The 9th's brook in front of the green** (approach view): the brooks and ditches traced off the laser follow one
+  smooth line since 15 December; the brook's water was drawn as angular slabs along a line that zigzagged across its
+  trough. It still shows as three pools where its cut is shallow (see the creeks above).
+- **The club in Lätt 3D:** the club's buildings drawn from the models' own faces with every part (open carports and
+  shelters on posts, the dormers with their fronts and windows, the stair's railings, the hall's pitched roof), and the
+  car parks, the service yard and the restaurant's terrace painted as the campus model drapes them, and no tree
+  trunk inside a club building (its own tree record, baked since 15 December from the detailed course's planter: 74
+  trees it leaves out, 9 of them in the shelters, carports and sheds).
 - **The greens:** all 18 sit on the putting surface inside the collar on both spring photos (2023, 2025), September's
   hand tracing at its best.
 
@@ -113,24 +166,24 @@ an empty cell is no promise that the hole is right.
 
 | Hole | Name | Par | Index | Back tee | Decks | Bunkers | Beside it | Card | To look at | Open |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Lätt öppning | 4 | 10 | 386 m | 3 | 4 | creek | 9.6 m | Blå tee +9.6 m against the card; Vit deck not on level ground in the terrain (4.4% slope, 0.22 m off a plane); sand audit: `sand-006` is a fault; `angso-bunker-01-4` was 14% grass on the 2019-07-14 photo: built or reshaped since | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&karta=1) |
+| 1 | Lätt öppning | 4 | 10 | 386 m | 3 | 4 | creek | 9.6 m | Blå tee +9.6 m against the card; Vit deck not on level ground in the terrain (4.4% slope, 0.22 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=1&karta=1) |
 | 2 | Fint golfhål | 4 | 6 | 348 m | 3 | 2 | water, creek | 0.2 m | Vit/Gul deck not on level ground in the terrain (3.1% slope, 0.13 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=2&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=2&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=2&karta=1) |
 | 3 | Två klubbor i motvind | 3 | 8 | 179 m | 2 | 1 | water | 0.2 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=3&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=3&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=3&karta=1) |
 | 4 | Vattnet vid green | 4 | 2 | 337 m | 2 | 1 | creek | 0.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=4&karta=1) |
 | 5 | Det röda huset | 5 | 18 | 493 m | 3 | 0 |  | 16.4 m | Röd tee +16.4 m against the card | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=5&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=5&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=5&karta=1) |
-| 6 | Dammen i kröken | 4 | 16 | 337 m | 3 | 3 | water | 6.3 m | Röd tee +6.3 m against the card; Röd deck not on level ground in the terrain (9.9% slope, 0.11 m off a plane); Vit deck not on level ground in the terrain (18.9% slope, 0.09 m off a plane); `angso-bunker-06-2` was 18% grass on the 2019-07-14 photo: built or reshaped since | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&karta=1) |
+| 6 | Dammen i kröken | 4 | 16 | 337 m | 3 | 3 | water | 6.3 m | Röd tee +6.3 m against the card; Röd deck not on level ground in the terrain (9.9% slope, 0.11 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=6&karta=1) |
 | 7 | Banans längsta | 5 | 4 | 545 m | 4 | 2 | creek | 3.6 m | Gul deck not on level ground in the terrain (15.6% slope); Vit deck not on level ground in the terrain (5.8% slope) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=7&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=7&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=7&karta=1) |
 | 8 | Rakt fram | 4 | 14 | 344 m | 3 | 1 | creek | 9.7 m | Vit tee +9.7 m against the card; unused deck not on level ground in the terrain (6.6% slope); Blå deck not on level ground in the terrain (3.9% slope) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=8&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=8&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=8&karta=1) |
 | 9 | Vinden ovanför träden | 3 | 12 | 143 m | 2 | 2 | creek | 5.0 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=9&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=9&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=9&karta=1) |
 | 10 | Index 1 | 5 | 1 | 527 m | 2 | 1 | creek | 0.2 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=10&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=10&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=10&karta=1) |
-| 11 | Sex bunkrar | 4 | 17 | 340 m | 3 | 6 |  | 0.2 m | Vit deck not on level ground in the terrain (2.5% slope, 0.13 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=11&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=11&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=11&karta=1) |
-| 12 | En klubba längre | 3 | 9 | 169 m | 2 | 1 | creek | 0.7 m | Blå/Röd deck not on level ground in the terrain (11.1% slope); second look: `angso-tee-12-1` is a fault | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=12&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=12&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=12&karta=1) |
+| 11 | Sex bunkrar | 4 | 17 | 340 m | 3 | 6 |  | 1.7 m | Vit deck not on level ground in the terrain (2.5% slope, 0.13 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=11&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=11&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=11&karta=1) |
+| 12 | En klubba längre | 3 | 9 | 169 m | 2 | 1 | creek | 0.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=12&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=12&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=12&karta=1) |
 | 13 | Längsta par 4 | 4 | 5 | 426 m | 3 | 3 | creek | 5.2 m | Vit tee -5.2 m against the card; Vit deck not on level ground in the terrain (2.1% slope, 0.12 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=13&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=13&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=13&karta=1) |
 | 14 | Vänstra greenhalvan | 4 | 11 | 350 m | 3 | 1 |  | 19.9 m | Vit tee +19.9 m against the card; Blå deck not on level ground in the terrain (5.8% slope) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=14&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=14&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=14&karta=1) |
 | 15 | Över vattnet | 3 | 7 | 172 m | 3 | 1 | water | 0.0 m | Gul/Blå deck not on level ground in the terrain (2% slope, 0.11 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=15&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=15&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=15&karta=1) |
 | 16 | Rakt fram från tee | 4 | 13 | 338 m | 3 | 2 | water | 1.0 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=16&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=16&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=16&karta=1) |
 | 17 | Vatten hela vänstersidan | 4 | 3 | 358 m | 4 | 1 | water, creek | 2.6 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=17&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=17&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=17&karta=1) |
-| 18 | Över enen | 5 | 15 | 497 m | 4 | 1 | water, creek | 0.8 m | Vit deck not on level ground in the terrain (12.6% slope, 0.14 m off a plane); Röd deck not on level ground in the terrain (17.5% slope); second look: `angso-tee-18-4` is a fault; sand audit: `sand-068` is a fault | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=18&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=18&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=18&karta=1) |
+| 18 | Över enen | 5 | 15 | 497 m | 4 | 1 | water, creek | 0.8 m | Vit deck not on level ground in the terrain (12.6% slope, 0.14 m off a plane) | [tee](https://banvy.olovmelander.workers.dev/?bana=angso&hal=18&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=angso&hal=18&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=angso&hal=18&karta=1) |
 <!-- /generated:holes -->
 
 ## How each fault was found
@@ -141,10 +194,13 @@ an empty cell is no promise that the hole is right.
 | Hole 10's Röd stood on Blå's deck (53 m from its card); Blå had no deck; Ora was 84 m from its card | the card measure (`remaining()`, as the tracer measures) | 3 | the card column above |
 | 42 of 90 marks more than 5 m from their card length, most at a deck's centre or a schematic's fairway point | the card measure | 3 | the card column above (75 of 90 within 5 m now; the rest are listed) |
 | Holes 5 and 14 long by the same amount for every colour | the card measure, then the photos | 3 | this page; not fixed |
-| 15 tee decks not level in the terrain, two of them rings taking in a bank | `deck-ground.mjs` on the laser, then both photo years and the blind second look | 3 | `deck-ground.json` and its test; the two kept as faults in `ring-review.json` |
+| 15 tee decks not level in the terrain, two of them rings taking in a bank | `deck-ground.mjs` on the laser, then both photo years and the blind second look | 3 | `deck-ground.json` and its test; 12-1, 18-4, 03-2 and 06-3 redrawn on the laser's level platform (`deck-ground.mjs --platform`, `surface-redraws.json`, 15 December), so 40 of 52 are level |
 | Eleven forward decks rebuilt in 2019 and two decks on hole 1 built after the laser | the 2019 summer photo beside the 2025 one (the second look found the eleven unprompted) | 3 | `ring-review.json` (each answered) |
 | White stakes of the boar fence across holes 6 and 16: good shots onto their own ground called out of bounds in Spela | `out-of-bounds-shots.mjs` in the quality gate, merged from main the same night | 5 | the quality gate; `reconcile.mjs` refuses a model in which a good shot is out |
-| No practice green or bunker in the model, though both stand on every photo year | `audit-sand.py` with Ängsö's measured sand | 3 | `sand-audit.json` (kept as faults `sand-006`, `sand-068`) |
+| No practice green or bunker in the model, though both stand on every photo year | `audit-sand.py` with Ängsö's measured sand | 3 | the practice green and its two bunkers drawn from the photos in `surface-redraws.json` (15 December); `sand-audit.json` records `sand-006` and `sand-068` as drawn |
+| Bunker 01-2 missed the sand on its south-west face, and 06-2's north edge ran 1-1.5 m past it | the sand audit and the 2023 and 2025 photos | 3 | `surface-redraws.json`; a blind look at both (no doubt) |
+| The rock beside play was only what the builder had mapped; traced, it first took a broadleaf wood's bare crowns on the May 2023 photo as rock | `rock-trace.mjs` and its looks | 3 | the tracer reads lichen rock from the newest leaf-on photo (`trace-rock.py`) |
+| The hard-ground trace first kept the campus model's car-park sites out as roofs, then traced them as open ground and replaced the two car parks the campus draws and checks, so the whole campus fell back; it also dropped two car parks a kilometre north and the motorhomes' grass car park on the range's east lawn | the full test run (`angso-facilities.test.mjs`) and the trace's list of replaced car parks | 3 | a facility `site` is hard ground mapped already and its car parks are the facility's; a car park is replaced only inside the club's own zone, and never on grass (`hard-ground-trace.node-test.mjs`, `trace-hard-ground.py`) |
 | The sand audit named all 33 bunkers with Bro Hof's white-sand bands | the audit's own count, then the sand measured on the 2025 photo | 3 | `sand` in `trace-config.json` |
 | The catalogue row lost its startup and prepared records when the pack changed | the walkthrough's summary (prepared data 0 of 4) | 5 | `build-startup-packs.mjs` and the bakes; `check-prepared-startup.mjs` |
 | The map's land and the measured roofs were tied to the old pack | `map-shores.test.mjs` and `house-kit.test.mjs` | 5 | those tests |

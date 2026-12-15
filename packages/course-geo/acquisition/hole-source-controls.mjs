@@ -72,8 +72,16 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      new back deck; white stakes are taken out where good shots crossed them an odd number of times
      (the boar fence right of 6 and 16 lay across their play); decks, greens, bunkers and water are
      byte-identical. The
-     migration follows the model through the canonical migrator. */
-  angso: '1f3afae38df8dd25c79d53e25905ff52fe4d07bbf2ee744aaf38a6c4a77e7907',
+     migration follows the model through the canonical migrator.
+     2026-12-15: four tee decks redrawn on the laser's level platforms, the practice green and its two
+     bunkers drawn and bunkers 01-2 and 06-2 put on their sand (angsobuild/mapping/surface-redraws.json),
+     and the traced hard ground applied by reconcile.mjs (geo_data/course-v2/angso/hard-ground); greens,
+     fairways, water and the hole lines are unchanged.
+     Later that night: the brooks and ditches traced off the laser and the DTM follow one smooth line
+     (reconcile.mjs smoothTrace, the 9th's brook drawn as angular slabs in the first blind look); only
+     those stream lines change. Then the campus model's paved ground (sites S01, S02, S06, S07) goes into
+     the model as hardstanding, so the phone map paints it as Detaljerad 3D drapes it. */
+  angso: '1022be6fd6b83383ab7cd212e62391e8826c2d159a8ee43ed7635ea043876102',
   norrfallsviken: 'b6b65607904c8727b8789c85235ebf1278d2185990f558f6fae5099da975d15f',
   /* 2026-09-05: re-migrated by migrate-without-proj.mjs (Krüger series vs the
      committed cs2cs migration: worst 1.4 mm over 3,564 coordinates) after the

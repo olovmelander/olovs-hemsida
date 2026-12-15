@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "groundId": "angso",
+  "decidedOn": "2026-12-14",
+  "method": "Rings put right after the orthophoto review of 9 September, each on the evidence named: a tee deck the photo hides or a ring hung off its deck goes onto the level platform the laser of 2021-03-20 measures beside it (deck-ground.mjs --platform, kept inside the deck's extent on the four photo years); a fairway or bunker ring is cut or grown to the edge the four photo years agree on, or, where the sand has spread since, to the edge of the two newest; the practice area, which the model never had, is traced off the four photo years. Applied in reconcile.mjs after the review and before the tee decisions, which place each colour on the redrawn deck (make-tee-decisions.mjs).",
+  "sources": {
+    "photos": "angsobuild/run-ortho-intake.mjs: 2025-04-24, 2023-05-11, 2021-04-14, 2019-07-14 (angsobuild/cache/ortho, private)",
+    "laser": "angsobuild/mapping/trace-config.json terrain (2021-03-20 flight)",
+    "looks": "angsobuild/mapping/ring-review.json: the first look and the blind second look of 14 December 2026"
+  },
+  "redraws": [
+    {
+      "kind": "tee",
+      "reviewId": "lm-angso-18-physical-tee-04",
+      "ringId": "angso-tee-18-4",
+      "hole": 18,
+      "confidence": "high",
+      "ring": [
+        [
+          605377.5,
+          6605437.5
+        ],
+        [
+          605378.5,
+          6605433.5
+        ],
+        [
+          605380.5,
+          6605427.5
+        ],
+        [
+          605383.5,
+          6605427.5
+        ],
+        [
+          605385.5,
+          6605428.5
+        ],
+        [
+          605385.5,
+          6605431.5
+        ],
+        [
+          605382.5,
+          6605440.5
+        ],
+        [
+          605378.5,
+          6605440.5
+        ],
+        [
+          605377.5,
+          6605439.5
+        ],
+        [
+          605377.5,
+          6605437.5
+        ]
+      ],
+      "measured": {
+        "command": "node packages/course-geo/mapping/deck-ground.mjs --config angsobuild/mapping/trace-config.json --platform --seed 605381.2,6605433.2 --box 605376.5,6605426.5,605386.5,6605441.5",
+        "cells": 84,
+        "levelMetres": 10.34,
+        "spreadMetres": 0.11,
+        "slopePercent": 0.3,
+        "offPlaneMetres": 0.01
+      },
+      "why": "Built in 2019 (a bare pad under construction on 2019-07-14, mown on every photo since). The September ring covered the pad's west half and the hollow beside it, and the ground under it sloped 17.5%; the laser measures the pad as a platform at 10.34 m, 84 cells within 11 cm, the same raised rectangle the 2021, 2023 and 2025 photos show."
+    },
+    {
+      "kind": "tee",
+      "reviewId": "lm-angso-12-physical-tee-01",
+      "ringId": "angso-tee-12-1",
+      "hole": 12,
+      "confidence": "medium",
+      "ring": [
+        [
+          605572.5,
+          6606356.5
+        ],
+        [
+          605576.5,
+          6606352.5
+        ],
+        [
+          605579.5,
+          6606352.5
+        ],
+        [
+          605580.5,
+          6606354.5
+        ],
+        [
+          605581.5,
+          6606360.5
+        ],
+        [
+          605581.5,
+          6606361.5
+        ],
+        [
+          605579.5,
+          6606369.5
+        ],
+        [
+          605578.5,
+          6606371.5
+        ],
+        [
+          605577.5,
+          6606372.5
+        ],
+        [
+          605575.5,
+          6606372.5
+        ],
+        [
+          605573.5,
+          6606370.5
+        ],
+        [
+          605572.5,
+          6606368.5
+        ],
+        [
+          605572.5,
+          6606356.5
+        ]
+      ],
+      "measured": {
+        "command": "node packages/course-geo/mapping/deck-ground.mjs --config angsobuild/mapping/trace-config.json --platform --seed 605577.2,6606362.2 --box 605572.5,6606352.5,605581.5,6606373.5",
+        "cells": 142,
+        "levelMetres": 16.83,
+        "spreadMetres": 0.13,
+        "slopePercent": 2.1,
+        "offPlaneMetres": 0.03
+      },
+      "why": "The September ring lay on the bank between the path and the deck (11.1% under it), its north-west end on the path of 2019. East of it the laser measures a level platform at 16.83 m, 142 cells within 13 cm, at the foot of the rise; crowns and their shadows lie over it on every photo year, so the platform is the deck's evidence and the box keeps it off the rise."
+    },
+    {
+      "kind": "tee",
+      "reviewId": "lm-angso-03-physical-tee-02",
+      "ringId": "angso-tee-03-2",
+      "hole": 3,
+      "confidence": "high",
+      "ring": [
+        [
+          605872.5,
+          6604774.5
+        ],
+        [
+          605873.5,
+          6604762.5
+        ],
+        [
+          605875.5,
+          6604760.5
+        ],
+        [
+          605881.5,
+          6604758.5
+        ],
+        [
+          605892.5,
+          6604758.5
+        ],
+        [
+          605893.5,
+          6604761.5
+        ],
+        [
+          605893.5,
+          6604765.5
+        ],
+        [
+          605892.5,
+          6604773.5
+        ],
+        [
+          605891.5,
+          6604776.5
+        ],
+        [
+          605890.5,
+          6604777.5
+        ],
+        [
+          605872.5,
+          6604777.5
+        ],
+        [
+          605872.5,
+          6604774.5
+        ]
+      ],
+      "measured": {
+        "command": "node packages/course-geo/mapping/deck-ground.mjs --config angsobuild/mapping/trace-config.json --platform --seed 605882.2,6604768.2 --box 605872.5,6604758.5,605893.5,6604777.5",
+        "cells": 354,
+        "levelMetres": 2.08,
+        "spreadMetres": 0.14,
+        "slopePercent": 0.7,
+        "offPlaneMetres": 0.03
+      },
+      "why": "The blind second look doubted the ring's pointed west end on rough. The laser measures the deck as a raised platform at 2.08 m, 354 cells within 14 cm, standing half a metre over the ground round it, and the 2019 photo shows its mowing stripes over the same 21 x 19 m; the west end lay 5 m off it on the slope."
+    },
+    {
+      "kind": "tee",
+      "reviewId": "lm-angso-06-physical-tee-03",
+      "ringId": "angso-tee-06-3",
+      "hole": 6,
+      "confidence": "medium",
+      "ring": [
+        [
+          606098.5,
+          6604881.5
+        ],
+        [
+          606101.5,
+          6604877.5
+        ],
+        [
+          606105.5,
+          6604872.5
+        ],
+        [
+          606109.5,
+          6604872.5
+        ],
+        [
+          606109.5,
+          6604876.5
+        ],
+        [
+          606104.5,
+          6604885.5
+        ],
+        [
+          606103.5,
+          6604886.5
+        ],
+        [
+          606098.5,
+          6604883.5
+        ],
+        [
+          606098.5,
+          6604881.5
+        ]
+      ],
+      "measured": {
+        "command": "node packages/course-geo/mapping/deck-ground.mjs --config angsobuild/mapping/trace-config.json --platform --seed 606102.2,6604880.2 --box 606098.5,6604872.5,606109.5,6604889.5",
+        "cells": 94,
+        "levelMetres": 3.99,
+        "spreadMetres": 0.13,
+        "slopePercent": 0.4,
+        "offPlaneMetres": 0.03
+      },
+      "why": "Under crowns on every photo year; the September ring lay on a bank west of the deck (18.9% under it). The laser measures a level strip at 3.99 m, 94 cells within 13 cm, running south-east from the ring's east edge, and the 2023 photo shows mown grass on it between the crowns; the box keeps it to the deck's length."
+    },
+    {
+      "kind": "fairway",
+      "reviewId": "angso-11-fairway-01",
+      "ringId": "angso-fairway-11-1",
+      "hole": 11,
+      "confidence": "high",
+      "ring": [
+        [
+          605749.6,
+          6606079.52
+        ],
+        [
+          605758.72,
+          6606079.04
+        ],
+        [
+          605761.12,
+          6606073.76
+        ],
+        [
+          605758.24,
+          6606065.12
+        ],
+        [
+          605752.48,
+          6606053.12
+        ],
+        [
+          605743.84,
+          6606041.12
+        ],
+        [
+          605734.24,
+          6606031.04
+        ],
+        [
+          605726.56,
+          6606020
+        ],
+        [
+          605721.76,
+          6606006.56
+        ],
+        [
+          605718.88,
+          6605991.68
+        ],
+        [
+          605717.44,
+          6605975.84
+        ],
+        [
+          605715.52,
+          6605960.96
+        ],
+        [
+          605713.6,
+          6605944.64
+        ],
+        [
+          605712.16,
+          6605925.92
+        ],
+        [
+          605709.5,
+          6605922.5
+        ],
+        [
+          605705.5,
+          6605920.3
+        ],
+        [
+          605700.5,
+          6605919.6
+        ],
+        [
+          605695.5,
+          6605920.5
+        ],
+        [
+          605691,
+          6605923.5
+        ],
+        [
+          605687.8,
+          6605928
+        ],
+        [
+          605686.24,
+          6605932.64
+        ],
+        [
+          605685.28,
+          6605949.44
+        ],
+        [
+          605686.24,
+          6605966.72
+        ],
+        [
+          605689.12,
+          6605984
+        ],
+        [
+          605694.4,
+          6606001.28
+        ],
+        [
+          605700.64,
+          6606015.68
+        ],
+        [
+          605706.4,
+          6606030.08
+        ],
+        [
+          605712.64,
+          6606042.56
+        ],
+        [
+          605720.32,
+          6606053.12
+        ],
+        [
+          605727.52,
+          6606061.76
+        ],
+        [
+          605736.64,
+          6606070.88
+        ],
+        [
+          605744.8,
+          6606077.6
+        ],
+        [
+          605749.6,
+          6606079.52
+        ]
+      ],
+      "why": "The blind second look saw the fairway end in a rounded mowing edge and the ring run on about 45 m over rough and over deck 1 (Röd) to a point at 6605873. The mown fairway ends at about 6605919 on 2019-07-14 (its darker, striped turf) and on 2023-05-11; the ring now ends there in the same rounded edge, and the rough and the deck behind it are left out."
+    },
+    {
+      "kind": "bunker",
+      "reviewId": "angso-07-bunker-1",
+      "ringId": "angso-bunker-07-1",
+      "hole": 7,
+      "confidence": "high",
+      "ring": [
+        [
+          605946.24,
+          6605652.83
+        ],
+        [
+          605947.52,
+          6605656.03
+        ],
+        [
+          605951.68,
+          6605657.95
+        ],
+        [
+          605952.96,
+          6605660.83
+        ],
+        [
+          605953.6,
+          6605663.71
+        ],
+        [
+          605955.84,
+          6605664.67
+        ],
+        [
+          605957.76,
+          6605663.39
+        ],
+        [
+          605958.08,
+          6605659.87
+        ],
+        [
+          605958.4,
+          6605657.31
+        ],
+        [
+          605956.8,
+          6605655.39
+        ],
+        [
+          605953.28,
+          6605653.47
+        ],
+        [
+          605950.4,
+          6605651.23
+        ],
+        [
+          605949,
+          6605649.6
+        ],
+        [
+          605948.2,
+          6605648.3
+        ],
+        [
+          605947,
+          6605648
+        ],
+        [
+          605946.1,
+          6605648.9
+        ],
+        [
+          605945.9,
+          6605650.2
+        ],
+        [
+          605946.24,
+          6605652.83
+        ]
+      ],
+      "why": "The blind second look saw the sand run on past the ring's south-west corner. On 2021-04-14 and 2025-04-24 the sand's tip reaches about 2 m further south-west (to 605947, 6605648); the ring now takes it in. Its south edge, along the lip's shadow, stays."
+    },
+    {
+      "kind": "bunker",
+      "reviewId": "angso-01-bunker-2",
+      "ringId": "angso-bunker-01-2",
+      "hole": 1,
+      "confidence": "medium",
+      "ring": [
+        [
+          605581.76,
+          6604760.8
+        ],
+        [
+          605582.4,
+          6604762.56
+        ],
+        [
+          605584.48,
+          6604764
+        ],
+        [
+          605586.24,
+          6604763.84
+        ],
+        [
+          605588.16,
+          6604762.4
+        ],
+        [
+          605589.12,
+          6604760.32
+        ],
+        [
+          605589.28,
+          6604758.24
+        ],
+        [
+          605588.4,
+          6604756.4
+        ],
+        [
+          605586.8,
+          6604755.3
+        ],
+        [
+          605585.0,
+          6604754.5
+        ],
+        [
+          605583.2,
+          6604753.9
+        ],
+        [
+          605581.9,
+          6604754.5
+        ],
+        [
+          605581.3,
+          6604756.4
+        ],
+        [
+          605581.4,
+          6604758.6
+        ],
+        [
+          605581.76,
+          6604760.8
+        ]
+      ],
+      "why": "The blind second look saw a patch of the same sand outside the ring's lower-left side. On 2023-05-11 and 2025-04-24 pale sand runs about 1.5-2 m past the ring to the south and south-west, up the lip the laser shows 0.5-0.7 m above the bowl (a flashed face); on 2019 and 2021 that strip was grass. The newest photo is the tracing photo and wins, so the ring now takes the face in."
+    },
+    {
+      "kind": "bunker",
+      "reviewId": "angso-06-bunker-2",
+      "ringId": "angso-bunker-06-2",
+      "hole": 6,
+      "confidence": "high",
+      "ring": [
+        [
+          605985.87,
+          6605082.4
+        ],
+        [
+          605986.51,
+          6605083.36
+        ],
+        [
+          605988.74,
+          6605082.72
+        ],
+        [
+          605992.26,
+          6605080.48
+        ],
+        [
+          605996.1,
+          6605080.5
+        ],
+        [
+          606000.2,
+          6605081.3
+        ],
+        [
+          606004.3,
+          6605085.2
+        ],
+        [
+          606006.9,
+          6605086.9
+        ],
+        [
+          606009.53,
+          6605086.88
+        ],
+        [
+          606010.81,
+          6605084.96
+        ],
+        [
+          606009.21,
+          6605081.12
+        ],
+        [
+          606007.61,
+          6605077.92
+        ],
+        [
+          606005.69,
+          6605075.68
+        ],
+        [
+          606002.18,
+          6605075.36
+        ],
+        [
+          605998.66,
+          6605076.64
+        ],
+        [
+          605996.1,
+          6605075.68
+        ],
+        [
+          605994.5,
+          6605073.44
+        ],
+        [
+          605991.94,
+          6605074.08
+        ],
+        [
+          605989.38,
+          6605076.96
+        ],
+        [
+          605987.15,
+          6605079.2
+        ],
+        [
+          605985.87,
+          6605082.4
+        ]
+      ],
+      "why": "The blind second look saw a wedge of grass inside the ring's upper edge between the two lobes. On all four photo years the sand's north edge lies 1-1.5 m south of that line between E 605996 and 606007; the ring now follows the sand there, and the rest of it stays as reviewed."
+    }
+  ],
+  "practice": {
+    "why": "The sand audit (sand-006, sand-068) found two bunkers that belong to no hole, and the model had no practice area at all (scenery.greens and scenery.bunkers empty). Traced off the four photo years: the putting green east of hole 1's tees with its bunker, and the practice bunker by the clubhouse.",
+    "greens": [
+      {
+        "id": "angso-practice-green-1",
+        "confidence": "high",
+        "ring": [
+          [
+            605695.4,
+            6605027
+          ],
+          [
+            605695.11,
+            6605029.72
+          ],
+          [
+            605694.25,
+            6605032.25
+          ],
+          [
+            605692.88,
+            6605034.42
+          ],
+          [
+            605691.1,
+            6605036.09
+          ],
+          [
+            605689.03,
+            6605037.14
+          ],
+          [
+            605686.8,
+            6605037.5
+          ],
+          [
+            605684.57,
+            6605037.14
+          ],
+          [
+            605682.5,
+            6605036.09
+          ],
+          [
+            605680.72,
+            6605034.42
+          ],
+          [
+            605679.35,
+            6605032.25
+          ],
+          [
+            605678.49,
+            6605029.72
+          ],
+          [
+            605678.2,
+            6605027
+          ],
+          [
+            605678.49,
+            6605024.28
+          ],
+          [
+            605679.35,
+            6605021.75
+          ],
+          [
+            605680.72,
+            6605019.58
+          ],
+          [
+            605682.5,
+            6605017.91
+          ],
+          [
+            605684.57,
+            6605016.86
+          ],
+          [
+            605686.8,
+            6605016.5
+          ],
+          [
+            605689.03,
+            6605016.86
+          ],
+          [
+            605691.1,
+            6605017.91
+          ],
+          [
+            605692.88,
+            6605019.58
+          ],
+          [
+            605694.25,
+            6605021.75
+          ],
+          [
+            605695.11,
+            6605024.28
+          ],
+          [
+            605695.4,
+            6605027
+          ]
+        ],
+        "why": "An oval green of about 280 m2 east of hole 1's tees: paler mown turf in its collar on 2019-07-14, and the collar ring round it on 2021, 2023 and 2025; the laser measures it level at 5.5-5.8 m."
+      }
+    ],
+    "bunkers": [
+      {
+        "id": "angso-practice-bunker-1",
+        "auditId": "sand-006",
+        "confidence": "high",
+        "ring": [
+          [
+            605695.7,
+            6605011.6
+          ],
+          [
+            605695.55,
+            6605012.84
+          ],
+          [
+            605695.11,
+            6605013.95
+          ],
+          [
+            605694.42,
+            6605014.84
+          ],
+          [
+            605693.56,
+            6605015.4
+          ],
+          [
+            605692.6,
+            6605015.6
+          ],
+          [
+            605691.64,
+            6605015.4
+          ],
+          [
+            605690.78,
+            6605014.84
+          ],
+          [
+            605690.09,
+            6605013.95
+          ],
+          [
+            605689.65,
+            6605012.84
+          ],
+          [
+            605689.5,
+            6605011.6
+          ],
+          [
+            605689.65,
+            6605010.36
+          ],
+          [
+            605690.09,
+            6605009.25
+          ],
+          [
+            605690.78,
+            6605008.36
+          ],
+          [
+            605691.64,
+            6605007.8
+          ],
+          [
+            605692.6,
+            6605007.6
+          ],
+          [
+            605693.56,
+            6605007.8
+          ],
+          [
+            605694.42,
+            6605008.36
+          ],
+          [
+            605695.11,
+            6605009.25
+          ],
+          [
+            605695.55,
+            6605010.36
+          ],
+          [
+            605695.7,
+            6605011.6
+          ]
+        ],
+        "why": "The round bunker at the practice green's south-east edge, on all four photo years (38 m2 in the sand audit)."
+      },
+      {
+        "id": "angso-practice-bunker-2",
+        "auditId": "sand-068",
+        "confidence": "high",
+        "ring": [
+          [
+            605470.1,
+            6605064.9
+          ],
+          [
+            605471.2,
+            6605067.1
+          ],
+          [
+            605474.6,
+            6605068.3
+          ],
+          [
+            605479,
+            6605068.7
+          ],
+          [
+            605482.8,
+            6605069.3
+          ],
+          [
+            605485.6,
+            6605069.6
+          ],
+          [
+            605487,
+            6605068.7
+          ],
+          [
+            605487.1,
+            6605066.5
+          ],
+          [
+            605485.3,
+            6605064.8
+          ],
+          [
+            605482.1,
+            6605063.7
+          ],
+          [
+            605479,
+            6605062.8
+          ],
+          [
+            605476.5,
+            6605061.5
+          ],
+          [
+            605473.4,
+            6605060.6
+          ],
+          [
+            605471.2,
+            6605061.8
+          ],
+          [
+            605470.1,
+            6605063.4
+          ],
+          [
+            605470.1,
+            6605064.9
+          ]
+        ],
+        "why": "The kidney-shaped practice bunker by the clubhouse, 72 m from the 18th green, on all four photo years (81 m2 in the sand audit); its lip stands on the laser as a mound on its south side."
+      }
+    ]
+  }
+}

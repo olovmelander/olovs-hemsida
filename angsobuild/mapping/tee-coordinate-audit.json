@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "groundId": "angso",
-  "auditedAt": "2026-11-27T00:11:32.074Z",
+  "auditedAt": "2026-12-15T02:28:53.250Z",
   "purpose": "Separate numerical coordinate agreement from tee-platform association and procedural marker placement.",
   "independentProjection": "pyproj Transformer EPSG:4326 to EPSG:3006, always_xy=True; no fitted translation, scale or rotation",
-  "coordinateChecksPass": true,
+  "coordinateChecksPass": false,
   "markerPlacementChecksPass": true,
   "inputsSha256": {
-    "angsobuild/course-model.json": "56e3c03e4389f42647013ffcde26be7546ed33605b54578e8ce7e28949ce8abc",
+    "angsobuild/course-model.json": "8d54432e427a8cb18666d82abc3215d78d221a49c9b39c248925a800399bafb3",
     "angsobuild/mapping/orthophoto-review.json": "d09ddf3811bdab7c1bb6dcbbac0b4d6f41dbdd382e00a6dbf7727c02778d8a7c",
-    "angsobuild/mapping/tee-decisions.json": "396184815137dad017e39c567298e9ee0141d56111a38e2679eeaec102e0d62f",
-    "geo_data/course-v2/angso/migration/course-model.epsg3006.json": "1f3afae38df8dd25c79d53e25905ff52fe4d07bbf2ee744aaf38a6c4a77e7907",
-    "apps/golf/public/courses/index.json": "3b8c8aeabed8d6a19c7d4f140fbbcc43db2d2588ec8f1377fd9d0ba50ba4d102",
-    "apps/golf/public/courses/angso/pack.bin": "d6ad5ded63c24892d2e842f59d5d39596ce0f2484893fe319e08d56b4d152702",
-    "apps/golf/public/courses/v2-index.json": "bdc3a12c298027d15356fe7ac0ee658ab1281b4578652185a1afae0886b7b531",
-    "apps/golf/public/courses/angso/course-v2-bb77dd6e3b702a25e7e8976beb5bf9db233e2afaba96bc8220960b9190e1bad0.json": "bb77dd6e3b702a25e7e8976beb5bf9db233e2afaba96bc8220960b9190e1bad0",
-    "apps/golf/public/courses/angso/routing/079ec8fd0701c7e2464aaa517d5f7019e992762b08324192a51a7b5c319bd3a5.bvch": "079ec8fd0701c7e2464aaa517d5f7019e992762b08324192a51a7b5c319bd3a5",
-    "apps/golf/src/main.js": "f0d579ca1772387c588dde84d9f072f2053badc0d79af8f976156d1395dc7926",
+    "angsobuild/mapping/tee-decisions.json": "87718c26d07849dcd7f63b384bf42ee2ff97cbeec64201117e59eb63c485fb4b",
+    "geo_data/course-v2/angso/migration/course-model.epsg3006.json": "1022be6fd6b83383ab7cd212e62391e8826c2d159a8ee43ed7635ea043876102",
+    "apps/golf/public/courses/index.json": "d8702bc2a2fc7bc1d2708a880b16b30556dbc615527bcc578895fd26cbce6b3e",
+    "apps/golf/public/courses/angso/pack.bin": "e2d6325fb502bc2500fcc28ba294a46c326871a6164aac99121e82b0dc0c5f6d",
+    "apps/golf/public/courses/v2-index.json": "7618ecdbc58ead90dcd53c0f0f96181a6a7c147e3108c0bb9ddb2bb44b0f8df8",
+    "apps/golf/public/courses/angso/course-v2-4b74535823d30079f0764cbe1d9c325d7b5acfe5901b205a72e9312717f5e03d.json": "4b74535823d30079f0764cbe1d9c325d7b5acfe5901b205a72e9312717f5e03d",
+    "apps/golf/public/courses/angso/routing/a8c88480096c251af687b2dd270a3a4782979b49fa9912fcf902a7bd1347e78c.bvch": "a8c88480096c251af687b2dd270a3a4782979b49fa9912fcf902a7bd1347e78c",
+    "apps/golf/src/main.js": "1414d29755dc54ff0839f61f27a80902ac326b1c54efcc251958b2f090bdd032",
     "apps/golf/src/engine/tee-pads.mjs": "a392cbb3000f8964b769348d8b248f6f9f0b0ae392541d4a206fc6de630b4d44",
     "apps/golf/src/engine/tee-marker-placement.mjs": "1a736265de2b363b00f1a847eb19a85535220c299d03e30547c0edcac0f4330c",
     "apps/golf/src/engine/tee-view.mjs": "edeb4a03326c7b689f5f66da8a6dca4000e37028aef42ef1b671231217f19456",
     "apps/golf/src/engine/geodetic-frame.mjs": "cf22f4674f63930b40430eafe65908270d9d0d2e46d7517cd111c586ee350fd0",
     "apps/golf/src/engine/v2-angso-config.mjs": "84b89875730e93fa37a2632e674269aafd120cab66c44991f23d10f68589874d",
-    "angsobuild/check3d.mjs": "36d6f8c46911595c68c764253db5ac7ef14bf4a36ba2b57bf1fac9c0a4df8f3a"
+    "angsobuild/check3d.mjs": "8e54b50130a73e62903a9eb4786c10249900e7abb56a4df3a8d44dd2ac6b19c2"
   },
   "frame": {
     "origin": {
@@ -37,7 +37,7 @@
   },
   "summary": {
     "physicalPlatforms": 52,
-    "platformVerticesIncludingClosure": 630,
+    "platformVerticesIncludingClosure": 628,
     "references": 90,
     "referencesOnReviewedPlatforms": 67,
     "referencesOnGuideAssociatedFairway": 20,
@@ -67,14 +67,14 @@
       "maximum": 0.000745897,
       "rms": 0.000745655
     },
-    "maximumPadNativeResidualMetres": 0.000745898,
+    "maximumPadNativeResidualMetres": 21.307325588,
     "maximumPadRuntimeBridgeResidualMetres": 0.144350626,
     "referenceRuntimeBridgeResidualMetres": {
       "count": 90,
       "minimum": 0.000438734,
       "median": 0.018251117,
       "maximum": 0.142700398,
-      "rms": 0.046429325
+      "rms": 0.04642195
     },
     "renderedProceduralPairs": 87,
     "referencesWithNoDrawnPair": [
@@ -203,7 +203,7 @@
     },
     {
       "name": "all tee vertices reproduce independent native EPSG3006 within 2 mm",
-      "pass": true
+      "pass": false
     },
     {
       "name": "all tee vertices and references reproduce independent migration within 2 mm",
@@ -452,24 +452,24 @@
       "verticesIncludingClosure": 12,
       "nativeToModelMetres": {
         "count": 12,
-        "minimum": 0.00074531,
-        "median": 0.000745313,
-        "maximum": 0.000745315,
-        "rms": 0.000745313
+        "minimum": 1.749669165,
+        "median": 10.454565648,
+        "maximum": 21.307325588,
+        "rms": 12.446356911
       },
       "modelToMigrationMetres": {
         "count": 12,
-        "minimum": 0.000254684,
-        "median": 0.000254687,
-        "maximum": 0.00025469,
-        "rms": 0.000254687
+        "minimum": 0.000254682,
+        "median": 0.000254686,
+        "maximum": 0.000254691,
+        "rms": 0.000254686
       },
       "exactProjectionToRuntimeBridgeMetres": {
         "count": 12,
-        "minimum": 0.027972272,
-        "median": 0.030404429,
-        "maximum": 0.032901193,
-        "rms": 0.030532705
+        "minimum": 0.028667143,
+        "median": 0.031531142,
+        "maximum": 0.033223222,
+        "rms": 0.031111677
       },
       "preserveTerrain": true
     },
@@ -676,24 +676,24 @@
       "verticesIncludingClosure": 9,
       "nativeToModelMetres": {
         "count": 9,
-        "minimum": 0.000745341,
-        "median": 0.000745345,
-        "maximum": 0.000745349,
-        "rms": 0.000745345
+        "minimum": 3.220344601,
+        "median": 8.101529398,
+        "maximum": 11.942954921,
+        "rms": 8.203727019
       },
       "modelToMigrationMetres": {
         "count": 9,
         "minimum": 0.000254652,
-        "median": 0.000254655,
-        "maximum": 0.00025466,
-        "rms": 0.000254655
+        "median": 0.000254652,
+        "maximum": 0.000254659,
+        "rms": 0.000254654
       },
       "exactProjectionToRuntimeBridgeMetres": {
         "count": 9,
-        "minimum": 0.062254433,
-        "median": 0.062831897,
-        "maximum": 0.064050801,
-        "rms": 0.063050629
+        "minimum": 0.062735755,
+        "median": 0.063639675,
+        "maximum": 0.065781366,
+        "rms": 0.063969679
       },
       "preserveTerrain": true
     },
@@ -1096,24 +1096,24 @@
       "verticesIncludingClosure": 13,
       "nativeToModelMetres": {
         "count": 13,
-        "minimum": 0.000745786,
-        "median": 0.00074579,
-        "maximum": 0.000745793,
-        "rms": 0.000745789
+        "minimum": 7.15925766,
+        "median": 14.993717155,
+        "maximum": 19.476490316,
+        "rms": 14.620736267
       },
       "modelToMigrationMetres": {
         "count": 13,
-        "minimum": 0.000254206,
+        "minimum": 0.000254207,
         "median": 0.00025421,
-        "maximum": 0.000254214,
-        "rms": 0.00025421
+        "maximum": 0.000254215,
+        "rms": 0.000254211
       },
       "exactProjectionToRuntimeBridgeMetres": {
         "count": 13,
-        "minimum": 0.020271057,
-        "median": 0.021934709,
-        "maximum": 0.02347616,
-        "rms": 0.021930532
+        "minimum": 0.018775601,
+        "median": 0.019887933,
+        "maximum": 0.021102711,
+        "rms": 0.019922456
       },
       "preserveTerrain": true
     },
@@ -1681,27 +1681,27 @@
       "hole": 18,
       "reviewId": "lm-angso-18-physical-tee-04",
       "sourceKey": "angso-18-hole",
-      "verticesIncludingClosure": 12,
+      "verticesIncludingClosure": 10,
       "nativeToModelMetres": {
-        "count": 12,
-        "minimum": 0.000745513,
-        "median": 0.000745517,
-        "maximum": 0.000745518,
-        "rms": 0.000745516
+        "count": 10,
+        "minimum": 1.933964757,
+        "median": 6.69932497,
+        "maximum": 14.639418604,
+        "rms": 8.367241361
       },
       "modelToMigrationMetres": {
-        "count": 12,
-        "minimum": 0.000254482,
-        "median": 0.000254484,
-        "maximum": 0.000254488,
+        "count": 10,
+        "minimum": 0.00025448,
+        "median": 0.000254485,
+        "maximum": 0.000254486,
         "rms": 0.000254484
       },
       "exactProjectionToRuntimeBridgeMetres": {
-        "count": 12,
-        "minimum": 0.012700956,
-        "median": 0.013047261,
-        "maximum": 0.013246837,
-        "rms": 0.013000668
+        "count": 10,
+        "minimum": 0.012371285,
+        "median": 0.012854082,
+        "maximum": 0.012987636,
+        "rms": 0.012751599
       },
       "preserveTerrain": true
     }
@@ -2343,12 +2343,12 @@
       "teeName": "Vit",
       "defaultSelected": false,
       "coordinate": [
-        176.2522397175826,
-        687.9951576250855
+        176.74933699755917,
+        686.9993122521921
       ],
       "projectedEpsg3006": [
-        605885.950000023,
-        6604764.069254688
+        605886.420000023,
+        6604765.079254687
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-platform",
@@ -2356,10 +2356,10 @@
       "selectedPadReviewId": "lm-angso-03-physical-tee-02",
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        605885.95,
-        6604764.07
+        605886.42,
+        6604765.08
       ],
-      "teeDecisionToModelMetres": 0.000745312,
+      "teeDecisionToModelMetres": 0.000745313,
       "nativeReferenceEpsg3006": null,
       "nativeReferenceToModelMetres": null,
       "retainedOriginalReference": false,
@@ -2367,8 +2367,8 @@
       "guideAssociatedFairway": false,
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
-      "modelToMigrationMetres": 0.000254688,
-      "exactProjectionToRuntimeBridgeMetres": 0.03168832,
+      "modelToMigrationMetres": 0.000254687,
+      "exactProjectionToRuntimeBridgeMetres": 0.031737062,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": true,
       "insideReferenceSurface": true,
@@ -2376,21 +2376,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          175.1601608072034,
-          690.3546837752913
+          175.68559980959748,
+          689.3717504905762
         ],
         [
-          177.3443186279618,
-          685.6356314748798
+          177.81307418552086,
+          684.626874013808
         ]
       ],
       "proceduralBallClearanceMetres": [
-        3.22593302,
-        2.891819564
+        4.175157693,
+        5.774340223
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        3.22593302,
-        2.891819564
+        4.175157693,
+        5.774340223
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -2406,12 +2406,12 @@
       "teeName": "Gul",
       "defaultSelected": true,
       "coordinate": [
-        168.75470345624987,
-        685.2534884697633
+        169.99991227077777,
+        682.4989694730484
       ],
       "projectedEpsg3006": [
-        605878.360000023,
-        6604766.599254687
+        605879.530000023,
+        6604769.389254689
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-platform",
@@ -2419,10 +2419,10 @@
       "selectedPadReviewId": "lm-angso-03-physical-tee-02",
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        605878.36,
-        6604766.6
+        605879.53,
+        6604769.39
       ],
-      "teeDecisionToModelMetres": 0.000745312,
+      "teeDecisionToModelMetres": 0.00074531,
       "nativeReferenceEpsg3006": null,
       "nativeReferenceToModelMetres": null,
       "retainedOriginalReference": false,
@@ -2430,8 +2430,8 @@
       "guideAssociatedFairway": false,
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
-      "modelToMigrationMetres": 0.000254687,
-      "exactProjectionToRuntimeBridgeMetres": 0.03016105,
+      "modelToMigrationMetres": 0.000254689,
+      "exactProjectionToRuntimeBridgeMetres": 0.030274938,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": true,
       "insideReferenceSurface": true,
@@ -2439,21 +2439,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          167.66262454587067,
-          687.613014619969
+          168.93617508281608,
+          684.8714077114325
         ],
         [
-          169.84678236662907,
-          682.8939623195575
+          171.06364945873946,
+          680.1265312346643
         ]
       ],
       "proceduralBallClearanceMetres": [
-        2.255438148,
-        2.765302135
+        5.373388846,
+        5.704378002
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        2.255438148,
-        2.765302135
+        5.373388846,
+        5.704378002
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -2502,21 +2502,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          124.94196519853989,
-          662.7815108051622
+          124.96891675501536,
+          662.7950825277878
         ],
         [
-          127.09110588541134,
-          658.1381158975694
+          127.0627641629938,
+          658.125203809391
         ]
       ],
       "proceduralBallClearanceMetres": [
-        0.199909137,
-        0.728739875
+        0.199822589,
+        0.730767306
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.199909137,
-        0.728739875
+        0.199822589,
+        0.730767306
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -2565,21 +2565,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          122.24040717271515,
-          661.4308137993703
+          122.2661399904676,
+          661.4437761896298
         ],
         [
-          124.34181071768452,
-          656.8905589062797
+          124.31346899526699,
+          656.8776468181013
         ]
       ],
       "proceduralBallClearanceMetres": [
-        0.199909137,
-        0.789314319
+        0.199822589,
+        0.785572027
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.199909137,
-        0.789314319
+        0.199822589,
+        0.785572027
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -2628,21 +2628,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          96.4077768852893,
-          653.8629095884528
+          96.43611860770683,
+          653.8758216766312
         ],
         [
-          98.59193470604772,
-          649.1438572880413
+          98.56359298363019,
+          649.1309451998629
         ]
       ],
       "proceduralBallClearanceMetres": [
-        -22.030913858,
-        -20.794110509
+        -22.001667863,
+        -20.825052425
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.629104956,
-        3.830333794
+        0.610926244,
+        3.857085235
       ],
       "proceduralBallCentresInsidePlatforms": false,
       "proceduralBallFootprintsInsidePlatforms": false,
@@ -3288,12 +3288,12 @@
       "teeName": "Vit",
       "defaultSelected": false,
       "coordinate": [
-        392.4996150552448,
-        578.2458455437163
+        394.00310108914005,
+        576.248637665559
       ],
       "projectedEpsg3006": [
-        606099.530000024,
-        6604879.949254656
+        606100.980000024,
+        6604881.989254656
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-platform",
@@ -3301,8 +3301,8 @@
       "selectedPadReviewId": "lm-angso-06-physical-tee-03",
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        606099.53,
-        6604879.95
+        606100.98,
+        6604881.99
       ],
       "teeDecisionToModelMetres": 0.000745344,
       "nativeReferenceEpsg3006": null,
@@ -3313,7 +3313,7 @@
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
       "modelToMigrationMetres": 0.000254656,
-      "exactProjectionToRuntimeBridgeMetres": 0.063250958,
+      "exactProjectionToRuntimeBridgeMetres": 0.063326221,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": true,
       "insideReferenceSurface": true,
@@ -3321,21 +3321,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          390.8660833554287,
-          580.2686095402557
+          392.72022866077816,
+          578.0475692784478
         ],
         [
-          394.0342705175734,
-          576.3455176733479
+          395.51270023236515,
+          574.1317743192908
         ]
       ],
       "proceduralBallClearanceMetres": [
-        1.74879439,
-        0.19984438
+        0.188752689,
+        1.464746411
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        1.74879439,
-        0.19984438
+        0.188752689,
+        1.464746411
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -3384,21 +3384,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          382.11516891667685,
-          562.5225230942253
+          382.23910147326785,
+          562.6166224439542
         ],
         [
-          385.38223231630906,
-          558.4769951011465
+          385.25829975971806,
+          558.3828957514177
         ]
       ],
       "proceduralBallClearanceMetres": [
-        0.503799474,
-        0.475014544
+        0.518117034,
+        0.483493351
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.503799474,
-        0.475014544
+        0.518117034,
+        0.483493351
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -3447,20 +3447,20 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          378.8635388962279,
-          559.2707508751046
+          378.9874714528189,
+          559.3648502248334
         ],
         [
-          381.5298474322226,
-          555.9691235415897
+          381.34323497471956,
+          556.0614372132617
         ]
       ],
       "proceduralBallClearanceMetres": [
-        0.18972533,
+        0.250150152,
         0.15
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.18972533,
+        0.250150152,
         0.15
       ],
       "proceduralBallCentresInsidePlatforms": true,
@@ -5061,12 +5061,12 @@
       "teeName": "Ora",
       "defaultSelected": false,
       "coordinate": [
-        25.501876706427172,
-        -472.0035155217113
+        24.998923044226686,
+        -473.99750314840503
       ],
       "projectedEpsg3006": [
-        605702.210000023,
-        6605919.929254344
+        605701.650000023,
+        6605921.909254341
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-fairway",
@@ -5074,10 +5074,10 @@
       "selectedPadReviewId": null,
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        605702.21,
-        6605919.93
+        605701.65,
+        6605921.91
       ],
-      "teeDecisionToModelMetres": 0.000745656,
+      "teeDecisionToModelMetres": 0.000745659,
       "nativeReferenceEpsg3006": null,
       "nativeReferenceToModelMetres": null,
       "retainedOriginalReference": false,
@@ -5085,30 +5085,30 @@
       "guideAssociatedFairway": true,
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
-      "modelToMigrationMetres": 0.000254344,
-      "exactProjectionToRuntimeBridgeMetres": 0.003836818,
+      "modelToMigrationMetres": 0.000254341,
+      "exactProjectionToRuntimeBridgeMetres": 0.003789228,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": false,
       "insideReferenceSurface": true,
-      "nearestPlatformEdgeMetres": 32.875373252,
+      "nearestPlatformEdgeMetres": 34.864402407,
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          22.90427829116225,
-          -472.11524051002266
+          22.401324628961767,
+          -474.1092281367164
         ],
         [
-          28.099475121692095,
-          -471.8917905333999
+          27.596521459491605,
+          -473.88577816009365
         ]
       ],
       "proceduralBallClearanceMetres": [
-        -33.04400755,
-        -32.911911186
+        -35.067097449,
+        -34.85501093
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        11.858918286,
-        6.819389338
+        2.052324205,
+        1.72809267
       ],
       "proceduralBallCentresInsidePlatforms": false,
       "proceduralBallFootprintsInsidePlatforms": false,
@@ -5250,12 +5250,12 @@
       "teeName": "Blå",
       "defaultSelected": false,
       "coordinate": [
-        -91.24667352633311,
-        -912.2505741041678
+        -87.24829530541123,
+        -917.7472762301494
       ],
       "projectedEpsg3006": [
-        605572.870000023,
-        6606356.929254211
+        605576.720000023,
+        6606362.539254209
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-platform",
@@ -5263,10 +5263,10 @@
       "selectedPadReviewId": "lm-angso-12-physical-tee-01",
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        605572.87,
-        6606356.93
+        605576.72,
+        6606362.54
       ],
-      "teeDecisionToModelMetres": 0.000745788,
+      "teeDecisionToModelMetres": 0.000745791,
       "nativeReferenceEpsg3006": null,
       "nativeReferenceToModelMetres": null,
       "retainedOriginalReference": false,
@@ -5274,8 +5274,8 @@
       "guideAssociatedFairway": false,
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
-      "modelToMigrationMetres": 0.000254212,
-      "exactProjectionToRuntimeBridgeMetres": 0.020837622,
+      "modelToMigrationMetres": 0.000254209,
+      "exactProjectionToRuntimeBridgeMetres": 0.019975744,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": true,
       "insideReferenceSurface": true,
@@ -5283,21 +5283,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          -92.39829976095034,
-          -911.0378848952697
+          -89.03869370599162,
+          -915.8619450743046
         ],
         [
-          -89.45627512575273,
-          -914.1359052600126
+          -85.45789690483085,
+          -919.6326073859942
         ]
       ],
       "proceduralBallClearanceMetres": [
-        0.176834697,
-        0.181766912
+        2.474920623,
+        2.223024732
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.176834697,
-        0.181766912
+        2.474920623,
+        2.223024732
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -5313,12 +5313,12 @@
       "teeName": "Röd",
       "defaultSelected": false,
       "coordinate": [
-        -91.00253567615589,
-        -915.2533754800459
+        -86.25130929689757,
+        -921.2488006804731
       ],
       "projectedEpsg3006": [
-        605573.030000023,
-        6606359.939254212
+        605577.620000023,
+        6606366.069254208
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-platform",
@@ -5326,10 +5326,10 @@
       "selectedPadReviewId": "lm-angso-12-physical-tee-01",
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        605573.03,
-        6606359.94
+        605577.62,
+        6606366.07
       ],
-      "teeDecisionToModelMetres": 0.000745788,
+      "teeDecisionToModelMetres": 0.000745792,
       "nativeReferenceEpsg3006": null,
       "nativeReferenceToModelMetres": null,
       "retainedOriginalReference": false,
@@ -5337,8 +5337,8 @@
       "guideAssociatedFairway": false,
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
-      "modelToMigrationMetres": 0.000254212,
-      "exactProjectionToRuntimeBridgeMetres": 0.020843763,
+      "modelToMigrationMetres": 0.000254208,
+      "exactProjectionToRuntimeBridgeMetres": 0.019803027,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": true,
       "insideReferenceSurface": true,
@@ -5346,21 +5346,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          -92.79293407673627,
-          -913.368044324201
+          -88.04170769747796,
+          -919.3634695246283
         ],
         [
-          -90.44877402228494,
-          -915.836499380635
+          -84.46091089631719,
+          -923.1341318363179
         ]
       ],
       "proceduralBallClearanceMetres": [
-        1.772353056,
-        0.194268452
+        3.37314423,
+        0.497054134
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        1.772353056,
-        0.194268452
+        3.37314423,
+        0.497054134
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -5405,7 +5405,7 @@
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": false,
       "insideReferenceSurface": true,
-      "nearestPlatformEdgeMetres": 56.528535942,
+      "nearestPlatformEdgeMetres": 64.340486492,
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
@@ -5418,8 +5418,8 @@
         ]
       ],
       "proceduralBallClearanceMetres": [
-        -56.598768548,
-        -56.577823839
+        -64.709202143,
+        -64.055579623
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
         1.687452288,
@@ -7203,12 +7203,12 @@
       "teeName": "Röd",
       "defaultSelected": false,
       "coordinate": [
-        -312.4958993957815,
-        0.2522409222501665
+        -311.0006150376691,
+        -0.7455824779810882
       ],
       "projectedEpsg3006": [
-        605376.900000022,
-        6605438.099254481
+        605378.370000022,
+        6605439.139254482
       ],
       "sourceIdentity": "guide-orthophoto-correspondence",
       "sourcePosition": "card-length-on-reviewed-platform",
@@ -7216,10 +7216,10 @@
       "selectedPadReviewId": "lm-angso-18-physical-tee-04",
       "explicitReviewDecision": "tee-decision",
       "teeDecisionEpsg3006": [
-        605376.9,
-        6605438.1
+        605378.37,
+        6605439.14
       ],
-      "teeDecisionToModelMetres": 0.000745519,
+      "teeDecisionToModelMetres": 0.000745517,
       "nativeReferenceEpsg3006": null,
       "nativeReferenceToModelMetres": null,
       "retainedOriginalReference": false,
@@ -7227,8 +7227,8 @@
       "guideAssociatedFairway": false,
       "modelToPackMetres": 0,
       "packToRuntimeMetres": 0,
-      "modelToMigrationMetres": 0.00025448,
-      "exactProjectionToRuntimeBridgeMetres": 0.013034676,
+      "modelToMigrationMetres": 0.000254482,
+      "exactProjectionToRuntimeBridgeMetres": 0.012907995,
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": true,
       "insideReferenceSurface": true,
@@ -7236,21 +7236,21 @@
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
-          -311.08342312492505,
-          -0.20651205460920607
+          -308.52777118552063,
+          -1.5487283444908362
         ],
         [
-          -314.3133359207391,
-          0.8425194517235746
+          -311.68678404257986,
+          -0.5227241686938382
         ]
       ],
       "proceduralBallClearanceMetres": [
-        0.190297675,
-        0.15
+        0.486947485,
+        0.188412637
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
-        0.190297675,
-        0.15
+        0.486947485,
+        0.188412637
       ],
       "proceduralBallCentresInsidePlatforms": true,
       "proceduralBallFootprintsInsidePlatforms": true,
@@ -7295,7 +7295,7 @@
       "cameraToRuntimeReferenceMetres": 0,
       "insideReviewedPlatform": false,
       "insideReferenceSurface": true,
-      "nearestPlatformEdgeMetres": 50.269236088,
+      "nearestPlatformEdgeMetres": 50.151435471,
       "markerPairRendered": true,
       "proceduralBallCentres": [
         [
@@ -7308,8 +7308,8 @@
         ]
       ],
       "proceduralBallClearanceMetres": [
-        -50.208789408,
-        -50.424599633
+        -49.83005073,
+        -50.525320947
       ],
       "proceduralBallReferenceSurfaceClearanceMetres": [
         4.973406599,
@@ -7382,7 +7382,7 @@
     {
       "hole": 3,
       "pointIndex": 0,
-      "modelToMigrationMetres": 0.000254688,
+      "modelToMigrationMetres": 0.000254687,
       "migrationToPublishedRoutingMetres": 0
     },
     {

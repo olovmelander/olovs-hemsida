@@ -1,0 +1,7735 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-strata-census",
+ "groundId": "angso",
+ "reviewId": "review-2026-12-14",
+ "note": "detector-neutral: 1 m local maxima >= 3 m of the pit-free CHM smoothed by 0.3 m (the reference panels' numbering filter). Apexes, not trees; strata guide the choice of reference windows and are never scores.",
+ "innerWindowEpsg3006": [
+  604897.5,
+  6604185.5,
+  606433.5,
+  6607257.5
+ ],
+ "laser": {
+  "label": "21C036 2021-03-20 leaf-off",
+  "firstReturnsPerSquareMetre": 1.867,
+  "emptyCellFraction050": 0.6208
+ },
+ "leafOffPhoto": {
+  "campaign": "2021",
+  "date": "2021-04-14",
+  "daysFromLaser": 25
+ },
+ "rules": {
+  "stratum": "share of CHM >= 3 m in a 16 m square round the apex: isolated < 0.2, group < 0.45, edge < 0.75, closed otherwise",
+  "leafOff": "vegetated share of the leaf-off crown disc (1.5 + 0.15 h m): conifer-like >= 0.5, leafless < 0.2, mixed between",
+  "play": "near within 90 m of any hole line or practice area of angso"
+ },
+ "apexes": 75627,
+ "closedShare": 0.44,
+ "byStratum": {
+  "isolated": {
+   "apexes": 4674,
+   "near": 734,
+   "conifer-like": 839,
+   "mixed": 422,
+   "leafless": 3413,
+   "unknown": 0
+  },
+  "group": {
+   "apexes": 13021,
+   "near": 3409,
+   "conifer-like": 1942,
+   "mixed": 1308,
+   "leafless": 9771,
+   "unknown": 0
+  },
+  "edge": {
+   "apexes": 24685,
+   "near": 6966,
+   "conifer-like": 5045,
+   "mixed": 2615,
+   "leafless": 17025,
+   "unknown": 0
+  },
+  "closed": {
+   "apexes": 33247,
+   "near": 7078,
+   "conifer-like": 14183,
+   "mixed": 2371,
+   "leafless": 16693,
+   "unknown": 0
+  }
+ },
+ "suggestions": {
+  "isolated": [
+   {
+    "bbox": [
+     605797.5,
+     6604685.5,
+     605897.5,
+     6604785.5
+    ],
+    "apexes": 10,
+    "isolated": 7,
+    "near": true,
+    "conifer": 1,
+    "leafless": 3
+   },
+   {
+    "bbox": [
+     605397.5,
+     6605085.5,
+     605497.5,
+     6605185.5
+    ],
+    "apexes": 30,
+    "isolated": 18,
+    "near": true,
+    "conifer": 15,
+    "leafless": 15
+   },
+   {
+    "bbox": [
+     605397.5,
+     6605185.5,
+     605497.5,
+     6605285.5
+    ],
+    "apexes": 30,
+    "isolated": 16,
+    "near": true,
+    "conifer": 5,
+    "leafless": 24
+   },
+   {
+    "bbox": [
+     605397.5,
+     6606285.5,
+     605497.5,
+     6606385.5
+    ],
+    "apexes": 50,
+    "isolated": 22,
+    "near": true,
+    "conifer": 1,
+    "leafless": 49
+   },
+   {
+    "bbox": [
+     605697.5,
+     6605985.5,
+     605797.5,
+     6606085.5
+    ],
+    "apexes": 22,
+    "isolated": 9,
+    "near": true,
+    "conifer": 6,
+    "leafless": 9
+   },
+   {
+    "bbox": [
+     605297.5,
+     6606185.5,
+     605397.5,
+     6606285.5
+    ],
+    "apexes": 48,
+    "isolated": 16,
+    "near": true,
+    "conifer": 6,
+    "leafless": 40
+   }
+  ],
+  "group": [
+   {
+    "bbox": [
+     605897.5,
+     6605185.5,
+     605997.5,
+     6605285.5
+    ],
+    "apexes": 12,
+    "group": 10,
+    "near": true,
+    "conifer": 2,
+    "leafless": 10
+   },
+   {
+    "bbox": [
+     605697.5,
+     6605885.5,
+     605797.5,
+     6605985.5
+    ],
+    "apexes": 34,
+    "group": 28,
+    "near": true,
+    "conifer": 6,
+    "leafless": 25
+   },
+   {
+    "bbox": [
+     605497.5,
+     6604885.5,
+     605597.5,
+     6604985.5
+    ],
+    "apexes": 28,
+    "group": 23,
+    "near": true,
+    "conifer": 0,
+    "leafless": 27
+   },
+   {
+    "bbox": [
+     605397.5,
+     6604985.5,
+     605497.5,
+     6605085.5
+    ],
+    "apexes": 12,
+    "group": 9,
+    "near": true,
+    "conifer": 2,
+    "leafless": 10
+   },
+   {
+    "bbox": [
+     605597.5,
+     6604485.5,
+     605697.5,
+     6604585.5
+    ],
+    "apexes": 112,
+    "group": 81,
+    "near": true,
+    "conifer": 0,
+    "leafless": 112
+   },
+   {
+    "bbox": [
+     605497.5,
+     6604785.5,
+     605597.5,
+     6604885.5
+    ],
+    "apexes": 7,
+    "group": 5,
+    "near": true,
+    "conifer": 5,
+    "leafless": 1
+   }
+  ],
+  "edge": [
+   {
+    "bbox": [
+     605497.5,
+     6605485.5,
+     605597.5,
+     6605585.5
+    ],
+    "apexes": 73,
+    "edge": 60,
+    "near": true,
+    "conifer": 5,
+    "leafless": 61
+   },
+   {
+    "bbox": [
+     605497.5,
+     6605585.5,
+     605597.5,
+     6605685.5
+    ],
+    "apexes": 78,
+    "edge": 59,
+    "near": true,
+    "conifer": 1,
+    "leafless": 74
+   },
+   {
+    "bbox": [
+     605697.5,
+     6604585.5,
+     605797.5,
+     6604685.5
+    ],
+    "apexes": 69,
+    "edge": 49,
+    "near": true,
+    "conifer": 0,
+    "leafless": 67
+   },
+   {
+    "bbox": [
+     605897.5,
+     6604585.5,
+     605997.5,
+     6604685.5
+    ],
+    "apexes": 145,
+    "edge": 102,
+    "near": true,
+    "conifer": 0,
+    "leafless": 145
+   },
+   {
+    "bbox": [
+     605297.5,
+     6606485.5,
+     605397.5,
+     6606585.5
+    ],
+    "apexes": 253,
+    "edge": 173,
+    "near": true,
+    "conifer": 8,
+    "leafless": 225
+   },
+   {
+    "bbox": [
+     605197.5,
+     6604785.5,
+     605297.5,
+     6604885.5
+    ],
+    "apexes": 263,
+    "edge": 176,
+    "near": true,
+    "conifer": 15,
+    "leafless": 244
+   }
+  ],
+  "closed": [
+   {
+    "bbox": [
+     606097.5,
+     6604885.5,
+     606197.5,
+     6604985.5
+    ],
+    "apexes": 554,
+    "closed": 516,
+    "near": true,
+    "conifer": 6,
+    "leafless": 526
+   },
+   {
+    "bbox": [
+     606097.5,
+     6604785.5,
+     606197.5,
+     6604885.5
+    ],
+    "apexes": 371,
+    "closed": 320,
+    "near": true,
+    "conifer": 2,
+    "leafless": 365
+   },
+   {
+    "bbox": [
+     605797.5,
+     6605185.5,
+     605897.5,
+     6605285.5
+    ],
+    "apexes": 420,
+    "closed": 355,
+    "near": true,
+    "conifer": 31,
+    "leafless": 361
+   },
+   {
+    "bbox": [
+     605697.5,
+     6605585.5,
+     605797.5,
+     6605685.5
+    ],
+    "apexes": 222,
+    "closed": 183,
+    "near": true,
+    "conifer": 7,
+    "leafless": 212
+   },
+   {
+    "bbox": [
+     605597.5,
+     6605485.5,
+     605697.5,
+     6605585.5
+    ],
+    "apexes": 347,
+    "closed": 286,
+    "near": true,
+    "conifer": 6,
+    "leafless": 330
+   },
+   {
+    "bbox": [
+     606097.5,
+     6605085.5,
+     606197.5,
+     6605185.5
+    ],
+    "apexes": 308,
+    "closed": 252,
+    "near": true,
+    "conifer": 2,
+    "leafless": 304
+   }
+  ]
+ },
+ "warnings": [
+  "closed canopy holds 44% of the apexes and the scan has 1.867 first returns/m2: touching crowns in closed stands will share maxima (Johannesberg: 1.8/m2 leaf-off, closed recall 17/23 and the 90% gate failed there). Put closed windows in the reference sample anyway, and record the stratified result."
+ ],
+ "cells": [
+  {
+   "bbox": [
+    604897.5,
+    6607185.5,
+    604997.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 414,
+   "isolated": 0,
+   "group": 4,
+   "edge": 80,
+   "closed": 330,
+   "conifer-like": 400,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    604997.5,
+    6607185.5,
+    605097.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 42,
+   "isolated": 3,
+   "group": 10,
+   "edge": 22,
+   "closed": 7,
+   "conifer-like": 30,
+   "leafless": 4
+  },
+  {
+   "bbox": [
+    605097.5,
+    6607185.5,
+    605197.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 98,
+   "isolated": 40,
+   "group": 27,
+   "edge": 23,
+   "closed": 8,
+   "conifer-like": 77,
+   "leafless": 13
+  },
+  {
+   "bbox": [
+    605197.5,
+    6607185.5,
+    605297.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 334,
+   "isolated": 32,
+   "group": 17,
+   "edge": 57,
+   "closed": 228,
+   "conifer-like": 325,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    605297.5,
+    6607185.5,
+    605397.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 454,
+   "isolated": 0,
+   "group": 0,
+   "edge": 38,
+   "closed": 416,
+   "conifer-like": 419,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    605397.5,
+    6607185.5,
+    605497.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 410,
+   "isolated": 1,
+   "group": 9,
+   "edge": 80,
+   "closed": 320,
+   "conifer-like": 320,
+   "leafless": 22
+  },
+  {
+   "bbox": [
+    605497.5,
+    6607185.5,
+    605597.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 250,
+   "isolated": 4,
+   "group": 41,
+   "edge": 85,
+   "closed": 120,
+   "conifer-like": 157,
+   "leafless": 22
+  },
+  {
+   "bbox": [
+    605597.5,
+    6607185.5,
+    605697.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 23,
+   "isolated": 4,
+   "group": 1,
+   "edge": 16,
+   "closed": 2,
+   "conifer-like": 2,
+   "leafless": 13
+  },
+  {
+   "bbox": [
+    605697.5,
+    6607185.5,
+    605797.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 25,
+   "isolated": 6,
+   "group": 12,
+   "edge": 7,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 22
+  },
+  {
+   "bbox": [
+    605897.5,
+    6607185.5,
+    605997.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 30,
+   "isolated": 2,
+   "group": 4,
+   "edge": 13,
+   "closed": 11,
+   "conifer-like": 19,
+   "leafless": 7
+  },
+  {
+   "bbox": [
+    605997.5,
+    6607185.5,
+    606097.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 263,
+   "isolated": 7,
+   "group": 38,
+   "edge": 93,
+   "closed": 125,
+   "conifer-like": 171,
+   "leafless": 60
+  },
+  {
+   "bbox": [
+    606097.5,
+    6607185.5,
+    606197.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 455,
+   "isolated": 4,
+   "group": 10,
+   "edge": 37,
+   "closed": 404,
+   "conifer-like": 436,
+   "leafless": 14
+  },
+  {
+   "bbox": [
+    606197.5,
+    6607185.5,
+    606297.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 285,
+   "isolated": 1,
+   "group": 6,
+   "edge": 30,
+   "closed": 248,
+   "conifer-like": 282,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    606297.5,
+    6607185.5,
+    606397.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 144,
+   "isolated": 4,
+   "group": 25,
+   "edge": 27,
+   "closed": 88,
+   "conifer-like": 100,
+   "leafless": 44
+  },
+  {
+   "bbox": [
+    606397.5,
+    6607185.5,
+    606497.5,
+    6607285.5
+   ],
+   "near": 0,
+   "apexes": 13,
+   "isolated": 4,
+   "group": 9,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 5,
+   "leafless": 7
+  },
+  {
+   "bbox": [
+    604897.5,
+    6607085.5,
+    604997.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 508,
+   "isolated": 0,
+   "group": 14,
+   "edge": 61,
+   "closed": 433,
+   "conifer-like": 390,
+   "leafless": 65
+  },
+  {
+   "bbox": [
+    604997.5,
+    6607085.5,
+    605097.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 149,
+   "isolated": 0,
+   "group": 10,
+   "edge": 41,
+   "closed": 98,
+   "conifer-like": 69,
+   "leafless": 54
+  },
+  {
+   "bbox": [
+    605097.5,
+    6607085.5,
+    605197.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 250,
+   "isolated": 0,
+   "group": 19,
+   "edge": 132,
+   "closed": 99,
+   "conifer-like": 222,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    605197.5,
+    6607085.5,
+    605297.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 572,
+   "isolated": 11,
+   "group": 12,
+   "edge": 54,
+   "closed": 495,
+   "conifer-like": 542,
+   "leafless": 23
+  },
+  {
+   "bbox": [
+    605297.5,
+    6607085.5,
+    605397.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 701,
+   "isolated": 8,
+   "group": 8,
+   "edge": 33,
+   "closed": 652,
+   "conifer-like": 677,
+   "leafless": 17
+  },
+  {
+   "bbox": [
+    605397.5,
+    6607085.5,
+    605497.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 348,
+   "isolated": 25,
+   "group": 100,
+   "edge": 66,
+   "closed": 157,
+   "conifer-like": 324,
+   "leafless": 8
+  },
+  {
+   "bbox": [
+    605497.5,
+    6607085.5,
+    605597.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 320,
+   "isolated": 8,
+   "group": 140,
+   "edge": 164,
+   "closed": 8,
+   "conifer-like": 279,
+   "leafless": 26
+  },
+  {
+   "bbox": [
+    605597.5,
+    6607085.5,
+    605697.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 37,
+   "isolated": 20,
+   "group": 17,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 7,
+   "leafless": 27
+  },
+  {
+   "bbox": [
+    605697.5,
+    6607085.5,
+    605797.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 127,
+   "isolated": 16,
+   "group": 39,
+   "edge": 62,
+   "closed": 10,
+   "conifer-like": 12,
+   "leafless": 89
+  },
+  {
+   "bbox": [
+    605797.5,
+    6607085.5,
+    605897.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 3,
+   "isolated": 3,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 3
+  },
+  {
+   "bbox": [
+    605897.5,
+    6607085.5,
+    605997.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 24,
+   "isolated": 0,
+   "group": 4,
+   "edge": 18,
+   "closed": 2,
+   "conifer-like": 7,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    605997.5,
+    6607085.5,
+    606097.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 368,
+   "isolated": 5,
+   "group": 24,
+   "edge": 115,
+   "closed": 224,
+   "conifer-like": 233,
+   "leafless": 110
+  },
+  {
+   "bbox": [
+    606097.5,
+    6607085.5,
+    606197.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 76,
+   "isolated": 1,
+   "group": 0,
+   "edge": 16,
+   "closed": 59,
+   "conifer-like": 53,
+   "leafless": 19
+  },
+  {
+   "bbox": [
+    606197.5,
+    6607085.5,
+    606297.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 52,
+   "isolated": 1,
+   "group": 5,
+   "edge": 25,
+   "closed": 21,
+   "conifer-like": 40,
+   "leafless": 8
+  },
+  {
+   "bbox": [
+    606297.5,
+    6607085.5,
+    606397.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 132,
+   "isolated": 17,
+   "group": 61,
+   "edge": 28,
+   "closed": 26,
+   "conifer-like": 43,
+   "leafless": 80
+  },
+  {
+   "bbox": [
+    606397.5,
+    6607085.5,
+    606497.5,
+    6607185.5
+   ],
+   "near": 0,
+   "apexes": 26,
+   "isolated": 12,
+   "group": 3,
+   "edge": 7,
+   "closed": 4,
+   "conifer-like": 12,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606985.5,
+    604997.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 334,
+   "isolated": 10,
+   "group": 29,
+   "edge": 121,
+   "closed": 174,
+   "conifer-like": 114,
+   "leafless": 128
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606985.5,
+    605097.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 360,
+   "isolated": 2,
+   "group": 14,
+   "edge": 191,
+   "closed": 153,
+   "conifer-like": 63,
+   "leafless": 226
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606985.5,
+    605197.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 316,
+   "isolated": 0,
+   "group": 2,
+   "edge": 86,
+   "closed": 228,
+   "conifer-like": 143,
+   "leafless": 104
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606985.5,
+    605297.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 282,
+   "isolated": 12,
+   "group": 41,
+   "edge": 91,
+   "closed": 138,
+   "conifer-like": 196,
+   "leafless": 57
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606985.5,
+    605397.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 241,
+   "isolated": 7,
+   "group": 43,
+   "edge": 65,
+   "closed": 126,
+   "conifer-like": 171,
+   "leafless": 47
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606985.5,
+    605497.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 118,
+   "isolated": 8,
+   "group": 49,
+   "edge": 32,
+   "closed": 29,
+   "conifer-like": 96,
+   "leafless": 15
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606985.5,
+    605597.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 59,
+   "isolated": 5,
+   "group": 25,
+   "edge": 29,
+   "closed": 0,
+   "conifer-like": 42,
+   "leafless": 8
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606985.5,
+    605697.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 125,
+   "isolated": 16,
+   "group": 50,
+   "edge": 32,
+   "closed": 27,
+   "conifer-like": 15,
+   "leafless": 92
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606985.5,
+    605797.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 229,
+   "isolated": 20,
+   "group": 59,
+   "edge": 108,
+   "closed": 42,
+   "conifer-like": 31,
+   "leafless": 169
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606985.5,
+    605897.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 59,
+   "isolated": 3,
+   "group": 9,
+   "edge": 28,
+   "closed": 19,
+   "conifer-like": 1,
+   "leafless": 54
+  },
+  {
+   "bbox": [
+    605997.5,
+    6606985.5,
+    606097.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 81,
+   "isolated": 6,
+   "group": 38,
+   "edge": 37,
+   "closed": 0,
+   "conifer-like": 12,
+   "leafless": 61
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606985.5,
+    606397.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 140,
+   "isolated": 8,
+   "group": 32,
+   "edge": 66,
+   "closed": 34,
+   "conifer-like": 25,
+   "leafless": 101
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606985.5,
+    606497.5,
+    6607085.5
+   ],
+   "near": 0,
+   "apexes": 73,
+   "isolated": 5,
+   "group": 28,
+   "edge": 39,
+   "closed": 1,
+   "conifer-like": 7,
+   "leafless": 59
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606885.5,
+    604997.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 347,
+   "isolated": 16,
+   "group": 96,
+   "edge": 161,
+   "closed": 74,
+   "conifer-like": 218,
+   "leafless": 76
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606885.5,
+    605097.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 268,
+   "isolated": 4,
+   "group": 37,
+   "edge": 208,
+   "closed": 19,
+   "conifer-like": 33,
+   "leafless": 164
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606885.5,
+    605197.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 35,
+   "isolated": 0,
+   "group": 3,
+   "edge": 26,
+   "closed": 6,
+   "conifer-like": 6,
+   "leafless": 14
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606885.5,
+    605297.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 167,
+   "isolated": 5,
+   "group": 32,
+   "edge": 115,
+   "closed": 15,
+   "conifer-like": 45,
+   "leafless": 83
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606885.5,
+    605397.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 39,
+   "isolated": 5,
+   "group": 17,
+   "edge": 17,
+   "closed": 0,
+   "conifer-like": 4,
+   "leafless": 24
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606885.5,
+    605497.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 9,
+   "isolated": 5,
+   "group": 4,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 9
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606885.5,
+    605597.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 32,
+   "isolated": 17,
+   "group": 14,
+   "edge": 1,
+   "closed": 0,
+   "conifer-like": 5,
+   "leafless": 24
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606885.5,
+    605697.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 113,
+   "isolated": 42,
+   "group": 46,
+   "edge": 16,
+   "closed": 9,
+   "conifer-like": 48,
+   "leafless": 33
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606885.5,
+    605797.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 125,
+   "isolated": 50,
+   "group": 46,
+   "edge": 29,
+   "closed": 0,
+   "conifer-like": 72,
+   "leafless": 36
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606885.5,
+    605897.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 147,
+   "isolated": 63,
+   "group": 68,
+   "edge": 16,
+   "closed": 0,
+   "conifer-like": 110,
+   "leafless": 19
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606885.5,
+    605997.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606885.5,
+    606197.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 17,
+   "isolated": 3,
+   "group": 1,
+   "edge": 11,
+   "closed": 2,
+   "conifer-like": 1,
+   "leafless": 11
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606885.5,
+    606297.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 50,
+   "isolated": 3,
+   "group": 17,
+   "edge": 25,
+   "closed": 5,
+   "conifer-like": 0,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606885.5,
+    606397.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 50,
+   "isolated": 17,
+   "group": 23,
+   "edge": 10,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606885.5,
+    606497.5,
+    6606985.5
+   ],
+   "near": 0,
+   "apexes": 47,
+   "isolated": 3,
+   "group": 13,
+   "edge": 31,
+   "closed": 0,
+   "conifer-like": 3,
+   "leafless": 42
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606785.5,
+    604997.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 252,
+   "isolated": 3,
+   "group": 22,
+   "edge": 64,
+   "closed": 163,
+   "conifer-like": 139,
+   "leafless": 75
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606785.5,
+    605097.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 345,
+   "isolated": 0,
+   "group": 10,
+   "edge": 157,
+   "closed": 178,
+   "conifer-like": 103,
+   "leafless": 181
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606785.5,
+    605197.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 16,
+   "isolated": 8,
+   "group": 5,
+   "edge": 3,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606785.5,
+    605297.5,
+    6606885.5
+   ],
+   "near": 142,
+   "apexes": 151,
+   "isolated": 0,
+   "group": 27,
+   "edge": 79,
+   "closed": 45,
+   "conifer-like": 9,
+   "leafless": 115
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606785.5,
+    605397.5,
+    6606885.5
+   ],
+   "near": 79,
+   "apexes": 92,
+   "isolated": 11,
+   "group": 15,
+   "edge": 45,
+   "closed": 21,
+   "conifer-like": 5,
+   "leafless": 66
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606785.5,
+    605497.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 73,
+   "isolated": 7,
+   "group": 20,
+   "edge": 27,
+   "closed": 19,
+   "conifer-like": 0,
+   "leafless": 72
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606785.5,
+    605597.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 26,
+   "isolated": 12,
+   "group": 5,
+   "edge": 7,
+   "closed": 2,
+   "conifer-like": 4,
+   "leafless": 20
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606785.5,
+    605697.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 36,
+   "isolated": 7,
+   "group": 13,
+   "edge": 16,
+   "closed": 0,
+   "conifer-like": 4,
+   "leafless": 22
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606785.5,
+    605797.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 28,
+   "isolated": 14,
+   "group": 14,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 7,
+   "leafless": 19
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606785.5,
+    605897.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 140,
+   "isolated": 68,
+   "group": 65,
+   "edge": 7,
+   "closed": 0,
+   "conifer-like": 71,
+   "leafless": 62
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606785.5,
+    605997.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 10,
+   "isolated": 9,
+   "group": 1,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 9
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606785.5,
+    606197.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 39,
+   "isolated": 8,
+   "group": 9,
+   "edge": 17,
+   "closed": 5,
+   "conifer-like": 0,
+   "leafless": 39
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606785.5,
+    606297.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 139,
+   "isolated": 2,
+   "group": 40,
+   "edge": 56,
+   "closed": 41,
+   "conifer-like": 17,
+   "leafless": 119
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606785.5,
+    606397.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 252,
+   "isolated": 0,
+   "group": 8,
+   "edge": 29,
+   "closed": 215,
+   "conifer-like": 136,
+   "leafless": 77
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606785.5,
+    606497.5,
+    6606885.5
+   ],
+   "near": 0,
+   "apexes": 20,
+   "isolated": 1,
+   "group": 19,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 19
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606685.5,
+    604997.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 278,
+   "isolated": 12,
+   "group": 53,
+   "edge": 162,
+   "closed": 51,
+   "conifer-like": 27,
+   "leafless": 222
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606685.5,
+    605097.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 293,
+   "isolated": 0,
+   "group": 21,
+   "edge": 84,
+   "closed": 188,
+   "conifer-like": 168,
+   "leafless": 54
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606685.5,
+    605197.5,
+    6606785.5
+   ],
+   "near": 13,
+   "apexes": 123,
+   "isolated": 5,
+   "group": 18,
+   "edge": 46,
+   "closed": 54,
+   "conifer-like": 56,
+   "leafless": 47
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606685.5,
+    605297.5,
+    6606785.5
+   ],
+   "near": 32,
+   "apexes": 32,
+   "isolated": 0,
+   "group": 8,
+   "edge": 21,
+   "closed": 3,
+   "conifer-like": 3,
+   "leafless": 23
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606685.5,
+    605397.5,
+    6606785.5
+   ],
+   "near": 103,
+   "apexes": 103,
+   "isolated": 3,
+   "group": 32,
+   "edge": 57,
+   "closed": 11,
+   "conifer-like": 7,
+   "leafless": 89
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606685.5,
+    605497.5,
+    6606785.5
+   ],
+   "near": 94,
+   "apexes": 124,
+   "isolated": 7,
+   "group": 24,
+   "edge": 73,
+   "closed": 20,
+   "conifer-like": 7,
+   "leafless": 104
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606685.5,
+    605597.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 72,
+   "isolated": 15,
+   "group": 21,
+   "edge": 17,
+   "closed": 19,
+   "conifer-like": 5,
+   "leafless": 65
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606685.5,
+    605697.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 41,
+   "isolated": 18,
+   "group": 19,
+   "edge": 4,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 37
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606685.5,
+    605797.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 35,
+   "isolated": 16,
+   "group": 18,
+   "edge": 1,
+   "closed": 0,
+   "conifer-like": 8,
+   "leafless": 20
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606685.5,
+    605897.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 115,
+   "isolated": 66,
+   "group": 46,
+   "edge": 3,
+   "closed": 0,
+   "conifer-like": 53,
+   "leafless": 41
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606685.5,
+    605997.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 0
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606685.5,
+    606197.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 135,
+   "isolated": 33,
+   "group": 48,
+   "edge": 44,
+   "closed": 10,
+   "conifer-like": 8,
+   "leafless": 117
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606685.5,
+    606297.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 239,
+   "isolated": 9,
+   "group": 38,
+   "edge": 84,
+   "closed": 108,
+   "conifer-like": 150,
+   "leafless": 63
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606685.5,
+    606397.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 347,
+   "isolated": 9,
+   "group": 11,
+   "edge": 41,
+   "closed": 286,
+   "conifer-like": 310,
+   "leafless": 9
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606685.5,
+    606497.5,
+    6606785.5
+   ],
+   "near": 0,
+   "apexes": 155,
+   "isolated": 1,
+   "group": 10,
+   "edge": 38,
+   "closed": 106,
+   "conifer-like": 96,
+   "leafless": 37
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606585.5,
+    604997.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 153,
+   "isolated": 10,
+   "group": 45,
+   "edge": 61,
+   "closed": 37,
+   "conifer-like": 44,
+   "leafless": 72
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606585.5,
+    605097.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 149,
+   "isolated": 7,
+   "group": 68,
+   "edge": 71,
+   "closed": 3,
+   "conifer-like": 39,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606585.5,
+    605197.5,
+    6606685.5
+   ],
+   "near": 20,
+   "apexes": 126,
+   "isolated": 1,
+   "group": 30,
+   "edge": 65,
+   "closed": 30,
+   "conifer-like": 58,
+   "leafless": 40
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606585.5,
+    605297.5,
+    6606685.5
+   ],
+   "near": 58,
+   "apexes": 58,
+   "isolated": 4,
+   "group": 21,
+   "edge": 31,
+   "closed": 2,
+   "conifer-like": 4,
+   "leafless": 43
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606585.5,
+    605397.5,
+    6606685.5
+   ],
+   "near": 265,
+   "apexes": 265,
+   "isolated": 6,
+   "group": 114,
+   "edge": 144,
+   "closed": 1,
+   "conifer-like": 1,
+   "leafless": 262
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606585.5,
+    605497.5,
+    6606685.5
+   ],
+   "near": 50,
+   "apexes": 57,
+   "isolated": 2,
+   "group": 29,
+   "edge": 23,
+   "closed": 3,
+   "conifer-like": 9,
+   "leafless": 44
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606585.5,
+    605597.5,
+    6606685.5
+   ],
+   "near": 52,
+   "apexes": 162,
+   "isolated": 23,
+   "group": 83,
+   "edge": 55,
+   "closed": 1,
+   "conifer-like": 4,
+   "leafless": 153
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606585.5,
+    605697.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 92,
+   "isolated": 17,
+   "group": 56,
+   "edge": 19,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 88
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606585.5,
+    605797.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 30,
+   "isolated": 18,
+   "group": 12,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 4,
+   "leafless": 26
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606585.5,
+    605897.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 93,
+   "isolated": 75,
+   "group": 18,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 32,
+   "leafless": 55
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606585.5,
+    606197.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 39,
+   "isolated": 3,
+   "group": 32,
+   "edge": 4,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 35
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606585.5,
+    606297.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 87,
+   "isolated": 21,
+   "group": 22,
+   "edge": 19,
+   "closed": 25,
+   "conifer-like": 38,
+   "leafless": 42
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606585.5,
+    606397.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 288,
+   "isolated": 13,
+   "group": 2,
+   "edge": 18,
+   "closed": 255,
+   "conifer-like": 280,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606585.5,
+    606497.5,
+    6606685.5
+   ],
+   "near": 0,
+   "apexes": 58,
+   "isolated": 11,
+   "group": 2,
+   "edge": 6,
+   "closed": 39,
+   "conifer-like": 53,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606485.5,
+    604997.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 184,
+   "isolated": 25,
+   "group": 131,
+   "edge": 26,
+   "closed": 2,
+   "conifer-like": 79,
+   "leafless": 78
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606485.5,
+    605097.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 202,
+   "isolated": 2,
+   "group": 53,
+   "edge": 107,
+   "closed": 40,
+   "conifer-like": 93,
+   "leafless": 45
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606485.5,
+    605197.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 79,
+   "isolated": 5,
+   "group": 39,
+   "edge": 34,
+   "closed": 1,
+   "conifer-like": 22,
+   "leafless": 34
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606485.5,
+    605297.5,
+    6606585.5
+   ],
+   "near": 40,
+   "apexes": 40,
+   "isolated": 0,
+   "group": 12,
+   "edge": 26,
+   "closed": 2,
+   "conifer-like": 4,
+   "leafless": 31
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606485.5,
+    605397.5,
+    6606585.5
+   ],
+   "near": 253,
+   "apexes": 253,
+   "isolated": 0,
+   "group": 38,
+   "edge": 173,
+   "closed": 42,
+   "conifer-like": 8,
+   "leafless": 225
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606485.5,
+    605497.5,
+    6606585.5
+   ],
+   "near": 145,
+   "apexes": 145,
+   "isolated": 6,
+   "group": 58,
+   "edge": 69,
+   "closed": 12,
+   "conifer-like": 3,
+   "leafless": 140
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606485.5,
+    605597.5,
+    6606585.5
+   ],
+   "near": 133,
+   "apexes": 151,
+   "isolated": 23,
+   "group": 88,
+   "edge": 40,
+   "closed": 0,
+   "conifer-like": 8,
+   "leafless": 139
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606485.5,
+    605697.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 154,
+   "isolated": 27,
+   "group": 93,
+   "edge": 34,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 145
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606485.5,
+    605797.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 32,
+   "isolated": 14,
+   "group": 14,
+   "edge": 4,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 32
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606485.5,
+    605897.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 11,
+   "isolated": 8,
+   "group": 3,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 6
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606485.5,
+    606197.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 208,
+   "isolated": 43,
+   "group": 50,
+   "edge": 109,
+   "closed": 6,
+   "conifer-like": 95,
+   "leafless": 89
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606485.5,
+    606297.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 210,
+   "isolated": 10,
+   "group": 8,
+   "edge": 31,
+   "closed": 161,
+   "conifer-like": 194,
+   "leafless": 6
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606485.5,
+    606397.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 333,
+   "isolated": 0,
+   "group": 0,
+   "edge": 10,
+   "closed": 323,
+   "conifer-like": 330,
+   "leafless": 0
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606485.5,
+    606497.5,
+    6606585.5
+   ],
+   "near": 0,
+   "apexes": 120,
+   "isolated": 9,
+   "group": 2,
+   "edge": 7,
+   "closed": 102,
+   "conifer-like": 119,
+   "leafless": 0
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606385.5,
+    604997.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 426,
+   "isolated": 86,
+   "group": 326,
+   "edge": 14,
+   "closed": 0,
+   "conifer-like": 236,
+   "leafless": 106
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606385.5,
+    605097.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 268,
+   "isolated": 0,
+   "group": 44,
+   "edge": 142,
+   "closed": 82,
+   "conifer-like": 207,
+   "leafless": 25
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606385.5,
+    605197.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 183,
+   "isolated": 16,
+   "group": 73,
+   "edge": 92,
+   "closed": 2,
+   "conifer-like": 41,
+   "leafless": 86
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606385.5,
+    605297.5,
+    6606485.5
+   ],
+   "near": 95,
+   "apexes": 130,
+   "isolated": 0,
+   "group": 19,
+   "edge": 48,
+   "closed": 63,
+   "conifer-like": 65,
+   "leafless": 32
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606385.5,
+    605397.5,
+    6606485.5
+   ],
+   "near": 84,
+   "apexes": 84,
+   "isolated": 0,
+   "group": 7,
+   "edge": 39,
+   "closed": 38,
+   "conifer-like": 38,
+   "leafless": 31
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606385.5,
+    605497.5,
+    6606485.5
+   ],
+   "near": 69,
+   "apexes": 69,
+   "isolated": 2,
+   "group": 26,
+   "edge": 39,
+   "closed": 2,
+   "conifer-like": 9,
+   "leafless": 54
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606385.5,
+    605597.5,
+    6606485.5
+   ],
+   "near": 117,
+   "apexes": 117,
+   "isolated": 8,
+   "group": 47,
+   "edge": 57,
+   "closed": 5,
+   "conifer-like": 5,
+   "leafless": 111
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606385.5,
+    605697.5,
+    6606485.5
+   ],
+   "near": 48,
+   "apexes": 154,
+   "isolated": 13,
+   "group": 58,
+   "edge": 74,
+   "closed": 9,
+   "conifer-like": 3,
+   "leafless": 149
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606385.5,
+    605797.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 56,
+   "isolated": 5,
+   "group": 23,
+   "edge": 24,
+   "closed": 4,
+   "conifer-like": 0,
+   "leafless": 56
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606385.5,
+    605897.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 10,
+   "isolated": 4,
+   "group": 6,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606385.5,
+    605997.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 19,
+   "isolated": 10,
+   "group": 9,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 4,
+   "leafless": 14
+  },
+  {
+   "bbox": [
+    605997.5,
+    6606385.5,
+    606097.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 187,
+   "isolated": 2,
+   "group": 31,
+   "edge": 94,
+   "closed": 60,
+   "conifer-like": 78,
+   "leafless": 104
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606385.5,
+    606197.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 291,
+   "isolated": 6,
+   "group": 92,
+   "edge": 129,
+   "closed": 64,
+   "conifer-like": 204,
+   "leafless": 50
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606385.5,
+    606297.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 274,
+   "isolated": 14,
+   "group": 28,
+   "edge": 60,
+   "closed": 172,
+   "conifer-like": 244,
+   "leafless": 13
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606385.5,
+    606397.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 146,
+   "isolated": 49,
+   "group": 4,
+   "edge": 16,
+   "closed": 77,
+   "conifer-like": 118,
+   "leafless": 5
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606385.5,
+    606497.5,
+    6606485.5
+   ],
+   "near": 0,
+   "apexes": 29,
+   "isolated": 29,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 25,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606285.5,
+    604997.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 403,
+   "isolated": 222,
+   "group": 166,
+   "edge": 15,
+   "closed": 0,
+   "conifer-like": 116,
+   "leafless": 225
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606285.5,
+    605097.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 246,
+   "isolated": 9,
+   "group": 84,
+   "edge": 118,
+   "closed": 35,
+   "conifer-like": 97,
+   "leafless": 73
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606285.5,
+    605197.5,
+    6606385.5
+   ],
+   "near": 18,
+   "apexes": 153,
+   "isolated": 5,
+   "group": 63,
+   "edge": 76,
+   "closed": 9,
+   "conifer-like": 59,
+   "leafless": 22
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606285.5,
+    605297.5,
+    6606385.5
+   ],
+   "near": 201,
+   "apexes": 211,
+   "isolated": 0,
+   "group": 20,
+   "edge": 91,
+   "closed": 100,
+   "conifer-like": 81,
+   "leafless": 81
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606285.5,
+    605397.5,
+    6606385.5
+   ],
+   "near": 86,
+   "apexes": 86,
+   "isolated": 15,
+   "group": 41,
+   "edge": 30,
+   "closed": 0,
+   "conifer-like": 6,
+   "leafless": 75
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606285.5,
+    605497.5,
+    6606385.5
+   ],
+   "near": 50,
+   "apexes": 50,
+   "isolated": 22,
+   "group": 27,
+   "edge": 1,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 49
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606285.5,
+    605597.5,
+    6606385.5
+   ],
+   "near": 197,
+   "apexes": 197,
+   "isolated": 24,
+   "group": 49,
+   "edge": 86,
+   "closed": 38,
+   "conifer-like": 3,
+   "leafless": 181
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606285.5,
+    605697.5,
+    6606385.5
+   ],
+   "near": 149,
+   "apexes": 190,
+   "isolated": 3,
+   "group": 68,
+   "edge": 111,
+   "closed": 8,
+   "conifer-like": 2,
+   "leafless": 188
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606285.5,
+    605797.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 164,
+   "isolated": 11,
+   "group": 90,
+   "edge": 63,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 160
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606285.5,
+    605997.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 114,
+   "isolated": 13,
+   "group": 12,
+   "edge": 19,
+   "closed": 70,
+   "conifer-like": 81,
+   "leafless": 23
+  },
+  {
+   "bbox": [
+    605997.5,
+    6606285.5,
+    606097.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 343,
+   "isolated": 0,
+   "group": 16,
+   "edge": 94,
+   "closed": 233,
+   "conifer-like": 145,
+   "leafless": 189
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606285.5,
+    606197.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 71,
+   "isolated": 3,
+   "group": 21,
+   "edge": 29,
+   "closed": 18,
+   "conifer-like": 2,
+   "leafless": 64
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606285.5,
+    606297.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 212,
+   "isolated": 32,
+   "group": 20,
+   "edge": 42,
+   "closed": 118,
+   "conifer-like": 96,
+   "leafless": 73
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606285.5,
+    606397.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 108,
+   "isolated": 96,
+   "group": 9,
+   "edge": 1,
+   "closed": 2,
+   "conifer-like": 12,
+   "leafless": 81
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606285.5,
+    606497.5,
+    6606385.5
+   ],
+   "near": 0,
+   "apexes": 23,
+   "isolated": 20,
+   "group": 0,
+   "edge": 3,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606185.5,
+    604997.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 179,
+   "isolated": 65,
+   "group": 53,
+   "edge": 54,
+   "closed": 7,
+   "conifer-like": 43,
+   "leafless": 115
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606185.5,
+    605097.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 141,
+   "isolated": 12,
+   "group": 60,
+   "edge": 64,
+   "closed": 5,
+   "conifer-like": 7,
+   "leafless": 120
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606185.5,
+    605197.5,
+    6606285.5
+   ],
+   "near": 14,
+   "apexes": 146,
+   "isolated": 1,
+   "group": 34,
+   "edge": 88,
+   "closed": 23,
+   "conifer-like": 106,
+   "leafless": 29
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606185.5,
+    605297.5,
+    6606285.5
+   ],
+   "near": 152,
+   "apexes": 174,
+   "isolated": 4,
+   "group": 65,
+   "edge": 91,
+   "closed": 14,
+   "conifer-like": 54,
+   "leafless": 104
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606185.5,
+    605397.5,
+    6606285.5
+   ],
+   "near": 46,
+   "apexes": 48,
+   "isolated": 16,
+   "group": 12,
+   "edge": 16,
+   "closed": 4,
+   "conifer-like": 6,
+   "leafless": 40
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606185.5,
+    605497.5,
+    6606285.5
+   ],
+   "near": 71,
+   "apexes": 71,
+   "isolated": 8,
+   "group": 38,
+   "edge": 25,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 71
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606185.5,
+    605597.5,
+    6606285.5
+   ],
+   "near": 269,
+   "apexes": 281,
+   "isolated": 27,
+   "group": 107,
+   "edge": 146,
+   "closed": 1,
+   "conifer-like": 8,
+   "leafless": 268
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606185.5,
+    605697.5,
+    6606285.5
+   ],
+   "near": 68,
+   "apexes": 317,
+   "isolated": 14,
+   "group": 117,
+   "edge": 123,
+   "closed": 63,
+   "conifer-like": 1,
+   "leafless": 314
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606185.5,
+    605797.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 191,
+   "isolated": 10,
+   "group": 108,
+   "edge": 70,
+   "closed": 3,
+   "conifer-like": 2,
+   "leafless": 184
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606185.5,
+    605897.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 16,
+   "isolated": 3,
+   "group": 3,
+   "edge": 10,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606185.5,
+    605997.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 198,
+   "isolated": 15,
+   "group": 27,
+   "edge": 34,
+   "closed": 122,
+   "conifer-like": 173,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    605997.5,
+    6606185.5,
+    606097.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 418,
+   "isolated": 0,
+   "group": 15,
+   "edge": 88,
+   "closed": 315,
+   "conifer-like": 231,
+   "leafless": 165
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606185.5,
+    606197.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 385,
+   "isolated": 0,
+   "group": 3,
+   "edge": 101,
+   "closed": 281,
+   "conifer-like": 278,
+   "leafless": 91
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606185.5,
+    606297.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 286,
+   "isolated": 23,
+   "group": 11,
+   "edge": 55,
+   "closed": 197,
+   "conifer-like": 209,
+   "leafless": 39
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606185.5,
+    606397.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 170,
+   "isolated": 61,
+   "group": 31,
+   "edge": 50,
+   "closed": 28,
+   "conifer-like": 76,
+   "leafless": 54
+  },
+  {
+   "bbox": [
+    606397.5,
+    6606185.5,
+    606497.5,
+    6606285.5
+   ],
+   "near": 0,
+   "apexes": 11,
+   "isolated": 5,
+   "group": 5,
+   "edge": 1,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    604897.5,
+    6606085.5,
+    604997.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 41,
+   "isolated": 8,
+   "group": 31,
+   "edge": 2,
+   "closed": 0,
+   "conifer-like": 6,
+   "leafless": 35
+  },
+  {
+   "bbox": [
+    604997.5,
+    6606085.5,
+    605097.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 93,
+   "isolated": 11,
+   "group": 61,
+   "edge": 21,
+   "closed": 0,
+   "conifer-like": 8,
+   "leafless": 82
+  },
+  {
+   "bbox": [
+    605097.5,
+    6606085.5,
+    605197.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 219,
+   "isolated": 4,
+   "group": 78,
+   "edge": 122,
+   "closed": 15,
+   "conifer-like": 13,
+   "leafless": 191
+  },
+  {
+   "bbox": [
+    605197.5,
+    6606085.5,
+    605297.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 238,
+   "isolated": 2,
+   "group": 87,
+   "edge": 130,
+   "closed": 19,
+   "conifer-like": 7,
+   "leafless": 212
+  },
+  {
+   "bbox": [
+    605297.5,
+    6606085.5,
+    605397.5,
+    6606185.5
+   ],
+   "near": 48,
+   "apexes": 70,
+   "isolated": 9,
+   "group": 38,
+   "edge": 20,
+   "closed": 3,
+   "conifer-like": 17,
+   "leafless": 40
+  },
+  {
+   "bbox": [
+    605397.5,
+    6606085.5,
+    605497.5,
+    6606185.5
+   ],
+   "near": 224,
+   "apexes": 224,
+   "isolated": 12,
+   "group": 54,
+   "edge": 139,
+   "closed": 19,
+   "conifer-like": 1,
+   "leafless": 218
+  },
+  {
+   "bbox": [
+    605497.5,
+    6606085.5,
+    605597.5,
+    6606185.5
+   ],
+   "near": 167,
+   "apexes": 175,
+   "isolated": 12,
+   "group": 106,
+   "edge": 50,
+   "closed": 7,
+   "conifer-like": 12,
+   "leafless": 150
+  },
+  {
+   "bbox": [
+    605597.5,
+    6606085.5,
+    605697.5,
+    6606185.5
+   ],
+   "near": 27,
+   "apexes": 219,
+   "isolated": 6,
+   "group": 61,
+   "edge": 119,
+   "closed": 33,
+   "conifer-like": 0,
+   "leafless": 218
+  },
+  {
+   "bbox": [
+    605697.5,
+    6606085.5,
+    605797.5,
+    6606185.5
+   ],
+   "near": 190,
+   "apexes": 234,
+   "isolated": 7,
+   "group": 102,
+   "edge": 118,
+   "closed": 7,
+   "conifer-like": 9,
+   "leafless": 211
+  },
+  {
+   "bbox": [
+    605797.5,
+    6606085.5,
+    605897.5,
+    6606185.5
+   ],
+   "near": 57,
+   "apexes": 101,
+   "isolated": 16,
+   "group": 36,
+   "edge": 49,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 98
+  },
+  {
+   "bbox": [
+    605897.5,
+    6606085.5,
+    605997.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 105,
+   "isolated": 11,
+   "group": 26,
+   "edge": 33,
+   "closed": 35,
+   "conifer-like": 65,
+   "leafless": 38
+  },
+  {
+   "bbox": [
+    605997.5,
+    6606085.5,
+    606097.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 453,
+   "isolated": 3,
+   "group": 9,
+   "edge": 64,
+   "closed": 377,
+   "conifer-like": 259,
+   "leafless": 166
+  },
+  {
+   "bbox": [
+    606097.5,
+    6606085.5,
+    606197.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 511,
+   "isolated": 0,
+   "group": 2,
+   "edge": 25,
+   "closed": 484,
+   "conifer-like": 169,
+   "leafless": 311
+  },
+  {
+   "bbox": [
+    606197.5,
+    6606085.5,
+    606297.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 579,
+   "isolated": 0,
+   "group": 1,
+   "edge": 25,
+   "closed": 553,
+   "conifer-like": 533,
+   "leafless": 38
+  },
+  {
+   "bbox": [
+    606297.5,
+    6606085.5,
+    606397.5,
+    6606185.5
+   ],
+   "near": 0,
+   "apexes": 96,
+   "isolated": 1,
+   "group": 9,
+   "edge": 35,
+   "closed": 51,
+   "conifer-like": 5,
+   "leafless": 79
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605985.5,
+    604997.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 161,
+   "isolated": 6,
+   "group": 28,
+   "edge": 109,
+   "closed": 18,
+   "conifer-like": 25,
+   "leafless": 124
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605985.5,
+    605097.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 128,
+   "isolated": 6,
+   "group": 46,
+   "edge": 61,
+   "closed": 15,
+   "conifer-like": 10,
+   "leafless": 116
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605985.5,
+    605197.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 183,
+   "isolated": 1,
+   "group": 77,
+   "edge": 101,
+   "closed": 4,
+   "conifer-like": 8,
+   "leafless": 168
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605985.5,
+    605297.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 269,
+   "isolated": 11,
+   "group": 47,
+   "edge": 132,
+   "closed": 79,
+   "conifer-like": 51,
+   "leafless": 193
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605985.5,
+    605397.5,
+    6606085.5
+   ],
+   "near": 124,
+   "apexes": 158,
+   "isolated": 8,
+   "group": 16,
+   "edge": 63,
+   "closed": 71,
+   "conifer-like": 45,
+   "leafless": 91
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605985.5,
+    605497.5,
+    6606085.5
+   ],
+   "near": 98,
+   "apexes": 98,
+   "isolated": 29,
+   "group": 42,
+   "edge": 26,
+   "closed": 1,
+   "conifer-like": 1,
+   "leafless": 93
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605985.5,
+    605597.5,
+    6606085.5
+   ],
+   "near": 62,
+   "apexes": 181,
+   "isolated": 30,
+   "group": 48,
+   "edge": 82,
+   "closed": 21,
+   "conifer-like": 12,
+   "leafless": 159
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605985.5,
+    605697.5,
+    6606085.5
+   ],
+   "near": 38,
+   "apexes": 96,
+   "isolated": 19,
+   "group": 46,
+   "edge": 24,
+   "closed": 7,
+   "conifer-like": 0,
+   "leafless": 95
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605985.5,
+    605797.5,
+    6606085.5
+   ],
+   "near": 22,
+   "apexes": 22,
+   "isolated": 9,
+   "group": 13,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 6,
+   "leafless": 9
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605985.5,
+    605897.5,
+    6606085.5
+   ],
+   "near": 52,
+   "apexes": 87,
+   "isolated": 9,
+   "group": 43,
+   "edge": 35,
+   "closed": 0,
+   "conifer-like": 7,
+   "leafless": 71
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605985.5,
+    605997.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 114,
+   "isolated": 11,
+   "group": 57,
+   "edge": 46,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 110
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605985.5,
+    606097.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 213,
+   "isolated": 4,
+   "group": 4,
+   "edge": 61,
+   "closed": 144,
+   "conifer-like": 91,
+   "leafless": 108
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605985.5,
+    606197.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 263,
+   "isolated": 6,
+   "group": 7,
+   "edge": 33,
+   "closed": 217,
+   "conifer-like": 77,
+   "leafless": 167
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605985.5,
+    606297.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 629,
+   "isolated": 0,
+   "group": 0,
+   "edge": 28,
+   "closed": 601,
+   "conifer-like": 69,
+   "leafless": 553
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605985.5,
+    606397.5,
+    6606085.5
+   ],
+   "near": 0,
+   "apexes": 150,
+   "isolated": 0,
+   "group": 3,
+   "edge": 33,
+   "closed": 114,
+   "conifer-like": 0,
+   "leafless": 150
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605885.5,
+    604997.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 237,
+   "isolated": 7,
+   "group": 23,
+   "edge": 146,
+   "closed": 61,
+   "conifer-like": 162,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605885.5,
+    605097.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 102,
+   "isolated": 11,
+   "group": 27,
+   "edge": 53,
+   "closed": 11,
+   "conifer-like": 3,
+   "leafless": 98
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605885.5,
+    605197.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 208,
+   "isolated": 4,
+   "group": 76,
+   "edge": 95,
+   "closed": 33,
+   "conifer-like": 24,
+   "leafless": 160
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605885.5,
+    605297.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 147,
+   "isolated": 6,
+   "group": 32,
+   "edge": 48,
+   "closed": 61,
+   "conifer-like": 120,
+   "leafless": 4
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605885.5,
+    605397.5,
+    6605985.5
+   ],
+   "near": 295,
+   "apexes": 306,
+   "isolated": 0,
+   "group": 7,
+   "edge": 87,
+   "closed": 212,
+   "conifer-like": 106,
+   "leafless": 138
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605885.5,
+    605497.5,
+    6605985.5
+   ],
+   "near": 140,
+   "apexes": 154,
+   "isolated": 16,
+   "group": 74,
+   "edge": 59,
+   "closed": 5,
+   "conifer-like": 3,
+   "leafless": 144
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605885.5,
+    605597.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 113,
+   "isolated": 56,
+   "group": 25,
+   "edge": 29,
+   "closed": 3,
+   "conifer-like": 2,
+   "leafless": 107
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605885.5,
+    605697.5,
+    6605985.5
+   ],
+   "near": 152,
+   "apexes": 168,
+   "isolated": 13,
+   "group": 16,
+   "edge": 76,
+   "closed": 63,
+   "conifer-like": 9,
+   "leafless": 152
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605885.5,
+    605797.5,
+    6605985.5
+   ],
+   "near": 33,
+   "apexes": 34,
+   "isolated": 6,
+   "group": 28,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 6,
+   "leafless": 25
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605885.5,
+    605897.5,
+    6605985.5
+   ],
+   "near": 13,
+   "apexes": 73,
+   "isolated": 19,
+   "group": 35,
+   "edge": 19,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 69
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605885.5,
+    605997.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 133,
+   "isolated": 32,
+   "group": 62,
+   "edge": 39,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 133
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605885.5,
+    606097.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 14,
+   "isolated": 11,
+   "group": 3,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 14
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605885.5,
+    606197.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605885.5,
+    606297.5,
+    6605985.5
+   ],
+   "near": 0,
+   "apexes": 103,
+   "isolated": 0,
+   "group": 1,
+   "edge": 25,
+   "closed": 77,
+   "conifer-like": 0,
+   "leafless": 103
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605785.5,
+    604997.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 470,
+   "isolated": 0,
+   "group": 10,
+   "edge": 61,
+   "closed": 399,
+   "conifer-like": 401,
+   "leafless": 45
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605785.5,
+    605097.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 267,
+   "isolated": 16,
+   "group": 48,
+   "edge": 127,
+   "closed": 76,
+   "conifer-like": 101,
+   "leafless": 131
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605785.5,
+    605197.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 203,
+   "isolated": 7,
+   "group": 39,
+   "edge": 84,
+   "closed": 73,
+   "conifer-like": 54,
+   "leafless": 91
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605785.5,
+    605297.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 93,
+   "isolated": 16,
+   "group": 64,
+   "edge": 11,
+   "closed": 2,
+   "conifer-like": 24,
+   "leafless": 29
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605785.5,
+    605397.5,
+    6605885.5
+   ],
+   "near": 269,
+   "apexes": 271,
+   "isolated": 0,
+   "group": 11,
+   "edge": 81,
+   "closed": 179,
+   "conifer-like": 69,
+   "leafless": 123
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605785.5,
+    605497.5,
+    6605885.5
+   ],
+   "near": 146,
+   "apexes": 156,
+   "isolated": 32,
+   "group": 54,
+   "edge": 65,
+   "closed": 5,
+   "conifer-like": 8,
+   "leafless": 144
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605785.5,
+    605597.5,
+    6605885.5
+   ],
+   "near": 18,
+   "apexes": 207,
+   "isolated": 17,
+   "group": 48,
+   "edge": 65,
+   "closed": 77,
+   "conifer-like": 1,
+   "leafless": 195
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605785.5,
+    605697.5,
+    6605885.5
+   ],
+   "near": 450,
+   "apexes": 484,
+   "isolated": 1,
+   "group": 8,
+   "edge": 168,
+   "closed": 307,
+   "conifer-like": 11,
+   "leafless": 457
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605785.5,
+    605797.5,
+    6605885.5
+   ],
+   "near": 128,
+   "apexes": 128,
+   "isolated": 4,
+   "group": 27,
+   "edge": 66,
+   "closed": 31,
+   "conifer-like": 30,
+   "leafless": 84
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605785.5,
+    605897.5,
+    6605885.5
+   ],
+   "near": 141,
+   "apexes": 168,
+   "isolated": 7,
+   "group": 61,
+   "edge": 66,
+   "closed": 34,
+   "conifer-like": 69,
+   "leafless": 84
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605785.5,
+    605997.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 91,
+   "isolated": 21,
+   "group": 68,
+   "edge": 2,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 90
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605785.5,
+    606097.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 14,
+   "isolated": 0,
+   "group": 12,
+   "edge": 2,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 14
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605785.5,
+    606197.5,
+    6605885.5
+   ],
+   "near": 0,
+   "apexes": 8,
+   "isolated": 8,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 8
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605685.5,
+    604997.5,
+    6605785.5
+   ],
+   "near": 0,
+   "apexes": 528,
+   "isolated": 0,
+   "group": 0,
+   "edge": 87,
+   "closed": 441,
+   "conifer-like": 503,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605685.5,
+    605097.5,
+    6605785.5
+   ],
+   "near": 0,
+   "apexes": 277,
+   "isolated": 17,
+   "group": 34,
+   "edge": 113,
+   "closed": 113,
+   "conifer-like": 230,
+   "leafless": 28
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605685.5,
+    605197.5,
+    6605785.5
+   ],
+   "near": 0,
+   "apexes": 156,
+   "isolated": 14,
+   "group": 21,
+   "edge": 54,
+   "closed": 67,
+   "conifer-like": 37,
+   "leafless": 101
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605685.5,
+    605297.5,
+    6605785.5
+   ],
+   "near": 0,
+   "apexes": 166,
+   "isolated": 26,
+   "group": 81,
+   "edge": 58,
+   "closed": 1,
+   "conifer-like": 12,
+   "leafless": 126
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605685.5,
+    605397.5,
+    6605785.5
+   ],
+   "near": 166,
+   "apexes": 262,
+   "isolated": 2,
+   "group": 21,
+   "edge": 113,
+   "closed": 126,
+   "conifer-like": 57,
+   "leafless": 143
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605685.5,
+    605497.5,
+    6605785.5
+   ],
+   "near": 127,
+   "apexes": 136,
+   "isolated": 20,
+   "group": 70,
+   "edge": 41,
+   "closed": 5,
+   "conifer-like": 7,
+   "leafless": 124
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605685.5,
+    605597.5,
+    6605785.5
+   ],
+   "near": 174,
+   "apexes": 231,
+   "isolated": 1,
+   "group": 12,
+   "edge": 111,
+   "closed": 107,
+   "conifer-like": 1,
+   "leafless": 223
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605685.5,
+    605697.5,
+    6605785.5
+   ],
+   "near": 200,
+   "apexes": 200,
+   "isolated": 1,
+   "group": 7,
+   "edge": 69,
+   "closed": 123,
+   "conifer-like": 4,
+   "leafless": 188
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605685.5,
+    605797.5,
+    6605785.5
+   ],
+   "near": 230,
+   "apexes": 230,
+   "isolated": 4,
+   "group": 19,
+   "edge": 96,
+   "closed": 111,
+   "conifer-like": 9,
+   "leafless": 203
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605685.5,
+    605897.5,
+    6605785.5
+   ],
+   "near": 243,
+   "apexes": 244,
+   "isolated": 2,
+   "group": 70,
+   "edge": 143,
+   "closed": 29,
+   "conifer-like": 41,
+   "leafless": 184
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605685.5,
+    605997.5,
+    6605785.5
+   ],
+   "near": 193,
+   "apexes": 210,
+   "isolated": 11,
+   "group": 56,
+   "edge": 98,
+   "closed": 45,
+   "conifer-like": 25,
+   "leafless": 162
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605685.5,
+    606097.5,
+    6605785.5
+   ],
+   "near": 4,
+   "apexes": 4,
+   "isolated": 0,
+   "group": 4,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 4
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605685.5,
+    606297.5,
+    6605785.5
+   ],
+   "near": 0,
+   "apexes": 17,
+   "isolated": 1,
+   "group": 13,
+   "edge": 3,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 17
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605585.5,
+    604997.5,
+    6605685.5
+   ],
+   "near": 0,
+   "apexes": 457,
+   "isolated": 2,
+   "group": 10,
+   "edge": 122,
+   "closed": 323,
+   "conifer-like": 418,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605585.5,
+    605097.5,
+    6605685.5
+   ],
+   "near": 0,
+   "apexes": 314,
+   "isolated": 5,
+   "group": 17,
+   "edge": 76,
+   "closed": 216,
+   "conifer-like": 102,
+   "leafless": 122
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605585.5,
+    605197.5,
+    6605685.5
+   ],
+   "near": 0,
+   "apexes": 236,
+   "isolated": 13,
+   "group": 16,
+   "edge": 38,
+   "closed": 169,
+   "conifer-like": 83,
+   "leafless": 114
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605585.5,
+    605297.5,
+    6605685.5
+   ],
+   "near": 167,
+   "apexes": 301,
+   "isolated": 7,
+   "group": 26,
+   "edge": 125,
+   "closed": 143,
+   "conifer-like": 149,
+   "leafless": 78
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605585.5,
+    605397.5,
+    6605685.5
+   ],
+   "near": 194,
+   "apexes": 375,
+   "isolated": 0,
+   "group": 3,
+   "edge": 158,
+   "closed": 214,
+   "conifer-like": 80,
+   "leafless": 197
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605585.5,
+    605497.5,
+    6605685.5
+   ],
+   "near": 24,
+   "apexes": 164,
+   "isolated": 17,
+   "group": 18,
+   "edge": 39,
+   "closed": 90,
+   "conifer-like": 24,
+   "leafless": 126
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605585.5,
+    605597.5,
+    6605685.5
+   ],
+   "near": 78,
+   "apexes": 78,
+   "isolated": 1,
+   "group": 10,
+   "edge": 59,
+   "closed": 8,
+   "conifer-like": 1,
+   "leafless": 74
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605585.5,
+    605697.5,
+    6605685.5
+   ],
+   "near": 319,
+   "apexes": 398,
+   "isolated": 0,
+   "group": 7,
+   "edge": 68,
+   "closed": 323,
+   "conifer-like": 1,
+   "leafless": 389
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605585.5,
+    605797.5,
+    6605685.5
+   ],
+   "near": 218,
+   "apexes": 222,
+   "isolated": 0,
+   "group": 5,
+   "edge": 34,
+   "closed": 183,
+   "conifer-like": 7,
+   "leafless": 212
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605585.5,
+    605897.5,
+    6605685.5
+   ],
+   "near": 119,
+   "apexes": 119,
+   "isolated": 1,
+   "group": 29,
+   "edge": 68,
+   "closed": 21,
+   "conifer-like": 0,
+   "leafless": 113
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605585.5,
+    605997.5,
+    6605685.5
+   ],
+   "near": 76,
+   "apexes": 76,
+   "isolated": 0,
+   "group": 18,
+   "edge": 42,
+   "closed": 16,
+   "conifer-like": 2,
+   "leafless": 69
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605585.5,
+    606097.5,
+    6605685.5
+   ],
+   "near": 1,
+   "apexes": 3,
+   "isolated": 2,
+   "group": 1,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 3
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605585.5,
+    606197.5,
+    6605685.5
+   ],
+   "near": 0,
+   "apexes": 2,
+   "isolated": 2,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605585.5,
+    606297.5,
+    6605685.5
+   ],
+   "near": 0,
+   "apexes": 109,
+   "isolated": 24,
+   "group": 51,
+   "edge": 34,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 104
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605585.5,
+    606397.5,
+    6605685.5
+   ],
+   "near": 0,
+   "apexes": 20,
+   "isolated": 1,
+   "group": 13,
+   "edge": 6,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 20
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605485.5,
+    604997.5,
+    6605585.5
+   ],
+   "near": 0,
+   "apexes": 466,
+   "isolated": 0,
+   "group": 6,
+   "edge": 88,
+   "closed": 372,
+   "conifer-like": 397,
+   "leafless": 33
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605485.5,
+    605097.5,
+    6605585.5
+   ],
+   "near": 0,
+   "apexes": 169,
+   "isolated": 14,
+   "group": 22,
+   "edge": 68,
+   "closed": 65,
+   "conifer-like": 30,
+   "leafless": 101
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605485.5,
+    605197.5,
+    6605585.5
+   ],
+   "near": 0,
+   "apexes": 330,
+   "isolated": 11,
+   "group": 20,
+   "edge": 26,
+   "closed": 273,
+   "conifer-like": 72,
+   "leafless": 227
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605485.5,
+    605297.5,
+    6605585.5
+   ],
+   "near": 216,
+   "apexes": 295,
+   "isolated": 0,
+   "group": 16,
+   "edge": 58,
+   "closed": 221,
+   "conifer-like": 177,
+   "leafless": 42
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605485.5,
+    605397.5,
+    6605585.5
+   ],
+   "near": 219,
+   "apexes": 219,
+   "isolated": 9,
+   "group": 26,
+   "edge": 94,
+   "closed": 90,
+   "conifer-like": 27,
+   "leafless": 160
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605485.5,
+    605497.5,
+    6605585.5
+   ],
+   "near": 66,
+   "apexes": 170,
+   "isolated": 10,
+   "group": 22,
+   "edge": 35,
+   "closed": 103,
+   "conifer-like": 5,
+   "leafless": 159
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605485.5,
+    605597.5,
+    6605585.5
+   ],
+   "near": 73,
+   "apexes": 73,
+   "isolated": 0,
+   "group": 9,
+   "edge": 60,
+   "closed": 4,
+   "conifer-like": 5,
+   "leafless": 61
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605485.5,
+    605697.5,
+    6605585.5
+   ],
+   "near": 339,
+   "apexes": 347,
+   "isolated": 1,
+   "group": 4,
+   "edge": 56,
+   "closed": 286,
+   "conifer-like": 6,
+   "leafless": 330
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605485.5,
+    605797.5,
+    6605585.5
+   ],
+   "near": 205,
+   "apexes": 205,
+   "isolated": 0,
+   "group": 25,
+   "edge": 57,
+   "closed": 123,
+   "conifer-like": 15,
+   "leafless": 181
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605485.5,
+    605897.5,
+    6605585.5
+   ],
+   "near": 299,
+   "apexes": 299,
+   "isolated": 3,
+   "group": 34,
+   "edge": 110,
+   "closed": 152,
+   "conifer-like": 56,
+   "leafless": 203
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605485.5,
+    605997.5,
+    6605585.5
+   ],
+   "near": 35,
+   "apexes": 35,
+   "isolated": 1,
+   "group": 10,
+   "edge": 22,
+   "closed": 2,
+   "conifer-like": 11,
+   "leafless": 18
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605485.5,
+    606197.5,
+    6605585.5
+   ],
+   "near": 0,
+   "apexes": 31,
+   "isolated": 8,
+   "group": 15,
+   "edge": 8,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 31
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605485.5,
+    606297.5,
+    6605585.5
+   ],
+   "near": 0,
+   "apexes": 184,
+   "isolated": 27,
+   "group": 81,
+   "edge": 71,
+   "closed": 5,
+   "conifer-like": 0,
+   "leafless": 179
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605485.5,
+    606397.5,
+    6605585.5
+   ],
+   "near": 0,
+   "apexes": 176,
+   "isolated": 11,
+   "group": 26,
+   "edge": 61,
+   "closed": 78,
+   "conifer-like": 0,
+   "leafless": 176
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605385.5,
+    604997.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 202,
+   "isolated": 30,
+   "group": 31,
+   "edge": 93,
+   "closed": 48,
+   "conifer-like": 59,
+   "leafless": 96
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605385.5,
+    605097.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 250,
+   "isolated": 5,
+   "group": 23,
+   "edge": 63,
+   "closed": 159,
+   "conifer-like": 33,
+   "leafless": 160
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605385.5,
+    605197.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 253,
+   "isolated": 19,
+   "group": 23,
+   "edge": 61,
+   "closed": 150,
+   "conifer-like": 94,
+   "leafless": 116
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605385.5,
+    605297.5,
+    6605485.5
+   ],
+   "near": 36,
+   "apexes": 154,
+   "isolated": 50,
+   "group": 67,
+   "edge": 37,
+   "closed": 0,
+   "conifer-like": 35,
+   "leafless": 91
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605385.5,
+    605397.5,
+    6605485.5
+   ],
+   "near": 97,
+   "apexes": 97,
+   "isolated": 14,
+   "group": 48,
+   "edge": 34,
+   "closed": 1,
+   "conifer-like": 4,
+   "leafless": 92
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605385.5,
+    605497.5,
+    6605485.5
+   ],
+   "near": 53,
+   "apexes": 53,
+   "isolated": 6,
+   "group": 13,
+   "edge": 19,
+   "closed": 15,
+   "conifer-like": 11,
+   "leafless": 35
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605385.5,
+    605597.5,
+    6605485.5
+   ],
+   "near": 249,
+   "apexes": 249,
+   "isolated": 0,
+   "group": 12,
+   "edge": 72,
+   "closed": 165,
+   "conifer-like": 12,
+   "leafless": 216
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605385.5,
+    605697.5,
+    6605485.5
+   ],
+   "near": 213,
+   "apexes": 213,
+   "isolated": 1,
+   "group": 55,
+   "edge": 121,
+   "closed": 36,
+   "conifer-like": 5,
+   "leafless": 197
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605385.5,
+    605797.5,
+    6605485.5
+   ],
+   "near": 227,
+   "apexes": 233,
+   "isolated": 15,
+   "group": 33,
+   "edge": 97,
+   "closed": 88,
+   "conifer-like": 22,
+   "leafless": 180
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605385.5,
+    605897.5,
+    6605485.5
+   ],
+   "near": 212,
+   "apexes": 216,
+   "isolated": 1,
+   "group": 37,
+   "edge": 103,
+   "closed": 75,
+   "conifer-like": 30,
+   "leafless": 155
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605385.5,
+    605997.5,
+    6605485.5
+   ],
+   "near": 107,
+   "apexes": 144,
+   "isolated": 4,
+   "group": 12,
+   "edge": 54,
+   "closed": 74,
+   "conifer-like": 0,
+   "leafless": 144
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605385.5,
+    606097.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 132,
+   "isolated": 0,
+   "group": 0,
+   "edge": 12,
+   "closed": 120,
+   "conifer-like": 0,
+   "leafless": 132
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605385.5,
+    606197.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 34,
+   "isolated": 0,
+   "group": 18,
+   "edge": 16,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 34
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605385.5,
+    606297.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 127,
+   "isolated": 17,
+   "group": 22,
+   "edge": 70,
+   "closed": 18,
+   "conifer-like": 0,
+   "leafless": 127
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605385.5,
+    606397.5,
+    6605485.5
+   ],
+   "near": 0,
+   "apexes": 327,
+   "isolated": 7,
+   "group": 64,
+   "edge": 123,
+   "closed": 133,
+   "conifer-like": 0,
+   "leafless": 327
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605285.5,
+    604997.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 216,
+   "isolated": 17,
+   "group": 27,
+   "edge": 45,
+   "closed": 127,
+   "conifer-like": 94,
+   "leafless": 102
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605285.5,
+    605097.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 240,
+   "isolated": 49,
+   "group": 51,
+   "edge": 78,
+   "closed": 62,
+   "conifer-like": 73,
+   "leafless": 105
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605285.5,
+    605197.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 176,
+   "isolated": 40,
+   "group": 31,
+   "edge": 67,
+   "closed": 38,
+   "conifer-like": 54,
+   "leafless": 83
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605285.5,
+    605297.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 97,
+   "isolated": 41,
+   "group": 17,
+   "edge": 20,
+   "closed": 19,
+   "conifer-like": 28,
+   "leafless": 52
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605285.5,
+    605397.5,
+    6605385.5
+   ],
+   "near": 78,
+   "apexes": 114,
+   "isolated": 5,
+   "group": 14,
+   "edge": 45,
+   "closed": 50,
+   "conifer-like": 25,
+   "leafless": 65
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605285.5,
+    605497.5,
+    6605385.5
+   ],
+   "near": 53,
+   "apexes": 53,
+   "isolated": 2,
+   "group": 21,
+   "edge": 21,
+   "closed": 9,
+   "conifer-like": 5,
+   "leafless": 47
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605285.5,
+    605597.5,
+    6605385.5
+   ],
+   "near": 224,
+   "apexes": 224,
+   "isolated": 2,
+   "group": 17,
+   "edge": 66,
+   "closed": 139,
+   "conifer-like": 95,
+   "leafless": 104
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605285.5,
+    605697.5,
+    6605385.5
+   ],
+   "near": 324,
+   "apexes": 324,
+   "isolated": 0,
+   "group": 11,
+   "edge": 134,
+   "closed": 179,
+   "conifer-like": 17,
+   "leafless": 282
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605285.5,
+    605797.5,
+    6605385.5
+   ],
+   "near": 234,
+   "apexes": 280,
+   "isolated": 2,
+   "group": 27,
+   "edge": 143,
+   "closed": 108,
+   "conifer-like": 24,
+   "leafless": 217
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605285.5,
+    605897.5,
+    6605385.5
+   ],
+   "near": 118,
+   "apexes": 150,
+   "isolated": 3,
+   "group": 26,
+   "edge": 71,
+   "closed": 50,
+   "conifer-like": 21,
+   "leafless": 114
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605285.5,
+    605997.5,
+    6605385.5
+   ],
+   "near": 44,
+   "apexes": 44,
+   "isolated": 0,
+   "group": 1,
+   "edge": 16,
+   "closed": 27,
+   "conifer-like": 2,
+   "leafless": 38
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605285.5,
+    606197.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 35,
+   "isolated": 2,
+   "group": 18,
+   "edge": 15,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 34
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605285.5,
+    606297.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 189,
+   "isolated": 46,
+   "group": 63,
+   "edge": 75,
+   "closed": 5,
+   "conifer-like": 0,
+   "leafless": 189
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605285.5,
+    606397.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 101,
+   "isolated": 21,
+   "group": 15,
+   "edge": 34,
+   "closed": 31,
+   "conifer-like": 0,
+   "leafless": 101
+  },
+  {
+   "bbox": [
+    606397.5,
+    6605285.5,
+    606497.5,
+    6605385.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605185.5,
+    604997.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 320,
+   "isolated": 0,
+   "group": 2,
+   "edge": 36,
+   "closed": 282,
+   "conifer-like": 278,
+   "leafless": 25
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605185.5,
+    605097.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 85,
+   "isolated": 40,
+   "group": 17,
+   "edge": 27,
+   "closed": 1,
+   "conifer-like": 41,
+   "leafless": 32
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605185.5,
+    605197.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 125,
+   "isolated": 43,
+   "group": 54,
+   "edge": 23,
+   "closed": 5,
+   "conifer-like": 15,
+   "leafless": 81
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605185.5,
+    605297.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 236,
+   "isolated": 7,
+   "group": 39,
+   "edge": 149,
+   "closed": 41,
+   "conifer-like": 51,
+   "leafless": 116
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605185.5,
+    605397.5,
+    6605285.5
+   ],
+   "near": 62,
+   "apexes": 123,
+   "isolated": 0,
+   "group": 25,
+   "edge": 71,
+   "closed": 27,
+   "conifer-like": 25,
+   "leafless": 67
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605185.5,
+    605497.5,
+    6605285.5
+   ],
+   "near": 30,
+   "apexes": 30,
+   "isolated": 16,
+   "group": 14,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 5,
+   "leafless": 24
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605185.5,
+    605597.5,
+    6605285.5
+   ],
+   "near": 104,
+   "apexes": 104,
+   "isolated": 10,
+   "group": 22,
+   "edge": 45,
+   "closed": 27,
+   "conifer-like": 3,
+   "leafless": 100
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605185.5,
+    605697.5,
+    6605285.5
+   ],
+   "near": 146,
+   "apexes": 146,
+   "isolated": 20,
+   "group": 24,
+   "edge": 71,
+   "closed": 31,
+   "conifer-like": 18,
+   "leafless": 111
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605185.5,
+    605797.5,
+    6605285.5
+   ],
+   "near": 224,
+   "apexes": 224,
+   "isolated": 10,
+   "group": 26,
+   "edge": 49,
+   "closed": 139,
+   "conifer-like": 19,
+   "leafless": 189
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605185.5,
+    605897.5,
+    6605285.5
+   ],
+   "near": 420,
+   "apexes": 420,
+   "isolated": 1,
+   "group": 7,
+   "edge": 57,
+   "closed": 355,
+   "conifer-like": 31,
+   "leafless": 361
+  },
+  {
+   "bbox": [
+    605897.5,
+    6605185.5,
+    605997.5,
+    6605285.5
+   ],
+   "near": 12,
+   "apexes": 12,
+   "isolated": 2,
+   "group": 10,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605185.5,
+    606097.5,
+    6605285.5
+   ],
+   "near": 330,
+   "apexes": 330,
+   "isolated": 0,
+   "group": 4,
+   "edge": 57,
+   "closed": 269,
+   "conifer-like": 0,
+   "leafless": 325
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605185.5,
+    606197.5,
+    6605285.5
+   ],
+   "near": 53,
+   "apexes": 104,
+   "isolated": 0,
+   "group": 2,
+   "edge": 18,
+   "closed": 84,
+   "conifer-like": 1,
+   "leafless": 102
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605185.5,
+    606297.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 99,
+   "isolated": 27,
+   "group": 58,
+   "edge": 14,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 99
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605185.5,
+    606397.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 86,
+   "isolated": 38,
+   "group": 35,
+   "edge": 13,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 86
+  },
+  {
+   "bbox": [
+    606397.5,
+    6605185.5,
+    606497.5,
+    6605285.5
+   ],
+   "near": 0,
+   "apexes": 12,
+   "isolated": 10,
+   "group": 2,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 12
+  },
+  {
+   "bbox": [
+    604897.5,
+    6605085.5,
+    604997.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 337,
+   "isolated": 2,
+   "group": 22,
+   "edge": 127,
+   "closed": 186,
+   "conifer-like": 172,
+   "leafless": 144
+  },
+  {
+   "bbox": [
+    604997.5,
+    6605085.5,
+    605097.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 242,
+   "isolated": 0,
+   "group": 25,
+   "edge": 111,
+   "closed": 106,
+   "conifer-like": 126,
+   "leafless": 62
+  },
+  {
+   "bbox": [
+    605097.5,
+    6605085.5,
+    605197.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 179,
+   "isolated": 8,
+   "group": 29,
+   "edge": 105,
+   "closed": 37,
+   "conifer-like": 30,
+   "leafless": 129
+  },
+  {
+   "bbox": [
+    605197.5,
+    6605085.5,
+    605297.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 253,
+   "isolated": 4,
+   "group": 42,
+   "edge": 125,
+   "closed": 82,
+   "conifer-like": 88,
+   "leafless": 83
+  },
+  {
+   "bbox": [
+    605297.5,
+    6605085.5,
+    605397.5,
+    6605185.5
+   ],
+   "near": 125,
+   "apexes": 162,
+   "isolated": 5,
+   "group": 63,
+   "edge": 87,
+   "closed": 7,
+   "conifer-like": 51,
+   "leafless": 67
+  },
+  {
+   "bbox": [
+    605397.5,
+    6605085.5,
+    605497.5,
+    6605185.5
+   ],
+   "near": 30,
+   "apexes": 30,
+   "isolated": 18,
+   "group": 5,
+   "edge": 7,
+   "closed": 0,
+   "conifer-like": 15,
+   "leafless": 15
+  },
+  {
+   "bbox": [
+    605497.5,
+    6605085.5,
+    605597.5,
+    6605185.5
+   ],
+   "near": 129,
+   "apexes": 136,
+   "isolated": 5,
+   "group": 63,
+   "edge": 55,
+   "closed": 13,
+   "conifer-like": 11,
+   "leafless": 122
+  },
+  {
+   "bbox": [
+    605597.5,
+    6605085.5,
+    605697.5,
+    6605185.5
+   ],
+   "near": 209,
+   "apexes": 211,
+   "isolated": 22,
+   "group": 119,
+   "edge": 63,
+   "closed": 7,
+   "conifer-like": 4,
+   "leafless": 196
+  },
+  {
+   "bbox": [
+    605697.5,
+    6605085.5,
+    605797.5,
+    6605185.5
+   ],
+   "near": 144,
+   "apexes": 144,
+   "isolated": 5,
+   "group": 53,
+   "edge": 79,
+   "closed": 7,
+   "conifer-like": 9,
+   "leafless": 124
+  },
+  {
+   "bbox": [
+    605797.5,
+    6605085.5,
+    605897.5,
+    6605185.5
+   ],
+   "near": 100,
+   "apexes": 100,
+   "isolated": 1,
+   "group": 5,
+   "edge": 28,
+   "closed": 66,
+   "conifer-like": 2,
+   "leafless": 90
+  },
+  {
+   "bbox": [
+    605997.5,
+    6605085.5,
+    606097.5,
+    6605185.5
+   ],
+   "near": 236,
+   "apexes": 241,
+   "isolated": 0,
+   "group": 8,
+   "edge": 66,
+   "closed": 167,
+   "conifer-like": 5,
+   "leafless": 225
+  },
+  {
+   "bbox": [
+    606097.5,
+    6605085.5,
+    606197.5,
+    6605185.5
+   ],
+   "near": 39,
+   "apexes": 308,
+   "isolated": 1,
+   "group": 8,
+   "edge": 47,
+   "closed": 252,
+   "conifer-like": 2,
+   "leafless": 304
+  },
+  {
+   "bbox": [
+    606197.5,
+    6605085.5,
+    606297.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 453,
+   "isolated": 9,
+   "group": 32,
+   "edge": 87,
+   "closed": 325,
+   "conifer-like": 0,
+   "leafless": 453
+  },
+  {
+   "bbox": [
+    606297.5,
+    6605085.5,
+    606397.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 75,
+   "isolated": 18,
+   "group": 13,
+   "edge": 24,
+   "closed": 20,
+   "conifer-like": 0,
+   "leafless": 75
+  },
+  {
+   "bbox": [
+    606397.5,
+    6605085.5,
+    606497.5,
+    6605185.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604985.5,
+    604997.5,
+    6605085.5
+   ],
+   "near": 0,
+   "apexes": 235,
+   "isolated": 17,
+   "group": 58,
+   "edge": 98,
+   "closed": 62,
+   "conifer-like": 26,
+   "leafless": 189
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604985.5,
+    605097.5,
+    6605085.5
+   ],
+   "near": 0,
+   "apexes": 423,
+   "isolated": 0,
+   "group": 2,
+   "edge": 245,
+   "closed": 176,
+   "conifer-like": 95,
+   "leafless": 255
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604985.5,
+    605197.5,
+    6605085.5
+   ],
+   "near": 0,
+   "apexes": 331,
+   "isolated": 2,
+   "group": 20,
+   "edge": 176,
+   "closed": 133,
+   "conifer-like": 62,
+   "leafless": 230
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604985.5,
+    605297.5,
+    6605085.5
+   ],
+   "near": 21,
+   "apexes": 179,
+   "isolated": 1,
+   "group": 49,
+   "edge": 98,
+   "closed": 31,
+   "conifer-like": 62,
+   "leafless": 78
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604985.5,
+    605397.5,
+    6605085.5
+   ],
+   "near": 126,
+   "apexes": 147,
+   "isolated": 6,
+   "group": 25,
+   "edge": 79,
+   "closed": 37,
+   "conifer-like": 54,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604985.5,
+    605497.5,
+    6605085.5
+   ],
+   "near": 12,
+   "apexes": 12,
+   "isolated": 3,
+   "group": 9,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 2,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604985.5,
+    605597.5,
+    6605085.5
+   ],
+   "near": 17,
+   "apexes": 17,
+   "isolated": 5,
+   "group": 10,
+   "edge": 2,
+   "closed": 0,
+   "conifer-like": 3,
+   "leafless": 13
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604985.5,
+    605697.5,
+    6605085.5
+   ],
+   "near": 33,
+   "apexes": 33,
+   "isolated": 3,
+   "group": 12,
+   "edge": 16,
+   "closed": 2,
+   "conifer-like": 0,
+   "leafless": 30
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604985.5,
+    605797.5,
+    6605085.5
+   ],
+   "near": 116,
+   "apexes": 116,
+   "isolated": 9,
+   "group": 41,
+   "edge": 56,
+   "closed": 10,
+   "conifer-like": 2,
+   "leafless": 105
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604985.5,
+    605897.5,
+    6605085.5
+   ],
+   "near": 24,
+   "apexes": 24,
+   "isolated": 2,
+   "group": 16,
+   "edge": 6,
+   "closed": 0,
+   "conifer-like": 10,
+   "leafless": 9
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604985.5,
+    605997.5,
+    6605085.5
+   ],
+   "near": 56,
+   "apexes": 56,
+   "isolated": 9,
+   "group": 6,
+   "edge": 20,
+   "closed": 21,
+   "conifer-like": 7,
+   "leafless": 41
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604985.5,
+    606097.5,
+    6605085.5
+   ],
+   "near": 43,
+   "apexes": 53,
+   "isolated": 13,
+   "group": 26,
+   "edge": 14,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 53
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604985.5,
+    606197.5,
+    6605085.5
+   ],
+   "near": 1,
+   "apexes": 146,
+   "isolated": 4,
+   "group": 28,
+   "edge": 43,
+   "closed": 71,
+   "conifer-like": 0,
+   "leafless": 146
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604985.5,
+    606297.5,
+    6605085.5
+   ],
+   "near": 0,
+   "apexes": 377,
+   "isolated": 12,
+   "group": 47,
+   "edge": 147,
+   "closed": 171,
+   "conifer-like": 0,
+   "leafless": 377
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604985.5,
+    606397.5,
+    6605085.5
+   ],
+   "near": 0,
+   "apexes": 163,
+   "isolated": 6,
+   "group": 49,
+   "edge": 80,
+   "closed": 28,
+   "conifer-like": 0,
+   "leafless": 163
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604885.5,
+    604997.5,
+    6604985.5
+   ],
+   "near": 0,
+   "apexes": 137,
+   "isolated": 7,
+   "group": 42,
+   "edge": 81,
+   "closed": 7,
+   "conifer-like": 9,
+   "leafless": 119
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604885.5,
+    605097.5,
+    6604985.5
+   ],
+   "near": 0,
+   "apexes": 353,
+   "isolated": 1,
+   "group": 15,
+   "edge": 163,
+   "closed": 174,
+   "conifer-like": 92,
+   "leafless": 215
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604885.5,
+    605197.5,
+    6604985.5
+   ],
+   "near": 0,
+   "apexes": 355,
+   "isolated": 6,
+   "group": 43,
+   "edge": 184,
+   "closed": 122,
+   "conifer-like": 12,
+   "leafless": 322
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604885.5,
+    605297.5,
+    6604985.5
+   ],
+   "near": 108,
+   "apexes": 230,
+   "isolated": 22,
+   "group": 26,
+   "edge": 93,
+   "closed": 89,
+   "conifer-like": 30,
+   "leafless": 177
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604885.5,
+    605397.5,
+    6604985.5
+   ],
+   "near": 50,
+   "apexes": 50,
+   "isolated": 15,
+   "group": 12,
+   "edge": 15,
+   "closed": 8,
+   "conifer-like": 3,
+   "leafless": 43
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604885.5,
+    605497.5,
+    6604985.5
+   ],
+   "near": 34,
+   "apexes": 34,
+   "isolated": 2,
+   "group": 11,
+   "edge": 15,
+   "closed": 6,
+   "conifer-like": 13,
+   "leafless": 18
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604885.5,
+    605597.5,
+    6604985.5
+   ],
+   "near": 28,
+   "apexes": 28,
+   "isolated": 1,
+   "group": 23,
+   "edge": 4,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 27
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604885.5,
+    605697.5,
+    6604985.5
+   ],
+   "near": 59,
+   "apexes": 59,
+   "isolated": 2,
+   "group": 11,
+   "edge": 29,
+   "closed": 17,
+   "conifer-like": 7,
+   "leafless": 42
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604885.5,
+    605797.5,
+    6604985.5
+   ],
+   "near": 195,
+   "apexes": 195,
+   "isolated": 9,
+   "group": 19,
+   "edge": 66,
+   "closed": 101,
+   "conifer-like": 5,
+   "leafless": 177
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604885.5,
+    605897.5,
+    6604985.5
+   ],
+   "near": 43,
+   "apexes": 44,
+   "isolated": 4,
+   "group": 0,
+   "edge": 14,
+   "closed": 26,
+   "conifer-like": 0,
+   "leafless": 44
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604885.5,
+    605997.5,
+    6604985.5
+   ],
+   "near": 3,
+   "apexes": 3,
+   "isolated": 3,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604885.5,
+    606097.5,
+    6604985.5
+   ],
+   "near": 66,
+   "apexes": 66,
+   "isolated": 1,
+   "group": 12,
+   "edge": 20,
+   "closed": 33,
+   "conifer-like": 1,
+   "leafless": 64
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604885.5,
+    606197.5,
+    6604985.5
+   ],
+   "near": 349,
+   "apexes": 554,
+   "isolated": 1,
+   "group": 2,
+   "edge": 35,
+   "closed": 516,
+   "conifer-like": 6,
+   "leafless": 526
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604885.5,
+    606297.5,
+    6604985.5
+   ],
+   "near": 0,
+   "apexes": 431,
+   "isolated": 3,
+   "group": 24,
+   "edge": 82,
+   "closed": 322,
+   "conifer-like": 5,
+   "leafless": 421
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604885.5,
+    606397.5,
+    6604985.5
+   ],
+   "near": 0,
+   "apexes": 25,
+   "isolated": 15,
+   "group": 10,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 25
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604785.5,
+    604997.5,
+    6604885.5
+   ],
+   "near": 0,
+   "apexes": 392,
+   "isolated": 1,
+   "group": 32,
+   "edge": 82,
+   "closed": 277,
+   "conifer-like": 1,
+   "leafless": 386
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604785.5,
+    605097.5,
+    6604885.5
+   ],
+   "near": 0,
+   "apexes": 67,
+   "isolated": 6,
+   "group": 31,
+   "edge": 29,
+   "closed": 1,
+   "conifer-like": 4,
+   "leafless": 57
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604785.5,
+    605197.5,
+    6604885.5
+   ],
+   "near": 0,
+   "apexes": 151,
+   "isolated": 8,
+   "group": 49,
+   "edge": 94,
+   "closed": 0,
+   "conifer-like": 3,
+   "leafless": 140
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604785.5,
+    605297.5,
+    6604885.5
+   ],
+   "near": 8,
+   "apexes": 263,
+   "isolated": 0,
+   "group": 14,
+   "edge": 176,
+   "closed": 73,
+   "conifer-like": 15,
+   "leafless": 244
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604785.5,
+    605397.5,
+    6604885.5
+   ],
+   "near": 51,
+   "apexes": 114,
+   "isolated": 3,
+   "group": 19,
+   "edge": 69,
+   "closed": 23,
+   "conifer-like": 15,
+   "leafless": 84
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604785.5,
+    605497.5,
+    6604885.5
+   ],
+   "near": 79,
+   "apexes": 79,
+   "isolated": 10,
+   "group": 27,
+   "edge": 33,
+   "closed": 9,
+   "conifer-like": 20,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604785.5,
+    605597.5,
+    6604885.5
+   ],
+   "near": 7,
+   "apexes": 7,
+   "isolated": 2,
+   "group": 5,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 5,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604785.5,
+    605697.5,
+    6604885.5
+   ],
+   "near": 48,
+   "apexes": 48,
+   "isolated": 5,
+   "group": 14,
+   "edge": 21,
+   "closed": 8,
+   "conifer-like": 1,
+   "leafless": 45
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604785.5,
+    605797.5,
+    6604885.5
+   ],
+   "near": 61,
+   "apexes": 61,
+   "isolated": 6,
+   "group": 18,
+   "edge": 23,
+   "closed": 14,
+   "conifer-like": 8,
+   "leafless": 42
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604785.5,
+    605897.5,
+    6604885.5
+   ],
+   "near": 2,
+   "apexes": 2,
+   "isolated": 2,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604785.5,
+    605997.5,
+    6604885.5
+   ],
+   "near": 39,
+   "apexes": 39,
+   "isolated": 0,
+   "group": 13,
+   "edge": 7,
+   "closed": 19,
+   "conifer-like": 0,
+   "leafless": 39
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604785.5,
+    606097.5,
+    6604885.5
+   ],
+   "near": 240,
+   "apexes": 240,
+   "isolated": 0,
+   "group": 9,
+   "edge": 56,
+   "closed": 175,
+   "conifer-like": 4,
+   "leafless": 231
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604785.5,
+    606197.5,
+    6604885.5
+   ],
+   "near": 326,
+   "apexes": 371,
+   "isolated": 0,
+   "group": 8,
+   "edge": 43,
+   "closed": 320,
+   "conifer-like": 2,
+   "leafless": 365
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604785.5,
+    606297.5,
+    6604885.5
+   ],
+   "near": 0,
+   "apexes": 464,
+   "isolated": 0,
+   "group": 0,
+   "edge": 73,
+   "closed": 391,
+   "conifer-like": 1,
+   "leafless": 459
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604785.5,
+    606397.5,
+    6604885.5
+   ],
+   "near": 0,
+   "apexes": 70,
+   "isolated": 23,
+   "group": 5,
+   "edge": 10,
+   "closed": 32,
+   "conifer-like": 0,
+   "leafless": 70
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604685.5,
+    604997.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 263,
+   "isolated": 2,
+   "group": 27,
+   "edge": 49,
+   "closed": 185,
+   "conifer-like": 0,
+   "leafless": 257
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604685.5,
+    605097.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 53,
+   "isolated": 4,
+   "group": 25,
+   "edge": 24,
+   "closed": 0,
+   "conifer-like": 7,
+   "leafless": 41
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604685.5,
+    605197.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 2,
+   "isolated": 2,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604685.5,
+    605297.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 272,
+   "isolated": 1,
+   "group": 11,
+   "edge": 78,
+   "closed": 182,
+   "conifer-like": 31,
+   "leafless": 217
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604685.5,
+    605397.5,
+    6604785.5
+   ],
+   "near": 11,
+   "apexes": 321,
+   "isolated": 0,
+   "group": 5,
+   "edge": 126,
+   "closed": 190,
+   "conifer-like": 58,
+   "leafless": 218
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604685.5,
+    605497.5,
+    6604785.5
+   ],
+   "near": 97,
+   "apexes": 149,
+   "isolated": 16,
+   "group": 47,
+   "edge": 55,
+   "closed": 31,
+   "conifer-like": 1,
+   "leafless": 138
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604685.5,
+    605597.5,
+    6604785.5
+   ],
+   "near": 48,
+   "apexes": 48,
+   "isolated": 2,
+   "group": 13,
+   "edge": 27,
+   "closed": 6,
+   "conifer-like": 5,
+   "leafless": 39
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604685.5,
+    605697.5,
+    6604785.5
+   ],
+   "near": 19,
+   "apexes": 19,
+   "isolated": 4,
+   "group": 11,
+   "edge": 4,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 19
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604685.5,
+    605797.5,
+    6604785.5
+   ],
+   "near": 176,
+   "apexes": 176,
+   "isolated": 0,
+   "group": 4,
+   "edge": 36,
+   "closed": 136,
+   "conifer-like": 1,
+   "leafless": 172
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604685.5,
+    605897.5,
+    6604785.5
+   ],
+   "near": 10,
+   "apexes": 10,
+   "isolated": 7,
+   "group": 3,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 3
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604685.5,
+    605997.5,
+    6604785.5
+   ],
+   "near": 68,
+   "apexes": 68,
+   "isolated": 0,
+   "group": 1,
+   "edge": 36,
+   "closed": 31,
+   "conifer-like": 0,
+   "leafless": 68
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604685.5,
+    606097.5,
+    6604785.5
+   ],
+   "near": 101,
+   "apexes": 181,
+   "isolated": 0,
+   "group": 9,
+   "edge": 77,
+   "closed": 95,
+   "conifer-like": 0,
+   "leafless": 181
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604685.5,
+    606197.5,
+    6604785.5
+   ],
+   "near": 57,
+   "apexes": 376,
+   "isolated": 1,
+   "group": 9,
+   "edge": 108,
+   "closed": 258,
+   "conifer-like": 0,
+   "leafless": 376
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604685.5,
+    606297.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 255,
+   "isolated": 0,
+   "group": 16,
+   "edge": 55,
+   "closed": 184,
+   "conifer-like": 0,
+   "leafless": 254
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604685.5,
+    606397.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 41,
+   "isolated": 2,
+   "group": 4,
+   "edge": 14,
+   "closed": 21,
+   "conifer-like": 0,
+   "leafless": 41
+  },
+  {
+   "bbox": [
+    606397.5,
+    6604685.5,
+    606497.5,
+    6604785.5
+   ],
+   "near": 0,
+   "apexes": 10,
+   "isolated": 0,
+   "group": 1,
+   "edge": 4,
+   "closed": 5,
+   "conifer-like": 0,
+   "leafless": 10
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604585.5,
+    604997.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 88,
+   "isolated": 13,
+   "group": 4,
+   "edge": 24,
+   "closed": 47,
+   "conifer-like": 2,
+   "leafless": 84
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604585.5,
+    605097.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 5,
+   "isolated": 1,
+   "group": 4,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 3
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604585.5,
+    605197.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 174,
+   "isolated": 8,
+   "group": 60,
+   "edge": 56,
+   "closed": 50,
+   "conifer-like": 2,
+   "leafless": 168
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604585.5,
+    605297.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 332,
+   "isolated": 1,
+   "group": 12,
+   "edge": 106,
+   "closed": 213,
+   "conifer-like": 6,
+   "leafless": 315
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604585.5,
+    605397.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 255,
+   "isolated": 4,
+   "group": 1,
+   "edge": 42,
+   "closed": 208,
+   "conifer-like": 3,
+   "leafless": 245
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604585.5,
+    605497.5,
+    6604685.5
+   ],
+   "near": 118,
+   "apexes": 375,
+   "isolated": 0,
+   "group": 3,
+   "edge": 118,
+   "closed": 254,
+   "conifer-like": 53,
+   "leafless": 306
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604585.5,
+    605597.5,
+    6604685.5
+   ],
+   "near": 137,
+   "apexes": 137,
+   "isolated": 11,
+   "group": 61,
+   "edge": 60,
+   "closed": 5,
+   "conifer-like": 0,
+   "leafless": 137
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604585.5,
+    605697.5,
+    6604685.5
+   ],
+   "near": 193,
+   "apexes": 193,
+   "isolated": 0,
+   "group": 13,
+   "edge": 82,
+   "closed": 98,
+   "conifer-like": 3,
+   "leafless": 187
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604585.5,
+    605797.5,
+    6604685.5
+   ],
+   "near": 69,
+   "apexes": 69,
+   "isolated": 0,
+   "group": 13,
+   "edge": 49,
+   "closed": 7,
+   "conifer-like": 0,
+   "leafless": 67
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604585.5,
+    605897.5,
+    6604685.5
+   ],
+   "near": 17,
+   "apexes": 18,
+   "isolated": 1,
+   "group": 4,
+   "edge": 6,
+   "closed": 7,
+   "conifer-like": 0,
+   "leafless": 16
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604585.5,
+    605997.5,
+    6604685.5
+   ],
+   "near": 27,
+   "apexes": 145,
+   "isolated": 6,
+   "group": 12,
+   "edge": 102,
+   "closed": 25,
+   "conifer-like": 0,
+   "leafless": 145
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604585.5,
+    606097.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 142,
+   "isolated": 7,
+   "group": 11,
+   "edge": 36,
+   "closed": 88,
+   "conifer-like": 0,
+   "leafless": 142
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604585.5,
+    606197.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 256,
+   "isolated": 1,
+   "group": 29,
+   "edge": 91,
+   "closed": 135,
+   "conifer-like": 0,
+   "leafless": 256
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604585.5,
+    606297.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 222,
+   "isolated": 2,
+   "group": 8,
+   "edge": 74,
+   "closed": 138,
+   "conifer-like": 0,
+   "leafless": 222
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604585.5,
+    606397.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 56,
+   "isolated": 7,
+   "group": 13,
+   "edge": 20,
+   "closed": 16,
+   "conifer-like": 0,
+   "leafless": 56
+  },
+  {
+   "bbox": [
+    606397.5,
+    6604585.5,
+    606497.5,
+    6604685.5
+   ],
+   "near": 0,
+   "apexes": 75,
+   "isolated": 1,
+   "group": 7,
+   "edge": 38,
+   "closed": 29,
+   "conifer-like": 0,
+   "leafless": 75
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604485.5,
+    605297.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 3,
+   "isolated": 0,
+   "group": 2,
+   "edge": 1,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 3
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604485.5,
+    605397.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 218,
+   "isolated": 4,
+   "group": 20,
+   "edge": 58,
+   "closed": 136,
+   "conifer-like": 17,
+   "leafless": 177
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604485.5,
+    605497.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 306,
+   "isolated": 12,
+   "group": 37,
+   "edge": 81,
+   "closed": 176,
+   "conifer-like": 6,
+   "leafless": 294
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604485.5,
+    605597.5,
+    6604585.5
+   ],
+   "near": 21,
+   "apexes": 172,
+   "isolated": 13,
+   "group": 93,
+   "edge": 61,
+   "closed": 5,
+   "conifer-like": 5,
+   "leafless": 166
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604485.5,
+    605697.5,
+    6604585.5
+   ],
+   "near": 11,
+   "apexes": 112,
+   "isolated": 13,
+   "group": 81,
+   "edge": 18,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 112
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604485.5,
+    605797.5,
+    6604585.5
+   ],
+   "near": 8,
+   "apexes": 106,
+   "isolated": 6,
+   "group": 65,
+   "edge": 33,
+   "closed": 2,
+   "conifer-like": 0,
+   "leafless": 106
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604485.5,
+    605897.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 18,
+   "isolated": 18,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 18
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604485.5,
+    605997.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 329,
+   "isolated": 23,
+   "group": 81,
+   "edge": 112,
+   "closed": 113,
+   "conifer-like": 0,
+   "leafless": 329
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604485.5,
+    606097.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 74,
+   "isolated": 7,
+   "group": 23,
+   "edge": 31,
+   "closed": 13,
+   "conifer-like": 0,
+   "leafless": 74
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604485.5,
+    606197.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 49,
+   "isolated": 0,
+   "group": 2,
+   "edge": 19,
+   "closed": 28,
+   "conifer-like": 0,
+   "leafless": 49
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604485.5,
+    606297.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 49,
+   "isolated": 6,
+   "group": 8,
+   "edge": 23,
+   "closed": 12,
+   "conifer-like": 0,
+   "leafless": 49
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604485.5,
+    606397.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 70,
+   "isolated": 21,
+   "group": 24,
+   "edge": 23,
+   "closed": 2,
+   "conifer-like": 0,
+   "leafless": 70
+  },
+  {
+   "bbox": [
+    606397.5,
+    6604485.5,
+    606497.5,
+    6604585.5
+   ],
+   "near": 0,
+   "apexes": 21,
+   "isolated": 6,
+   "group": 15,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 21
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604385.5,
+    604997.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604385.5,
+    605097.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 13,
+   "isolated": 5,
+   "group": 8,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 13
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604385.5,
+    605197.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 32,
+   "isolated": 7,
+   "group": 3,
+   "edge": 10,
+   "closed": 12,
+   "conifer-like": 0,
+   "leafless": 32
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604385.5,
+    605297.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 8,
+   "isolated": 8,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 4
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604385.5,
+    605497.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 56,
+   "isolated": 2,
+   "group": 1,
+   "edge": 22,
+   "closed": 31,
+   "conifer-like": 0,
+   "leafless": 56
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604385.5,
+    605597.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 56,
+   "isolated": 0,
+   "group": 28,
+   "edge": 27,
+   "closed": 1,
+   "conifer-like": 1,
+   "leafless": 50
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604385.5,
+    605697.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604385.5,
+    605897.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 1,
+   "group": 0,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604385.5,
+    605997.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 2,
+   "isolated": 1,
+   "group": 1,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 2
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604385.5,
+    606097.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 23,
+   "isolated": 0,
+   "group": 5,
+   "edge": 15,
+   "closed": 3,
+   "conifer-like": 0,
+   "leafless": 23
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604385.5,
+    606197.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 106,
+   "isolated": 16,
+   "group": 42,
+   "edge": 27,
+   "closed": 21,
+   "conifer-like": 0,
+   "leafless": 105
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604385.5,
+    606297.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 136,
+   "isolated": 17,
+   "group": 25,
+   "edge": 64,
+   "closed": 30,
+   "conifer-like": 0,
+   "leafless": 136
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604385.5,
+    606397.5,
+    6604485.5
+   ],
+   "near": 0,
+   "apexes": 9,
+   "isolated": 0,
+   "group": 3,
+   "edge": 6,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 9
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604285.5,
+    604997.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 63,
+   "isolated": 8,
+   "group": 23,
+   "edge": 27,
+   "closed": 5,
+   "conifer-like": 13,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604285.5,
+    605097.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 170,
+   "isolated": 32,
+   "group": 51,
+   "edge": 75,
+   "closed": 12,
+   "conifer-like": 13,
+   "leafless": 146
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604285.5,
+    605197.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 80,
+   "isolated": 16,
+   "group": 22,
+   "edge": 24,
+   "closed": 18,
+   "conifer-like": 8,
+   "leafless": 68
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604285.5,
+    605297.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 40,
+   "isolated": 4,
+   "group": 31,
+   "edge": 5,
+   "closed": 0,
+   "conifer-like": 1,
+   "leafless": 39
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604285.5,
+    605397.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 88,
+   "isolated": 4,
+   "group": 31,
+   "edge": 50,
+   "closed": 3,
+   "conifer-like": 1,
+   "leafless": 85
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604285.5,
+    605497.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 27,
+   "isolated": 0,
+   "group": 12,
+   "edge": 12,
+   "closed": 3,
+   "conifer-like": 0,
+   "leafless": 26
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604285.5,
+    605597.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 1,
+   "isolated": 0,
+   "group": 1,
+   "edge": 0,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 1
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604285.5,
+    605697.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 48,
+   "isolated": 20,
+   "group": 26,
+   "edge": 2,
+   "closed": 0,
+   "conifer-like": 0,
+   "leafless": 48
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604285.5,
+    605797.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 181,
+   "isolated": 18,
+   "group": 20,
+   "edge": 51,
+   "closed": 92,
+   "conifer-like": 0,
+   "leafless": 181
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604285.5,
+    605897.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 166,
+   "isolated": 18,
+   "group": 16,
+   "edge": 44,
+   "closed": 88,
+   "conifer-like": 0,
+   "leafless": 166
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604285.5,
+    605997.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 176,
+   "isolated": 18,
+   "group": 50,
+   "edge": 83,
+   "closed": 25,
+   "conifer-like": 0,
+   "leafless": 176
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604285.5,
+    606097.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 209,
+   "isolated": 13,
+   "group": 48,
+   "edge": 94,
+   "closed": 54,
+   "conifer-like": 1,
+   "leafless": 206
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604285.5,
+    606197.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 449,
+   "isolated": 1,
+   "group": 17,
+   "edge": 249,
+   "closed": 182,
+   "conifer-like": 1,
+   "leafless": 415
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604285.5,
+    606297.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 319,
+   "isolated": 16,
+   "group": 97,
+   "edge": 176,
+   "closed": 30,
+   "conifer-like": 17,
+   "leafless": 272
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604285.5,
+    606397.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 179,
+   "isolated": 3,
+   "group": 43,
+   "edge": 88,
+   "closed": 45,
+   "conifer-like": 62,
+   "leafless": 97
+  },
+  {
+   "bbox": [
+    606397.5,
+    6604285.5,
+    606497.5,
+    6604385.5
+   ],
+   "near": 0,
+   "apexes": 40,
+   "isolated": 5,
+   "group": 21,
+   "edge": 13,
+   "closed": 1,
+   "conifer-like": 9,
+   "leafless": 28
+  },
+  {
+   "bbox": [
+    604897.5,
+    6604185.5,
+    604997.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 210,
+   "isolated": 15,
+   "group": 48,
+   "edge": 90,
+   "closed": 57,
+   "conifer-like": 28,
+   "leafless": 153
+  },
+  {
+   "bbox": [
+    604997.5,
+    6604185.5,
+    605097.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 198,
+   "isolated": 16,
+   "group": 49,
+   "edge": 80,
+   "closed": 53,
+   "conifer-like": 11,
+   "leafless": 181
+  },
+  {
+   "bbox": [
+    605097.5,
+    6604185.5,
+    605197.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 237,
+   "isolated": 4,
+   "group": 48,
+   "edge": 116,
+   "closed": 69,
+   "conifer-like": 5,
+   "leafless": 226
+  },
+  {
+   "bbox": [
+    605197.5,
+    6604185.5,
+    605297.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 189,
+   "isolated": 7,
+   "group": 37,
+   "edge": 89,
+   "closed": 56,
+   "conifer-like": 2,
+   "leafless": 182
+  },
+  {
+   "bbox": [
+    605297.5,
+    6604185.5,
+    605397.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 212,
+   "isolated": 1,
+   "group": 12,
+   "edge": 84,
+   "closed": 115,
+   "conifer-like": 0,
+   "leafless": 210
+  },
+  {
+   "bbox": [
+    605397.5,
+    6604185.5,
+    605497.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 180,
+   "isolated": 8,
+   "group": 48,
+   "edge": 80,
+   "closed": 44,
+   "conifer-like": 7,
+   "leafless": 170
+  },
+  {
+   "bbox": [
+    605497.5,
+    6604185.5,
+    605597.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 240,
+   "isolated": 7,
+   "group": 52,
+   "edge": 99,
+   "closed": 82,
+   "conifer-like": 0,
+   "leafless": 239
+  },
+  {
+   "bbox": [
+    605597.5,
+    6604185.5,
+    605697.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 180,
+   "isolated": 28,
+   "group": 54,
+   "edge": 69,
+   "closed": 29,
+   "conifer-like": 1,
+   "leafless": 176
+  },
+  {
+   "bbox": [
+    605697.5,
+    6604185.5,
+    605797.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 262,
+   "isolated": 14,
+   "group": 49,
+   "edge": 70,
+   "closed": 129,
+   "conifer-like": 1,
+   "leafless": 260
+  },
+  {
+   "bbox": [
+    605797.5,
+    6604185.5,
+    605897.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 115,
+   "isolated": 6,
+   "group": 14,
+   "edge": 42,
+   "closed": 53,
+   "conifer-like": 0,
+   "leafless": 115
+  },
+  {
+   "bbox": [
+    605897.5,
+    6604185.5,
+    605997.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 92,
+   "isolated": 1,
+   "group": 1,
+   "edge": 42,
+   "closed": 48,
+   "conifer-like": 0,
+   "leafless": 89
+  },
+  {
+   "bbox": [
+    605997.5,
+    6604185.5,
+    606097.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 444,
+   "isolated": 0,
+   "group": 8,
+   "edge": 103,
+   "closed": 333,
+   "conifer-like": 182,
+   "leafless": 193
+  },
+  {
+   "bbox": [
+    606097.5,
+    6604185.5,
+    606197.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 448,
+   "isolated": 0,
+   "group": 8,
+   "edge": 168,
+   "closed": 272,
+   "conifer-like": 153,
+   "leafless": 203
+  },
+  {
+   "bbox": [
+    606197.5,
+    6604185.5,
+    606297.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 358,
+   "isolated": 0,
+   "group": 45,
+   "edge": 112,
+   "closed": 201,
+   "conifer-like": 204,
+   "leafless": 102
+  },
+  {
+   "bbox": [
+    606297.5,
+    6604185.5,
+    606397.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 342,
+   "isolated": 9,
+   "group": 88,
+   "edge": 197,
+   "closed": 48,
+   "conifer-like": 157,
+   "leafless": 87
+  },
+  {
+   "bbox": [
+    606397.5,
+    6604185.5,
+    606497.5,
+    6604285.5
+   ],
+   "near": 0,
+   "apexes": 96,
+   "isolated": 0,
+   "group": 5,
+   "edge": 39,
+   "closed": 52,
+   "conifer-like": 74,
+   "leafless": 11
+  }
+ ]
+}

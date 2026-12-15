@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { applyHardGround, hardGroundDecisionsOf, hardGroundDecisionsPath, hardGroundLooked, hardGroundPath, hardGroundProblems, PROV, sheetsToLookAt, unapplied } from './hard-ground-trace.mjs';
+import { applyHardGround, facilityFootprints, hardGroundDecisionsOf, hardGroundDecisionsPath, hardGroundLooked, hardGroundPath, hardGroundProblems, PROV, sheetsToLookAt, unapplied } from './hard-ground-trace.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GROUNDS = path.join(ROOT, 'geo_data/course-v2');
@@ -76,4 +76,24 @@ test("every ground's hard-ground decisions say what they decide and why, and its
       assert.deepEqual(record.decisions?.[kind] ?? [], (decisions[kind] ?? []).map(d => d.id), `${ground}: the record was traced with other ${kind} decisions; trace again`);
     }
   }
+});
+
+test("a facility site (a car park's hardstanding, a terrace) is the club's ground, never a roof; only what the campus paves is mapped already, and its car parks are the facility's", () => {
+  const facilities = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models', id, 'facilities-v1.json'), 'utf8'));
+  for (const id of ['angso', 'johannesberg']) {
+    const record = facilities(id);
+    const footprints = facilityFootprints(id, { origin: record.coordinateFrame.originWgs84 });
+    const sites = record.facilities.filter(f => f.kind === 'site' && f.footprintLocal?.length >= 3).length;
+    assert.equal(footprints.filter(f => !f.building).length, sites, `${id}: its sites are ground`);
+    assert.equal(footprints.length, record.facilities.filter(f => f.footprintLocal?.length >= 3).length, `${id}: every facility reaches the zone`);
+  }
+  const angso = facilityFootprints('angso', { origin: facilities('angso').coordinateFrame.originWgs84 });
+  assert.ok(angso.some(f => !f.building), "Ängsö's car parks are sites");
+  /* a site's frame is not its paving: only the rings the campus paves are hard ground mapped already */
+  assert.ok(angso.filter(f => !f.building).every(f => f.paved.length > 0), 'every site paves its own ground');
+  assert.ok(angso.filter(f => f.building).every(f => f.paved.length === 0), 'a building paves none');
+  /* the car parks the campus stands in for, which it checks at load: the trace must never replace them */
+  const standsFor = facilities('angso').facilities.flatMap(f => f.sourceParkingIndices ?? []);
+  assert.ok(standsFor.length > 0);
+  assert.deepEqual(angso.flatMap(f => f.parking).sort(), [...standsFor].sort());
 });

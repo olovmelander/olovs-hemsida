@@ -1,0 +1,154 @@
+{
+  "$comment": "Tree pipeline config for Ängsö (tools/tree-pipeline.mjs, docs/tree-placement-workflow.md), its first measured review (14 December 2026). The window is the course's extent with a 200 m margin, aligned to the published ground's 256 m finest tiles. The laser is the only scan over the ground (21C036, March 2021, leaf-off), re-pinned in its 2.5 km items beside the accepted inventory (laser-campaigns-2026-12-14.json, Skogsstyrelsen's layer left out). The leaf-off photo is April 2021, nearest the scan; the presence photo is 11 May 2023, the only photo with leaves taken after the scan (birch in leaf, the later broadleaves leafing out). The newer 24 April 2025 flight is bare, and is the ground's newest dated record for the looks.",
+  "schemaVersion": 1,
+  "kind": "banvy-tree-pipeline-ground",
+  "groundId": "angso",
+  "courseSlugs": [
+    "angso"
+  ],
+  "provider": "lantmateriet",
+  "reviewId": "review-2026-12-14",
+  "reviewDir": "geo_data/course-v2/angso/vegetation/review-2026-12-14",
+  "cacheDir": "angsobuild/cache/trees-2026-12-14",
+  "window": {
+    "inner": {
+      "minEasting": 604897.5,
+      "minNorthing": 6604185.5,
+      "maxEasting": 606433.5,
+      "maxNorthing": 6607257.5
+    },
+    "note": "the course's extent (every hole's geometry, E 605230-606103, N 6604639-6606803) with a 200 m margin, aligned to the published ground's 256 m finest tiles: 6 x 12 tiles",
+    "haloMetres": 60,
+    "chmCellMetres": 0.5
+  },
+  "laser": {
+    "campaigns": "geo_data/course-v2/angso/acquisition/laser-campaigns-2026-12-14.json",
+    "items": [
+      "21c036-66025_6025_25",
+      "21c036-66025_6050_25",
+      "21c036-66050_6025_25",
+      "21c036-66050_6050_25"
+    ],
+    "label": "21C036 2021-03-20 leaf-off",
+    "campaign": "21C036",
+    "capturedOn": "2021-03-20",
+    "leafState": "leaf-off",
+    "note": "Laserdata Nedladdning, skog (dsm-skoglig-copc), re-tiled by Lantmäteriet into 2.5 km items; flown 2021-03-08 to 2021-04-01, 1.2 points/m2 declared; the only scan over the ground"
+  },
+  "orthophotos": {
+    "stacSearchBboxWgs84": [
+      16.8533,
+      59.5608,
+      16.8882,
+      59.5919
+    ],
+    "items": [
+      "66025_6025_25",
+      "66025_6050_25",
+      "66050_6025_25",
+      "66050_6050_25"
+    ],
+    "campaigns": [
+      {
+        "key": "2021",
+        "collection": "orto-o2-2021",
+        "suffix": "mr21",
+        "date": "2021-04-14",
+        "season": "leaf-off",
+        "sun": {
+          "azimuthDegrees": 132.39,
+          "elevationDegrees": 31.89
+        }
+      },
+      {
+        "key": "2023",
+        "collection": "orto-o2-2023",
+        "suffix": "mr23",
+        "date": "2023-05-11",
+        "season": "leaf-on",
+        "sun": {
+          "azimuthDegrees": 131.01,
+          "elevationDegrees": 40.45
+        }
+      }
+    ],
+    "leafOff": "2021",
+    "presence": "2023",
+    "notFetched": {
+      "orto-o2-2025": "2025-04-24 RGBI, leaf-off: the newest flight, but bare; the looks read it from the ground's acquisition windows (orthophoto-spring-2025.json)",
+      "orto-o2-2019": "2019-07-14 RGBI (leaf-on), flown before the scan, so it cannot show what stands since"
+    }
+  },
+  "registration": {
+    "pairs": [
+      "2021:nir@laser",
+      "2023:nir@laser",
+      "2023:bright@2021:bright",
+      "2023:red@2021:red"
+    ],
+    "highPassMetres": 6
+  },
+  "published": {
+    "publicDir": "apps/golf/public",
+    "baselineGroundManifest": "grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json",
+    "lineage": null
+  },
+  "playZone": {
+    "nearMetres": 90,
+    "note": "the app zone A (LEGACY_ZONE_A_METRES) from every hole line and practice area of every routing"
+  },
+  "rounds": [
+    {
+      "id": "r1",
+      "sampleSuffix": "",
+      "detector": "typed",
+      "startFrom": null,
+      "methodName": "r1-detector",
+      "roles": [
+        "calibration",
+        "evaluation"
+      ],
+      "evaluationRole": "evaluation"
+    }
+  ],
+  "activeRound": "r1",
+  "typeRule": {
+    "round": "r1",
+    "broadleafMaximumAprilShare": 0.2,
+    "unknownBelowConfidence": 0.6
+  },
+  "holds": {
+    "poleLike": {
+      "maximumRadiusMetres": 1,
+      "minimumHeightMetres": 5
+    }
+  },
+  "review": {
+    "spots": [],
+    "typePanels": [
+      {
+        "course": "angso",
+        "holes": [
+          1
+        ]
+      }
+    ],
+    "typePanelSample": 12,
+    "nearBroadleafShareFlag": 0.3
+  },
+  "publication": {
+    "scope": [
+      604897.5,
+      6604185.5,
+      606433.5,
+      6607257.5
+    ],
+    "observedOn": "2026-12-14",
+    "stagingRoot": "output/course-workflow/angso/staging-public",
+    "compileOut": "output/course-workflow/angso/reviewed-compile",
+    "reviewStatement": "Ängsö's first measured tree review, review-2026-12-14: its statement is written when the round is published"
+  },
+  "ownerExceptions": [],
+  "pendingOwnerApprovals": [],
+  "ownerDecisions": []
+}

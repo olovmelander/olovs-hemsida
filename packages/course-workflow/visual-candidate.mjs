@@ -87,6 +87,8 @@ export function measuredFacilityBounds(glb, nodeName) {
   return Number.isFinite(min[0]) ? { min, max } : null;
 }
 
+export const siteViewName = name => String(name).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+
 export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) {
   const views = [];
   for (const { slug, holes } of routings) {
@@ -135,9 +137,11 @@ export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) 
     subjects.push({ name: 'range', ...bounds([scenery.rangeFacilities.bays]) });
   if (!subjects.some((s) => s.name === 'range') && scenery.practiceGreens?.length)
     subjects.push({ name: 'practice', ...bounds(scenery.practiceGreens) });
+  /* A picture's name is lowercase letters, digits and dashes (visual-proof.mjs imageReceipt); a campus may name its
+     parts otherwise (Ängsö's B01, S06, B04a), and a name already in that form is kept as it is. */
   for (const { name, ...target } of subjects)
     for (const mode of ['detailed', 'map'])
-      views.push({ id: ground + '-site-' + name + '-' + mode, slug, hole: 1, kind: mode, panels: [mode], ...target });
+      views.push({ id: ground + '-site-' + siteViewName(name) + '-' + mode, slug, hole: 1, kind: mode, panels: [mode], ...target });
   const campus = subjects[0];
   if (campus)
     views.push({
