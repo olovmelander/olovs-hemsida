@@ -76,8 +76,11 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      2026-12-15: four tee decks redrawn on the laser's level platforms, the practice green and its two
      bunkers drawn and bunkers 01-2 and 06-2 put on their sand (angsobuild/mapping/surface-redraws.json),
      and the traced hard ground applied by reconcile.mjs (geo_data/course-v2/angso/hard-ground); greens,
-     fairways, water and the hole lines are unchanged. */
-  angso: '80cc74a4a3329552751253f738a760ba7f6e5aec97fae3c3dcbd4d73728558a5',
+     fairways, water and the hole lines are unchanged.
+     Later that night: the brooks and ditches traced off the laser and the DTM follow one smooth line
+     (reconcile.mjs smoothTrace, the 9th's brook drawn as angular slabs in the first blind look); only
+     those stream lines change. */
+  angso: '9631ca8faa10cca71fad779b21a43c32f631511ba051351f0bc0ab4cf28809fa',
   norrfallsviken: 'b6b65607904c8727b8789c85235ebf1278d2185990f558f6fae5099da975d15f',
   /* 2026-09-05: re-migrated by migrate-without-proj.mjs (Krüger series vs the
      committed cs2cs migration: worst 1.4 mm over 3,564 coordinates) after the

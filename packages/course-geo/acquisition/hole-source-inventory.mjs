@@ -25,7 +25,7 @@ export const LEGACY_COURSE_MODEL_SOURCES = Object.freeze({
     projectedOriginEpsg3006: Object.freeze({ easting: 677700.5, northing: 6586399.5 }) }),
   angso: Object.freeze({
     path: 'angsobuild/course-model.json',
-    sha256: 'a082fb8e41d0ace2aea950f8c6d964635d45218d549a96ddce32510021e77f23',
+    sha256: 'f098975354f8545e20bb9d491972dc10c1c569686b92809c5c5e247c8828a240',
   }),
   norrfallsviken: Object.freeze({
     path: 'nvgkbuild/course-model.json',
