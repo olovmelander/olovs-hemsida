@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectFlatWater, mappedFields, rasterFromRingTiles } from './v2-flat-water.mjs';
+import { detectFlatWater, mappedFields, mappedWetlands, rasterFromRingTiles } from './v2-flat-water.mjs';
 
 function raster(width, height, spacing, fill) {
   const heights = new Float32Array(width * height);
@@ -50,6 +50,31 @@ describe('flat water from the ground', () => {
     const fields = mappedFields([{ kind: 'farmland', ring: farmland, innerRings: [island] }]);
     const insideHole = detectFlatWater({ raster: flats, minimumCells: 100, fields });
     expect(insideHole.isWaterAt(...at(45, 82))).toBe(true);
+  });
+
+  it('refuses a level flat that lies on land mapped as wetland, and keeps the lake beside it', () => {
+    /* Ängsö, 15 December: Mälaren's shore meadows and alder carr lie a hand above the lake and
+       level for hectares, and were drawn as lakes with their alders standing in them. The
+       wetland ring runs from the lake's shore over the shore plain south of it. */
+    const flats = raster(100, 100, 4, (c, r) => (lake(c, r) ? 50 + ((c * 7 + r * 3) % 3) * 0.005
+      : c >= 20 && c < 70 && r >= 70 && r < 95 ? 50.1 : 40 + c * 0.05 + r * 0.02));
+    const at = (c, r) => [flats.x0 + c * 4, flats.z0 + r * 4];
+    const meadow = [at(15, 55), at(75, 55), at(75, 98), at(15, 98)];
+    const water = detectFlatWater({ raster: flats, minimumCells: 100, wetlands: mappedWetlands([meadow]) });
+    expect(water.components.length).toBe(1);
+    expect(water.components[0].level).toBeCloseTo(50, 1);
+    expect(water.refusedOnWetland).toHaveLength(1);
+    expect(water.refusedOnWetland[0].wetlandShare).toBe(1);
+    expect(water.refusedOnField).toHaveLength(0);
+    expect(water.isWaterAt(...at(45, 82))).toBe(false);
+    /* the lake keeps the part of it the wetland's ring runs over */
+    expect(water.isWaterAt(...at(45, 58))).toBe(true);
+    /* an area with an island: the island is not wetland, and its flat is a lake again */
+    const island = [at(15, 65), at(75, 65), at(75, 97), at(15, 97)];
+    const holed = detectFlatWater({ raster: flats, minimumCells: 100, wetlands: mappedWetlands([{ ring: meadow, innerRings: [island] }]) });
+    expect(holed.isWaterAt(...at(45, 82))).toBe(true);
+    /* nothing mapped as wetland, nothing refused */
+    expect(detectFlatWater({ raster: flats, minimumCells: 100 }).components.length).toBe(2);
   });
 
   it('refuses a gently sloping field, which is smooth everywhere but level nowhere', () => {

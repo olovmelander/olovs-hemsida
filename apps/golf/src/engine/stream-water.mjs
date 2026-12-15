@@ -43,6 +43,7 @@ export const STREAM_WATER = Object.freeze({
   crossingMetres: 0.3,
   tuckMetres: 0.4,
   widthReachMetres: 0.5,
+  bridgeMetres: 12,
   minimumRunSamples: 3,
   fadeScale: 10,
 });
@@ -94,13 +95,27 @@ export function readChannel(line, width, heightAt, options = {}, inLake = null) 
     s.held = Number.isFinite(s.floor) && Number.isFinite(s.cut) && !crossing && !(inLake && inLake(s.x, s.z));
     s.wet = s.held && s.cut >= o.minimumCutMetres;
   }
-  /* A lone sample between two wet ones, dry only because its cut reads a little under the line, is the same ditch: the
+  /* A short dry stretch between two wet ones, dry only because its cut reads under the line, is the same ditch: the
      ground read at the rule's edge (behind Tjusta's 12th green a cut of 0.249 m broke the water in two, where every
-     photo shows it whole; the blind review, 6 December). A crossing, a lake's water and a shallower cut stay dry. */
-  const lone = samples.map((s, i) => !s.wet && s.held && s.cut >= o.minimumCutMetres / 2 && samples[i - 1]?.wet && samples[i + 1]?.wet);
+     photo shows it whole; the blind review, 6 December). So is a creek whose channel is cut 0.19-0.22 m for 8 m and 4 m
+     in front of Ängsö's 9th green: drawn as pools in a row, and from above as dashes (its second blind look, 15
+     December). Up to `bridgeMetres` (6 samples): every sample a channel cut half the rule's depth or more, none a
+     crossing or a lake's water. A longer stretch, a crossing, a lake and a shallower cut (a pipe at grade under a path
+     or a fairway) stay dry. Measured on every course on 15 December, most such gaps are 4-12 m; ?ditchgaps=1 is the
+     before, the lone sample alone. */
+  const bridge = Math.max(1, Math.floor(o.bridgeMetres / o.stepMetres + 1e-9));
+  const joined = new Array(samples.length).fill(false);
+  for (let i = 0; i < samples.length;) {
+    if (samples[i].wet) { i++; continue; }
+    let j = i;
+    while (j < samples.length && !samples[j].wet) j++;
+    if (i > 0 && j < samples.length && j - i <= bridge
+      && samples.slice(i, j).every(s => s.held && s.cut >= o.minimumCutMetres / 2)) joined.fill(true, i, j);
+    i = j;
+  }
   for (let i = 0; i < samples.length; i++) {
     const s = samples[i];
-    if (lone[i]) s.wet = true;
+    if (joined[i]) s.wet = true;
     delete s.held;
     if (!s.wet) continue;
     /* across: to where the ground rises over the water, each side */

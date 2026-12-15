@@ -29,9 +29,9 @@ export function preparedWaterAllowed(search) {
 
 // Capture the actual post-measurement inputs as well as the published hashes.
 // A missing sidecar, changed bridge or fallback ocean cannot reuse a good bake, nor can
-// a field mapped anew (the flats on mapped fields are refused: v2-flat-water.mjs).
-export function preparedWaterInputs({ knownBodies, bridge, origin, ocean, fields = [] }) {
-  return canonicalJson({ knownBodies, origin, ocean, ...(fields.length ? { fields } : {}),
+// a field or a wetland mapped anew (the flats on either are refused: v2-flat-water.mjs).
+export function preparedWaterInputs({ knownBodies, bridge, origin, ocean, fields = [], wetlands = [] }) {
+  return canonicalJson({ knownBodies, origin, ocean, ...(fields.length ? { fields } : {}), ...(wetlands.length ? { wetlands } : {}),
     bridge: { rotationRadians: bridge.rotationRadians, scaleX: bridge.scaleX, scaleZ: bridge.scaleZ,
       verticalDatumOffsetMetres: bridge.verticalDatumOffsetMetres } });
 }
@@ -49,6 +49,7 @@ export function encodePreparedWater({ identity, inputs, flatWater: flat, waterBe
     flat: { width: flat.width, height: flat.height, spacing: flat.spacing, x0: flat.x0, z0: flat.z0,
       components: flat.components, refusedNotLevel: flat.refusedNotLevel,
       ...(flat.refusedOnField?.length ? { refusedOnField: flat.refusedOnField } : {}),
+      ...(flat.refusedOnWetland?.length ? { refusedOnWetland: flat.refusedOnWetland } : {}),
       ...(flat.excludedOceanCells === undefined ? {} : { excludedOceanCells: flat.excludedOceanCells }) },
     bed: { cells: bed.cells, shoreDepthMetres: bed.shoreDepthMetres, depthPerMetre: bed.depthPerMetre,
       maximumDepthMetres: bed.maximumDepthMetres } };

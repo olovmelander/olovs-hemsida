@@ -7,3 +7,11 @@ export const FIELD_KINDS = Object.freeze(['farmland']);
 export function mappedFields(landuse = []) {
   return landuse.filter(item => FIELD_KINDS.includes(item?.kind) && item.ring?.length >= 3).map(item => item.innerRings?.length ? { ring: item.ring, innerRings: item.innerRings } : item.ring);
 }
+
+/** The land a pack maps as wetland (`veg.wetland`: a ring, or an area with its islands), which
+    v2-flat-water.mjs refuses to read as a lake too ("WHAT IS MAPPED AS WETLAND IS NOT A LAKE"). */
+export function mappedWetlands(wetland = []) {
+  return (Array.isArray(wetland) ? wetland : []).map(item => Array.isArray(item) ? item
+    : item?.innerRings?.length ? { ring: item.ring, innerRings: item.innerRings } : item?.ring)
+    .filter(ring => (Array.isArray(ring) ? ring : ring?.ring)?.length >= 3);
+}
