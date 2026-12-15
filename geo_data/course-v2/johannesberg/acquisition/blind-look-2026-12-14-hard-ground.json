@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "ground": "johannesberg",
+  "date": "2026-12-14",
+  "purpose": "What the blind look of the traced-hard-ground build (capture a59e30e10d49) found that the earlier answers did not cover: a pine through the range shelter's roof in the phone map, the east villa seen through trees with a dark chimney beside it, a straight edge of rough on the nine's 5th approach, and the crowns at the foot of the nine's phone view. Its other findings repeat earlier ones and keep their answers (blind-look-2026-12-14.json, blind-look-2026-12-14-rock-2.json, regrowth-2026-12-13.json).",
+  "method": "Read off the capture's own pictures and report (johannesbergbuild/cache/visual-review/a59e30e10d49-6JPnpQ, private), the live site's capture of the same plan (e5cf00723684-OHBIPt, private) and the published records; tree positions from the decided candidates in EPSG:3006, the site camera from the report's own pos and look.",
+  "rangeShelterPine": {
+    "sheets": ["johannesberg-site-johannesberg-range-shelter-map"],
+    "source": [
+      { "path": "apps/golf/public/models/map-tree-placement/johannesberg.json", "sha256": "b2775b24ea985db70c41e4688e3ca259f9d9a31165142ba2296edfbba08aa1b7" },
+      { "path": "apps/golf/public/models/map-tree-placement/johannesberg-9.json", "sha256": "025aa2a6b234bb9467d1ec64288498126f03811cde3ee685a8fd2cc9dd7d7d04" }
+    ],
+    "reading": "The pine is tree-johannesberg-045848, the laser's return from the shelter's roof read as a crown, which both modes keep out as roof (blind-look-2026-12-14.json carried.roofReturns). The republished packs moved the pin of the phone map's tree record, and a record whose pin has moved is not used, so the capture's map planted without any omission or seat; the quality gate named it (range-shelter-roof-045848 among six roof controls, and near-tree differences on nine holes). The record is baked again from the current packs (same omissions; two seats gone and one moved beside the paths that moved), the gate is clear, and the rebuild now bakes it on every ground that has one. The live site's map (e5cf00723684, sheet c5647ba0b59c7f1d) has no tree there."
+  },
+  "eastVillaView": {
+    "sheets": ["johannesberg-site-johannesberg-east-slottsvilla-detailed"],
+    "source": [
+      { "path": "geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/candidates.csv", "sha256": "83ccf034a83ae8ac9d09e64aaa2bf5ff0cdd211ab17af710edb0208c4b033c92" },
+      { "path": "johannesbergbuild/facilities/estate-model-profiles.json", "sha256": "b9739ba681ab30218c66b031b6671a6cc6bb40a0404c9fcdcb43f12f7c801bb8" },
+      { "path": "johannesbergbuild/facilities/build_architecture.py", "sha256": "a1bfb8d753db45f7d490119d03043d41a6ee39af08c7f3a2b5aeb62e743870de" }
+    ],
+    "trees": "The site camera stands 35.9 m north-north-west of the villa and about 18 m above its target height, looking south-south-east. Two measured trees stand in that line: tree-johannesberg-045783, a 20.8 m conifer 10.8 m from the camera (the tall conifer the look names), and tree-johannesberg-020138, 19.9 m tall with a 5.3 m crown radius, 18.7 m from the camera. Their crowns hide the villa's north side as they do on the live site (e5cf00723684, sheet ce03a87529592072); the camera plan is the review's own and is not changed by this build.",
+    "chimney": "The lower-left house is the private residence (w296165909, model building 143). Its profile reads 'small dark chimney features visible among tree-obscured red roof planes' on the orthophoto (countEstimate 2, count not verified), and the model draws each as a 0.7 x 0.8 x 1.1 m dark-metal block on the ridge ('Chimney estimate'). It is unchanged since the estate models were rebuilt on 14 December and stands the same on the live site."
+  },
+  "ninesFifthApproach": {
+    "sheets": ["johannesberg-9-h05-approach"],
+    "source": [{ "path": "johannesberg9build/course-model.json", "sha256": "f8f82950c1347c690256c1f74f55aa24b21fa3b82c9500d88a37ab9115c1328d" }],
+    "reading": "The darker wedge is the rough between the 5th's fairway and the 1st's, which runs beside it on the north. Along the 5th's north edge the two traced fairways stand 14 to 16 m apart about 100 m short of the green and close to under 2 m beside it (fairway ring points 4 to 17 lie 15.9 m to 0.6 m from the 1st's). The dated photo shows the same dark band between the two mown fairways (the 5th's source sheet). From the approach camera the 5th's edge, traced at 10 to 12 m points as a gentle arc about 80 m long, is seen at a grazing angle, and the 1st's fairway with its own mowing direction lies beyond it. The live site's picture (e5cf00723684, sheet 6824f55fcfe68591) is the same."
+  },
+  "ninesPhoneView": {
+    "sheets": ["johannesberg-9-phone-low"],
+    "source": [{ "path": "geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/candidates.csv", "sha256": "83ccf034a83ae8ac9d09e64aaa2bf5ff0cdd211ab17af710edb0208c4b033c92" }],
+    "reading": "The view is the player's own opening view of the nine's 1st (hal=1) on a phone at low quality, from behind the tee. Between 14 and 30 m behind the hole's first tee stand eight measured trees, 7.9 to 16.1 m tall with crown radii of 2.0 to 5.2 m (tree-johannesberg-034547, 027749, 045709, 039482, 045710, 027352, 027805 and 029004), drawn at their measured size; seen from the player's camera behind the tee, their crowns fill the foot of a tall phone frame. The live site's picture (e5cf00723684, sheet bfca6fb7067b7547) is the same."
+  }
+}
