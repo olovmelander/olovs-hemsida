@@ -139,8 +139,13 @@ def estate(A,p):
     low_wall=min(floor,ground['groundPerimeterRH2000'][1]+.3)
     if p['facilityId']=='johannesberg-range-shelter':
         c=p['roof']['components'][0];P=frame(c['centerEPSG3006'],c['axisDegGridNorth']);L,W=c['lengthM'],c['widthM'];e=c['eaveRh2000M']
+        # Each post meets the shed roof's underside over it: the slab (0.15 m thick, 0.05 m overhang) rises from the
+        # eave at v=-W/2 to the ridge at v=+W/2, so posts cut at the eave stood 0.16 m short on the high side and
+        # pierced the slab on the low side (blind look of 15 December 2026).
+        Wx=W+.10
+        under=lambda v:e-.15+(c['ridgeRh2000M']-e)*(v+Wx/2)/Wx
         for u in (-L/2,L/2):
-            for v in (-W/2,W/2):A.box('Shelter posts',P,u,v,(floor+e)/2,.12,.12,e-floor,'falu-red')
+            for v in (-W/2,W/2):A.box('Shelter posts',P,u,v,(floor+under(v))/2,.12,.12,under(v)-floor,'falu-red')
         A.roof('Shelter roof',P,L,W,e,c['ridgeRh2000M'],'shed',roof,wall,.05,False)
         return
     for c in p['roof']['components']:
