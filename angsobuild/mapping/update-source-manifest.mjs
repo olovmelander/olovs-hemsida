@@ -49,7 +49,9 @@ for (const entry of entries) {
   if (index < 0) manifest.artifacts.push(artifact); else manifest.artifacts[index] = artifact;
 }
 for (const artifact of manifest.artifacts) {
-  if (['legacy-course-model','legacy-marking','migration-course-model-epsg3006','migration-residual-report'].includes(artifact.id)) {
+  /* legacy-surface-traces: the hand traces the builder reads, which since 15 December also hold the 17th's pond, read off
+     Lantmäteriet's photos by the near-play water survey, and the car parks' gravel */
+  if (['legacy-course-model','legacy-marking','legacy-surface-traces','migration-course-model-epsg3006','migration-residual-report'].includes(artifact.id)) {
     artifact.sha256 = sha256File(path.join(ROOT,artifact.path));
     if (!artifact.derivedFrom.includes('imagery-lm-ortho')) artifact.derivedFrom.push('imagery-lm-ortho');
   }

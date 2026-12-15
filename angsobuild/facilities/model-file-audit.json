@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "passed": true,
-  "auditedAt": "2026-09-10T08:33:25.084127+00:00",
+  "auditedAt": "2026-12-15T11:35:38.094711+00:00",
   "method": "Independent background Blender reopen; source file not modified",
-  "savedBlendPath": "angsobuild/cache/facilities-model-2026-09-10/angso-facilities-v4.blend",
-  "revision": 4,
-  "blendSha256": "f71cc6e8d768ade51b4d9af452e5c445ffc7e20e95c0b90c6f96dd7c74f54a87",
-  "blenderVersion": "4.5.9 LTS",
+  "savedBlendPath": "angsobuild/cache/facilities-model-2026-09-10/angso-facilities-v11.blend",
+  "revision": 11,
+  "blendSha256": "8c8fc29578d682750aaeaa06edb89a7e3c2569b8ce75c408b8adae1164ae4906",
+  "blenderVersion": "5.3.0",
   "sceneCount": 1,
-  "scene": "Angso | Facility architecture v4",
+  "scene": "Angso | Facility architecture v11",
   "facilityRoots": [
     "B01",
     "B03",
@@ -31,10 +31,10 @@
     "S07"
   ],
   "facilityRootCount": 19,
-  "editableMeshes": 255,
-  "editableVertices": 51807,
+  "editableMeshes": 264,
+  "editableVertices": 52407,
   "normalDocumentStartupVerified": true,
-  "activeCamera": "ANG MODEL 4 | Courtyard",
+  "activeCamera": "ANG MODEL 11 | Courtyard",
   "metricFrameAndOriginVerified": true,
   "unconfirmedB02Excluded": true,
   "siteCirculationS07Included": true,
@@ -46,36 +46,36 @@
   "groundSurfaceRingCountsMatchSource": {
     "S06": 1,
     "S07": 1,
-    "S01": 15,
+    "S01": 16,
     "S02": 9,
     "S04": 1,
     "S05": 1
   },
-  "groundSurfaceRingCount": 28,
+  "groundSurfaceRingCount": 29,
   "groundOverlaySmoothNormalsVerified": true,
-  "runtimeAssetSha256": "03ec1d92965315bef789d2fab2a3ab33f7d8c4d48c4be2a81830139860cc1ce6",
+  "runtimeAssetSha256": "0c2c63b3e157e674749aa65062cd4070ff807b2fdab98b68f8cc3b9cea7ae26e",
   "sourceAttribution": "Ortofoto Nedladdning and Laserdata Nedladdning skog © Lantmäteriet, bearbetad information, CC BY 4.0",
   "liveSessionPreservation": {
     "basis": "Live builder recorded before/after object-transform, active-scene, current-file and selection checks; this audit only opens a separate background process",
     "reportedPreserved": true,
-    "preservedActiveScene": "Tortuna facility | entry-outbuilding"
+    "preservedActiveScene": "Scene"
   },
   "visualReview": {
     "views": [
       {
         "view": "courtyard",
         "path": "angsobuild/cache/facilities-model-2026-09-10/courtyard.png",
-        "sha256": "0494379a4d2bd352c26759daa983af3683087f5e696aa1844899b496fb4706a3"
+        "sha256": "77783413e32121cf30b45d7d7a8ccfe3b8623508b0bfece4565b609b77f44a6b"
       },
       {
         "view": "restaurant-rear",
         "path": "angsobuild/cache/facilities-model-2026-09-10/restaurant-rear.png",
-        "sha256": "f3f74761906d4df07d6034b7d75ee844e090ad2ae5eff2eaabcb34285e7dea81"
+        "sha256": "c6e48950ef1fd9de7d60546792cf3bea6176c4c4ac9bc98e972381757bf5d27d"
       }
     ],
-    "passed": true,
-    "status": "reviewed",
-    "observations": "Reviewed revision 4 courtyard and restaurant rear renders. Rear glazing remains clear, roof joins and dormer materials are coherent, and terrace, porch, annex balcony and stair are intact. Ground surfaces show smoother shading without architectural changes.",
+    "passed": false,
+    "status": "manual review not supplied",
+    "observations": null,
     "limitations": "Visual reconstruction review does not establish survey accuracy of hidden facade details or exact finished-floor and eave heights."
   },
   "sourceFileUnchangedByAudit": true

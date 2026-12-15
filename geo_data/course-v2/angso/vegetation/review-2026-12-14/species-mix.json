@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-species-mix",
+ "groundId": "angso",
+ "reviewId": "review-2026-12-14",
+ "note": "placed records by type; unknown records and the stand field take the runtime's own mix (the course rule or the engine's conifer-led background), so counts are not what the player draws: the owner checks screenshots. Holes with at least 10 near-play records and a broadleaf share above 0.3 are flagged.",
+ "byZone": {
+  "near": {
+   "conifer": 1094,
+   "broadleaf": 2695,
+   "unknown": 1120,
+   "total": 4909,
+   "broadleafShare": 0.549
+  },
+  "woodland": {
+   "conifer": 7919,
+   "broadleaf": 6552,
+   "unknown": 3637,
+   "total": 18108,
+   "broadleafShare": 0.362
+  }
+ },
+ "byHole": [
+  {
+   "course": "angso",
+   "hole": 1,
+   "conifer": 20,
+   "broadleaf": 150,
+   "unknown": 33,
+   "total": 203,
+   "broadleafShare": 0.739
+  },
+  {
+   "course": "angso",
+   "hole": 2,
+   "conifer": 19,
+   "broadleaf": 112,
+   "unknown": 18,
+   "total": 149,
+   "broadleafShare": 0.752
+  },
+  {
+   "course": "angso",
+   "hole": 3,
+   "conifer": 13,
+   "broadleaf": 25,
+   "unknown": 14,
+   "total": 52,
+   "broadleafShare": 0.481
+  },
+  {
+   "course": "angso",
+   "hole": 4,
+   "conifer": 53,
+   "broadleaf": 154,
+   "unknown": 58,
+   "total": 265,
+   "broadleafShare": 0.581
+  },
+  {
+   "course": "angso",
+   "hole": 5,
+   "conifer": 38,
+   "broadleaf": 119,
+   "unknown": 33,
+   "total": 190,
+   "broadleafShare": 0.626
+  },
+  {
+   "course": "angso",
+   "hole": 6,
+   "conifer": 17,
+   "broadleaf": 127,
+   "unknown": 24,
+   "total": 168,
+   "broadleafShare": 0.756
+  },
+  {
+   "course": "angso",
+   "hole": 7,
+   "conifer": 81,
+   "broadleaf": 226,
+   "unknown": 130,
+   "total": 437,
+   "broadleafShare": 0.517
+  },
+  {
+   "course": "angso",
+   "hole": 8,
+   "conifer": 106,
+   "broadleaf": 267,
+   "unknown": 163,
+   "total": 536,
+   "broadleafShare": 0.498
+  },
+  {
+   "course": "angso",
+   "hole": 9,
+   "conifer": 51,
+   "broadleaf": 209,
+   "unknown": 65,
+   "total": 325,
+   "broadleafShare": 0.643
+  },
+  {
+   "course": "angso",
+   "hole": 10,
+   "conifer": 67,
+   "broadleaf": 324,
+   "unknown": 86,
+   "total": 477,
+   "broadleafShare": 0.679
+  },
+  {
+   "course": "angso",
+   "hole": 11,
+   "conifer": 32,
+   "broadleaf": 255,
+   "unknown": 70,
+   "total": 357,
+   "broadleafShare": 0.714
+  },
+  {
+   "course": "angso",
+   "hole": 12,
+   "conifer": 18,
+   "broadleaf": 229,
+   "unknown": 38,
+   "total": 285,
+   "broadleafShare": 0.804
+  },
+  {
+   "course": "angso",
+   "hole": 13,
+   "conifer": 38,
+   "broadleaf": 379,
+   "unknown": 112,
+   "total": 529,
+   "broadleafShare": 0.716
+  },
+  {
+   "course": "angso",
+   "hole": 14,
+   "conifer": 66,
+   "broadleaf": 198,
+   "unknown": 49,
+   "total": 313,
+   "broadleafShare": 0.633
+  },
+  {
+   "course": "angso",
+   "hole": 15,
+   "conifer": 133,
+   "broadleaf": 88,
+   "unknown": 47,
+   "total": 268,
+   "broadleafShare": 0.328
+  },
+  {
+   "course": "angso",
+   "hole": 16,
+   "conifer": 112,
+   "broadleaf": 272,
+   "unknown": 82,
+   "total": 466,
+   "broadleafShare": 0.584
+  },
+  {
+   "course": "angso",
+   "hole": 17,
+   "conifer": 161,
+   "broadleaf": 281,
+   "unknown": 149,
+   "total": 591,
+   "broadleafShare": 0.475
+  },
+  {
+   "course": "angso",
+   "hole": 18,
+   "conifer": 216,
+   "broadleaf": 150,
+   "unknown": 148,
+   "total": 514,
+   "broadleafShare": 0.292
+  }
+ ],
+ "flagged": [
+  "angso hole 1: 150 of 203 near-play records typed broadleaf (74%)",
+  "angso hole 2: 112 of 149 near-play records typed broadleaf (75%)",
+  "angso hole 3: 25 of 52 near-play records typed broadleaf (48%)",
+  "angso hole 4: 154 of 265 near-play records typed broadleaf (58%)",
+  "angso hole 5: 119 of 190 near-play records typed broadleaf (63%)",
+  "angso hole 6: 127 of 168 near-play records typed broadleaf (76%)",
+  "angso hole 7: 226 of 437 near-play records typed broadleaf (52%)",
+  "angso hole 8: 267 of 536 near-play records typed broadleaf (50%)",
+  "angso hole 9: 209 of 325 near-play records typed broadleaf (64%)",
+  "angso hole 10: 324 of 477 near-play records typed broadleaf (68%)",
+  "angso hole 11: 255 of 357 near-play records typed broadleaf (71%)",
+  "angso hole 12: 229 of 285 near-play records typed broadleaf (80%)",
+  "angso hole 13: 379 of 529 near-play records typed broadleaf (72%)",
+  "angso hole 14: 198 of 313 near-play records typed broadleaf (63%)",
+  "angso hole 15: 88 of 268 near-play records typed broadleaf (33%)",
+  "angso hole 16: 272 of 466 near-play records typed broadleaf (58%)",
+  "angso hole 17: 281 of 591 near-play records typed broadleaf (48%)"
+ ]
+}

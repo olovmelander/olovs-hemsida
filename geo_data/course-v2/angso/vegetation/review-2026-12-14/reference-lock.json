@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "reference-lock",
+  "frozenAt": "2026-12-15T08:17:33.775Z",
+  "history": [],
+  "refreezeNote": null,
+  "interpreter": "agent-led interpretation (Claude), not a survey or human approval",
+  "evidence": "pit-free CHM 0.5 m (2021-03-20 laser), 2023-05-11 RGBI (CIR and natural colour), 2021-04-14 RGBI (leaf-off natural colour); numbered over-segmentation candidates only save typing positions",
+  "matchingRule": {
+    "kind": "one-to-one, most pairs",
+    "radiusMetres": 4,
+    "pairing": "most-pairs",
+    "declaredBeforeScoring": true,
+    "assignment": "most pairs, one-to-one within 4 m (tools/tree-pipeline/pairing.mjs), declared before anything is marked; every crown is counted one by one"
+  },
+  "minimumScoredHeightMetres": 3,
+  "uncertainGround": {
+    "path": "geo_data/course-v2/angso/vegetation/review-2026-12-14/uncertain-ground.json",
+    "sha256": "c6ee1f1403e2ba958bb1e3115a13e5eec33a2f126f7f180fda6f6fe7afa40007",
+    "squareMetresByWindow": {
+      "C03-h13-edge": 0,
+      "C04-h1-edge": 0,
+      "C05-h4-edge": 0,
+      "C06-h15-group": 0,
+      "C08-h1-group": 0,
+      "C09-h16-isolated": 0,
+      "C10-h1-isolated": 0,
+      "C11-h1-isolated": 0,
+      "C12-h13-wood-closed": 0,
+      "C13-h16-wood-edge": 0,
+      "H01-h6-closed": 4,
+      "H03-h8-closed": 0,
+      "H04-h18-edge": 188,
+      "H05-h8-edge": 0,
+      "H06-h11-edge": 0,
+      "H07-h11-edge": 0,
+      "H08-h18-group": 0,
+      "H09-h11-group": 0,
+      "H10-h5-group": 0,
+      "H11-h6-isolated": 0,
+      "H12-h17-isolated": 0,
+      "H13-h11-wood-closed": 0,
+      "H14-h11-wood-edge": 0,
+      "C14-h2-closed": 176,
+      "C15-h15-closed": 415,
+      "C16-h1-group": 18,
+      "H15-h10-closed": 182
+    }
+  },
+  "counts": {
+    "calibration": {
+      "scored": 82,
+      "window": 86,
+      "margin": 182,
+      "ambiguous": 0,
+      "uncertain": 12,
+      "smallUnder3m": 4
+    },
+    "evaluation": {
+      "scored": 127,
+      "window": 133,
+      "margin": 218,
+      "ambiguous": 0,
+      "uncertain": 6,
+      "smallUnder3m": 6
+    }
+  },
+  "hashes": {
+    "windows": "6c493184e428f5638553dfa8ac7f191503153e63551a7939bb9721f1b984a3b6",
+    "annotations": "894d2bc96451ae5373cde45bed03741a853e256d196560bab95e59a2e50819d9",
+    "reference": "4386dadf62e8c936d91ab7f402e4833ff98aa04f20f8afe36dc4a6c1c3182434",
+    "chm": "32d323d5a5c73f3495bb237433580f043d1042a7f21c830c2baac3e621889d52",
+    "candidates": {
+      "C03-h13-edge": "6afcf60afeb9ef639c6c5d2e44382adb32986ac48bf76aa760bc4552fd5a5fef",
+      "C04-h1-edge": "1eb7ad618e8b349472f434af0938d4adfacdbe315a83bdd08e904739e23d4118",
+      "C05-h4-edge": "39bf6860825178f86d62f4271e055389e84d09f43dccb6fd64783a82c8e07208",
+      "C06-h15-group": "7ebda828aa0c571d2831f653a0916b571a198ce639addca982bd87371fb39f36",
+      "C08-h1-group": "33d19900592b71ab7a66e8b021a78b22ede2345ea4cf5008153f882300d69d79",
+      "C09-h16-isolated": "007f1695417dd0f2b8771bf67f618c858d62e11fc842b0788c71cd9f1a024d15",
+      "C10-h1-isolated": "33368057aba494b0d984f824a40eeebf0607422eb09ddb07ee48d00d5dd64d84",
+      "C11-h1-isolated": "7ced9b58718ff93bfb7cd55fb8a8e0e091226fbb23d45fb399ce63c89eed9a16",
+      "C12-h13-wood-closed": "2d94d61fe294752c20ed044c89594af2ec1d5b2570236a0a8ca7ebb003654070",
+      "C13-h16-wood-edge": "10039b1588e90817eda0a4a9033af03a8ac9ca9180329a74c7e3e04787d2dea0",
+      "H01-h6-closed": "8295f43667fa7a7da4146f54a56f138a88dde2f23f516273c08a7a7200d807ab",
+      "H03-h8-closed": "ff8c441f8de60cc9feee612e3b58aba22c94fad2adc70486f8d1cf6ed48d02bc",
+      "H04-h18-edge": "ca4c1cfbb03a6b738feb0c396c08c78213ca26191186374b6e28c079dbba152c",
+      "H05-h8-edge": "16f10368f9688c722281b51a24b05f4938a11187ac3d3da378f11e2437304698",
+      "H06-h11-edge": "7cef1c4cf5faaec1e69d440cb47424c0be7c1343f7d27a26a74f7fc39aeea4ad",
+      "H07-h11-edge": "b739bf3c60a7132908d6c59603b570915377ead6800cbcd675e8a218cf57cdb9",
+      "H08-h18-group": "88640dd842c663279ac33c894886a0e77eace3a31b2fce99a5e208a4dc8e81d9",
+      "H09-h11-group": "ed6c84ac06b20be78cdbc49aa0ccc1c46501be86c70893e10c37a861e3a9f88a",
+      "H10-h5-group": "6ee21da49b584bc225667ef819db5f1030c2aa50259e34170b85f4e0045ca028",
+      "H11-h6-isolated": "37e3c9235e5ddc0c9a5b78c7098f2271771824e023a8ea6a00ec13b482a4ba56",
+      "H12-h17-isolated": "dfb457d0596f0130edbcd25ce43cb71a26267ab1ece02c05491f1a7aa0c5d424",
+      "H13-h11-wood-closed": "9586786f816255ba7946586cafed9e60793d31533b0e9e2dd98587619b5109bc",
+      "H14-h11-wood-edge": "6fd74c83b5d5479528c821242a3a94130c327584b504af5e09d6a98c31fffc73",
+      "C14-h2-closed": "415ecd67d5e382ebe489226ec02ab7b980c3a78d7647d8b48ab2650ba2eb3053",
+      "C15-h15-closed": "d27314a2c4151605de76c0b0f6d2e66a43d97ae77e5f130e610639fae2e095a3",
+      "C16-h1-group": "43c98c4d3db7414bdbd272d1170dc590f237e343a8b5a7ca2fb3a58acabd967d",
+      "H15-h10-closed": "1f8c9a60fb5cad09cadf57f4696266db470946c0df3de74b88adb2063bd10ba6"
+    }
+  }
+}

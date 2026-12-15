@@ -84,20 +84,30 @@ the laser under every deck, a blind second look, and a decision file for every t
   look of 15 December found four: past a green, beside a fairway in two places, and toward a forward tee); one past a
   green inside the club's zone is drawn in four gravel pieces where it is open. What would fix it: trace the unmapped
   cart paths beside play, from the photos and the laser, as the hard ground is traced. Where a traced way reaches the
-  end of the club's 150 m it ends in the rough (beside the 9th and left of the 18th green, the second look).
+  end of the club's 150 m it ends in the rough (left of the 18th green, the second look). The 9th's path, which the
+  blind look of 15 December saw as a stub ending in the rough at both ends, is drawn whole since then: its line is read
+  off the 2023 and 2025 spring photos, 2 m wide, from beside the upper tee past the green to the curving path west of
+  it (`sat-shapes.json` `scenery.paths`, the builder's first traced path), and the club's zone reaches it
+  (`hole-9-path` in the hard-ground decisions). Its small timber footbridge over the stream above the green is not
+  drawn: the mapped stream does not reach it.
 - **Four small hard-ground misdraws, all minor:** the mapped footpath from the north to the clubhouse ends at its
   north-east corner, about 15 m from where the photo's path meets the building, and the camping ground's service track
   w519173720 is mapped about 8 m north of the red gravel road it serves, and a 15 m wedge stands where an unmapped field
   track north of the range meets the club's zone. The campus model's own path by the practice green runs about 10 m
   past the photo's bend onto grass (the blind look of 15 December saw it; the trace leaves the campus's paving alone). The yards of private houses and the camping
   ground beyond the club's zone are left as the builder drew them, by rule.
-- **Dark dormers, open gables and a car park's edge in Detaljerad 3D.** The annex's small dormers are built with their
-  timber faces, front and cheeks, in the campus model's dark cladding (`model_clubhouse.py` `dormer()`, `dormer_dark`), so
-  in shade the fronts read black; an open gable end shows its roof's dark underside; and the large car park's draped
-  surface stands above the ground at its west edge as a dark skirt (the blind look of 15 December). What would fix it:
-  rebuild the campus models (`angsobuild/facilities/build_facility_models.py`) with the fronts and gable ends in the red
-  cladding. The builder pins its terrain input by checksum (`model-inputs.json`), and Lantmäteriet re-issued tile 660_60
-  on 14 September 2026, so the rebuild waits for the owner to approve re-pinning it.
+- **Dark dormers, open gables and a car park's edge in Detaljerad 3D** (the blind look of 15 December): the annex's small
+  dormers had their fronts and gables in the dark cladding, so in shade they read as holes in the roof, and the large car
+  park's draped surface stood above the ground at its west edge as a dark skirt. Fixed on 15 December, with the owner's
+  approval to re-pin the campus models' terrain on Lantmäteriet's re-issue of tile 660_60 (14 September 2026;
+  `acquisition/terrain-window-reissue-2026-09-14.json`, for the campus models only): every dormer's front and gable is
+  the facade's red and its roof carries the main roofs' tile rolls (`model_clubhouse.py` `dormer()`), the car park's
+  edge by the terrace is filled to the ground (`S01 | car park edge by the terrace`; since the campus's draped ground
+  is no longer drawn, below, the edge went with it), and the courtyard canopies' roofs
+  take the clubhouse's tile rolls and courses (`roof_plane`). The next look (the third of 15 December) still read the
+  small dormers' side cheeks, in the photographs' dark timber, as black holes under their roofs on the annex and the
+  restaurant (b04, b04a, b05, b06): the cheeks are the facade's red too since then (campus v8), dark only in the shade of
+  their own eaves. It clears at Ängsö's next blind look.
 - **Dark columns among the far trees** on the 1st and right of the range (the blind look of 15 December): dark brown
   shapes about twice a trunk's width, 60 to 150 m out; and the second look found the same far band behind the 11th green
   drawn as pale, washed-out crowns. Both were the impostors' bark: since the graphics overhaul the far trees' baked
@@ -106,34 +116,62 @@ the laser under every deck, a blind second look, and a decision file for every t
   1st's approach with every tree forced to its picture, the trees' mean difference from the full meshes fell from 9.2
   to 8.0 grey levels; behind the 11th green the pale pixels fell from 10.4 to 3.3 in 10,000, the meshes' own 3.1. It
   clears at Ängsö's next blind look.
-- **The creeks show as pools and, from above, as dashes in Detaljerad 3D** (the second blind look of 15 December: in
-  front of the 9th green, along the 10th, 12th, 13th and 18th). The creeks traced off the laser are cut less than 0.25 m
-  deep in places (0.19-0.22 m for 8 m and 4 m in front of the 9th green), and every course draws a channel's water only
-  where its cut reaches 0.25 m (`stream-water.mjs`): 19 of the 20 dry gaps on Ängsö's creeks are this, one is a
-  crossing. Lätt 3D strokes the whole line. What would fix it: carry a creek's water across short shallow gaps, a shared
-  rule (every course baked again and Tjusta reviewed), or measure the shallow channels on the ground.
-- **Water over the shore wood west of the 5th and over a wet meadow south-east of the 7th:** Mälaren's bay is drawn past
-  its shore onto the shore plain where the alders stand, with the far sheet's blocky edge, and a level flat the laser
-  found in a wet meadow is drawn as a pond with its trees standing in it (the second blind look of 15 December; both
-  were in the first look's pictures). Neither is a traced body. What would fix it: trace the bay's shore
-  (`water-trace.mjs`) and decide the meadow not water (`water-decisions.json`).
+- **The creeks showed as pools and, from above, as dashes in Detaljerad 3D** (the second blind look of 15 December: in
+  front of the 9th green, along the 10th, 12th, 13th and 18th): every course drew a channel's water only where its cut
+  reaches 0.25 m, and Ängsö's creeks are cut 0.19-0.22 m in places. Fixed on 15 December by a shared rule
+  (`stream-water.mjs` `bridgeMetres`, `?ditchgaps=1` the before): a dry stretch of up to 12 m between two wet ones is
+  water where its channel is still cut half the depth and nothing crosses it. Ängsö's creeks are drawn for 4,828 m in 32
+  runs (4,774 m in 39 before); the 15 gaps left are crossings, channels cut under 0.125 m and one 30 m stretch. It
+  clears at Ängsö's next blind look.
+- **Water over the shore wood west of the 5th:** Mälaren's bay is drawn past its shore onto the shore plain where the
+  alders stand, with the far sheet's blocky edge (the second blind look of 15 December). The bay's traced shore keeps
+  out of the trees on its sheets (the blind look of the water, 15 December); the water past it is the far sheet's.
+  The wet meadow south-east of the 7th, a level flat the laser found and the boot drew as a pond with its trees standing
+  in it, is fixed by a shared rule on 15 December: a flat that lies mostly on a mapped wetland is no lake, in both modes
+  (`mappedWetlands` in `v2-flat-water.mjs`, `?wetflats=0` the before).
 - **In Vinter the fairways' mowing stripes show through the snow** (shared): the mown passes tilt the ground's lighting
   normal, and under winter's low sun that lights the snow in stripes (`?mow=0` takes them away; measured on the 1st).
   Fixed by f8daefc8 (`snowHidesLay` in `snow.mjs`): where the snow lies, a pass or a rake tilts no light. On the 1st's
   winter view the mowing's whole effect fell from 1.18 to 0.35 grey levels a pixel against `?mow=0`, and what is left
   lies in the swaying crowns, not on the snow. It clears at Ängsö's next blind look.
-- **On the phone map, trees beside the long shelter and the range shelter reach over their roofs** (the third blind
-  look of 15 December). Detaljerad 3D leaves out a tree whose crown hangs over a club building below its roof, or that
-  stands on the campus paving (`isFacilityTreeObstruction` in `scenery/angso.js`); the phone map's tree record leaves
-  out only trees whose trunk stands inside a building. What would fix it: replay the whole rule in the map's tree record
-  (`course-tree-draw-proof.mjs`), with each building's roof top from its model and each species' crown base.
-- **Hut B08's deck is missing on the phone map,** though its faces are in the map's building record; not yet measured
-  whether the map's ground stands over it or the faces are left out.
-- **The courtyard canopies' roofs (B05, B06) are a plain orange without the tiles** of the clubhouse beside them, and
-  one gable face draws black in shade: to be put right when the campus models are rebuilt.
+- **On the phone map, trees beside the long shelter and the range shelter reached over their roofs** (the third blind
+  look of 15 December): the map's tree record left out only trees whose trunk stands inside a building. Fixed on 15
+  December: the record replays Ängsö's whole campus rule (`ownCampusTreeRule` in `course-tree-draw-proof.mjs`, each
+  building's roof and floor from its model, each species' crown base), and leaves out 80 trees where it left out 74.
+  It clears at Ängsö's next blind look.
+- **The kiosk's deck and the restaurant's railed terrace were missing on the phone map** (B08's deck, the third blind
+  look of 15 December). The deck is not B08's: it is the kiosk terrace S05, and with the restaurant's terrace S06 it is a
+  site piece, which the map leaves to its ground layers. Fixed on 15 December: the two raised terraces are drawn from
+  their own faces in both modes (`RAISED_SITE` in `render-export-models.py`); the car parks, yards and range strip stay
+  ground. It clears at Ängsö's next blind look.
+- **The two modes painted two different car parks by the clubhouse** (the third blind look of 15 December, b01): the
+  detailed course draws the campus model's car parks (S01, S02), traced on Lantmäteriet's 2025 photo, in place of the
+  course's own, which were four-corner outlines off September's z18 tiles; the phone map painted those, so between the
+  lots and along the road the one showed gravel and the other lawn. Fixed on 15 December: the course's two car parks
+  take the campus model's observed outlines (`sat-shapes.json` `scenery.parking`), so both modes draw one car park.
+  Their west edges ran 2-4 m onto the road's grass verge (the hard-ground blind look of 15 December); read again on the
+  2023 and 2025 photos on a 5 m grid, they were moved onto the gravel's own edge (`outline-revisions.json` beside the
+  campus model's inputs, applied in `prepare-model-inputs.py`; campus v11). It clears at Ängsö's next blind look.
+- **A dark grey sheet over the car parks and gravel in Detaljerad 3D** (the owner, 15 December: "Why do we even have an
+  overlay?"): the campus model of September carried its own gravel and paving, draped 12 cm over the ground, from
+  before the course's own ground drew the car parks; Lantmäteriet's 2025 photo puts that gravel at 1.44-1.54 times the
+  lawn's brightness, and the sheets drew it at 1.1-1.3. Fixed on 15 December: Detaljerad 3D no longer draws the
+  campus's draped ground (`hideAngsoDrapedGround` in `angso-ground-materials.mjs`), and the course's own ground draws
+  the car parks, the service yard and the range strip there, as on every other course and as the phone map always did.
+  The range's paved mat strip (S04, 252 m²) was the one site the ground did not paint (0.3% of it was covered): it is
+  painted as gravel since (`PAVED_SITES` in `reconcile.mjs`; there is no paver class), and a test fails when a site
+  whose drape is hidden is not painted by the ground (`angso-ground-materials.test.mjs`). The campers' pads, the grass
+  insets on the gravel strip and the range's mats are the campus model's own pieces, laid 1-9 cm over its 12 cm gravel
+  sheet, so they stand as low slabs 13-21 cm over the ground (`model_facilities.py`); nobody has noticed them yet.
+  The raised terraces (the kiosk's S05, the restaurant's S06) stay, the terrace deck in one colour in both modes. The
+  same rebuild (campus v10) closed the red triangle at the far corner of the glazed wing's flat roof (the south-west
+  return's wall cap stood 2.4 cm through its roof) and the open triangles under the glazed wing's, the return's and the
+  annex lean-to's single-pitch roofs (`roof_infill` in `model_clubhouse.py`; the blind look of 15 December, s06 and b01).
+- **One gable face by the courtyard canopies drew black in shade** (earlier looks): the third look of 15 December placed
+  it where a small dormer's dark cheek meets the restaurant's roof (b05); the cheeks are red since then.
 - **One rock outline may not be rock:** 36 m² on a reddish-brown mound in a grazed meadow (rock sheet t605312_6605952),
   perhaps a heather-covered knoll or a clearance cairn.
-- **The trees are automatic,** the campus model is 84,653 triangles against an advisory 80,000, and the release is advisory
+- **The trees are automatic,** the campus model is about 87,000 triangles against an advisory 80,000, and the release is advisory
   with its frame pending control approval and the legacy imagery's rights open.
 
 ## Worth looking at
@@ -148,15 +186,23 @@ the laser under every deck, a blind second look, and a decision file for every t
 - **Decks 12-1, 18-4, 03-2 and 06-3,** redrawn on their laser platforms on 15 December, and the eleven unsorted decks
   above: a tee drawn on a bank shows as a tilted tee.
 - **The practice ground by the clubhouse:** the practice green and its two bunkers, new on 15 December, and the
-  car parks and forecourt round the clubhouse, drawn by the campus model, and the traced paths and roads round them.
+  car parks and forecourt round the clubhouse, drawn by the course's own ground since 15 December, and the traced
+  paths and roads round them.
 - **The 9th's brook in front of the green** (approach view): the brooks and ditches traced off the laser follow one
   smooth line since 15 December; the brook's water was drawn as angular slabs along a line that zigzagged across its
-  trough. It still shows as three pools where its cut is shallow (see the creeks above).
+  trough. Its two shallow stretches (8 m and 4 m) are drawn as water since the creeks' rule of 15 December (see the
+  creeks above), so it should read as one brook.
 - **The club in Lätt 3D:** the club's buildings drawn from the models' own faces with every part (open carports and
   shelters on posts, the dormers with their fronts and windows, the stair's railings, the hall's pitched roof), and the
-  car parks, the service yard and the restaurant's terrace painted as the campus model drapes them, and no tree
+  car parks and the service yard painted from the course's own ground, as Detaljerad 3D draws them, the two raised
+  terraces from their own faces, and no tree
   trunk inside a club building (its own tree record, baked since 15 December from the detailed course's planter: 74
   trees it leaves out, 9 of them in the shelters, carports and sheds).
+- **The ponds left of the 4th green and left of the 17th** (new on 15 December): the club's guide says of the 4th "Två
+  dammar vaktar vänster om green", and the near-play water survey found the three as standing water on the 2021, 2023
+  and 2025 photos. The 4th's two were dropped by the builder because their map rings lay in rings the laser refused,
+  and the 17th's had no source; all three are traced from the photos and the laser now (360, 272 and 530 m²), with
+  their red stakes, which stand round every pond's traced shore since the same day.
 - **The greens:** all 18 sit on the putting surface inside the collar on both spring photos (2023, 2025), September's
   hand tracing at its best.
 

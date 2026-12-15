@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-review-checklist",
+ "groundId": "angso",
+ "reviewId": "review-2026-12-14",
+ "round": "r1",
+ "howToMark": "person and owner items: set status to done (with by, on and evidence or a note) or not-applicable with a reason; only the owner marks owner items. Automatic items are recomputed on every review run.",
+ "items": [
+  {
+   "id": "reference-frozen",
+   "who": "auto",
+   "question": "The round's reference sample is frozen and its lock matches (who interpreted it is recorded in the lock).",
+   "status": "done",
+   "by": "agent-led interpretation (Claude), not a survey or human approval",
+   "on": "2026-12-15",
+   "evidence": "geo_data/course-v2/angso/vegetation/review-2026-12-14/reference-lock.json"
+  },
+  {
+   "id": "held-out-gate",
+   "who": "auto",
+   "question": "The 90% held-out gate passed, the tree check passed on these candidates, or the owner recorded an exception pinning this benchmark in trees.json.",
+   "status": "open",
+   "note": "held-out gate FAILED (recall 0.74 is below 0.9). Stop and ask the owner: improve the method with a new round and a new unseen sample, or record an owner exception in trees.json pinning this benchmark."
+  },
+  {
+   "id": "felling-screen-reviewed",
+   "who": "auto",
+   "question": "Every felling-screened crown has a verdict in felling-review.json.",
+   "status": "done",
+   "on": "2026-12-15",
+   "evidence": "geo_data/course-v2/angso/vegetation/review-2026-12-14/felling-review.json",
+   "note": "{\"present\":13,\"unclear\":5,\"absent\":5,\"structure\":7}"
+  },
+  {
+   "id": "felled-list-confirmed",
+   "who": "owner",
+   "question": "The owner confirmed the trees decided felled or not a tree since the laser (removals and not placed).",
+   "status": "open",
+   "by": null,
+   "on": null,
+   "evidence": null,
+   "note": null
+  },
+  {
+   "id": "pole-like-reviewed",
+   "who": "auto",
+   "question": "Every pole-like crown (holds.poleLike) has a verdict in pole-review.json, or the hold is switched off and recorded as such.",
+   "status": "done",
+   "on": "2026-12-15",
+   "evidence": "geo_data/course-v2/angso/vegetation/review-2026-12-14/pole-review.json",
+   "note": "{\"not-tree\":27,\"tree\":923,\"unclear\":87}"
+  },
+  {
+   "id": "holds-reviewed",
+   "who": "auto",
+   "question": "Every crown held on a mapped building or with no presence vegetation has a verdict in hold-review.json (bank, present, absent, not-tree or unclear).",
+   "status": "open",
+   "note": "1563 held crowns unreviewed: draw them with --only holds"
+  },
+  {
+   "id": "species-spot-check-photos",
+   "who": "person",
+   "question": "The broadleaf calls near play were checked on the leaf-off and presence photos (type-panels chips); tally of verdicts recorded in the note.",
+   "status": "done",
+   "by": "agent-led visual review (Claude, tree-placement subagent), not the owner and not a field check",
+   "on": "2026-12-15",
+   "evidence": "angsobuild/cache/trees-2026-12-14/type-panels/type-sample.json (cache; the 12 broadleaf calls sampled within 90 m of hole 1, on April 2021 and May 2023 natural colour and colour infrared chips)",
+   "note": "12 of 12 broadleaf calls are broadleaf: leafless branch crowns with their own shade in April 2021 (11 still bare in May 2023, one leafing out green); no conifer, no not-tree, none unclear. Broadleaf is 29-80% of the trees drawn beside each hole (55% of the 4,909 drawn beside play), as the reference crowns are (held-out 69 of 127 scored broadleaf, calibration 60 of 82); the mix flag (0.3, set for a conifer ground) is the owner's. Rechecked after the final candidates rebuild: the same 12 trees and the same chips (sheet hashes bd9d719c, 1afd8571)."
+  },
+  {
+   "id": "species-mix-flags",
+   "who": "auto",
+   "question": "No hole is flagged for a high broadleaf share near play (species-mix.json), or the owner accepted each flag.",
+   "status": "open",
+   "note": "flagged for the owner: angso hole 1: 150 of 203 near-play records typed broadleaf (74%); angso hole 2: 112 of 149 near-play records typed broadleaf (75%); angso hole 3: 25 of 52 near-play records typed broadleaf (48%); angso hole 4: 154 of 265 near-play records typed broadleaf (58%); angso hole 5: 119 of 190 near-play records typed broadleaf (63%); angso hole 6: 127 of 168 near-play records typed broadleaf (76%); angso hole 7: 226 of 437 near-play records typed broadleaf (52%); angso hole 8: 267 of 536 near-play records typed broadleaf (50%); angso hole 9: 209 of 325 near-play records typed broadleaf (64%); angso hole 10: 324 of 477 near-play records typed broadleaf (68%); angso hole 11: 255 of 357 near-play records typed broadleaf (71%); angso hole 12: 229 of 285 near-play records typed broadleaf (80%); angso hole 13: 379 of 529 near-play records typed broadleaf (72%); angso hole 14: 198 of 313 near-play records typed broadleaf (63%); angso hole 15: 88 of 268 near-play records typed broadleaf (33%); angso hole 16: 272 of 466 near-play records typed broadleaf (58%); angso hole 17: 281 of 591 near-play records typed broadleaf (48%)"
+  },
+  {
+   "id": "species-mix-screenshots",
+   "who": "owner",
+   "question": "The owner compared before/after screenshots of the app on the GPU (holes near play) and the species mix reads right.",
+   "status": "open",
+   "by": null,
+   "on": null,
+   "evidence": null,
+   "note": null
+  },
+  {
+   "id": "runtime-cost-measured",
+   "who": "owner",
+   "question": "Frame times before/after were measured on the owner's GPU (interleaved runs, high and low quality) and accepted.",
+   "status": "open",
+   "by": null,
+   "on": null,
+   "evidence": null,
+   "note": null
+  }
+ ]
+}

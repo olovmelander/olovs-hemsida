@@ -27,6 +27,7 @@
 import path from 'node:path';
 import { readJSON, writeJSON, bbox, pointInPoly } from './lib.mjs';
 import { HERE } from './lib-v2.mjs';
+import { loadTracedWater, ringKey } from '../packages/course-pack/traced-water.mjs';
 
 const model = readJSON(path.join(HERE, 'course-model.json'));
 const cover = readJSON(path.join(HERE, 'tree-cover.json'));
@@ -114,13 +115,18 @@ function pondRun(w, outside = 2.5) {
 }
 
 const runs = [];
+/* a pond is drawn and played by the shore traced from the photos and the laser (tools/water-trace.mjs), so its stakes
+   stand round that shore; the model's ring is only its seed, and the 4th's second pond's seed (an old map ring) lies
+   mostly in the wood beside the water (15 December). A pond the record does not trace keeps its ring. */
+const traced = loadTracedWater(path.join(HERE, '..'), 'angso') ?? new Map();
+const shore = w => traced.get(ringKey(w.ring))?.ring ?? w.ring;
 /* red: every pond the course plays round -- the 2nd/3rd's, the 4th's two, the
    6th's, the 15th's, the 17th's three, the 18th's two */
 for (const w of model.water) {
   if (w.isSea || w.isLake || w.area > 3000) continue;
   const b = bbox(w.ring);
   if (b.x0 < -500 || b.x1 > 500 || b.z0 < -1400 || b.z1 > 800) continue;
-  runs.push({ color: 'r', hole: null, rule: 'pond', ref: w.id, pts: pondRun(w) });
+  runs.push({ color: 'r', hole: null, rule: 'pond', ref: w.id, pts: pondRun({ ...w, ring: shore(w) }) });
 }
 /* red: the endless penalty area along the whole left of the 17th */
 runs.push({ color: 'r', hole: 17, rule: 'edge', side: 'left', pts: edgeRun({ hole: 17, side: 'left', margin: 5 }),
@@ -155,7 +161,7 @@ for (const run of runs) {
 }
 
 const out = {
-  source: 'Ängsö GK Lokala regler 2026 and the club\'s hole texts (guide-notes.json) for WHICH sides are marked and in what colour; positions by the rules stated in build-marking.mjs -- pond margins from the model\'s own rings, fairway edges from the traced fairways, the fence and property line at the satellite tree-cover raster\'s woodland edge. No stake here is surveyed.',
+  source: 'Ängsö GK Lokala regler 2026 and the club\'s hole texts (guide-notes.json) for WHICH sides are marked and in what colour; positions by the rules stated in build-marking.mjs -- pond margins from the traced shores (geo_data/course-v2/angso/water/traced-water.json), else the model\'s own rings, fairway edges from the traced fairways, the fence and property line at the satellite tree-cover raster\'s woodland edge. No stake here is surveyed.',
   stakeSpacingMetres: STEP,
   runs,
 };

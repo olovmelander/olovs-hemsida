@@ -3,7 +3,75 @@
   "groundId": "angso",
   "frame": "EPSG:3006",
   "note": "Judgement on Ängsö's traced hard ground (tools/hard-ground-trace.mjs). zone: ground the club reaches beyond its buildings; notHard: ground the trace must not call hard; parking: none. The club's two car parks by the clubhouse are drawn by its campus (facility sites S01, the north parking and motorhome hardstanding, and S02, the south parking hardstanding), which the trace leaves alone as ground mapped already; points for them were decided on 15 December and taken out the same night, when the campus was found to check those two car parks and fall back whole without them.",
-  "zone": [],
+  "zone": [
+    {
+      "id": "hole-9-path",
+      "ring": [
+        [
+          605702.0,
+          6605354.6
+        ],
+        [
+          605697.6,
+          6605340.4
+        ],
+        [
+          605685.8,
+          6605311.1
+        ],
+        [
+          605663.6,
+          6605282.3
+        ],
+        [
+          605638.6,
+          6605257.4
+        ],
+        [
+          605626.4,
+          6605246.4
+        ],
+        [
+          605615.8,
+          6605258.4
+        ],
+        [
+          605627.4,
+          6605268.8
+        ],
+        [
+          605652.0,
+          6605293.3
+        ],
+        [
+          605672.3,
+          6605319.8
+        ],
+        [
+          605682.6,
+          6605346.1
+        ],
+        [
+          605687.1,
+          6605360.6
+        ],
+        [
+          605695.6,
+          6605377.3
+        ],
+        [
+          605709.8,
+          6605370.1
+        ],
+        [
+          605702.0,
+          6605354.6
+        ]
+      ],
+      "decidedOn": "2026-12-15",
+      "why": "The gravel path along hole 9, from beside its tees down the west side of the fairway, over the stream by a footbridge to the path west past the green: one continuous light path in the open on the 2025 photo, about 150 m. The club's 150 m along its mapped ways ended 40 m into it, so the trace drew a stub that ended in the rough at both ends (the blind look of 15 December 2026, h09 and h09-approach). The ring is the path's line read off the photo, 8 m either side; what in it is hard is the trace's to say."
+    }
+  ],
   "warmHard": [],
   "notHard": [
     {

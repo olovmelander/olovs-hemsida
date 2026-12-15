@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-pipeline-receipt",
+ "stage": "verify-relief",
+ "groundId": "angso",
+ "reviewId": "review-2026-12-14",
+ "round": null,
+ "ranAt": "2026-12-15T07:56:18.283Z",
+ "node": "v24.20.0",
+ "config": {
+  "path": "course-workflows/angso/trees.json",
+  "bytes": 4903,
+  "sha256": "7c39b59d90cbb307ed40566853f3b4c77e26371cc1b50da1a00ea97b18152379"
+ },
+ "options": {},
+ "code": {
+  "tools/tree-pipeline.mjs": "f92dbda31982bc26aab0daa9fa08c48c5584ab3a1668ad15efb62f5f192e345f",
+  "tools/tree-pipeline/config.mjs": "a5c594d21a57a8375fa4cb5c612519a7bd356a363fc268a9fb2d472ac37c78b3",
+  "tools/tree-pipeline/stages.mjs": "81ca37cee1e88337a925c439016fcd954d1904dea851f88bc0363a358ea1e101",
+  "tools/tree-pipeline/gate.mjs": "c1233b1eff12fd48dfb5b10491272a8cee95bc4f4b6f0a5b5b88c493e230cc6a",
+  "tools/tree-pipeline/source-policy.mjs": "739512f8d45fa1e3ad1ab34748b4b28128d713e63b3179f729d05c91eaf6ecd9",
+  "tools/tree-pipeline/receipts.mjs": "1749369ca086d3ccb1dbd5cafd9a4fc020165035c937b3275bc8ed433f356d65",
+  "tools/tree-pipeline/ortho-store.mjs": "bf3656bef16fecf450288818bb6ddd73689279b7497088e04117588cd47a2afd",
+  "tools/tree-pipeline/panels.mjs": "62ca86da7231a277aaf0a2014dd2392bb9ee802330e5d4281db3250484770a55",
+  "tools/tree-pipeline/crown-evidence.mjs": "9a02f0f19a6684f1b31e102639578b5b759cd2e6ebf99d1b8b1dd131aa0fe5e3",
+  "tools/tree-pipeline/photo-presence.mjs": "ba30b6bd6ef0da27dd4579c9662f4c6019fe1b141f6df4a8f3f84ec6d928def1",
+  "tools/tree-pipeline/published-population.mjs": "4092628ad27e5f2aafe51e04fb62811950f85fa22c2f5cf6f67bf855ab9b555c",
+  "tools/tree-pipeline/geometry.mjs": "08471353d981e22d7a473c5797c0c1196bb14c97f1747bd1a2875992593a07a2",
+  "tools/tree-pipeline/acquire.mjs": "93f450ec2bc361d2007b5722e9c995f328277f7f90e62d53a9453b609acadace",
+  "tools/tree-pipeline/canopy.mjs": "48bde1ad12e02fc3660753f35e058c29f939a23267367c4e2d7d9ff7c550eee2",
+  "tools/tree-pipeline/laser-parts.mjs": "b94cf5756aecd1c7cba6b37939db6221cea80315280b91d7dff8b0da7d8724bd",
+  "tools/tree-pipeline/detect.mjs": "84b123699d1f327ccadbdc6b07a83772abd7145f4ba7a4e53665adbc5935fa78",
+  "tools/tree-pipeline/verify.mjs": "b0e98daa5567ffd01407e5a0ad61e082133296885b54f9586776f7f5e5483a22",
+  "tools/tree-pipeline/reference.mjs": "196beacf8b0d280840009a2d452a46c2ff4b208f4d4433dd029c8841cbc6eeab",
+  "tools/tree-pipeline/benchmark.mjs": "758245de0541b6e3b45764a8dd0405e96b8069f9872c0e98b40eb3a2eea14240",
+  "tools/tree-pipeline/candidates.mjs": "15f8f8b614c1148b00c2ee4704db39d8f591a1b5e636bc35b39c120ad2e600ef",
+  "tools/tree-pipeline/crown-groups.mjs": "dd5c7174f4aa2045b78b6d9ddd0121e64bb82d8e316944fdecd102f99495629a",
+  "tools/tree-pipeline/woodland.mjs": "348a3b280c0ad37a85b49f61235ec9f96d61488b0405dd75e8511408ab43798e",
+  "tools/tree-pipeline/woodland-panels.mjs": "cd57c704c759498b5a513a6b7a8e9784bbf494ee0f60ade490cd4c25240f7784",
+  "tools/tree-pipeline/woods-rule.mjs": "c77a5fd718f86c8025aa90680814975e0d614983bb3ccf189caa9555cc11b7b7",
+  "tools/tree-pipeline/woods.mjs": "ece71cd3197be86976d7da641d3424b6799dd89b4155f2b1b2fbd9d80a62f4ee",
+  "packages/course-v2/vegetation/reviewed-canopy.mjs": "d35ea3507dd65dbc47ad015298d3904a91270eea00db47208975564782dcab5e",
+  "tools/tree-pipeline/retained-survey.mjs": "46d777ebe3c90d6d059a1dc4197e1704d2c4ec1dbce1bd37ece3aa1228040697",
+  "tools/tree-pipeline/crown-group-panels.mjs": "4aeb62620aaf3d427e051238f5bf2b9e16b21c80cd0555206d5380033963df79",
+  "tools/tree-pipeline/review.mjs": "f38fc1a45c8a419bc3c77a66b48e83cd1735402e21dde0699f1d0aae1e11e36f",
+  "tools/tree-pipeline/publish.mjs": "9776e3cd03a4129ea8c315423d962c4bc30a3bbab2d3190d2a41ef3773a5fbc7",
+  "tools/tree-pipeline/relief.mjs": "63634b1a6323e5ca568fdeabddcd0e78f6bdbb61fa8c42e74445e5654cbdf25d",
+  "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
+  "tools/tree-pipeline/subtype.mjs": "806afc8eeed48dc0d29adfd8ba0d9b70f09434a4560a7b295c5ad06e1469c845",
+  "packages/course-v2/vegetation/pit-free-chm.mjs": "d43317bfd98714467edd8e717202d7a1cf028ba6edce9be2ddfd734d16cd33ea",
+  "packages/course-v2/vegetation/tree-detect-v2.mjs": "c90eec72e45a7c849716b21c73032ccd7564d8d0cafdf84f6367952f59426b01",
+  "packages/course-v2/vegetation/crown-detect.mjs": "11ccb9dbe344c6626e3dc9acbdf836c92128b34d14ad88f417ab589b324d8fac",
+  "packages/course-v2/vegetation/canopy-fields.mjs": "0cdfb031f0584b81d177695b6efca5105606ff25c2cc3df50952dce142f2dc6c",
+  "packages/course-geo/copc-reader/canopy-build.mjs": "3a28170b067f1d9a798ca6d28a5f2a8606e0ea36e06786d8ca427dfc612570cf"
+ },
+ "inputs": [
+  {
+   "path": "angsobuild/cache/trees-2026-12-14/rasters/chm-pitfree-050.bin",
+   "bytes": 84575232,
+   "sha256": "32d323d5a5c73f3495bb237433580f043d1042a7f21c830c2baac3e621889d52"
+  },
+  {
+   "path": "angsobuild/cache/trees-2026-12-14/ortho/2021/mosaic-2021-032.rgbi",
+   "bytes": 206543104,
+   "sha256": "51d988123d3d0645d4170bc249ea95b247a4becba7745fd76a115e4b8583e75a"
+  },
+  {
+   "path": "angsobuild/cache/trees-2026-12-14/ortho/2023/mosaic-2023-032.rgbi",
+   "bytes": 206543104,
+   "sha256": "ede10b33730f5307572a22b2bf3d5298dc00903f3edd64fe5b820dafb2d76711"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "geo_data/course-v2/angso/vegetation/review-2026-12-14/relief-displacement.json",
+   "bytes": 287486,
+   "sha256": "18bae61303087c2e14628f9fc18f807a40b17daaec4eb88d9bc3bfc6d3df217a"
+  }
+ ],
+ "result": {
+  "2021": {
+   "states": {
+    "none": 49,
+    "filled": 517,
+    "measured": 734
+   },
+   "magnitude": {
+    "p10": 0.166,
+    "median": 0.469,
+    "p90": 0.734
+   }
+  },
+  "2023": {
+   "states": {
+    "none": 29,
+    "filled": 564,
+    "measured": 707
+   },
+   "magnitude": {
+    "p10": 0.161,
+    "median": 0.381,
+    "p90": 0.675
+   }
+  }
+ }
+}
