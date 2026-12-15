@@ -19,7 +19,7 @@ import { plantTile, TREE_FLOATS } from './map-trees.mjs';
 import { MAP_OFFLINE_CACHE } from './map-offline-status.mjs';
 const MAX_FETCHES = 6;
 const UPLOADS_PER_FRAME = 2;
-const SHADES_PER_FRAME = 2;
+const SHADES_PER_FRAME = 3;
 /* At most about 2.7 MB of GPU memory a tile, on a 1 m tile; this keeps the map's
    textures under 130 MB however long the round. */
 const MAX_RESIDENT_TILES = 48;
@@ -28,13 +28,13 @@ const MAX_RESIDENT_TILES = 48;
 const RETRY_MS = 15000;
 /* The forest beyond the 1 m ground: a tile's trees are about 7 KB against its ground's
    50, so a wide view can keep them without loading the ground under them. */
-const FOREST_FETCHES = 3, FOREST_PLANTS_PER_FRAME = 2;
+const FOREST_FETCHES = 4, FOREST_PLANTS_PER_FRAME = 2;
 /* A far cell is planted on the main thread from pictures already in memory, about
    half a millisecond a cell here and 2-4 ms with the CPU slowed four times: cells are
-   planted until this much of a frame is spent, at least one. A whole ground's far wood is about a million trees,
-   32 MB: past this many the cells farthest from the eye give theirs back, and are
-   planted again if the view comes back. */
-const FAR_PLANTING_MS = 3, FAR_RESIDENT_TREES = 300000;
+   planted until this much of a frame is spent, at least one. Past this many resident
+   far trees the cells farthest from the eye give theirs back, and are planted again
+   if the view comes back. */
+const FAR_PLANTING_MS = 3, FAR_RESIDENT_TREES = 450000;
 /* Houses are filed in squares of a 1 m tile's size and raised a few milliseconds a frame. */
 const HOUSE_CELL_METRES = 256, HOUSE_RAISING_MS = 4;
 
@@ -416,14 +416,16 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
     /* The forest in view, as far as a tree still reads. Its tiles are asked for nearest
        first, and those a 1 m tile already plants are left to it; with `fetch` false (a
        flight with no signal) none is asked for, and the trees in memory still stand. */
-    forest({ planes, eye, reach, exaggeration, holeTiles = [], fetch = true }) {
+    forest({ planes, eye, reach, exaggeration, holeTiles = [], fetch = true, shadowSun = null }) {
       const standing = [], missing = [];
+      const offline = globalThis.navigator?.onLine === false;
       for (const node of metreTiles) {
         const away = Math.hypot(node.x0 + node.size / 2 - eye[0], node.z0 + node.size / 2 - eye[2]) - node.size;
         const foreground = holeTiles.includes(node.id);
-        if ((!foreground && away > reach) || !forestInView(node, planes, exaggeration)) continue;
+        if ((!foreground && away > reach) || !forestInView(node, planes, exaggeration, shadowSun)) continue;
         if (node.forestGpu) standing.push({ node, reach: away, foreground });
-        else if (!node.forest || (node.forest === 'failed' && performance.now() - node.failedAt >= RETRY_MS)) {
+        else if ((!offline || foreground || forestInView(node, planes, exaggeration))
+          && (!node.forest || (node.forest === 'failed' && performance.now() - node.failedAt >= RETRY_MS))) {
           missing.push({ node, away, foreground });
         }
       }
@@ -435,10 +437,14 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
       const farMissing = [];
       farEye = eye;
       farView++;
+      const farPad = shadowSun && shadowSun[1] > 0.05 ? 40 / Math.max(shadowSun[1], 0.35) : 0;
+      const farTx = farPad ? -shadowSun[0] * farPad : 0, farTz = farPad ? -shadowSun[2] * farPad : 0;
       if (forestAt && farSample.count >= FAR_FOREST.minimumSamples) {
         for (const cell of far.cells) {
           const away = Math.max(0, Math.hypot(cell.x0 + cell.size / 2 - eye[0], cell.z0 + cell.size / 2 - eye[2]) - cell.size * 0.71);
-          if (away > reach || !boxInFrustum(planes, cell.x0, cell.minY * exaggeration, cell.z0, cell.x0 + cell.size, (cell.maxY + 40) * exaggeration, cell.z0 + cell.size)) continue;
+          if (away > reach || !boxInFrustum(planes,
+            cell.x0 + Math.min(0, farTx), cell.minY * exaggeration, cell.z0 + Math.min(0, farTz),
+            cell.x0 + cell.size + Math.max(0, farTx), (cell.maxY + 40) * exaggeration, cell.z0 + cell.size + Math.max(0, farTz))) continue;
           cell.seen = farView;
           if (cell.forestGpu) standing.push({ node: cell, reach: away });
           const lod = finestAt(cell.x0 + cell.size / 2, cell.z0 + cell.size / 2)?.lod;
@@ -484,12 +490,16 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
     },
 
     /* The houses in view, out to `reach`: a few squares raised a frame, nearest first. */
-    houses({ planes, eye, reach, exaggeration }) {
+    houses({ planes, eye, reach, exaggeration, shadowSun = null }) {
       const drawn = [], wanted = [];
+      const hPad = shadowSun && shadowSun[1] > 0.05 ? 36 / Math.max(shadowSun[1], 0.35) : 0;
+      const hTx = hPad ? -shadowSun[0] * hPad : 0, hTz = hPad ? -shadowSun[2] * hPad : 0;
       for (const cell of houseCells) {
         const cx = cell.x0 + cell.size / 2, cz = cell.z0 + cell.size / 2;
         const away = Math.max(0, Math.hypot(cx - eye[0], cz - eye[2]) - cell.size * 0.71);
-        if (away > reach || !boxInFrustum(planes, cell.x0, root.minY * exaggeration, cell.z0, cell.x0 + cell.size, (root.maxY + 60) * exaggeration, cell.z0 + cell.size)) continue;
+        if (away > reach || !boxInFrustum(planes,
+          cell.x0 + Math.min(0, hTx), root.minY * exaggeration, cell.z0 + Math.min(0, hTz),
+          cell.x0 + cell.size + Math.max(0, hTx), (root.maxY + 60) * exaggeration, cell.z0 + cell.size + Math.max(0, hTz))) continue;
         const lod = finestAt(cx, cz)?.lod;
         if (lod === undefined) continue;
         if (!cell.gpu || lod < cell.groundLod) wanted.push({ cell, away, lod });

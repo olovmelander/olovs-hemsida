@@ -47,12 +47,12 @@ export const TURF_LOOK = Object.freeze({
     [S.SAND]: Object.freeze(['a', 0.12, 0.002]),
     [S.SHORE]: Object.freeze(['a', 0.12, 0.002]),
     [S.WASTE]: Object.freeze(['a', 0.14, 0.0025]),
-    [S.PATH]: Object.freeze(['b', 0.26, 0.006]),
-    [S.GRAVEL]: Object.freeze(['b', 0.3, 0.007]),
-    [S.DIRT]: Object.freeze(['b', 0.16, 0.004]),
-    [S.ROCK]: Object.freeze(['b', 0.14, 0.004]),
-    [S.MUD]: Object.freeze(['a', 0.1, 0.002]),
-    [S.ASPHALT]: Object.freeze(['a', 0.16, 0.0012]),
+    [S.PATH]: Object.freeze(['b', 0.30, 0.009]),
+    [S.GRAVEL]: Object.freeze(['b', 0.34, 0.0095]),
+    [S.DIRT]: Object.freeze(['b', 0.18, 0.005]),
+    [S.ROCK]: Object.freeze(['b', 0.24, 0.008]),
+    [S.MUD]: Object.freeze(['a', 0.12, 0.003]),
+    [S.ASPHALT]: Object.freeze(['a', 0.22, 0.003]),
   }),
   /* the classes that are turf: the coarse tap's variation and the warm blades */
   turf: Object.freeze([S.FAIRWAY, S.SEMI, S.TEE, S.FRINGE, S.GREEN, S.ROUGH, S.FOREST, S.HEATH, S.WETLAND]),
@@ -60,30 +60,28 @@ export const TURF_LOOK = Object.freeze({
   mid: 0.06, warm: Object.freeze([1.12, 1, 0.72]),
   /* whole while a pixel's footprint is under fade[0] metres, gone past fade[1] */
   fade: Object.freeze([0.035, 0.24]),
-  /* THE TOUR GRADE: each class's colour, multiplied in linear light, toward a broadcast course's
-     turf: warmer, yellower cuts (the fairway near 90 degrees of hue on screen, not 100), a green
-     still cooler than the fairway but no longer teal (105, not 123), a darker rough, and warm stone
-     on the paths, gravel and soil (asphalt darker) instead of a pale blue-grey. The
-     ground and the blades round the ball take the same grade, so a blade keeps its root's colour */
+  /* THE TOUR GRADE: each class's colour, multiplied in linear light, toward photorealistic EA Sports
+     PGA Tour broadcast turf: natural warm-olive-emerald fairways & tees (never pale sage and never
+     neon Astroturf), velvety cool-emerald putting greens, rich deep Nordic rough & dark earthy forest
+     floor, warm crushed-granite gravel/paths, and weathered dark charcoal asphalt.
+     The ground and the blades round the ball take the same grade, so a blade keeps its root's colour. */
   grade: Object.freeze({
-    [S.FAIRWAY]: Object.freeze([1.36, 1.0, 0.98]), [S.TEE]: Object.freeze([1.3, 1.0, 0.98]),
-    [S.SEMI]: Object.freeze([1.2, 0.93, 0.9]), [S.FRINGE]: Object.freeze([1.42, 0.96, 0.93]),
-    [S.GREEN]: Object.freeze([1.66, 0.92, 0.9]), [S.ROUGH]: Object.freeze([0.8, 0.86, 0.68]),
-    [S.FOREST]: Object.freeze([0.88, 0.86, 0.76]), [S.HEATH]: Object.freeze([1.0, 0.88, 0.8]),
-    [S.WETLAND]: Object.freeze([0.9, 0.88, 0.82]),
-    /* the hard ground: warm stone, not a cold grey; asphalt darker */
-    [S.PATH]: Object.freeze([0.92, 0.84, 0.7]), [S.GRAVEL]: Object.freeze([0.92, 0.84, 0.7]),
-    [S.DIRT]: Object.freeze([0.95, 0.88, 0.78]), [S.ASPHALT]: Object.freeze([0.72, 0.72, 0.74]),
+    [S.FAIRWAY]: Object.freeze([1.04, 0.90, 0.77]), [S.TEE]: Object.freeze([1.02, 0.89, 0.77]),
+    [S.SEMI]: Object.freeze([0.92, 0.85, 0.66]), [S.FRINGE]: Object.freeze([1.02, 0.88, 0.75]),
+    [S.GREEN]: Object.freeze([1.10, 0.91, 0.79]), [S.ROUGH]: Object.freeze([0.78, 0.80, 0.60]),
+    [S.FOREST]: Object.freeze([0.72, 0.70, 0.56]), [S.HEATH]: Object.freeze([0.94, 0.82, 0.62]),
+    [S.WETLAND]: Object.freeze([0.74, 0.78, 0.60]),
+    /* the hard ground: warm Nordic crushed stone, darker rich earth, weathered charcoal asphalt */
+    [S.PATH]: Object.freeze([0.76, 0.71, 0.63]), [S.GRAVEL]: Object.freeze([0.76, 0.71, 0.63]),
+    [S.DIRT]: Object.freeze([0.78, 0.68, 0.55]), [S.ASPHALT]: Object.freeze([0.44, 0.46, 0.49]),
   }),
   /* THE ROUGH AS A MAT (owner, from the tee: "I want a realistic dense mat of grass"). Past a few
-     metres dense grass is not blades but a velvet: seen from above you look down into the gaps
-     and it is dark; seen low across it you see the blades' lit sides and it is lighter, warmer
-     and softer. On the wild classes (rough, forest floor, heath, wetland), by how low the eye
-     looks across the ground: `velvet` = [from above, across]; the tip's colour it turns toward */
+     metres dense grass is not blades but a velvet: seen from above you look down into the shaded
+     roots and it is rich dark green; seen low across it you see the lit blade sides without bleaching. */
   wild: Object.freeze([S.ROUGH, S.FOREST, S.HEATH, S.WETLAND]),
-  velvet: Object.freeze([0.84, 1.14]), velvetTip: Object.freeze([1.06, 1.04, 0.86]),
-  /* the stripes' display amplitude either side, per class (the painted ground's MOW_AMPLITUDE before) */
-  stripes: Object.freeze({ [S.FAIRWAY]: 0.064, [S.SEMI]: 0.032, [S.GREEN]: 0.034, [S.FRINGE]: 0.026, [S.TEE]: 0.045 }),
+  velvet: Object.freeze([0.76, 1.04]), velvetTip: Object.freeze([1.02, 1.05, 0.74]),
+  /* the stripes' display amplitude either side, per class (crisp broadcast mowing contrast) */
+  stripes: Object.freeze({ [S.FAIRWAY]: 0.074, [S.SEMI]: 0.036, [S.GREEN]: 0.044, [S.FRINGE]: 0.032, [S.TEE]: 0.056 }),
 });
 
 /** A class's tour grade (linear RGB multipliers), or null where it has none. */

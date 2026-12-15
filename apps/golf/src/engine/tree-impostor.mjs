@@ -236,9 +236,10 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
   // Keep the pilot atlas within the same 1024 px budget, distributing its
   // samples across more directions to track gaps between open boughs.
   framesPerSide ??= openBoughs ? 16 : openCrown ? 9 : 8;
-  // The varied treeline carries one atlas per form. A distant tree typically
-  // occupies fewer than 48 pixels. Keep the direction count for open crowns.
-  frameSize ??= foliage?.woodland ? (openBoughs ? 64 : openCrown ? 72 : 80)
+  // Desktop high quality bakes crisp 128 px frames (4x pixels on open pine/oak, 2.5-3x on birch/spruce/alder)
+  // so mid-range and distant LOD impostors stay sharp up to the Full-tier handover; low quality keeps compact atlases.
+  frameSize ??= foliage?.woodland
+    ? (foliage.lowQuality ? (openBoughs ? 64 : openCrown ? 72 : 80) : REALISTIC_IMPOSTOR_FRAME)
     : openCrown ? 112 : foliage?.realistic === true ? REALISTIC_IMPOSTOR_FRAME : 96;
   crown.computeBoundingBox(); trunk.computeBoundingBox();
   const box = new THREE.Box3().union(crown.boundingBox).union(trunk.boundingBox);
@@ -275,7 +276,9 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
   const crownAlbedo = new THREE.MeshBasicNodeMaterial();
   crownAlbedo.colorNode = attribute('color', 'vec3');
   const trunkBase = new THREE.Color(trunkColor);
-  const trunkAlbedo = new THREE.MeshBasicNodeMaterial({ color: trunkBase });
+  const trunkVertexColour = Boolean(foliage?.woodland && trunk.getAttribute('color'));
+  const trunkAlbedo = new THREE.MeshBasicNodeMaterial(trunkVertexColour ? { vertexColors: true } : { color: trunkBase });
+  if (trunkVertexColour) trunkAlbedo.colorNode = attribute('color', 'vec3');
   /* the normal in the tree's frame, and the crown mask in alpha. The mesh
      tiers are flat shaded, so the picture carries FACE normals from the
      screen-space derivatives, not the smoothed vertex normals the geometry
@@ -304,7 +307,7 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
   // reflectance multiplier up to two. Alpha is always unscaled coverage.
   if (foliage?.woodland) {
     crownAlbedo.colorNode = crownAlbedo.colorNode.mul(.5);
-    trunkAlbedo.colorNode = color(trunkBase).mul(.5);
+    trunkAlbedo.colorNode = (trunkVertexColour ? attribute('color', 'vec3') : color(trunkBase)).mul(.5);
   }
   const trunkNormal = new THREE.MeshBasicNodeMaterial();
   trunkNormal.colorNode = faceNormal;
@@ -399,7 +402,8 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
     targets: [albedoTarget, normalTarget],
     framesPerSide, frameSize, size, radius, centreY, height, trunkColor: trunkBase,
     foliage: foliage ? { key: foliage.key, realistic: foliage.realistic === true,
-      woodland: foliage.woodland === true, playingHeight: foliage.playingHeight === true, meshTier: foliage.meshTier } : null,
+      woodland: foliage.woodland === true, playingHeight: foliage.playingHeight === true, meshTier: foliage.meshTier,
+      trunkVertexColour } : null,
   });
 }
 
@@ -634,10 +638,18 @@ export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn 
       /* the sun through the crown (crown-depth.mjs CROWN_SUN): the crown's mean fit along the baked normal */
       crownSun:crownSun?crownSunToward(vec3(...crownSun),nWorld,sunDirection):null});
     /* the trunk's direct light gives way in a cloud's shade as the crown's does (sunlit, cloud-shadow.mjs) */
-    const barkDirect = nWorld.dot(sunDirection).max(0).mul(.65);
-    const barkLight = (sunlit ? barkDirect.mul(sunlit) : barkDirect).add(.55);
-    material.colorNode = crownPremultiplied.mul(crownColour)
-      .add(trunkPremultiplied.mul(barkLight).mul(foliageLight)).div(coverage.max(1e-4));
+    const barkDirect = nWorld.dot(sunDirection).max(0).mul(.78);
+    const barkLight = (sunlit ? barkDirect.mul(sunlit) : barkDirect).add(.38);
+    /* Normal-agreement volumetric occlusion gives distant impostor canopies real 3D crown depth instead of flat cards */
+    const crownDepthAO = atlas.foliage.realistic ? smoothstep(0.32, 0.92, nLen).mul(0.20).add(0.84) : float(1);
+    if (atlas.foliage.trunkVertexColour) {
+      const crownLit = colourLocal.mul(crownColour).mul(crownDepthAO);
+      const trunkLit = colourLocal.mul(barkLight).mul(foliageLight);
+      material.colorNode = crownLit.mul(crownMask).add(trunkLit.mul(float(1).sub(crownMask)));
+    } else {
+      material.colorNode = crownPremultiplied.mul(crownColour).mul(crownDepthAO)
+        .add(trunkPremultiplied.mul(barkLight).mul(foliageLight)).div(coverage.max(1e-4));
+    }
     material.userData.foliageKey = atlas.foliage.key;
   }
   if (debug && debug !== 'lit') {

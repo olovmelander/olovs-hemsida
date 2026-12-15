@@ -10,14 +10,14 @@ const SIZE = 256;
 const LAYERS = 8;
 // Array layer, swatch width in metres, share of mowing direction, normal strength.
 export const COURSE_SWATCHES = Object.freeze({
-  [SURFACE.GREEN]: [0, .36, 1, .13],
-  [SURFACE.FRINGE]: [1, .50, 1, .19],
-  [SURFACE.TEE]: [2, .58, 1, .19],
-  [SURFACE.FAIRWAY]: [3, .72, 1, .22],
-  [SURFACE.SEMI]: [4, .85, .80, .26],
-  [SURFACE.ROUGH]: [5, 1.05, 0, .32],
-  [SURFACE.HEATH]: [6, 1.35, 0, .33],
-  [SURFACE.SAND]: [7, .32, 0, .24],
+  [SURFACE.GREEN]: [0, .36, 1, .17],
+  [SURFACE.FRINGE]: [1, .50, 1, .23],
+  [SURFACE.TEE]: [2, .58, 1, .24],
+  [SURFACE.FAIRWAY]: [3, .72, 1, .27],
+  [SURFACE.SEMI]: [4, .85, .80, .31],
+  [SURFACE.ROUGH]: [5, 1.05, 0, .38],
+  [SURFACE.HEATH]: [6, 1.35, 0, .38],
+  [SURFACE.SAND]: [7, .32, 0, .32],
 });
 
 // Each image stacks eight swatches. Array layers retain independent,
@@ -116,8 +116,10 @@ export function courseSurfaceFinish({ classes, weights, wp, dir, map, normal }) 
     .add(waviness.mul(.105));
   const field = texture(map, fieldUV).depth(int(LAYERS * 2)).rgb.sub(.5);
   const mown = oneMinus(wild.max(sand));
-  const patch = vec3(1).add(vec3(.36, .27, .18).mul(field.r).mul(mown))
-    .add(vec3(.48, .20, -.025).mul(field.g).mul(wild))
-    .add(vec3(.17, .18, .19).mul(field.b).mul(sand));
-  return { pigment: grain.mul(patch), normal: shadingNormal, roughness: finish.b.clamp(.35,.99), coverage, share: shareOfMaterials };
+  const patch = vec3(1).add(vec3(.24, .22, .10).mul(field.r).mul(mown))
+    .add(vec3(.38, .20, -.04).mul(field.g).mul(wild))
+    .add(vec3(.18, .17, .14).mul(field.b).mul(sand));
+  // Keep fine micro-roughness variation across blades without letting low roughness turn grass glassy.
+  const dryRoughness = finish.b.mul(.42).add(.55).clamp(.72, .99);
+  return { pigment: grain.mul(patch), normal: shadingNormal, roughness: dryRoughness, coverage, share: shareOfMaterials };
 }

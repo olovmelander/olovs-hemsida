@@ -9,9 +9,9 @@ export default {
         "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/df15ac6426753b43f8f82944f898cc6ceacef547965830884075a820d4591e5e.glb",
-        "bytes": 108572,
-        "sha256": "df15ac6426753b43f8f82944f898cc6ceacef547965830884075a820d4591e5e",
+        "file": "realistic-v2/60bd7c14db4b93ab14b79262fbb8c79e8b29fb2ac7867bfc55d812409ab6e665.glb",
+        "bytes": 101548,
+        "sha256": "60bd7c14db4b93ab14b79262fbb8c79e8b29fb2ac7867bfc55d812409ab6e665",
         "tris": 2940
       }
     },
@@ -23,9 +23,9 @@ export default {
         "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/493647ddc37b82aa2dfcd6035d28bfd7ad88991502b2b81bb0eef652c90d67fd.glb",
-        "bytes": 109216,
-        "sha256": "493647ddc37b82aa2dfcd6035d28bfd7ad88991502b2b81bb0eef652c90d67fd",
+        "file": "realistic-v2/32005d5f54a23d836468b0ae818e60548a47cbb4dc98a7e980f1ff4c45a546f2.glb",
+        "bytes": 101608,
+        "sha256": "32005d5f54a23d836468b0ae818e60548a47cbb4dc98a7e980f1ff4c45a546f2",
         "tris": 2940
       }
     },
@@ -37,9 +37,9 @@ export default {
         "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/3646433d3d4e0639e4cdec5c257ab0bd498af2c87d290327f8e4d08b25829771.glb",
-        "bytes": 108300,
-        "sha256": "3646433d3d4e0639e4cdec5c257ab0bd498af2c87d290327f8e4d08b25829771",
+        "file": "realistic-v2/58b93910ae0bd2f892fc5113ce4570c2a241b1a13703989d4c35caf75bc12f3b.glb",
+        "bytes": 101516,
+        "sha256": "58b93910ae0bd2f892fc5113ce4570c2a241b1a13703989d4c35caf75bc12f3b",
         "tris": 2940
       }
     }
@@ -53,9 +53,9 @@ export default {
         "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/2fadbe261f75ff6708859b0b95d40fc5348bd0ebec20c47e139cef7f9cebcde9.glb",
-        "bytes": 103028,
-        "sha256": "2fadbe261f75ff6708859b0b95d40fc5348bd0ebec20c47e139cef7f9cebcde9",
+        "file": "realistic-v2/c6c5928675e7c13a6203b3297ee69c2c455d62eada00e93038040d86a58d3245.glb",
+        "bytes": 96092,
+        "sha256": "c6c5928675e7c13a6203b3297ee69c2c455d62eada00e93038040d86a58d3245",
         "tris": 2940
       }
     },
@@ -67,9 +67,9 @@ export default {
         "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/7ad828e0d12408ab70ec275265162526a85b97b45100b4426ec42d31c3a3fabc.glb",
-        "bytes": 102520,
-        "sha256": "7ad828e0d12408ab70ec275265162526a85b97b45100b4426ec42d31c3a3fabc",
+        "file": "realistic-v2/aef36a20d882ca0bb6697e4c409afa041fc8d219501220db4621680df4ff5fe8.glb",
+        "bytes": 96036,
+        "sha256": "aef36a20d882ca0bb6697e4c409afa041fc8d219501220db4621680df4ff5fe8",
         "tris": 2940
       }
     },
@@ -81,9 +81,9 @@ export default {
         "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/544b37249b41c36af836b794d1bafe07b70d17325a6f8b4bb20fdc2aab13c00a.glb",
-        "bytes": 103956,
-        "sha256": "544b37249b41c36af836b794d1bafe07b70d17325a6f8b4bb20fdc2aab13c00a",
+        "file": "realistic-v2/559353255f9ae77898e8e7e63a884d72a6aff46e7eb02b6edeb4825e7bb4dd93.glb",
+        "bytes": 96804,
+        "sha256": "559353255f9ae77898e8e7e63a884d72a6aff46e7eb02b6edeb4825e7bb4dd93",
         "tris": 2940
       }
     }
@@ -97,9 +97,9 @@ export default {
         "tris": 11200
       },
       "full": {
-        "file": "realistic-v2/fd80c12a305ff9605f26d2da5d87d434bf92fa91b2d31542d31f9ab5aa16b9ac.glb",
-        "bytes": 104408,
-        "sha256": "fd80c12a305ff9605f26d2da5d87d434bf92fa91b2d31542d31f9ab5aa16b9ac",
+        "file": "realistic-v2/e8e48850cd7c02409985384fac2907603ce324e96def0bc06e56831b595137d6.glb",
+        "bytes": 98336,
+        "sha256": "e8e48850cd7c02409985384fac2907603ce324e96def0bc06e56831b595137d6",
         "tris": 2840
       }
     },
@@ -111,9 +111,9 @@ export default {
         "tris": 11200
       },
       "full": {
-        "file": "realistic-v2/5b8d2c51e702d707ad8dee0475b8b9bf09bd69c21fed8eaaa401e9dc0074e317.glb",
-        "bytes": 101848,
-        "sha256": "5b8d2c51e702d707ad8dee0475b8b9bf09bd69c21fed8eaaa401e9dc0074e317",
+        "file": "realistic-v2/8245d301bb8e94d86688e052c7b2a6836a0cb5d4b55cc002d9b24a5208d7b2eb.glb",
+        "bytes": 96316,
+        "sha256": "8245d301bb8e94d86688e052c7b2a6836a0cb5d4b55cc002d9b24a5208d7b2eb",
         "tris": 2840
       }
     },
@@ -125,9 +125,9 @@ export default {
         "tris": 11200
       },
       "full": {
-        "file": "realistic-v2/ef7e9c3eea9cd044d1d817fdb68bf8c4c1a00ff90f095c6e53b220eea87f5128.glb",
-        "bytes": 100996,
-        "sha256": "ef7e9c3eea9cd044d1d817fdb68bf8c4c1a00ff90f095c6e53b220eea87f5128",
+        "file": "realistic-v2/4a56c97781858895856ccc87c985614cd13bfe397616e2ce4a6770e27aab58a1.glb",
+        "bytes": 95800,
+        "sha256": "4a56c97781858895856ccc87c985614cd13bfe397616e2ce4a6770e27aab58a1",
         "tris": 2840
       }
     }
@@ -141,9 +141,9 @@ export default {
         "tris": 11800
       },
       "full": {
-        "file": "realistic-v2/4018aab50d71750d7879d9d8d5d75e3e1c325987880c9b0aec599a78c382c512.glb",
-        "bytes": 101944,
-        "sha256": "4018aab50d71750d7879d9d8d5d75e3e1c325987880c9b0aec599a78c382c512",
+        "file": "realistic-v2/c949ba289b2739f1ec73a19897676fdac6a166f079c1b5803000c856103d15bd.glb",
+        "bytes": 96636,
+        "sha256": "c949ba289b2739f1ec73a19897676fdac6a166f079c1b5803000c856103d15bd",
         "tris": 2920
       }
     },
@@ -155,9 +155,9 @@ export default {
         "tris": 11800
       },
       "full": {
-        "file": "realistic-v2/45106a47bbe127fb9ec6d89cc3748dcef8c5b0c964173016b9ae2e8c5fcec2e6.glb",
-        "bytes": 102224,
-        "sha256": "45106a47bbe127fb9ec6d89cc3748dcef8c5b0c964173016b9ae2e8c5fcec2e6",
+        "file": "realistic-v2/0b586c77ed2bca1183a171d41f19f9e4570942590c1ffb17e051806199021cf8.glb",
+        "bytes": 96400,
+        "sha256": "0b586c77ed2bca1183a171d41f19f9e4570942590c1ffb17e051806199021cf8",
         "tris": 2920
       }
     },
@@ -169,9 +169,9 @@ export default {
         "tris": 11800
       },
       "full": {
-        "file": "realistic-v2/0462a2f6a3457728ec65a2036e9098ee349e90b74006d05bd62fa9c85b83c68b.glb",
-        "bytes": 100976,
-        "sha256": "0462a2f6a3457728ec65a2036e9098ee349e90b74006d05bd62fa9c85b83c68b",
+        "file": "realistic-v2/d49c2676d515c3e59220da81bd924431ab50728c6a5ecc22574f9eb3fe78c06b.glb",
+        "bytes": 95772,
+        "sha256": "d49c2676d515c3e59220da81bd924431ab50728c6a5ecc22574f9eb3fe78c06b",
         "tris": 2920
       }
     }

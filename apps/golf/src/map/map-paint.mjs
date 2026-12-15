@@ -24,6 +24,7 @@ const MASK_SIZE = 256;
 export const STREAM_MASK_TEXELS = 1.5;
 /* The detailed course's before for its islands, read the same way. */
 const WHOLE_LAKES = typeof location !== 'undefined' && new URLSearchParams(location.search).get('waterislands') === '0';
+const MAP_GFX_BEFORE = typeof location !== 'undefined' && new URLSearchParams(location.search).get('mapgfx') === 'before';
 /* The lakes' shore field: metres a pixel at the finest, at most this many pixels a side,
    and how far past the outermost water it reaches. */
 export const SHORE_FIELD = Object.freeze({ metres: 8, most: 1024, pad: 64 });
@@ -31,7 +32,7 @@ const STRIPE_METRES = 6;
 /* Enough to reach the far edge of the widest fairway from its line. */
 const STRIPE_BANDS = Math.ceil(100 / STRIPE_METRES);
 
-export const MAP_COLOURS = Object.freeze({
+const BEFORE_COLOURS = Object.freeze({
   rough: '#5a7f3c',
   semiRough: '#6d9449',
   field: '#94a163',
@@ -77,6 +78,54 @@ export const MAP_COLOURS = Object.freeze({
   tee: '#8bb860',
   green: '#b1dc95',
   collar: '#84b25c',
+});
+
+export const MAP_COLOURS = Object.freeze(MAP_GFX_BEFORE ? BEFORE_COLOURS : {
+  rough: '#426a30',
+  semiRough: '#55813d',
+  field: '#889454',
+  meadow: '#628345',
+  town: '#8b8d7a',
+  forestFloor: '#234420',
+  forest: '#2e5927',
+  scrub: '#476e33',
+  wetland: '#4e7242',
+  water: '#1b5d7e',
+  shallows: '#388a92',
+  sand: '#e8dbb5',
+  waste: '#ccb991',
+  sandEdge: '#80704b',
+  rock: '#888579',
+  hay: '#9b9e5e',
+  yard: '#878473',
+  clearfell: '#6f7e46',
+  pitch: '#5d9243',
+  court: '#98664b',
+  piste: '#9bb078',
+  rail: '#77746b',
+  sleeper: '#3c3a36',
+  pier: '#957e5e',
+  bridge: '#9f9886',
+  roof: '#686158',
+  solar: '#283647',
+  mat: '#447247',
+  rangeMarker: '#414338',
+  hedge: '#2c4f24',
+  fence: 'rgba(36,36,32,.58)',
+  wire: 'rgba(28,30,32,.5)',
+  road: '#525558',
+  roadEdge: '#393c3f',
+  gravel: '#9d9788',
+  dirt: '#7c6b50',
+  mud: '#6a5e4d',
+  path: '#878b7d',
+  pathEdge: '#636c5a',
+  building: '#494641',
+  fairway: '#72a34c',
+  fairwayStripe: '#5e8e3d',
+  tee: '#70a14a',
+  green: '#8cc667',
+  collar: '#699c47',
 });
 
 const TRANSPORT_COLOURS = Object.freeze({
@@ -193,7 +242,7 @@ function canopyPattern(ctx, atlases) {
       if (x + ox < -half * 2 || x + ox > CANOPY_SIZE + half * 2 || y + oy < -half * 2 || y + oy > CANOPY_SIZE + half * 2) continue;
       c.save();
       c.translate(x + ox + half * 0.2, y + oy + half * 0.17);
-      c.fillStyle = 'rgba(14,30,16,.3)';
+      c.fillStyle = MAP_GFX_BEFORE ? 'rgba(14,30,16,.3)' : 'rgba(10,24,14,.38)';
       c.beginPath();
       c.ellipse(0, 0, half * 0.5, half * 0.46, 0, 0, Math.PI * 2);
       c.fill();
@@ -625,6 +674,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
 
       for (const set of [layers.otherTees, layers.tees]) {
         stroke(set, MAP_COLOURS.semiRough, () => 3);
+        if (!MAP_GFX_BEFORE && node.lod <= 1) stroke(set, MAP_COLOURS.collar, () => 1.1);
         fill(set, MAP_COLOURS.tee);
       }
 
@@ -641,19 +691,61 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
             if (!touches(item)) continue;
             ctx.save();
             ctx.clip(item.path, 'evenodd');
-            ctx.fillStyle = 'rgba(255,255,255,.055)';
+            ctx.fillStyle = MAP_GFX_BEFORE ? 'rgba(255,255,255,.055)' : 'rgba(255,255,255,.065)';
             for (let band = Math.floor(x0 / 6) * 6; band < x1; band += 6) ctx.fillRect(band, z0, 3, z1 - z0);
             for (let band = Math.floor(z0 / 6) * 6; band < z1; band += 6) ctx.fillRect(x0, band, x1 - x0, 3);
+            if (!MAP_GFX_BEFORE) {
+              ctx.fillStyle = 'rgba(20,54,18,.042)';
+              for (let band = Math.floor(x0 / 6) * 6 + 3; band < x1; band += 6) ctx.fillRect(band, z0, 3, z1 - z0);
+            }
             ctx.restore();
           }
         }
       }
 
       for (const set of [layers.otherBunkers, layers.bunkers]) {
-        stroke(set, MAP_COLOURS.sandEdge, () => 1.4);
+        stroke(set, MAP_COLOURS.sandEdge, () => (MAP_GFX_BEFORE ? 1.4 : 1.05));
         fill(set, MAP_COLOURS.sand);
+        if (!MAP_GFX_BEFORE && node.lod <= 1) {
+          /* Crisp sculpted inner lip shadow + delicate concentric rake furrows at zero GPU cost. */
+          for (const item of set) {
+            if (!touches(item)) continue;
+            ctx.save();
+            ctx.clip(item.path, 'evenodd');
+            if (node.lod === 0) {
+              ctx.strokeStyle = 'rgba(116,98,64,.12)';
+              ctx.lineWidth = 5.0;
+              ctx.stroke(item.path);
+              ctx.strokeStyle = 'rgba(255,250,236,.15)';
+              ctx.lineWidth = 3.6;
+              ctx.stroke(item.path);
+              ctx.strokeStyle = 'rgba(116,98,64,.12)';
+              ctx.lineWidth = 2.3;
+              ctx.stroke(item.path);
+            }
+            ctx.strokeStyle = 'rgba(148,130,90,.20)';
+            ctx.lineWidth = 1.15;
+            ctx.stroke(item.path);
+            ctx.save();
+            ctx.translate(-0.22, -0.22);
+            ctx.strokeStyle = 'rgba(255,252,240,.24)';
+            ctx.lineWidth = 0.72;
+            ctx.stroke(item.path);
+            ctx.restore();
+            ctx.translate(0.24, 0.24);
+            ctx.strokeStyle = 'rgba(48,38,22,.32)';
+            ctx.lineWidth = 0.68;
+            ctx.stroke(item.path);
+            ctx.restore();
+          }
+        }
       }
 
+      if (!MAP_GFX_BEFORE && node.lod <= 1) {
+        /* Soft ground-contact ambient occlusion around buildings to anchor them into gravel/turf. */
+        stroke(layers.buildings, 'rgba(14,18,16,.20)', () => 2.4);
+        stroke(layers.buildings, 'rgba(12,16,14,.28)', () => 0.95);
+      }
       fill(layers.buildings, MAP_COLOURS.building);
       ctx.fillStyle = MAP_COLOURS.building;
       ctx.beginPath();

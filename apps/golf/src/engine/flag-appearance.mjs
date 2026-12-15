@@ -77,14 +77,14 @@ export function createFlagMaterial(atlas, sunDirection, throughSun) {
   const singleLayer = smoothstep(0.008, 0.019, edge).mul(smoothstep(0.024, 0.04, clothUV.x));
   material.colorNode = ink.mul(weave.mul(0.035).add(0.9825));
   material.roughnessNode = float(0.87).sub(weave.mul(0.09));
-  material.normalNode = normalMap(weaveSample.rgb, vec2(0.2));
+  material.normalNode = normalMap(weaveSample.rgb, vec2(0.32));
   // Fold-aware transmission: grazing folds dim, and printed ink stays dark.
   // Lighting uniforms already follow the app's time of day and atmosphere.
   const view = normalize(cameraPosition.sub(positionWorld));
   const backlit = pow(saturate(view.dot(sunDirection.negate())), 2);
   const incidence = normalWorld.dot(sunDirection).abs();
   material.emissiveNode = ink.mul(throughSun).mul(backlit).mul(incidence)
-    .mul(singleLayer.mul(0.26).add(0.1)).mul(saturate(ink.g.mul(2)));
+    .mul(singleLayer.mul(0.34).add(0.12)).mul(saturate(ink.g.mul(2)));
   return material;
 }
 

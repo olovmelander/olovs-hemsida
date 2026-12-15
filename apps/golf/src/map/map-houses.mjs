@@ -46,8 +46,8 @@ const DEFAULT_HEIGHT = 5.4;
    steepness through which it fades out on a roof). That module brings three.js; a test
    holds these equal. ?wallfoot=0 is the walls lit evenly to the ground. */
 export const MAP_WALL_FOOT = Object.freeze({
-  house: Object.freeze({ floor: 0.72, metres: 0.9 }),
-  model: Object.freeze({ floor: 0.84, metres: 0.55 }),
+  house: Object.freeze({ floor: 0.64, metres: 1.0 }),
+  model: Object.freeze({ floor: 0.76, metres: 0.62 }),
   steep: Object.freeze([0.5, 0.8]),
 });
 export const EVEN_WALLS = Object.freeze({ house: { floor: 1, metres: 1 }, model: { floor: 1, metres: 1 }, steep: [0.5, 0.8] });

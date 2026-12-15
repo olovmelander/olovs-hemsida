@@ -64,13 +64,13 @@ export const NEAR_GRASS = Object.freeze({
   /* how far its tip leans off the vertical: 0.15 to 0.6 of its length */
   lean: Object.freeze([0.15, 0.45]),
   /* the root's tone and the tip's, against the ground's colour, and the tip's
-     warmth (a painter's lit tip: yellower, never bluer); each blade its own tone */
-  rootTone: 0.8, tipTone: 1.28, tipWarm: Object.freeze([1.1, 1.06, 0.84]), toneSpread: 0.2,
+     warmth (sunlit chlorophyll tip, never pale beige); each blade its own tone */
+  rootTone: 0.74, tipTone: 1.24, tipWarm: Object.freeze([1.06, 1.07, 0.78]), toneSpread: 0.2,
   /* how far a blade's light leans toward its facing: a little, so a low sun never
      turns the blades facing away from it black against the lit ground */
   normalLean: 0.12,
   /* how much of the sun comes through a blade toward the eye, at its tip */
-  through: 0.5,
+  through: 0.68,
   /* the ground's heights and water round the eye: a grid of this many metres a texel */
   clipMetres: 1,
   /* how much of the grid's weight at a root must say grass: from none to all of the blade */
@@ -89,7 +89,7 @@ export const NEAR_GRASS_TOUR = Object.freeze({
   /* a blade is a strip of this many segments, not one triangle: it rises, bends over toward
      its tip and tapers to a point; its sway grows toward the tip; its widest at `belly` of its
      length; its edges a shade darker than its middle */
-  segments: 3, belly: 0.3, edgeShade: 0.14,
+  segments: 3, belly: 0.3, edgeShade: 0.18,
   /* THE CLUMPS (after Ghost of Tsushima's procedural grass, GDC 2021): blades grow in tufts.
      A Voronoi cell of `clump` metres round a jittered centre; its blades are pulled toward
      it by up to `pull`, lean its way by `align`, share its height (`clumpHeight`), and some
@@ -106,10 +106,10 @@ export const NEAR_GRASS_TOUR = Object.freeze({
      between a yellow and a blue green, one in `deadShare` dead and straw-coloured, dark at the
      root where dense grass shades itself (`root`, against the tip's `tip`) */
   hueWarm: Object.freeze([1.1, 1.02, 0.82]), hueCool: Object.freeze([0.9, 1, 1.1]),
-  deadShare: 0.065, dead: Object.freeze([1.55, 1.25, 0.62]), root: 0.42, tip: 1.22,
+  deadShare: 0.085, dead: Object.freeze([1.45, 1.18, 0.56]), root: 0.36, tip: 1.28,
   /* how far a blade's tip leans off the vertical, as a share of its length: some stand, longer ones flop */
   lean: Object.freeze([0.12, 0.85]),
-  bladeMetres: Object.freeze({ [SURFACE.SEMI]: 0.045, [SURFACE.ROUGH]: 0.085, [SURFACE.HEATH]: 0.07, [SURFACE.WETLAND]: 0.1 }),
+  bladeMetres: Object.freeze({ [SURFACE.SEMI]: 0.052, [SURFACE.ROUGH]: 0.105, [SURFACE.HEATH]: 0.085, [SURFACE.WETLAND]: 0.12 }),
   /* the ground's clumps make the blades this much shorter or taller (the painted ground's 0.35-1.7) */
   dense: Object.freeze([0.8, 1.2]),
 });

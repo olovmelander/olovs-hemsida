@@ -121,31 +121,106 @@ function selectOnce(view, texelPixels) {
 }
 
 /* A foreground tile is part of the active hole's published metre footprint.
-   Its entire wood stands at the same positions at every zoom. The budget
-   limits expensive blended impostors and shadows. Distant scenery can thin
-   its deterministic, spatially shuffled prefix. */
+   Its entire wood stands at the same positions at every zoom.
+   Without options (legacy/test path): a single budget limits blended crowns and
+   shadows identically. With options ({ crownBudget, shadowBudget }): fast
+   single-frame crowns use the generous crownBudget so zoomed-out woods stay
+   dense across the map, expensive 3-tap blending concentrates on near/midground
+   trees smoothly (no 400 m cliff), and shadows use a dedicated shadowBudget so
+   panning and zooming never pop shadows out. */
 const ALL_TREES_WITHIN_METRES = 400;
-export function shareTrees(sources, budget, reach) {
-  const wants = sources.map(source => source.foreground ? source.count :
-    source.count * (1 - Math.min(1, Math.max(0, source.reach / reach)) * 0.55));
-  let left = budget, wanting = wants.reduce((sum, want) => sum + want, 0);
+const smooth01 = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / Math.max(b - a, 1e-6)));
+  return t * t * (3 - 2 * t);
+};
+
+export function shareTrees(sources, budget, reach, options = null) {
+  if (!options) {
+    const wants = sources.map(source => source.foreground ? source.count :
+      source.count * (1 - Math.min(1, Math.max(0, source.reach / reach)) * 0.55));
+    let left = budget, wanting = wants.reduce((sum, want) => sum + want, 0);
+    return sources.map((source, k) => {
+      const ratio = source.reach < ALL_TREES_WITHIN_METRES ? 1 : Math.min(1, left / Math.max(wanting, 1));
+      const detailed = Math.min(Math.round(wants[k] * ratio), left);
+      wanting -= wants[k];
+      left -= detailed;
+      return { ...source, total: source.count, detailed, shadows: detailed, count: source.foreground ? source.count : detailed };
+    }).filter(source => source.count > 0);
+  }
+
+  const crownBudget = Math.max(budget, options.crownBudget ?? budget);
+  const shadowBudget = Math.max(budget, options.shadowBudget ?? budget);
+  const blendRadius = options.blendRadius ?? 950;
+  const minKeep = options.minKeep ?? 0.76;
+
+  /* 1. Total visible crowns: smooth distance retention (100% up to 400 m, smoothly
+     tapering to minKeep at reach), keeping all active-hole foreground trees whole. */
+  const crownWants = sources.map(source => {
+    if (source.foreground) return source.count;
+    const far = smooth01(ALL_TREES_WITHIN_METRES, Math.max(reach, ALL_TREES_WITHIN_METRES + 1), source.reach);
+    return Math.round(source.count * (1 - far * (1 - minKeep)));
+  });
+  const foregroundCrowns = sources.reduce((sum, s) => sum + (s.foreground ? s.count : 0), 0);
+  const sceneryCrownsWant = crownWants.reduce((sum, w, k) => sum + (sources[k].foreground ? 0 : w), 0);
+  const sceneryCrownBudget = Math.max(0, crownBudget - foregroundCrowns);
+  const crownScale = sceneryCrownsWant > sceneryCrownBudget ? sceneryCrownBudget / Math.max(sceneryCrownsWant, 1) : 1;
+
+  const counts = sources.map((source, k) => {
+    if (source.foreground) return source.count;
+    const nearBoost = 1 - smooth01(ALL_TREES_WITHIN_METRES * 0.65, ALL_TREES_WITHIN_METRES * 1.65, source.reach);
+    const ratio = crownScale + (1 - crownScale) * nearBoost;
+    return Math.min(source.count, Math.max(source.count > 0 ? 1 : 0, Math.round(crownWants[k] * ratio)));
+  });
+
+  /* 2. Expensive 3-tap blended impostor views: smoothly fade with distance into the
+     1-tap single-frame path (indistinguishable past ~950 m, 3x cheaper per pixel). */
+  const detailWants = sources.map((source, k) => {
+    const blendShare = 1 - smooth01(blendRadius * 0.45, blendRadius * 1.55, source.reach);
+    return Math.round(counts[k] * blendShare);
+  });
+  const detailTotalWant = detailWants.reduce((sum, w) => sum + w, 0);
+  const detailScale = detailTotalWant > budget ? budget / Math.max(detailTotalWant, 1) : 1;
+
+  /* 3. Shadow + contact casters: always keep 100% of foreground hole shadows and
+     smoothly cover all visible woods within shadowBudget (no 400 m step cliff). */
+  const foregroundShadows = sources.reduce((sum, s) => sum + (s.foreground ? s.count : 0), 0);
+  const sceneryShadowsWant = counts.reduce((sum, c, k) => sum + (sources[k].foreground ? 0 : c), 0);
+  const sceneryShadowBudget = Math.max(0, shadowBudget - foregroundShadows);
+  const shadowScale = sceneryShadowsWant > sceneryShadowBudget ? sceneryShadowBudget / Math.max(sceneryShadowsWant, 1) : 1;
+
   return sources.map((source, k) => {
-    const ratio = source.reach < ALL_TREES_WITHIN_METRES ? 1 : Math.min(1, left / Math.max(wanting, 1));
-    const detailed = Math.min(Math.round(wants[k] * ratio), left);
-    wanting -= wants[k];
-    left -= detailed;
-    return { ...source, total: source.count, detailed, count: source.foreground ? source.count : detailed };
+    const count = counts[k];
+    const detailed = Math.min(count, Math.round(detailWants[k] * detailScale));
+    let shadows;
+    if (source.foreground) {
+      shadows = count;
+    } else {
+      const nearBoost = 1 - smooth01(ALL_TREES_WITHIN_METRES * 0.65, ALL_TREES_WITHIN_METRES * 1.85, source.reach);
+      const ratio = shadowScale + (1 - shadowScale) * nearBoost;
+      shadows = Math.min(count, Math.round(count * ratio));
+    }
+    return { ...source, total: source.count, detailed, shadows, count };
   }).filter(source => source.count > 0);
 }
 
 /* Before a tree buffer arrives, allow for crowns above and just outside a
    tile's terrain. Afterwards the bounds are the actual planted dimensions.
-   Terrain exaggeration moves the root, while the crown keeps its true size. */
-export function forestInView(node, planes, exaggeration) {
+   Terrain exaggeration moves the root, while the crown keeps its true size.
+   When `shadowSun` is provided, expand the box along the shadow throw so a
+   tree standing just outside the frame still casts its visible shadow into it. */
+export function forestInView(node, planes, exaggeration, shadowSun = null) {
   const radius = node.crownRadius ?? 24;
   const top = node.crownHeight ?? 64;
-  return boxInFrustum(planes, node.x0 - radius, node.minY * exaggeration, node.z0 - radius,
-    node.x0 + node.size + radius, node.maxY * exaggeration + top, node.z0 + node.size + radius);
+  let padMinX = 0, padMaxX = 0, padMinZ = 0, padMaxZ = 0;
+  if (shadowSun && shadowSun[1] > 0.05) {
+    const reach = top / Math.max(shadowSun[1], 0.35);
+    const tx = -shadowSun[0] * reach, tz = -shadowSun[2] * reach;
+    if (tx < 0) padMinX = tx; else padMaxX = tx;
+    if (tz < 0) padMinZ = tz; else padMaxZ = tz;
+  }
+  return boxInFrustum(planes,
+    node.x0 - radius + padMinX, node.minY * exaggeration, node.z0 - radius + padMinZ,
+    node.x0 + node.size + radius + padMaxX, node.maxY * exaggeration + top, node.z0 + node.size + radius + padMaxZ);
 }
 
 /* Coarse before fine: a missing parent costs more of the picture than a

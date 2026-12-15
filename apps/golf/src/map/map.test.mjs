@@ -302,6 +302,39 @@ describe('sharing out the trees', () => {
     const shared = shareTrees(tiles(50, 100), 3000, 3000);
     expect(shared.reduce((sum, tile) => sum + tile.count, 0)).toBeLessThanOrEqual(3000);
   });
+
+  it('keeps dense zoomed-out woods and smooth shadows across 400 m with multi-budget sharing', () => {
+    const sources = [
+      { count: 1500, reach: 120, foreground: true },
+      { count: 4000, reach: 390 },
+      { count: 4000, reach: 410 },
+      { count: 4000, reach: 1800 },
+      { count: 4000, reach: 3500 },
+    ];
+    const shared = shareTrees(sources, 5000, 6000, { crownBudget: 120000, shadowBudget: 80000 });
+    const [hole, justNear, justFar, mid, far] = shared;
+    expect(hole.count).toBe(1500);
+    expect(hole.shadows).toBe(1500);
+    /* No cliff drop between 390 m and 410 m. */
+    expect(Math.abs(justNear.count - justFar.count)).toBeLessThan(150);
+    expect(Math.abs(justNear.shadows - justFar.shadows)).toBeLessThan(150);
+    /* Distant woods keep strong crown and shadow coverage while 3-tap detail stays budgeted. */
+    expect(far.count).toBeGreaterThan(3000);
+    expect(far.shadows).toBeGreaterThan(3000);
+    expect(shared.reduce((sum, tile) => sum + tile.detailed, 0)).toBeLessThanOrEqual(5000);
+    expect(mid.detailed).toBeLessThan(mid.count);
+  });
+
+  it('keeps a sunward tree tile in view while its shadow still falls across the viewport', () => {
+    const node = { x0: 0, z0: 0, size: 100, minY: 0, maxY: 4, crownHeight: 20, crownRadius: 5 };
+    /* Viewport starts at x = 115 (plane: x >= 115), so the tile [0..100] + radius 5 ends at 105 (outside). */
+    const planes = [[1, 0, 0, -115]];
+    expect(forestInView(node, planes, 1)).toBe(false);
+    /* Sun in the west (-x) throws shadows east (+x) into x >= 115. */
+    expect(forestInView(node, planes, 1, [-0.8, 0.4, 0])).toBe(true);
+    /* Sun in the east (+x) throws shadows west (-x), away from the viewport. */
+    expect(forestInView(node, planes, 1, [0.8, 0.4, 0])).toBe(false);
+  });
 });
 
 describe('the wood past the 1 m tiles', () => {

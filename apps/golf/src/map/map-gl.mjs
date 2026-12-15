@@ -21,9 +21,9 @@ import { SHADE_SIZE } from './map-horizon.mjs';
 import { PATCH_GRIDS, shareTrees, TILE_SAMPLES, TILE_SEGMENTS } from './map-lod.mjs';
 import { HOUSE_FLOATS, MAP_WALL_FOOT } from './map-houses.mjs';
 
-/* How much larger a thinned tile's trees may stand: past twice their size they read as
-   other trees, not as the same wood seen from further off. */
-const MAX_THIN = 2;
+/* How much larger a thinned tile's trees may stand: with dense single-frame woods
+   most tiles stay near full count, and a tight cap avoids oversized blobs. */
+const MAX_THIN = 1.48;
 /* The shore's tone is read over this many metres on every tile: a 1 m tile's old mip 4. */
 export const WATER_TONE_METRES = 16;
 /* The texture unit of the whole ground's shore field. The green cache's layers have
@@ -121,8 +121,11 @@ uniform float uAutumn;
 uniform float uDormant;
 uniform float uSnow;
 uniform float uIce;
+uniform float uWet;
 uniform sampler2D uHillShade;
-uniform float uHillDark;  /* how much sun a hill's shadow takes; 0 for a high sun */
+uniform vec3 uShadeRange;   /* u0, v0, span of this tile inside the bound hill-shade texture */
+uniform float uHillDark;    /* how much sun a hill's shadow takes; 0 for a high sun */
+uniform float uMapPolish;   /* 1 for upgraded Lätt 3D look, 0 for ?mapgfx=before */
 out vec4 colour;
 
 const float SLOPE_LIMIT = ${SLOPE_LIMIT.toFixed(1)};
@@ -144,11 +147,25 @@ void main() {
   float turf = (kind.g - forest) * (1.0 - water), sand = (kind.b - forest) * (1.0 - water);
   float wild = max(1.0 - water - turf - sand - forest, 0.0);
 
-  /* The surface itself: rough in clumps, mown turf nearly even, sand grained. */
-  ground *= 1.0
-    + wild * ((broad.g - 0.5) * 0.13 + ((fine.g - 0.5) * 0.3 + (blades - 0.5) * 0.28) * uCloseness)
-    + turf * ((broad.b - 0.5) * 0.04 + (blades - 0.5) * 0.09 * uCloseness)
-    + sand * (blades - 0.5) * 0.08 * uCloseness;
+  /* Neutral low-chroma ground outside turf/sand/water/forest is mineral (tarmac, gravel, rock). */
+  float groundChroma = max(ground.r, max(ground.g, ground.b)) - min(ground.r, min(ground.g, ground.b));
+  float mineral = wild * (1.0 - smoothstep(0.035, 0.11, groundChroma));
+  float grassWild = wild - mineral;
+
+  /* The surface itself: rough in clumps, mineral tarmac/gravel in crisp aggregate, mown turf fine, sand grained. */
+  if (uMapPolish > 0.5) {
+    ground *= 1.0
+      + grassWild * ((broad.g - 0.5) * 0.16 + ((fine.g - 0.5) * 0.32 + (blades - 0.5) * 0.30) * uCloseness)
+      + mineral * ((broad.a - 0.5) * 0.06 + ((fine.a - 0.5) * 0.12 + (blades - 0.5) * 0.15) * uCloseness)
+      + turf * ((broad.b - 0.5) * 0.06 + ((fine.r - 0.5) * 0.055 + (blades - 0.5) * 0.115) * uCloseness)
+      + forest * ((broad.r - 0.5) * 0.16 + (fine.g - 0.5) * 0.18 * uCloseness)
+      + sand * ((fine.b - 0.5) * 0.065 + (blades - 0.5) * 0.105) * uCloseness;
+  } else {
+    ground *= 1.0
+      + wild * ((broad.g - 0.5) * 0.13 + ((fine.g - 0.5) * 0.3 + (blades - 0.5) * 0.28) * uCloseness)
+      + turf * ((broad.b - 0.5) * 0.04 + (blades - 0.5) * 0.09 * uCloseness)
+      + sand * (blades - 0.5) * 0.08 * uCloseness;
+  }
 
   /* The seasons: broadleaves turn in stands, the rough goes to straw. */
   if (uAutumn > 0.0) {
@@ -171,6 +188,10 @@ void main() {
 
   vec2 e = baked.rg * 2.0 - 1.0;
   vec2 slope = sign(e) * e * e * SLOPE_LIMIT * uSlopeGain;
+  if (uMapPolish > 0.5 && uSnow > 0.0) {
+    /* Subtle wind-drifted snow micro-relief so winter terrain reads with sculpted depth. */
+    slope += ((fine.rg - 0.5) * 0.11 + (broad.rg - 0.5) * 0.07) * uSnow;
+  }
   vec3 normal = normalize(vec3(-slope.x, 1.0, -slope.y));
 
   /* Level ground keeps its colour exactly: the light only ever departs from it,
@@ -191,7 +212,8 @@ void main() {
 
   /* The shadow of the land itself, when the sun is low enough to throw one. */
   if (uHillDark > 0.0) {
-    float lit = texture(uHillShade, (vUv * ${SHADE_SIZE - 1}.0 + 0.5) / ${SHADE_SIZE}.0).r;
+    vec2 shadeUv = uShadeRange.xy + vUv * uShadeRange.z;
+    float lit = texture(uHillShade, (shadeUv * ${SHADE_SIZE - 1}.0 + 0.5) / ${SHADE_SIZE}.0).r;
     shade *= 1.0 - (1.0 - lit) * uHillDark;
   }
 
@@ -202,11 +224,36 @@ void main() {
   }
 
   vec3 shown = ground * shade;
-  /* Sunlit ground warms and shaded ground cools, as it does outdoors. */
-  shown *= mix(uWarm, uCool, clamp(0.5 + (1.0 - shade) * 1.8, 0.0, 1.0)) * uGrade;
+  /* Sunlit ground warms and shaded ground cools, as it does outdoors; winter snow shadows lean icy blue. */
+  vec3 coolTint = uMapPolish > 0.5 ? mix(uCool, vec3(0.84, 0.91, 1.05), uSnow * 0.65) : uCool;
+  shown *= mix(uWarm, coolTint, clamp(0.5 + (1.0 - shade) * 1.8, 0.0, 1.0)) * uGrade;
+
+  vec3 toEye = normalize(uEye - vShown);
+  if (uMapPolish > 0.5) {
+    float ndv = max(dot(normal, toEye), 0.0);
+    float graz = pow(1.0 - ndv, 3.0);
+    /* Velvet turf sheen on fairways, tees and greens catching grazing sunlight. */
+    if (turf > 0.01 && uSnow < 0.95) {
+      float halfDot = max(dot(normalize(uSun + toEye), normal), 0.0);
+      float sunBounce = pow(halfDot, 10.0) * uSunShare;
+      shown += turf * (1.0 - uSnow) * uWarm * (0.045 * sunBounce + 0.028 * graz * (0.35 + 0.65 * uSunShare)) * uGrade;
+    }
+    /* Storm rain darkening and wet sky sheen on tarmac, gravel, rock and damp grass. */
+    if (uWet > 0.0) {
+      float wetMask = (1.0 - water) * (1.0 - uSnow);
+      shown *= 1.0 - uWet * wetMask * (0.14 * mineral + 0.065 * turf + 0.055 * grassWild);
+      float wetSpec = pow(1.0 - ndv, 4.0) * uWet * wetMask * (0.26 * mineral + 0.075 * (turf + grassWild));
+      shown += mix(uHaze, uZenith, 0.35) * wetSpec;
+    }
+  }
+
+  /* Moist darkened bank rim where grass or soil meets lakes, streams and ditches. */
+  if (uMapPolish > 0.5 && water > 0.005 && water < 0.72) {
+    float damp = smoothstep(0.005, 0.24, water) * (1.0 - smoothstep(0.32, 0.72, water)) * (1.0 - uSnow * 0.85);
+    shown *= mix(vec3(1.0), vec3(0.82, 0.84, 0.78), damp * 0.65);
+  }
 
   if (water > 0.01) {
-    vec3 toEye = normalize(uEye - vShown);
     vec2 ripple = (fine.ab - 0.5) * 0.09 + (broad.ab - 0.5) * 0.05;
     vec3 surface = normalize(vec3(ripple.x, 1.0, ripple.y));
     float facing = 1.0 - max(dot(surface, toEye), 0.0);
@@ -231,6 +278,14 @@ void main() {
       open = smoothstep(0.45, 0.98, wide.r - min(wide.g, wide.b));
     }
     vec3 body = mix(uWaterNear, uWaterFar, open);
+    if (uMapPolish > 0.5 && uIce < 0.95) {
+      /* Subtle sunlit shallow-water sand caustics and soft shoreline ripple whisper. */
+      float shallow = (1.0 - open) * (1.0 - uIce);
+      float caustic = smoothstep(0.54, 0.86, fine.r * 0.6 + broad.g * 0.4) * smoothstep(0.40, 0.78, blades);
+      body += uWarm * caustic * shallow * uSunShare * 0.085 * uCloseness;
+      float shoreFoam = smoothstep(0.08, 0.38, water) * (1.0 - smoothstep(0.44, 0.86, water)) * (1.0 - uIce);
+      body = mix(body, mix(uHaze, vec3(0.92, 0.96, 0.98), 0.55), shoreFoam * 0.14 * (0.45 + 0.55 * fine.b));
+    }
     vec3 open_water = mix(body, sky, clamp(fresnel * 1.6 + 0.16, 0.0, 1.0)) + glint;
     /* A lake frozen and snowed over; the sea stays open. */
     vec3 ice = mix(vec3(0.8, 0.87, 0.93), vec3(0.93, 0.95, 0.98), broad.g) * shade;
@@ -252,10 +307,24 @@ void main() {
   float major = 1.0 - step(0.5 / uContour.z, abs(fract(level / uContour.z - 0.5 / uContour.z + 0.5) - 0.5));
   shown = mix(shown, shown * 0.66, (1.0 - water) * line * room * uContour.y * (0.55 + 0.45 * major));
 
+  if (uMapPolish > 0.5) {
+    /* Subtle outdoor micro-contrast and clean chroma lift without crushing turf or sand. */
+    float lum = dot(shown, vec3(0.3, 0.59, 0.11));
+    shown *= mix(0.96, 1.045, smoothstep(0.14, 0.68, lum));
+    float l2 = dot(shown, vec3(0.3, 0.59, 0.11));
+    shown = vec3(l2) + (shown - vec3(l2)) * (1.06 - 0.06 * smoothstep(0.75, 1.0, l2));
+  }
+
   float reach = length(vShown.xz - uEye.xz);
   float fog = smoothstep(uFog.x, uFog.y, reach);
+  vec3 fogColour = uHaze;
+  if (uMapPolish > 0.5) {
+    /* Directional sun-side atmospheric warmth in low-sun distance haze. */
+    float sunScatter = pow(max(dot(-toEye, uSun), 0.0), 4.0) * uSunShare * clamp(1.1 - uSun.y * 1.3, 0.0, 1.0);
+    fogColour = mix(uHaze, uHaze * uWarm * 1.12, sunScatter * 0.42);
+  }
   /* Blue scatters first, so distance goes blue before it goes pale. */
-  shown = mix(shown, uHaze, pow(vec3(fog), vec3(1.5, 1.2, 0.9)));
+  shown = mix(shown, fogColour, pow(vec3(fog), vec3(1.5, 1.2, 0.9)));
   shown = mix(vec3(dot(shown, vec3(0.3, 0.59, 0.11))), shown, uSaturation);
   colour = vec4(shown, 1.0);
 }`;
@@ -268,21 +337,46 @@ void main() {
   gl_Position = vec4(p, 1.0, 1.0);
 }`;
 const SKY_FRAGMENT = `#version 300 es
-precision mediump float;
+precision highp float;
 in vec2 vClip;
 uniform vec3 uHaze;
 uniform vec3 uZenith;
 uniform vec3 uHorizon;
 uniform sampler2D uDetail;
 uniform vec2 uClouds;     /* how much cloud, how far the map has turned */
+uniform vec3 uSun;
+uniform vec3 uSunLight;
+uniform float uSunShare;
+uniform vec3 uCamRight;
+uniform vec3 uCamUp;
+uniform vec3 uCamForward;
+uniform vec2 uCamTan;
+uniform float uMapPolish;
 out vec4 colour;
 void main() {
   float up = clamp(vClip.y * 0.5 + 0.5, 0.0, 1.0);
   vec3 sky = mix(uHorizon, uZenith, up * up);
+  float sunCos = 0.0;
+  if (uMapPolish > 0.5) {
+    vec3 ray = normalize(uCamForward + uCamRight * (vClip.x * uCamTan.x) + uCamUp * (vClip.y * uCamTan.y));
+    sunCos = max(dot(ray, uSun), 0.0);
+    vec3 sunTint = normalize(max(uSunLight, vec3(0.05)));
+    float lowSun = clamp(1.15 - uSun.y * 1.25, 0.20, 1.0);
+    /* Warm atmospheric horizon Mie scatter, silky solar halo, and realistic small solar orb. */
+    vec3 warmScatter = mix(sunTint, sunTint * vec3(1.22, 0.86, 0.56), lowSun * 0.65);
+    float horizonGlow = pow(sunCos, 4.0) * (1.0 - up * 0.75) * 0.36 * lowSun * uSunShare;
+    float corona = pow(sunCos, 48.0) * 0.34 * uSunShare + pow(sunCos, 320.0) * 0.45 * uSunShare;
+    float disc = smoothstep(0.99968, 0.99992, sunCos) * 0.95 * uSunShare;
+    sky += warmScatter * horizonGlow + mix(warmScatter, vec3(1.0, 0.96, 0.88), 0.45) * corona + vec3(1.0, 0.97, 0.90) * disc;
+  }
   /* Soft clouds near the horizon, turning with the view. */
   vec2 place = vec2(vClip.x * 0.22 + uClouds.y, 0.2 + up * 0.46);
   float cloud = smoothstep(0.5, 0.74, texture(uDetail, place).g) * uClouds.x;
-  sky = mix(sky, mix(uHaze, vec3(1.0), 0.7), cloud * (1.0 - up * up));
+  vec3 cloudCol = mix(uHaze, vec3(1.0), 0.7);
+  if (uMapPolish > 0.5) {
+    cloudCol += normalize(max(uSunLight, vec3(0.05))) * pow(sunCos, 6.0) * 0.28 * uSunShare;
+  }
+  sky = mix(sky, cloudCol, cloud * (1.0 - up * up));
   colour = vec4(sky, 1.0);
 }`;
 
@@ -325,6 +419,7 @@ uniform bool uFullSize;
 uniform float uThin;                   /* a thinned tile's trees stand larger, so its wood keeps its cover */
 uniform vec2 uFog;
 uniform vec2 uCalm;                    /* where far crowns begin and end settling */
+uniform vec3 uSun;
 uniform vec3 uShapes[6];               /* radius, centre, height of each layer */
 ${IMPOSTOR_COMMON}
 uniform int uDetailedCount;
@@ -336,6 +431,7 @@ out vec2 vUvC;
 out vec3 vWeights;
 out vec4 vTree;                        /* layer, tone, cos yaw, sin yaw */
 out vec3 vLevel;                       /* how far up the tree, how far away, how calm */
+out vec4 vViewBacklit;                 /* view vector xyz, backlit glow factor w */
 void main() {
   vec3 shape = uShapes[int(aSize.z)];
   float reach = distance(vec2(aTree.x, aTree.z), uEye.xz);
@@ -367,6 +463,7 @@ void main() {
   vSingleFrame = gl_InstanceID >= uDetailedCount ? 1 : 0;
   vTree = vec4(aSize.z, aSize.w, c, s);
   vLevel = vec3(clamp((world.y - base.y) / max(shape.z * scale.y, 0.01), 0.0, 1.0), smoothstep(uFog.x, uFog.y, reach), smoothstep(uCalm.x, uCalm.y, reach));
+  vViewBacklit = vec4(view, pow(max(dot(-view, uSun), 0.0), 3.0));
   gl_Position = uClip * vec4(world, 1.0);
 }`;
 
@@ -381,6 +478,7 @@ in vec2 vUvC;
 in vec3 vWeights;
 in vec4 vTree;
 in vec3 vLevel;
+in vec4 vViewBacklit;
 uniform sampler2DArray uColours;
 uniform sampler2DArray uNormals;
 uniform vec3 uSun;
@@ -390,42 +488,70 @@ uniform vec3 uSkyLight;
 uniform float uAutumn;
 uniform float uBare;
 uniform float uSnow;
+uniform float uWet;
 uniform vec3 uRamps[27];
 uniform vec2 uBreaks[3];
 uniform float uSaturation;
+uniform float uMapPolish;
 out vec4 colour;
 const float FRAMES = 8.0;
-vec4 picture(sampler2DArray atlas, vec2 frame, vec2 p) {
+vec4 picture(sampler2DArray atlas, vec2 frame, vec2 p, float bias) {
   if (p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return vec4(0.0);
-  return texture(atlas, vec3((frame + clamp(p, 0.004, 0.996)) / FRAMES, vTree.x));
+  return texture(atlas, vec3((frame + clamp(p, 0.004, 0.996)) / FRAMES, vTree.x), bias);
 }
 void main() {
   vec2 dominant = vFrameCDominant.zw == vFramesAB.xy ? vUvAB.xy : vFrameCDominant.zw == vFramesAB.zw ? vUvAB.zw : vUvC;
-  // Extra foreground crowns keep species, lighting, size and position. The
-  // dominant view alone costs two fewer colour samples and no shadow pass.
-  vec4 albedo = vSingleFrame == 1 ? picture(uColours, vFrameCDominant.zw, dominant)
-              : picture(uColours, vFramesAB.xy, vUvAB.xy) * vWeights.x
-              + picture(uColours, vFramesAB.zw, vUvAB.zw) * vWeights.y
-              + picture(uColours, vFrameCDominant.xy, vUvC) * vWeights.z;
+  /* Keep far crowns dense as mips average leaves against empty cell borders. */
+  vec2 dDom = max(abs(dFdx(dominant)), abs(dFdy(dominant)));
+  float farCrown = smoothstep(0.08, 0.40, max(dDom.x, dDom.y));
+  float mipBias = -0.35 * farCrown;
+  // Distant crowns use the single dominant frame (3x fewer texture taps) while
+  // keeping species, lighting, size and position seamless with near woods.
+  vec4 aA = vec4(0.0), aB = vec4(0.0), aC = vec4(0.0);
+  vec4 albedo;
+  if (vSingleFrame == 1) {
+    albedo = picture(uColours, vFrameCDominant.zw, dominant, mipBias);
+  } else {
+    aA = picture(uColours, vFramesAB.xy, vUvAB.xy, mipBias);
+    aB = picture(uColours, vFramesAB.zw, vUvAB.zw, mipBias);
+    aC = picture(uColours, vFrameCDominant.xy, vUvC, mipBias);
+    albedo = aA * vWeights.x + aB * vWeights.y + aC * vWeights.z;
+  }
   float coverage = albedo.a;
   /* Cut through the MSAA samples: a hard alpha test keeps or drops whole pixels,
      which is what makes a crown sparkle against the ground as the map moves. */
-  float cut = clamp((coverage - 0.42) / max(fwidth(coverage), 0.0001) + 0.5, 0.0, 1.0);
+  float threshold = mix(0.42, 0.24, farCrown);
+  float cut = clamp((coverage - threshold) / max(fwidth(coverage), 0.0001) + 0.5, 0.0, 1.0);
   if (cut <= 0.0) discard;
   vec3 skin = albedo.rgb / max(coverage, 0.001);
 
-  vec3 local = picture(uNormals, vFrameCDominant.zw, dominant).rgb * 2.0 - 1.0;
+  /* Alpha-weighted 3-frame normal blend on near crowns eliminates frame-to-frame
+     lighting snaps as the camera orbits and aligns leaf highlights with boughs. */
+  vec3 local;
+  if (vSingleFrame == 1 || uMapPolish < 0.5) {
+    local = picture(uNormals, vFrameCDominant.zw, dominant, mipBias).rgb * 2.0 - 1.0;
+  } else {
+    float wA = vWeights.x * aA.a, wB = vWeights.y * aB.a, wC = vWeights.z * aC.a;
+    float wN = max(wA + wB + wC, 1e-4);
+    local = ((picture(uNormals, vFramesAB.xy, vUvAB.xy, mipBias).rgb * 2.0 - 1.0) * wA
+           + (picture(uNormals, vFramesAB.zw, vUvAB.zw, mipBias).rgb * 2.0 - 1.0) * wB
+           + (picture(uNormals, vFrameCDominant.xy, vUvC, mipBias).rgb * 2.0 - 1.0) * wC) / wN;
+  }
   float c = vTree.z, s = vTree.w;
   vec3 normal = normalize(vec3(local.x * c + local.z * s, local.y, -local.x * s + local.z * c));
+  float leaf = smoothstep(0.012, 0.06, skin.g - skin.b);
 
   /* Sunlit needles are warm and the crown's far side takes the sky. */
   /* A bare broadleaf keeps its trunk, and its crown thins to a grey haze of twigs:
      the same outline at a fraction of the coverage, which the MSAA samples turn
      into something see-through. Leaves are told from bark by their green. */
   if (uBare > 0.0 && vTree.x > 1.5) {
-    float leaf = smoothstep(0.0, 0.05, skin.g - skin.b);
-    cut *= 1.0 - leaf * uBare * 0.68;
-    skin = mix(skin, vec3(0.3, 0.26, 0.23), leaf * uBare);
+    float bareLeaf = smoothstep(0.0, 0.05, skin.g - skin.b);
+    cut *= 1.0 - bareLeaf * uBare * 0.68;
+    vec3 twig = uMapPolish > 0.5
+      ? mix(vec3(0.28, 0.24, 0.21), vec3(0.72, 0.78, 0.86), uSnow * 0.34 * smoothstep(0.25, 0.8, normal.y))
+      : vec3(0.3, 0.26, 0.23);
+    skin = mix(skin, twig, bareLeaf * uBare);
   }
 
   /* Broadleaves turn by the simulator's own ramps. A birch's white trunk has no
@@ -440,17 +566,68 @@ void main() {
     skin = mix(skin, turned, uAutumn * smoothstep(0.0, 0.05, skin.g - skin.b));
   }
 
-  /* Snow lies on what faces the sky. */
-  if (uSnow > 0.0 && vTree.x < 1.5) skin = mix(skin, vec3(0.9, 0.93, 0.97), uSnow * 0.62 * smoothstep(0.25, 0.85, normal.y));
+  /* Snow lies on what faces the sky, clumping along upper conifer boughs. */
+  if (uSnow > 0.0 && vTree.x < 1.5) {
+    float boughSnow = uMapPolish > 0.5
+      ? smoothstep(0.20, 0.78, normal.y) * mix(0.55, 1.0, smoothstep(0.10, 0.65, vLevel.x))
+      : smoothstep(0.25, 0.85, normal.y);
+    skin = mix(skin, vec3(0.90, 0.94, 0.98), uSnow * 0.68 * boughSnow);
+  }
 
-  float sun = clamp(dot(normal, uSun) * 0.62 + 0.42, 0.0, 1.0);
-  vec3 light = mix(uSkyLight, uSunLight, sun);
-  /* A stand's lower crowns sit in each other's shade. */
-  light *= mix(0.66, 1.08, smoothstep(0.08, 0.72, vLevel.x));
-  /* Far off, a crown is a few pixels: one tree's tone and a sunlit top read as glitter
-     on the painted wood under it, so they settle toward the wood's (owner, 27 November). */
-  vec3 tone = mix(mix(vec3(0.9, 0.95, 0.84), vec3(1.1, 1.06, 0.94), vTree.y), vec3(0.97, 0.99, 0.9), vLevel.z * 0.6);
-  vec3 lit = skin * tone * light;
+  vec3 lit;
+  if (uMapPolish > 0.5) {
+    float nearness = 1.0 - vLevel.z;
+    /* Crisp micro-cluster contrast on near foliage so individual boughs & leaf tufts pop. */
+    float sLum = dot(skin, vec3(0.3, 0.59, 0.11));
+    vec3 crisp = vec3(sLum) + (skin - vec3(sLum)) * (1.0 + 0.12 * leaf * nearness);
+    crisp *= mix(0.92, 1.08, smoothstep(0.12, 0.56, sLum));
+    skin = mix(skin, crisp, leaf * nearness * 0.75);
+
+    /* Separate cylindrical bark shading from softer translucent leaf wrap. */
+    float ndl = dot(normal, uSun);
+    float sun = mix(clamp(ndl * 0.80 + 0.24, 0.0, 1.0), clamp(ndl * 0.70 + 0.34, 0.0, 1.0), leaf);
+    vec3 light = mix(uSkyLight, uSunLight, sun);
+    /* Sky zenith lift on outward upper tips + warm grass bounce on shaded undersides. */
+    light += uSkyLight * max(normal.y, 0.0) * 0.14;
+    light += vec3(0.30, 0.42, 0.20) * max(-normal.y, 0.0) * (1.0 - uSnow) * (1.0 - uBare * 0.5) * 0.22 * length(uSunLight);
+
+    /* Volumetric crown depth: deep self-shadowed inner core, bright sunlit outer boughs. */
+    float verticalAO = mix(0.54, 1.12, smoothstep(0.05, 0.78, vLevel.x));
+    float radial = length((dominant - vec2(0.5, 0.48)) * vec2(1.15, 0.95));
+    float creviceAO = mix(1.0, mix(0.80, 1.11, smoothstep(0.08, 0.36, radial)), leaf * nearness * 0.85);
+    light *= verticalAO * creviceAO;
+
+    /* Species-authentic Nordic foliage palette applied only to leaves so birch white
+       bark and Scots pine warm terracotta trunks stay pure and natural. */
+    vec3 spruceTone = mix(vec3(0.75, 0.88, 0.81), vec3(0.90, 0.97, 0.84), vTree.y);
+    vec3 pineTone = mix(vec3(0.81, 0.92, 0.80), vec3(0.97, 1.01, 0.85), vTree.y);
+    vec3 broadTone = mix(vec3(0.85, 0.96, 0.78), vec3(1.06, 1.05, 0.85), vTree.y);
+    vec3 speciesTone = vTree.x < 0.5 ? spruceTone : vTree.x < 1.5 ? pineTone : broadTone;
+    vec3 calmTone = vTree.x < 1.5 ? vec3(0.86, 0.94, 0.84) : vec3(0.94, 0.98, 0.86);
+    vec3 leafTone = mix(speciesTone, calmTone, vLevel.z * 0.58);
+    vec3 tone = mix(vec3(1.0), leafTone, leaf * (1.0 - uAutumn * 0.75) * (1.0 - uBare));
+
+    lit = skin * tone * light;
+    /* Waxy needle & leaf specular highlight on sunlit outer bough tips. */
+    vec3 halfVec = normalize(uSun + vViewBacklit.xyz);
+    float spec = pow(max(dot(normal, halfVec), 0.0), 14.0) * sun * leaf * (1.0 - uBare) * (1.0 - uSnow) * (0.25 + 0.75 * nearness);
+    lit += uSunLight * mix(skin, vec3(0.95, 1.0, 0.82), 0.45) * spec * 0.16;
+    /* Backlit sun translucency through sunlit upper canopy edges. */
+    float trans = vViewBacklit.w * smoothstep(0.24, 0.90, vLevel.x) * leaf * (1.0 - vLevel.z * 0.72) * (1.0 - uBare * 0.75) * (1.0 - uSnow * 0.5);
+    lit += skin * uSunLight * vec3(1.18, 1.05, 0.62) * trans * 0.26;
+    /* Rain-darkened foliage & cool grazing wet sheen in storms. */
+    if (uWet > 0.0) {
+      lit *= 1.0 - uWet * 0.14;
+      float wetRim = pow(1.0 - max(dot(normal, vViewBacklit.xyz), 0.0), 3.0);
+      lit += uSkyLight * wetRim * uWet * 0.14;
+    }
+  } else {
+    float sun = clamp(dot(normal, uSun) * 0.62 + 0.42, 0.0, 1.0);
+    vec3 light = mix(uSkyLight, uSunLight, sun);
+    light *= mix(0.66, 1.08, smoothstep(0.08, 0.72, vLevel.x));
+    vec3 tone = mix(mix(vec3(0.9, 0.95, 0.84), vec3(1.1, 1.06, 0.94), vTree.y), vec3(0.97, 0.99, 0.9), vLevel.z * 0.6);
+    lit = skin * tone * light;
+  }
   lit = mix(lit, mix(vec3(dot(lit, vec3(0.3, 0.59, 0.11))), lit, 0.85) * vec3(0.9, 0.92, 0.93), vLevel.z);
   vec3 shown = mix(lit, uHaze, vLevel.y * vLevel.y);
   colour = vec4(mix(vec3(dot(shown, vec3(0.3, 0.59, 0.11))), shown, uSaturation), cut);
@@ -508,10 +685,16 @@ out vec4 colour;
 void main() {
   /* A bare tree throws little more than its trunk. */
   if (vLayer > 1.5 && uBare > 0.5) discard;
-  /* A shadow is softer than the leaves that cast it, so it reads a mip above the
-     crown, and its edge goes through the MSAA samples as a crown's does. */
-  float cover = texture(uColours, vec3(vUv, vLayer), 0.8).a;
-  float cut = clamp((cover - 0.3) / max(fwidth(cover), 0.0001) + 0.5, 0.0, 1.0);
+  /* Up close a shadow reads a softer mip above the crown; zoomed out, pull the
+     mip bias back and preserve alpha coverage so distant woods never lose their
+     shadows as atlas mips average crowns against empty frame borders. */
+  vec2 dUv = max(abs(dFdx(vUv)), abs(dFdy(vUv)));
+  float frameFoot = max(dUv.x, dUv.y) * 8.0;
+  float far = smoothstep(0.05, 0.34, frameFoot);
+  float bias = mix(0.65, -0.45, far);
+  float cover = texture(uColours, vec3(vUv, vLayer), bias).a;
+  float threshold = mix(0.30, 0.11, far);
+  float cut = clamp((cover - threshold) / max(fwidth(cover), 0.0001) + 0.5, 0.0, 1.0);
   if (cut <= 0.0) discard;
   colour = vec4(uShadow, cut);
 }`;
@@ -542,12 +725,19 @@ void main() {
 const CONTACT_FRAGMENT = `#version 300 es
 precision mediump float;
 in vec2 vSpot;
+uniform vec3 uShadow;
+uniform float uSnow;
+uniform float uMapPolish;
 out vec4 colour;
 void main() {
   float d = dot(vSpot, vSpot);
   if (d >= 1.0) discard;
   float dark = (1.0 - d) * (1.0 - d);
-  colour = vec4(mix(vec3(1.0), vec3(0.62, 0.68, 0.66), dark), 1.0);
+  /* Adapt tree foot contact shade to lighting mood: icy blue on snow, softer under overcast skies. */
+  vec3 foot = uMapPolish > 0.5
+    ? mix(mix(vec3(0.58, 0.64, 0.66), min(uShadow * 1.08, vec3(0.92)), 0.55), vec3(0.70, 0.78, 0.92), uSnow * 0.74)
+    : vec3(0.62, 0.68, 0.66);
+  colour = vec4(mix(vec3(1.0), foot, dark), 1.0);
 }`;
 
 const HOUSE_VERTEX = `#version 300 es
@@ -570,6 +760,10 @@ uniform vec3 uSkyLight;
 uniform vec4 uFoot;                    /* a house's floor and metres, a model's floor and metres */
 uniform vec2 uSteep;
 out vec3 vColour;
+out vec3 vWorld;
+out vec3 vNorm;
+out vec4 vMeta;    /* height above ground, aModel, base colour chroma, fog */
+out float vGlass;  /* 1 on dark cool glass panes of modelled club buildings */
 void main() {
   float reach = distance(aPlace.xz, uEye.xz);
   float grown = 1.0 - smoothstep(uFade.x, uFade.y, reach);
@@ -589,13 +783,98 @@ void main() {
   vec3 lit = aColour * shade * (uSkyLight + uSunLight * 0.56 * sun);
   float fog = smoothstep(uFog.x, uFog.y, reach);
   vColour = mix(lit, uHaze, fog * fog);
+  vWorld = aPlace;
+  vNorm = normal;
+  float chroma = max(aColour.r, max(aColour.g, aColour.b)) - min(aColour.r, min(aColour.g, aColour.b));
+  vMeta = vec4(aPlace.y, aModel, chroma, fog * fog);
+  float lum = dot(aColour, vec3(0.3, 0.59, 0.11));
+  vGlass = aModel > 0.5 && aColour.b > aColour.r + 0.015 && lum < 0.44 ? 1.0 : 0.0;
   gl_Position = uClip * vec4(world, 1.0);
 }`;
 const HOUSE_FRAGMENT = `#version 300 es
-precision mediump float;
+precision highp float;
 in vec3 vColour;
+in vec3 vWorld;
+in vec3 vNorm;
+in vec4 vMeta;
+in float vGlass;
+uniform float uSnow;
+uniform float uWet;
+uniform float uNight;
+uniform vec3 uHaze;
+uniform float uMapPolish;
 out vec4 colour;
-void main() { colour = vec4(vColour, 1.0); }`;
+float winHash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+void main() {
+  vec3 outCol = vColour;
+  if (uMapPolish > 0.5) {
+    float ny = abs(vNorm.y);
+    float vis = 1.0 - vMeta.w;
+    bool isRock = vMeta.y > 0.5 && vMeta.x < 3.6 && vMeta.z < 0.09 && ny > 0.04 && ny < 0.96;
+    if (isRock) {
+      /* Granite boulder speckle, subtle mossy crown, storm wetness and winter snow cap. */
+      float grain = sin(vWorld.x * 7.3 + vWorld.z * 5.9) * cos(vWorld.y * 9.1 - vWorld.z * 6.4);
+      outCol *= 1.0 + grain * 0.075 * vis;
+      float moss = smoothstep(0.58, 0.88, vNorm.y) * (1.0 - uSnow) * vis;
+      outCol = mix(outCol, outCol * vec3(0.78, 0.96, 0.72), moss * 0.34);
+      if (uWet > 0.0) outCol *= 1.0 - uWet * 0.22 * vis;
+      if (uSnow > 0.0) {
+        vec3 cap = mix(vec3(0.88, 0.92, 0.97), uHaze, vMeta.w);
+        outCol = mix(outCol, cap, uSnow * 0.82 * smoothstep(0.48, 0.82, vNorm.y));
+      }
+    } else {
+      float micro = 1.0;
+      if (ny < 0.32) {
+        /* Subtle vertical Nordic timber cladding grooves, antialiased out at distance. */
+        float along = (abs(vNorm.x) > abs(vNorm.z) ? vWorld.z : vWorld.x) / 0.48;
+        float w = max(fwidth(along), 1e-4);
+        float room = 1.0 - smoothstep(0.18, 0.42, w);
+        float seam = 1.0 - smoothstep(0.08, 0.22, abs(fract(along) - 0.5) / max(w, 0.08));
+        micro -= seam * room * 0.075 * vis * (1.0 - vGlass);
+        /* Warm twilight/blue-hour glow: real modelled window panes on club buildings,
+           procedural Nordic window grid on footprint-extruded houses. */
+        if (uNight > 0.0 && vMeta.x > 0.85) {
+          if (vMeta.y > 0.5) {
+            if (vGlass > 0.5) {
+              vec3 amber = vec3(1.0, 0.78, 0.40) * (0.85 + 0.28 * uNight);
+              outCol = mix(outCol, amber, uNight * 0.88 * vis);
+            }
+          } else if (vMeta.x > 1.35) {
+            float wallCoord = (abs(vNorm.x) > abs(vNorm.z) ? vWorld.z : vWorld.x) / 3.3;
+            float storyCoord = (vMeta.x - 0.85) / 2.9;
+            vec2 cell = floor(vec2(wallCoord, storyCoord));
+            vec2 local = fract(vec2(wallCoord, storyCoord));
+            vec2 fw = max(fwidth(vec2(wallCoord, storyCoord)), vec2(1e-4));
+            float wRoom = 1.0 - smoothstep(0.28, 0.56, max(fw.x, fw.y));
+            float paneX = smoothstep(0.32, 0.37, local.x) * (1.0 - smoothstep(0.63, 0.68, local.x));
+            float paneY = smoothstep(0.28, 0.35, local.y) * (1.0 - smoothstep(0.70, 0.77, local.y));
+            float lit = step(0.48, winHash(cell + floor(vWorld.xz * 0.02)));
+            float glow = paneX * paneY * lit * wRoom * uNight * vis;
+            vec3 amber = mix(vec3(1.0, 0.72, 0.34), vec3(1.0, 0.86, 0.54), winHash(cell + 7.3));
+            outCol = mix(outCol, amber * (0.90 + 0.22 * uNight), glow * 0.85);
+          }
+        }
+      } else if (ny >= 0.45 && ny < 0.985) {
+        /* Subtle pitched roof standing-seam / tile texture. */
+        float slope = (abs(vNorm.x) > abs(vNorm.z) ? vWorld.z : vWorld.x) / 0.65;
+        float w = max(fwidth(slope), 1e-4);
+        float room = 1.0 - smoothstep(0.18, 0.42, w);
+        float rib = 1.0 - smoothstep(0.08, 0.24, abs(fract(slope) - 0.5) / max(w, 0.08));
+        micro -= rib * room * 0.055 * vis;
+      }
+      outCol *= micro;
+      if (uWet > 0.0 && ny > 0.35) outCol *= 1.0 - uWet * 0.10 * vis;
+      /* Winter snow blanket on pitched and flat roofs. */
+      if (uSnow > 0.0 && ny > 0.42) {
+        vec3 snowRoof = mix(vec3(0.88, 0.92, 0.97), uHaze, vMeta.w);
+        outCol = mix(outCol, snowRoof, uSnow * 0.76 * smoothstep(0.42, 0.78, ny));
+      }
+    }
+  }
+  colour = vec4(outCol, 1.0);
+}`;
 
 const HOUSE_SHADOW_VERTEX = `#version 300 es
 precision highp float;
@@ -1016,7 +1295,10 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
     if (u.uAutumn) gl.uniform1f(u.uAutumn, view.autumn);
     if (u.uBare) gl.uniform1f(u.uBare, view.bare);
     if (u.uSnow) gl.uniform1f(u.uSnow, view.snow);
+    if (u.uWet) gl.uniform1f(u.uWet, view.wet ?? 0);
+    if (u.uNight) gl.uniform1f(u.uNight, view.night ?? 0);
     if (u.uSaturation) gl.uniform1f(u.uSaturation, view.saturation);
+    if (u.uMapPolish) gl.uniform1f(u.uMapPolish, view.mapPolish === false ? 0 : 1);
     if (u.uRamps) {
       gl.uniform3fv(u.uRamps, view.ramps.colours);
       gl.uniform2fv(u.uBreaks, view.ramps.breaks);
@@ -1173,7 +1455,15 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
           gl.activeTexture(gl.TEXTURE3);
           gl.bindTexture(gl.TEXTURE_2D, node.gpu.maskTexture);
           gl.activeTexture(gl.TEXTURE7);
-          gl.bindTexture(gl.TEXTURE_2D, node.gpu.shadeTexture ?? noShade);
+          let shadeNode = node;
+          while (shadeNode && !shadeNode.gpu?.shadeTexture) shadeNode = shadeNode.parent;
+          if (shadeNode) {
+            gl.bindTexture(gl.TEXTURE_2D, shadeNode.gpu.shadeTexture);
+            gl.uniform3f(u.uShadeRange, (node.x0 - shadeNode.x0) / shadeNode.size, (node.z0 - shadeNode.z0) / shadeNode.size, node.size / shadeNode.size);
+          } else {
+            gl.bindTexture(gl.TEXTURE_2D, noShade);
+            gl.uniform3f(u.uShadeRange, 0, 0, 1);
+          }
           gl.uniform2f(u.uHeightEncoding, node.minHeight, node.decoded.heightScaleMetres);
           gl.uniform1f(u.uMaskTexel, node.gpu.maskTexel);
           bound = node;
@@ -1191,18 +1481,22 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
       const houses = view.houses ?? [];
       const sources = atlases ? (view.forest ?? []).map(({ node, reach, foreground }) =>
         ({ vao: node.forestGpu.vao, count: node.forestGpu.count, reach, foreground })) : [];
-      const lists = shareTrees(sources.sort((a, b) => a.reach - b.reach), view.treeBudget, view.treeFade[1]);
-      let trees = 0, detailedTrees = 0, holeTrees = 0;
+      const shareOptions = view.treeCrownBudget !== undefined
+        ? { crownBudget: view.treeCrownBudget, shadowBudget: view.treeShadowBudget }
+        : null;
+      const lists = shareTrees(sources.sort((a, b) => a.reach - b.reach), view.treeBudget, view.treeFade[1], shareOptions);
+      let trees = 0, detailedTrees = 0, shadowTrees = 0, holeTrees = 0;
       for (const source of lists) {
         trees += source.count;
         detailedTrees += source.detailed;
+        shadowTrees += source.shadows ?? source.detailed;
         if (source.foreground) holeTrees += source.count;
       }
 
       function drawForest(program, crowns = false) {
         let foreground;
         for (const source of lists) {
-          const count = crowns ? source.count : source.detailed;
+          const count = crowns ? source.count : (source.shadows ?? source.detailed);
           if (!count) continue;
           if (foreground !== Boolean(source.foreground)) {
             foreground = Boolean(source.foreground);
@@ -1211,8 +1505,10 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
             gl.uniform1i(program.u.uFullSize, foreground ? 1 : 0);
           }
           if (crowns) gl.uniform1i(program.u.uDetailedCount, source.detailed);
-          gl.uniform1f(program.u.uThin, source.foreground || !source.detailed || view.treeThin === false ? 1
-            : Math.min(MAX_THIN, Math.sqrt(source.total / source.detailed)));
+          /* Size crowns and shadows identically from the drawn crown count, so
+             a wood never pops scale when its 3-tap detail count changes. */
+          gl.uniform1f(program.u.uThin, source.foreground || !source.count || view.treeThin === false ? 1
+            : Math.min(MAX_THIN, Math.sqrt(source.total / source.count)));
           gl.bindVertexArray(source.vao);
           gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
         }
@@ -1282,6 +1578,14 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
       gl.uniform3fv(sky.u.uZenith, view.zenith);
       gl.uniform3fv(sky.u.uHorizon, view.horizon);
       gl.uniform2f(sky.u.uClouds, view.skyClouds, view.turn);
+      if (sky.u.uSun) gl.uniform3fv(sky.u.uSun, view.sun);
+      if (sky.u.uSunLight) gl.uniform3fv(sky.u.uSunLight, view.treeSun);
+      if (sky.u.uSunShare) gl.uniform1f(sky.u.uSunShare, view.sunShare);
+      if (sky.u.uCamRight) gl.uniform3fv(sky.u.uCamRight, view.camRight ?? [1, 0, 0]);
+      if (sky.u.uCamUp) gl.uniform3fv(sky.u.uCamUp, view.camUp ?? [0, 1, 0]);
+      if (sky.u.uCamForward) gl.uniform3fv(sky.u.uCamForward, view.camForward ?? [0, 0, -1]);
+      if (sky.u.uCamTan) gl.uniform2fv(sky.u.uCamTan, view.camTan ?? [0.5, 0.5]);
+      if (sky.u.uMapPolish) gl.uniform1f(sky.u.uMapPolish, view.mapPolish === false ? 0 : 1);
       gl.activeTexture(gl.TEXTURE4);
       gl.bindTexture(gl.TEXTURE_2D, detailTexture);
       gl.depthMask(false);
@@ -1294,7 +1598,7 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
         cachedView = { clip: view.clip, exaggeration: view.exaggeration, greenGrid: view.greenGrid };
         drawGreenPulseFrame(view.greenGrid.time);
       }
-      return { triangles: triangles + trees * 2, trees, detailedTrees, holeTrees, patches: patches.length };
+      return { triangles: triangles + trees * 2, trees, detailedTrees, shadowTrees, holeTrees, patches: patches.length };
     },
   };
 }
