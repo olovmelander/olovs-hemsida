@@ -42,7 +42,7 @@ import { draftAcceptance, openItems } from '../packages/course-workflow/acceptan
 import { reviewErrors as releaseReviewErrors } from '../packages/course-workflow/release.mjs';
 import { reviewTemplate } from '../packages/course-workflow/standard.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
-import { reviewCandidate, reviewPhotoInput } from '../packages/course-workflow/visual-candidate.mjs';
+import { cameraPlan, reviewCandidate, reviewPhotoInput, siteViewName } from '../packages/course-workflow/visual-candidate.mjs';
 import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -204,6 +204,16 @@ function temporary(t) {
   return dir;
 }
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
+
+test('a campus part named in capitals is pictured under a safe name, and a safe name is kept as it is', () => {
+  assert.equal(siteViewName('B04a'), 'b04a');
+  for (const name of ['clubhouse-terrace', 'range', 'practice', 'w42']) assert.equal(siteViewName(name), name);
+  const part = id => ({ id, sourceBuildingIds: [1], groundAnchorRh2000M: 0, boundsLocalRh2000: { min: [0, 0, 0], max: [10, 6, 12] } });
+  const views = cameraPlan('angso', [{ slug: 'angso', holes: 1 }], [part('S06'), part('clubhouse-terrace')], [], {});
+  const sites = views.filter(v => v.id.includes('-site-')).map(v => v.id);
+  assert.deepEqual(sites, ['angso-site-s06-detailed', 'angso-site-s06-map', 'angso-site-clubhouse-terrace-detailed', 'angso-site-clubhouse-terrace-map']);
+  for (const v of views) assert.match(v.id + '.jpg', /^[a-z0-9-]+\.(?:jpg|png)$/);
+});
 
 test('an absent native photo profile or source pin points to the first repair before a GPU capture', t => {
   const dir = temporary(t);
