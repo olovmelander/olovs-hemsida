@@ -134,6 +134,20 @@
       "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
       "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
       "observation": "Single detailed panel: no cups or flags are visible on the large practice putting green, and at this resolution I cannot tell whether hole positions exist."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "A dated geolocated ground photograph or current club pin plan locating cups on the putting green by the range.",
+      "observation": "No cups or flags are visible on the range-side practice putting green in the detailed view (the phone map shows a flag only on a separate green at the bottom edge); the images cannot show whether this green should have holes marked."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-chipping-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "No cup or flag is visible on the chipping-area practice green in the detailed view or in its phone map; the images cannot show whether a hole marker is expected there."
     }
   ]
 }

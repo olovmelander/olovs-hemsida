@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-15",
+ "purpose": "Measurements answering the blind review of the winter-stones build (traced boulders take a snow cap, the scattered rule stones lie under the snow), capture 4e08da586f0d-SJXjZe. That build changes only how stones are drawn in winter; none of the doubts below is in a winter view.",
+ "coordinateSystem": "EPSG:3006 (SWEREF 99 TM); pack metres are x = E - 669130.5, z = 6611250.5 - N",
+ "photos": "tjustabuild/cache/ortho (Lantmäteriet orthophotos 2019, April 2021, 2023, June 2025; private cache). Medians are over the 0.16-0.25 m pixels inside each named box or ring; brightness is 0.299 R + 0.587 G + 0.114 B, excess green is (2G - R - B) / (R + G + B + 1).",
+ "rangeFelledWood": {
+  "sheet": "tjusta-site-range-detailed",
+  "what": "The darker trapezoid below the driving range.",
+  "outline": {
+   "source": "tjustabuild/course-model.json vegetation.wood[39] (the pack's veg.wood[39]); its north-east corner is a corner of the farmland outline w33918537 beside it",
+   "sourceSha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211",
+   "ringEpsg3006": [[668876.1, 6611768.84], [668879.16, 6611775.03], [668920.13, 6611773.85], [668901.41, 6611731.85], [668885.96, 6611707.06], [668856.69, 6611747.47]],
+   "areaM2": 2311
+  },
+  "projection": "The ring, projected through the capture's own camera (focal length from its corners, 0.00 px corner error) onto a ground plane through those corners, lies on the patch: its west edge and its corner on the farmland run along the patch's straight edges.",
+  "landCover": "The 12 m land-cover record reads open-green inside it and round it, so the patch is not the crop or the cover choosing a colour.",
+  "photosInsideAgainstRound": {
+   "2019": { "brightness": [87.9, 95.8], "excessGreen": [0.041, 0.028] },
+   "2021-04": { "brightness": [134.8, 128.2], "excessGreen": [0.004, 0.005] },
+   "2023": { "brightness": [135.7, 106.2], "excessGreen": [0.006, 0.026] },
+   "2025-06": { "brightness": [84.7, 101.5], "excessGreen": [0.059, 0.039] }
+  },
+  "reading": "No standing tree inside the ring on any of the four photographs: low growth in 2019, bare ground strewn with brush in April 2021 and in 2023, dense low regrowth in June 2025 that is darker and greener than the meadow round it. The detailed view paints a mapped wood's floor and plants no tree there, so it reads as a darker patch with the outline's straight edges. It is not a field parcel (no farmland outline covers it) and not a seam.",
+  "unchanged": "Mean colour of the patch (box x 560-780, y 600-710): (75.5, 87.4, 38.7) in this capture and in the admitted capture 0a8aecce9a8e-VjIbPm of the same morning, (70.5, 82.1, 34.9) in bac50fecb837-0TaD15 before the graphics grade; the meadow above it reads (111.2, 116.7, 49.5) and the field beside it (106.9, 132.3, 48.5)."
+ },
+ "h03Rock": {
+  "sheet": "tjusta-h03-approach",
+  "what": "The small pale ring right of and behind the 3rd green.",
+  "source": "geo_data/course-v2/tjusta/rock/traced-rock.json areas[3] and its stone",
+  "sourceSha256": "beebcff3d50d7ad053133cb975501f08f81abfa59b7797ec01f951492b7ef7a1",
+  "area": { "areaM2": 22.3, "extentMetres": [4.6, 6.2], "centreEpsg3006": [669635.2, 6611901.4] },
+  "stone": { "e": 669634.92, "n": 6611903.04, "lengthMetres": 3.0, "widthMetres": 2.91, "heightMetres": 0.66, "source": "laser" },
+  "geometry": "From the approach camera (pack 515.1, -726.7) toward the pin (527.2, -677.6) the outcrop's centre lies 71 m ahead and 21.7 degrees right of the line of sight, 35 m beyond and right of the pin. Through the detailed views' lens (809 px focal length, a 48 degree height, as the site captures' corners measure it) that is 322 px right of centre, x 962, where the ring shows (x 960).",
+  "reading": "A traced rock outcrop: the pale ring is the bare slab, the dark centre the boulder the April 2021 laser measured on it. It was traced by the rock rule of 14 December, looked at on its tile t669568_6611840 and in the blind second look of that day. Not sand: no bunker lies there."
+ },
+ "h10Felling": {
+  "sheet": "tjusta-h10",
+  "what": "The open clearing inside the wood south-west of the 10th tee, seen from above.",
+  "box": [668830, 6611130, 668880, 6611200],
+  "byYear": {
+   "2019": { "brightness": 49.0, "excessGreen": 0.015, "bareBrownShare": 0.0 },
+   "2021-04": { "brightness": 38.5, "excessGreen": -0.035, "bareBrownShare": 0.001 },
+   "2023": { "brightness": 47.0, "excessGreen": 0.03, "bareBrownShare": 0.0 },
+   "2025-06": { "brightness": 77.9, "excessGreen": 0.005, "bareBrownShare": 0.381 }
+  },
+  "standingWoodEast": { "box": [668910, 6611130, 668950, 6611200], "2025-06": { "brightness": 51.6, "excessGreen": 0.043, "bareBrownShare": 0.001 } },
+  "bareBrownShare": "share of pixels with red above green and brightness over 60: cut ground and slash",
+  "recorded": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/north-felling-strip.json (h10-north-felling-strip: the April 2021 canopy logged by June 2025, along the standing edge)",
+  "recordedSha256": "f42f2b6fa673d4f0edbbe1ed8db50d35ac0a3ea73add583a4de7ec40ecee4ec0",
+  "reading": "Closed forest in 2019, 2021 and 2023; in June 2025 bare cut ground and slash over 38% of the box with scattered retained crowns, while the standing wood east of it is unchanged. The clearing is a felling made after the laser flight, and the wood is drawn open there as the newest photograph shows.",
+  "paleOval": "The pale oval north of the pond is answered by hole-10-and-12-pale-ground.json (sha256 830555ed34a50da1f56c92571918efbb0ab7b6932a6903ba7751c848505021e7): turf that dries out in summer, 53 of its 725 m² inside the fairway, as green as the grass beside it in April 2021 (vegetation index 0.24 against 0.25), no hollow in the laser."
+ },
+ "rangeShelterMats": {
+  "sheet": "tjusta-site-range-shelter-map",
+  "what": "Whether the phone map has the hitting mats beside the shelter.",
+  "mats": "The fifteen surveyed mat centres (pack scenery.rangeFacilities.bays, placement mat-centres; geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json). map.test.mjs ('draws the fifteen surveyed Tjusta mats on the same curved, fully supported strip in both modes') holds the map's mats equal to the detailed course's.",
+  "check": "Projected through the detailed shelter camera (focal length from its corners) the first two mats land on the strip that picture shows, at (326, 584) and (119, 659).",
+  "phoneFrame": "The phone camera looks along the same bearing but is fitted to the shelter on a 412 px wide screen (30 degree lens). Through it the mats project at x = 46 to 56 px for the nearest and -26 to -1,359 px for the other fourteen, whatever ground height is taken within 10 m: fourteen lie left of the frame. The nearest falls in the frame's lower-left corner, where the strip's pale paving end shows at x 0-32, y 555-575; the mat's own paint (#4f7d52) is close to the turf's green.",
+  "reading": "The map draws the mats; this phone framing leaves them out at its left edge."
+ },
+ "answeredByEarlierRecords": {
+  "farmSilo": "tjusta-site-farm-silo-detailed, -silo-mast-detailed, -silo-map, -silo-mast-map: farm-silo-and-yard-height.json farmMast",
+  "heightCurves": "tjusta-site-chipping-target-1-map, -2-map, -3-map and -practice-green-range-map: blind-look-2026-12-13.json heightCurves (each of these four views measured)",
+  "hole08Ditch": "tjusta-h08: blind-look-2026-12-13c.json hole08Ditch",
+  "practiceCups": "tjusta-site-practice-green-range-detailed and -chipping-detailed: practice-flags.json; the cups stay a recorded missing source"
+ }
+}
