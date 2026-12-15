@@ -1,0 +1,136 @@
+{
+ "schemaVersion": 1,
+ "groundId": "angso",
+ "recordedOn": "2026-12-15",
+ "purpose": "Measurements answering Ängsö's second blind course review (capture f5b3369c4f63, 69 sheets of the rebuilt pack). Pictures were redrawn on the owner's GPU at the review's own settings (1280x720, ljus=dag, q=hi, det=1, aa=traa) with one switch each; differences are over all pixels of the 8-bit luma.",
+ "fieldBands": {
+  "sheets": [
+   "angso-h01",
+   "angso-h02",
+   "angso-h03"
+  ],
+  "what": "The straight-edged darker and paler bands across the rough between holes 1, 2, 3 and 5 in the overhead panel, and the tan strips beside the 2nd fairway in the phone map.",
+  "switches": {
+   "cloudstretch=0": {
+    "meanDiff": 3.1,
+    "bandsRemain": true
+   },
+   "godrays=0": {
+    "meanDiff": 4.59,
+    "bandsRemain": true
+   },
+   "cloudshadows=0": {
+    "meanDiff": 25.1,
+    "bandsRemain": true
+   },
+   "groundrelief=0": {
+    "meanDiff": 1.33,
+    "bandsRemain": true
+   },
+   "mow=0": {
+    "meanDiff": 1.12,
+    "bandsRemain": true
+   },
+   "turf=painted": {
+    "meanDiff": 9.89,
+    "bandsRemain": true
+   },
+   "fields=before": {
+    "meanDiff": 3.95,
+    "bandsRemain": false
+   }
+  },
+  "reading": "Only ?fields=before takes the straight-edged bands away. They are the mapped farmland parcels (OpenStreetMap landuse=farmland, the long strip fields the April 2025 photo shows round the 3rd and between the 2nd and the 5th), drawn as fields in both modes by the farm-field rule of 13 December (engine/field-ground.mjs), each parcel in the crop tone the land cover reads for it; their straight edges are the parcels' own. The soft blotches that remain are the cloud shadows."
+ },
+ "brook9": {
+  "sheets": [
+   "angso-h09",
+   "angso-h09-approach"
+  ],
+  "line": "bäck-9, traced off the 1 m laser ground (angsobuild/laser-streams.json), smoothed over 5 m either side (reconcile.mjs smoothTrace), width 1.6 m",
+  "rule": "stream-water.mjs STREAM_WATER: water stands only where the laser's banks rise at least minimumCutMetres 0.25 m over the channel floor; every course shares it",
+  "runsFromItsEnd": [
+   {
+    "metres": "0-20",
+    "wet": true,
+    "cutMedian": 0.4,
+    "nearestGreenMetres": 18
+   },
+   {
+    "metres": "20-28",
+    "wet": false,
+    "cutMedian": 0.22,
+    "nearestGreenMetres": 23
+   },
+   {
+    "metres": "28-36",
+    "wet": true,
+    "cutMedian": 0.34,
+    "nearestGreenMetres": 26
+   },
+   {
+    "metres": "36-40",
+    "wet": false,
+    "cutMedian": 0.19,
+    "nearestGreenMetres": 31
+   },
+   {
+    "metres": "40-98",
+    "wet": true,
+    "cutMedian": 0.86,
+    "nearestGreenMetres": 31
+   }
+  ],
+  "reading": "Short of the 9th green the brook's channel is 0.19-0.22 m deep in the laser for 8 m and 4 m, just under the shared 0.25 m, so the detailed course draws three pools there; the map strokes the whole line. On all of Ängsö's creeks, 19 of the 20 dry gaps between wet runs are channel cut under the 0.25 m and one is a crossing: the dashes seen from above along the 10th, 12th, 13th and 18th are the same rule.",
+  "allCreeks": {
+   "gapsBetweenWetRuns": 20,
+   "underMinimumCut": 19,
+   "crossing": 1,
+   "how": "readChannel on every stream line of the published pack: a gap is a run of dry samples with water on both sides"
+  }
+ },
+ "winterStripes": {
+  "sheets": [
+   "angso-winter-crowns",
+   "angso-winter-campus"
+  ],
+  "camera": "hole 1, winter, green camera, as the review's winter-crowns view",
+  "switches": {
+   "mow=0": {
+    "meanDiff": 1.16,
+    "shareOver10": 0.0093,
+    "stripesRemain": false
+   },
+   "cloudshadows=0": {
+    "meanDiff": 3.67,
+    "shareOver10": 0.0396,
+    "stripesRemain": true
+   }
+  },
+  "reading": "With ?mow=0 the fan of light and dark bands in the snow is gone and only the trees' long shadows remain: the fairway's mowing stripes show through the snow. The snow is shared graphics (engine/snow.mjs); the fix belongs to the session that owns it and was handed to it on 15 December. The black ellipses of the first look (the rule stones) are under the snow since 4627216a."
+ },
+ "phoneLowTee": {
+  "sheet": "angso-phone-low",
+  "reading": "The tree's trunk stands in the rough below the tee pad in the picture; seen from the low camera behind it, its crown overlaps the pad. Both planters keep every tree off a tee and its surround (tools/course-tree-draw-proof.mjs: tee pads at 7 m), and the map's tree record leaves out the 41 trees that reach a green's or tee's apron.",
+  "mapTreeRecord": {
+   "path": "apps/golf/public/models/map-tree-placement/angso.json",
+   "sha256": "fd29c54e58882baef5ef57e0735f68ddd0e246b44968d7de136976e457d189f2"
+  }
+ },
+ "treesInWater": {
+  "sheets": [
+   "angso-h05",
+   "angso-h06",
+   "angso-h07"
+  ],
+  "reading": "West of the 5th, Mälaren's bay is drawn past its shore onto the shore plain, where the alders stand (scenery/angso.js: the shore plain lies under 3 m), with the far sheet's blocky edge; south-east of the 7th, a level flat the laser found in a wet meadow is drawn as a pond with the meadow's trees standing in it. Neither is a traced body (geo_data/course-v2/angso/water/traced-water.json); both were in the first look's pictures (capture 51dd8683d8d1) unchanged."
+ },
+ "pathStubs": {
+  "sheets": [
+   "angso-h09",
+   "angso-h18",
+   "angso-h18-approach"
+  ],
+  "reading": "The grey pieces are ways the hard-ground trace drew (angso-hard-004, -021, -022, -023 in angsobuild/course-model.json, prov hard-ground-trace): it traces only round the club, 150 m along each way from there, so a way it follows ends where that reach ends; the cart paths along the holes beyond it are not traced."
+ }
+}

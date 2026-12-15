@@ -26,12 +26,12 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 # Lätt 3D draws each building from the model's own faces (owner request of 27 November, as on Johannesberg and
 # Tjusta): raised from a grid seen from above, the dormers drew as faceted pyramids, the chimneys as notches, the
 # hall's pitched roof as a barrel and the carports and shelters as closed boxes (Ängsö's first blind look, 15
-# December 2026). A closed building leaves out its parts under 3 m (windows, dormers, chimneys, boards), as the
-# map's other houses draw none; a roof on posts keeps every part, or it would float.
-MAP_OPEN_STRUCTURES={'B05','B06','B07','B12'}
+# December 2026). Every part is kept: leaving out the parts under 3 m (as Johannesberg's windows need) took the
+# railings' posts and the dormers' fronts and kept their bars and roofs, which the second look of 15 December saw
+# floating beside the clubhouse and lying on its roofs as bare pyramids.
 def map_flags(record):
     if record['kind'] not in ('building','canopy'):return {}
-    return {'mapSourceMesh':True,**({} if record['id'] in MAP_OPEN_STRUCTURES else {'mapDetailLeast':3})}
+    return {'mapSourceMesh':True}
 
 
 assert bpy.app.background

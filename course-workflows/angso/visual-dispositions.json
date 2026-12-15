@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "groundId": "angso",
+ "items": [
+  {
+   "sheet": "angso-h08",
+   "kind": "needs-data",
+   "source": "angsobuild/mapping/ring-review.json",
+   "next": "Read the laser for a level platform at the 8th's yellow card length (deck-ground.mjs --around) or the club's rounds (tools/rounds-evidence.mjs), then place the tee and its markers there.",
+   "observation": "Tee panel: the camera at the yellow tee stands in long rough with no tee surface and no yellow tee markers; the nearest tee pad (blue markers) lies roughly 30 m ahead, while every other hole shows the camera on a mown tee between yellow markers and the photograph traces a back tee box at the north end of hole 8."
+  },
+  {
+   "sheet": "angso-h05",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/angso/water/water-decisions.json",
+   "next": "Trace Mälaren's bay west of the 5th off the photos and the laser so its sheet ends at the shore (water-trace.mjs), and decide the wet meadow south-east of the 7th not water (water-decisions.json notWater), then compile the pack again.",
+   "observation": "Overhead panel: the lake west of hole 5 has a stair-stepped, pixel-blocky shoreline along its eastern edge, and dozens of tree crowns stand in the open water of that lake (left third of the panel)."
+  },
+  {
+   "sheet": "angso-h07",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/angso/water/water-decisions.json",
+   "next": "Trace Mälaren's bay west of the 5th off the photos and the laser so its sheet ends at the shore (water-trace.mjs), and decide the wet meadow south-east of the 7th not water (water-decisions.json notWater), then compile the pack again.",
+   "observation": "Overhead panel: the lake in the lower-right corner is filled with scattered tree crowns standing in open water and its shoreline is ragged and blotchy."
+  },
+  {
+   "sheet": "angso-h06",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/angso/water/water-decisions.json",
+   "next": "Trace Mälaren's bay west of the 5th off the photos and the laser so its sheet ends at the shore (water-trace.mjs), and decide the wet meadow south-east of the 7th not water (water-decisions.json notWater), then compile the pack again.",
+   "observation": "Overhead panel: tree crowns stand in the open water of the lake in the lower-right corner of the panel."
+  },
+  {
+   "sheet": "angso-h09",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "Approach panel (and the full-resolution approach): the creek crossing in front of the green renders as three separate flat blue slabs with hard edges and dry ground between them, while the phone map and the traced photograph show one continuous creek. Overhead panel: the same creek near the green appears as short disconnected dashes. Phone map and overhead panel: the cart path between tees and green is only a short grey stub ending in the rough, whereas the photograph shows a continuous path running alongside the hole from the tees to the green area."
+  },
+  {
+   "sheet": "angso-h09-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "The creek in front of the green renders as three disconnected flat blue slabs (left foreground, left-centre and in front of the green) with dry ground between them instead of one continuous channel."
+  },
+  {
+   "sheet": "angso-h10",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "Overhead panel: the creek along the west side of the hole 10 fairway is drawn as short disconnected blue dashes, while the traced photograph and the phone map show it as one continuous watercourse."
+  },
+  {
+   "sheet": "angso-h12",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "Overhead panel: the creek running left of the tees and the creek right of the fairway are both broken into separate short blue dashes, whereas the photograph and the phone map show continuous channels."
+  },
+  {
+   "sheet": "angso-h13",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "Overhead panel: the creek right of the hole 13 fairway and the one west of hole 14 appear as isolated short dashes rather than continuous channels; the phone map draws them continuous."
+  },
+  {
+   "sheet": "angso-h18",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "Overhead panel: the creek near the hole 18 tees appears as separate short blue dashes. Approach panel: a flat grey Y-shaped cart-path fragment lies in the rough left of the green and ends abruptly at both ends without connecting to any path."
+  },
+  {
+   "sheet": "angso-h18-approach",
+   "kind": "needs-data",
+   "source": "angsobuild/course-model.json",
+   "next": "Trace the cart paths along the 9th and beside the 18th green from the April 2025 orthophoto (the hard-ground trace covers only 150 m along each way from the club), or cut the traced ways back to where they join another.",
+   "observation": "A flat grey Y-shaped path fragment lies in the rough left of the green, unconnected to the main path network at either end."
+  },
+  {
+   "sheet": "angso-h11-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/tree-impostor.mjs",
+   "next": "Draw the 1st's and 11th's approaches with ?distanthero=0, ?treeset=v1 and ?treemesh=full and see which switch changes the dark columns and the washed-out crowns (impostor or mesh, and which catalogue); then fix that drawing. Shared trees: the graphics session runs it.",
+   "observation": "Several tree crowns at the right edge behind the green are pale, almost white and washed out compared with the surrounding foliage."
+  },
+  {
+   "sheet": "angso-site-b01-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "A solid black vertical triangular shard sticks up at the right edge of the paved parking area, right of the terrace railing."
+  },
+  {
+   "sheet": "angso-site-b05-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "A solid black triangle appears beneath the orange roof hip at the right edge of the frame, and the large foreground roof surfaces are flat, untextured orange next to properly tiled roofs."
+  },
+  {
+   "sheet": "angso-site-b06-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "The roof and gable pieces in the foreground are flat, untextured orange, unlike the tiled roofs elsewhere in the same view."
+  },
+  {
+   "sheet": "angso-winter-crowns",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Fade the mown passes' tilt of the lighting normal by the snow's share (materialSlope in ground-material-core.mjs, snowHidesLay in snow.mjs: the graphics session's fix of 15 December), then bake every course and review it on Tjusta.",
+   "observation": "The fairway mowing stripes show through the snow cover as regular light and dark bands in the foreground."
+  },
+  {
+   "sheet": "angso-site-b13-map",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "The right gable end of the grey hall shows a dark opening; from this angle it cannot be told whether it is an open end, a door, or a missing wall face."
+  },
+  {
+   "sheet": "angso-site-b01-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "In the detailed campus view, a black vertical wedge stands at the left edge of the large car park on the right side of the frame, below the deck railing, and looks like stray or unshaded geometry."
+  },
+  {
+   "sheet": "angso-site-range-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "In the detailed range overview, a black slab sits at the lower-left edge of the car park, apparently the same stray dark geometry seen at the car park edge in b01-detailed. Many near-black blob-like tree or shrub silhouettes with no foliage texture are scattered through the woodland on the right half of the frame."
+  },
+  {
+   "sheet": "angso-site-b04a-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "In the detailed view, the front face of the large dormer on the orange-tiled roof is a solid black area with no window or wall texture."
+  },
+  {
+   "sheet": "angso-site-b05-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "In the detailed view, a solid black triangular face sits under the orange gable roof at the lower right. The large orange roof filling the foreground has no tile texture, while the tiled roof beside it at the bottom right does."
+  },
+  {
+   "sheet": "angso-site-b06-detailed",
+   "kind": "needs-data",
+   "source": "angsobuild/facilities/model-inputs.json",
+   "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground.",
+   "observation": "In the detailed view, the dormer at the top left of the long tiled roof has a fully black front face with no window or texture visible."
+  },
+  {
+   "sheet": "angso-winter-crowns",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Fade the mown passes' tilt of the lighting normal by the snow's share (materialSlope in ground-material-core.mjs, snowHidesLay in snow.mjs: the graphics session's fix of 15 December), then bake every course and review it on Tjusta.",
+   "observation": "In the winter view, the fairway's alternating mowing stripes remain clearly visible through the snow as light and shaded bands across the foreground. Several small black flat ellipses lie on the snow at the left and centre of the play area."
+  },
+  {
+   "sheet": "angso-winter-campus",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Fade the mown passes' tilt of the lighting normal by the snow's share (materialSlope in ground-material-core.mjs, snowHidesLay in snow.mjs: the graphics session's fix of 15 December), then bake every course and review it on Tjusta.",
+   "observation": "In the winter campus view, the range at the top right still shows diagonal mowing stripes through the snow cover."
+  },
+  {
+   "sheet": "angso-h01",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/tree-impostor.mjs",
+   "next": "Draw the 1st's and 11th's approaches with ?distanthero=0, ?treeset=v1 and ?treemesh=full and see which switch changes the dark columns and the washed-out crowns (impostor or mesh, and which catalogue); then fix that drawing. Shared trees: the graphics session runs it.",
+   "observation": "In the detailed tee panel, several dark maroon to near-black silhouettes appear among the distant tree line, for example left of centre and behind the green area. They look like untextured or incorrectly lit tree models."
+  },
+  {
+   "sheet": "angso-h01-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/tree-impostor.mjs",
+   "next": "Draw the 1st's and 11th's approaches with ?distanthero=0, ?treeset=v1 and ?treemesh=full and see which switch changes the dark columns and the washed-out crowns (impostor or mesh, and which catalogue); then fix that drawing. Shared trees: the graphics session runs it.",
+   "observation": "Near-black, untextured-looking tree silhouettes appear in the tree line behind and to the left and right of the green, for example left of the central spruce and toward the right."
+  },
+  {
+   "sheet": "angso-h09-approach",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/stream-water.mjs",
+   "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground.",
+   "observation": "The ditch between the fairway and the green renders as broad, flat, angular blue slabs, including a stepped shape at the left and a separate rectangle-like patch at the centre. The photograph shows it as a narrow meandering channel, and the slabs look pasted onto the grass."
+  }
+ ]
+}

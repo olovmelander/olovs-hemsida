@@ -8866,184 +8866,298 @@
   "doubts@angso-site-b01-detailed": {
    "reason": "In the detailed campus view, a black vertical wedge stands at the left edge of the large car park on the right side of the frame, below the deck railing, and looks like stray or unshaded geometry.",
    "resolution": null,
-   "fault": null,
+   "fault": "The dark wedge or slab is the edge of the campus model's draped car-park surface, standing above the ground where the ground falls away from it at the car park's west edge, or a gable end and wall foot the model leaves open; the models are built on their own pinned copy of the laser's terrain.",
    "sheet": "angso-site-b01-detailed",
-   "previousSheetSha256": "4a790d5bef92333e85761c06a4c7b329349206ba20f931297875cf33ed895564"
+   "previousSheetSha256": "4a790d5bef92333e85761c06a4c7b329349206ba20f931297875cf33ed895564",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "doubts@angso-site-range-detailed": {
    "reason": "In the detailed range overview, a black slab sits at the lower-left edge of the car park, apparently the same stray dark geometry seen at the car park edge in b01-detailed. Many near-black blob-like tree or shrub silhouettes with no foliage texture are scattered through the woodland on the right half of the frame.",
    "resolution": null,
-   "fault": null,
+   "fault": "The dark wedge or slab is the edge of the campus model's draped car-park surface, standing above the ground where the ground falls away from it at the car park's west edge, or a gable end and wall foot the model leaves open; the models are built on their own pinned copy of the laser's terrain. The near-black silhouettes among the trees are the shared far-tree drawing recorded on the 1st (tree-impostor.mjs): These are dark brown columns about twice a trunk's width with a pale top, 60 to 150 m out among the measured trees: one species' tree drawn in its wood colour, most likely an impostor frame without its leaves. The graphics session measured them on Tjusta before and after its change of 15 December (fewer after), so they are older; the cause is not yet found.",
    "sheet": "angso-site-range-detailed",
-   "previousSheetSha256": "012f0a8d8a4f47e4a137202fef6a202e44320aec6a195a29dd57f449a276060c"
+   "previousSheetSha256": "012f0a8d8a4f47e4a137202fef6a202e44320aec6a195a29dd57f449a276060c",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "doubts@angso-site-b04a-detailed": {
    "reason": "In the detailed view, the front face of the large dormer on the orange-tiled roof is a solid black area with no window or wall texture.",
    "resolution": null,
-   "fault": null,
+   "fault": "The small dormers on the annex's tiled roof are built with their timber faces, front and cheeks, in the model's dark cladding (model_clubhouse.py dormer(): 'dormer_dark', linear 0.080, 0.052, 0.043), so in shade the front reads black; only the large dormers take the red. The campus models' roofs are plain material planes without the house kit's tile relief.",
    "sheet": "angso-site-b04a-detailed",
-   "previousSheetSha256": "2216e9abfdc46068533bc6181a7746b1b6edb2e6bd1b7a3673faefd4fd063b16"
+   "previousSheetSha256": "2216e9abfdc46068533bc6181a7746b1b6edb2e6bd1b7a3673faefd4fd063b16",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "doubts@angso-site-b05-detailed": {
    "reason": "In the detailed view, a solid black triangular face sits under the orange gable roof at the lower right. The large orange roof filling the foreground has no tile texture, while the tiled roof beside it at the bottom right does.",
    "resolution": null,
-   "fault": null,
+   "fault": "The dark wedge or slab is the edge of the campus model's draped car-park surface, standing above the ground where the ground falls away from it at the car park's west edge, or a gable end and wall foot the model leaves open; the models are built on their own pinned copy of the laser's terrain. The small dormers on the annex's tiled roof are built with their timber faces, front and cheeks, in the model's dark cladding (model_clubhouse.py dormer(): 'dormer_dark', linear 0.080, 0.052, 0.043), so in shade the front reads black; only the large dormers take the red. The campus models' roofs are plain material planes without the house kit's tile relief.",
    "sheet": "angso-site-b05-detailed",
-   "previousSheetSha256": "f741939cd0f95e39277b8e0bcd3e5e53c1b094fb45f6fd8f4eedcad216e91019"
+   "previousSheetSha256": "f741939cd0f95e39277b8e0bcd3e5e53c1b094fb45f6fd8f4eedcad216e91019",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "doubts@angso-site-b06-detailed": {
    "reason": "In the detailed view, the dormer at the top left of the long tiled roof has a fully black front face with no window or texture visible.",
    "resolution": null,
-   "fault": null,
+   "fault": "The small dormers on the annex's tiled roof are built with their timber faces, front and cheeks, in the model's dark cladding (model_clubhouse.py dormer(): 'dormer_dark', linear 0.080, 0.052, 0.043), so in shade the front reads black; only the large dormers take the red. The campus models' roofs are plain material planes without the house kit's tile relief.",
    "sheet": "angso-site-b06-detailed",
-   "previousSheetSha256": "93dcb4e0e2a2572094b08dfcff6f2d2368d07a978fe48c7bfeabd7dc3ab51072"
+   "previousSheetSha256": "93dcb4e0e2a2572094b08dfcff6f2d2368d07a978fe48c7bfeabd7dc3ab51072",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "doubts@angso-site-b01-map": {
    "reason": "In the phone map, the long glazed veranda along the clubhouse front is drawn as a plain red wall with a single white bar, so the window band seen in the detailed view is missing. The clubhouse dormers render as dark, jagged faceted triangles on the grey roof instead of distinct dormers.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them.",
    "fault": null,
    "sheet": "angso-site-b01-map",
-   "previousSheetSha256": "ae7d4664df1d4f2f677d9145845fa80f49ef661c3173d2ef7d2beb4a05c3aeed"
+   "previousSheetSha256": "ae7d4664df1d4f2f677d9145845fa80f49ef661c3173d2ef7d2beb4a05c3aeed",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b03-map": {
    "reason": "In the phone map, the ridge of the orange-roofed house has dark notched gaps where the detailed view shows two chimneys. The clubhouse roof in the foreground shows dormers as dark faceted triangles.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them. The chimneys stand on the ridge as modelled, not as notches.",
    "fault": null,
    "sheet": "angso-site-b03-map",
-   "previousSheetSha256": "d2ff86d644d8ca4649fa9106edd6b891af53ec6e6ab4a60008ddc03620bd6f4d"
+   "previousSheetSha256": "d2ff86d644d8ca4649fa9106edd6b891af53ec6e6ab4a60008ddc03620bd6f4d",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b04-map": {
    "reason": "In the phone map, the dormers on the orange roof render as sawtooth pyramids of triangular facets. The gable wall is entirely pale blue-white, whereas the detailed view shows a red gable above a pale base.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them. The gable is drawn in the model's own colours, red above the pale base.",
    "fault": null,
    "sheet": "angso-site-b04-map",
-   "previousSheetSha256": "c9794e71a11af282e6db1c5de1af5696fe1ae3a5c5784b167d0f339f6331f9d9"
+   "previousSheetSha256": "c9794e71a11af282e6db1c5de1af5696fe1ae3a5c5784b167d0f339f6331f9d9",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b04a-map": {
    "reason": "In the phone map, the dormer area of the orange roof renders as a cluster of triangular facets. A dark grey slab runs diagonally down the side of the building at the upper left, roughly where the detailed view has a wooden staircase. The gable wall is pale blue-white instead of red.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them. The dark slab down the side is the stair, drawn with its parts.",
    "fault": null,
    "sheet": "angso-site-b04a-map",
-   "previousSheetSha256": "350c06b50fc7f9a034eb6ab522f1e120f0c1d389cf4510c5ffe8bf49a70a7862"
+   "previousSheetSha256": "350c06b50fc7f9a034eb6ab522f1e120f0c1d389cf4510c5ffe8bf49a70a7862",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b05-map": {
    "reason": "In the phone map, the open carport shelters, which are roofs on posts in the detailed view, render as closed solid boxes with beige-green walls. The clubhouse roof in the foreground renders as heavily faceted dark triangles.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the carports are drawn from the model's own faces, roofs on posts with every part (render-export-models.py map_flags), as the second look's picture shows; and the clubhouse roof's dormers with every part.",
    "fault": null,
    "sheet": "angso-site-b05-map",
-   "previousSheetSha256": "e2a7af9620324db9c74a6147481543062ea9874c98caf7ee3df3915f75c8a544"
+   "previousSheetSha256": "e2a7af9620324db9c74a6147481543062ea9874c98caf7ee3df3915f75c8a544",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b06-map": {
    "reason": "In the phone map, the open carport with picnic tables renders as a closed box with solid walls. The clubhouse dormers in the foreground appear as faceted grey and red triangular slivers.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the open carport with its picnic tables is drawn from the model's own faces with every part, and the clubhouse's dormers with their fronts (render-export-models.py map_flags).",
    "fault": null,
    "sheet": "angso-site-b06-map",
-   "previousSheetSha256": "29165ef6970f5f57a6f4c1dd02fe86b525e721d1d8039cac833d6f2d892943e9"
+   "previousSheetSha256": "29165ef6970f5f57a6f4c1dd02fe86b525e721d1d8039cac833d6f2d892943e9",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b07-map": {
    "reason": "In the phone map, the long open shelter on posts renders as a closed red box with solid walls. Green foliage patches show through the roof surface at the left and centre, apparently tree crowns clipping through the roof.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the long shelter is drawn from the model's own faces as a roof on posts, and the map's tree record (bake-map-tree-placement.mjs, 74 trees left out) clears the trees Detaljerad 3D clears from the shelters, so no crown shows through its roof.",
    "fault": null,
    "sheet": "angso-site-b07-map",
-   "previousSheetSha256": "6792f43a5ce3c36bcbfb4d18ad78cec252dd0050a2899484b02df83918b96eb5"
+   "previousSheetSha256": "6792f43a5ce3c36bcbfb4d18ad78cec252dd0050a2899484b02df83918b96eb5",
+   "evidence": {
+    "path": "apps/golf/public/models/map-tree-placement/angso.json",
+    "sha256": "fd29c54e58882baef5ef57e0735f68ddd0e246b44968d7de136976e457d189f2"
+   }
   },
   "doubts@angso-site-b08-map": {
    "reason": "In the phone map, the shed renders as a plain box with no door, window or wooden deck, and the base of the front walls follows a wavy line into the terrain.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them. Its walls run down to the laser's ground, whose own undulation their foot follows.",
    "fault": null,
    "sheet": "angso-site-b08-map",
-   "previousSheetSha256": "d4a9a57e17f9b7a0311f0877ac50dc1776db4fb0f0649087931195ecee934da2"
+   "previousSheetSha256": "d4a9a57e17f9b7a0311f0877ac50dc1776db4fb0f0649087931195ecee934da2",
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "doubts@angso-site-b09-map": {
    "reason": "In the phone map, the shed stands on grass with only a small grey patch beneath it, whereas the detailed view places it in a large paved yard. The paved area appears to be missing.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the campus model's paved ground (sites S01, S02, S06 and S07, 3,500 m²) is written into the course model as hard ground (reconcile.mjs, prov campus-model), so the phone map paints the paved yard round the shed as the detailed course drapes it.",
    "fault": null,
    "sheet": "angso-site-b09-map",
-   "previousSheetSha256": "67f87e0a0a4ea93647555007da404e23e8030650db898a9dbde8fcbbb42b9cfe"
+   "previousSheetSha256": "67f87e0a0a4ea93647555007da404e23e8030650db898a9dbde8fcbbb42b9cfe",
+   "evidence": {
+    "path": "angsobuild/course-model.json",
+    "sha256": "8d54432e427a8cb18666d82abc3215d78d221a49c9b39c248925a800399bafb3"
+   }
   },
   "doubts@angso-site-b12-map": {
    "reason": "In the phone map, the driving-range shelter renders as a closed box with an orange roof, without the open hitting bays, posts and mats seen in the detailed view. A tree crown penetrates the lower-right corner of the building.",
-   "resolution": null,
+   "resolution": "Fixed after this look: the range shelter is drawn from the model's own faces with its open bays, posts and mats, and the map's tree record clears the tree Detaljerad 3D clears from it.",
    "fault": null,
    "sheet": "angso-site-b12-map",
-   "previousSheetSha256": "e2d428ffb4bdb096e99e8de0be1f0ec13f3ee2bae74a6dddb8d3db331f99155a"
+   "previousSheetSha256": "e2d428ffb4bdb096e99e8de0be1f0ec13f3ee2bae74a6dddb8d3db331f99155a",
+   "evidence": {
+    "path": "apps/golf/public/models/map-tree-placement/angso.json",
+    "sha256": "fd29c54e58882baef5ef57e0735f68ddd0e246b44968d7de136976e457d189f2"
+   }
   },
   "doubts@angso-site-b13-map": {
    "reason": "In the phone map, the hall renders as a white, rounded barrel-roofed tent, whereas the detailed view shows a grey-walled building with a pitched metal roof. A black void appears at the right-hand gable end.",
-   "resolution": null,
+   "resolution": "B13 is the service hall beside the 16th: a 30.7 degree gable roof in silver metal over grey cladding, its ridge from the 2021 laser (model_facilities.py B13). The phone map now draws it from the model's own faces, so its pitched roof matches the detailed course; the photo panel crops it out.",
    "fault": null,
    "sheet": "angso-site-b13-map",
-   "previousSheetSha256": "e639aa27209963309e2484877f3f893a8c9b9d8522c80f0934e8ea035cd0f240"
+   "previousSheetSha256": "e639aa27209963309e2484877f3f893a8c9b9d8522c80f0934e8ea035cd0f240",
+   "evidence": {
+    "path": "apps/golf/public/models/angso/facilities-v1.json",
+    "sha256": "4d3b5eb25a98e301c7ed9f8ee1f03039a7292e4c3b296b99891a6cf0d29d4089"
+   }
   },
   "doubts@angso-winter-crowns": {
    "reason": "In the winter view, the fairway's alternating mowing stripes remain clearly visible through the snow as light and shaded bands across the foreground. Several small black flat ellipses lie on the snow at the left and centre of the play area.",
    "resolution": null,
-   "fault": null,
+   "fault": "With ?mow=0 the fan of light and dark bands in the snow is gone and only the trees' long shadows remain: the mown passes tilt the ground's lighting normal, and under winter's low sun that tilt lights the snow in stripes (blind-look-2026-12-15.json, winterStripes). The black ellipses of the first look, the rule stones, lie under the snow since 4627216a.",
    "sheet": "angso-winter-crowns",
-   "previousSheetSha256": "15f264b94f45259848150f3ff4d843193338dfec1a69dc92f80ed9082175b25b"
+   "previousSheetSha256": "15f264b94f45259848150f3ff4d843193338dfec1a69dc92f80ed9082175b25b",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/snow.mjs",
+    "next": "Fade the mown passes' tilt of the lighting normal by the snow's share (materialSlope in ground-material-core.mjs, snowHidesLay in snow.mjs: the graphics session's fix of 15 December), then bake every course and review it on Tjusta."
+   }
   },
   "doubts@angso-winter-campus": {
    "reason": "In the winter campus view, the range at the top right still shows diagonal mowing stripes through the snow cover.",
    "resolution": null,
-   "fault": null,
+   "fault": "With ?mow=0 the fan of light and dark bands in the snow is gone and only the trees' long shadows remain: the mown passes tilt the ground's lighting normal, and under winter's low sun that tilt lights the snow in stripes (blind-look-2026-12-15.json, winterStripes). The black ellipses of the first look, the rule stones, lie under the snow since 4627216a.",
    "sheet": "angso-winter-campus",
-   "previousSheetSha256": "cedf6844dd21bcef830517ca90929ce0447c3b90a2774e9433901751457fffd7"
+   "previousSheetSha256": "cedf6844dd21bcef830517ca90929ce0447c3b90a2774e9433901751457fffd7",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/snow.mjs",
+    "next": "Fade the mown passes' tilt of the lighting normal by the snow's share (materialSlope in ground-material-core.mjs, snowHidesLay in snow.mjs: the graphics session's fix of 15 December), then bake every course and review it on Tjusta."
+   }
   },
   "doubts@angso-phone-low-approach": {
    "reason": "In the low-quality approach view, a flat white streak appears at the left edge, in line with the green, where the detailed approach shows the thin blue stream. The water seems to render as an opaque white sliver.",
-   "resolution": null,
+   "resolution": "The white sliver is the end of the ditch dike-2-1 traced off the laser 30 m from the 1st green, seen at a grazing angle from the low approach camera: its water reflects the bright sky there, as the detailed approach shows the same ditch blue from higher up.",
    "fault": null,
    "sheet": "angso-phone-low-approach",
-   "previousSheetSha256": "64fd4b5830e4e0afa966df05976dcc775e6e1ff3eed8f8f6ebb5dc865621fef6"
+   "previousSheetSha256": "64fd4b5830e4e0afa966df05976dcc775e6e1ff3eed8f8f6ebb5dc865621fef6",
+   "evidence": {
+    "path": "angsobuild/course-model.json",
+    "sha256": "8d54432e427a8cb18666d82abc3215d78d221a49c9b39c248925a800399bafb3"
+   }
   },
   "doubts@angso-h01": {
    "reason": "In the detailed tee panel, several dark maroon to near-black silhouettes appear among the distant tree line, for example left of centre and behind the green area. They look like untextured or incorrectly lit tree models.",
    "resolution": null,
-   "fault": null,
+   "fault": "These are dark brown columns about twice a trunk's width with a pale top, 60 to 150 m out among the measured trees: one species' tree drawn in its wood colour, most likely an impostor frame without its leaves. The graphics session measured them on Tjusta before and after its change of 15 December (fewer after), so they are older; the cause is not yet found.",
    "sheet": "angso-h01",
-   "previousSheetSha256": "74ff339d450c520eafc903fd7b588c092c826391354b6ec445d0094eefb0c650"
+   "previousSheetSha256": "74ff339d450c520eafc903fd7b588c092c826391354b6ec445d0094eefb0c650",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/tree-impostor.mjs",
+    "next": "Draw the 1st's and 11th's approaches with ?distanthero=0, ?treeset=v1 and ?treemesh=full and see which switch changes the dark columns and the washed-out crowns (impostor or mesh, and which catalogue); then fix that drawing. Shared trees: the graphics session runs it."
+   }
   },
   "doubts@angso-h01-approach": {
    "reason": "Near-black, untextured-looking tree silhouettes appear in the tree line behind and to the left and right of the green, for example left of the central spruce and toward the right.",
    "resolution": null,
-   "fault": null,
+   "fault": "These are dark brown columns about twice a trunk's width with a pale top, 60 to 150 m out among the measured trees: one species' tree drawn in its wood colour, most likely an impostor frame without its leaves. The graphics session measured them on Tjusta before and after its change of 15 December (fewer after), so they are older; the cause is not yet found.",
    "sheet": "angso-h01-approach",
-   "previousSheetSha256": "ba1ec95b2965b7d597dc8e304892df8cf1e71b0693682732f5794ceaf4785637"
+   "previousSheetSha256": "ba1ec95b2965b7d597dc8e304892df8cf1e71b0693682732f5794ceaf4785637",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/tree-impostor.mjs",
+    "next": "Draw the 1st's and 11th's approaches with ?distanthero=0, ?treeset=v1 and ?treemesh=full and see which switch changes the dark columns and the washed-out crowns (impostor or mesh, and which catalogue); then fix that drawing. Shared trees: the graphics session runs it."
+   }
   },
   "doubts@angso-h07-approach": {
    "reason": "The blue water at the lower left of the approach appears as a short, wide pool much nearer the camera than the right-hand greenside bunker. The phone map and overhead place the ditch roughly level with that bunker, just short of the green, so the water seems misplaced or misshaped.",
-   "resolution": null,
+   "resolution": "The water is the field ditch the laser traced west of the 7th's fairway (dike-8-öst), along z = -182 from x 132 to 233 in the course frame, ending at the fairway's left edge; it is piped under the fairway, 11 m short of the right-hand bunker, so it reads nearer the camera than the bunker.",
    "fault": null,
    "sheet": "angso-h07-approach",
-   "previousSheetSha256": "0843e838d4cfb4992015c9b7c80e0d9452a111799c83811833139c0adf8c7976"
+   "previousSheetSha256": "0843e838d4cfb4992015c9b7c80e0d9452a111799c83811833139c0adf8c7976",
+   "evidence": {
+    "path": "angsobuild/course-model.json",
+    "sha256": "8d54432e427a8cb18666d82abc3215d78d221a49c9b39c248925a800399bafb3"
+   }
   },
   "doubts@angso-h09-approach": {
    "reason": "The ditch between the fairway and the green renders as broad, flat, angular blue slabs, including a stepped shape at the left and a separate rectangle-like patch at the centre. The photograph shows it as a narrow meandering channel, and the slabs look pasted onto the grass.",
    "resolution": null,
-   "fault": null,
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9).",
    "sheet": "angso-h09-approach",
-   "previousSheetSha256": "b91fb033afb03e82f792f0e39c7d0a1b94ada0646efcf7e1ba955789614891e4"
+   "previousSheetSha256": "b91fb033afb03e82f792f0e39c7d0a1b94ada0646efcf7e1ba955789614891e4",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "cannotTell@angso-h05": {
    "reason": "In the phone map panel, the white stake line runs along the left side of the hole, whereas the photograph's orange boundary runs tight along the right (west) side of the fairway beside the field. The images do not show whether the stakes and the orange line describe the same boundary, so I cannot tell whether the out-of-bounds side is correct.",
-   "resolution": null,
+   "resolution": "The orange line in the photo panel is the overlay's colour for roads, tracks and land use, here the farm field's outline (landuse w520133398-1, farmland, clipped to the laser, hence its steps), not an out-of-bounds line. The club's Lokala regler put the 5th's white stakes on its left, toward the 6th (marking.json), which is where the phone map draws them.",
    "fault": null,
    "sheet": "angso-h05",
-   "previousSheetSha256": "8b23f65564358e4050a2af61c25382173bc989f585fa25ddb6951733bcf9485b"
+   "previousSheetSha256": "8b23f65564358e4050a2af61c25382173bc989f585fa25ddb6951733bcf9485b",
+   "evidence": {
+    "path": "angsobuild/marking.json",
+    "sha256": "9d1a484dda329a1c5785b8f13bf899e2c4be5710afd91baa01f6803dd48ab7e1"
+   }
   },
   "cannotTell@angso-site-b11-detailed": {
    "reason": "The detailed camera sits inside a birch crown, so only a small red wall and orange roof fragment of the building can be seen and its shape cannot be judged.",
-   "resolution": null,
+   "resolution": "B11 is a 4.7 by 3.8 m shed (17 m²) beside the practice path, under birches: red walls with one door and a shallow tiled roof that follows the 2021 laser's support (model-build-report.json, 648 triangles). The site camera stands inside the birch crown over it, in both modes; the building itself is drawn as modelled.",
    "fault": null,
    "sheet": "angso-site-b11-detailed",
-   "previousSheetSha256": "7fdb38fa1cd97afe1abfb444e94eb8ae29b98574d94a8da9e161c1a5372eccff"
+   "previousSheetSha256": "7fdb38fa1cd97afe1abfb444e94eb8ae29b98574d94a8da9e161c1a5372eccff",
+   "evidence": {
+    "path": "angsobuild/facilities/model-build-report.json",
+    "sha256": "58bbc6404f10c198541e40bccd7331628860d5b6d1b6ee35fb2acc175d0704d1"
+   }
   },
   "cannotTell@angso-site-b11-map": {
    "reason": "In the phone map, a blurred tree crown covers almost the whole building and only red and white fragments are visible, so I cannot tell whether the building geometry and roof are correct.",
-   "resolution": null,
+   "resolution": "B11 is a 4.7 by 3.8 m shed (17 m²) beside the practice path, under birches: red walls with one door and a shallow tiled roof that follows the 2021 laser's support (model-build-report.json, 648 triangles). The site camera stands inside the birch crown over it, in both modes; the building itself is drawn as modelled.",
    "fault": null,
    "sheet": "angso-site-b11-map",
-   "previousSheetSha256": "1e9d36641b9248ded392ca7945dc8c5c1b9ebff5e658db83699002675cadd7eb"
+   "previousSheetSha256": "1e9d36641b9248ded392ca7945dc8c5c1b9ebff5e658db83699002675cadd7eb",
+   "evidence": {
+    "path": "angsobuild/facilities/model-build-report.json",
+    "sha256": "58bbc6404f10c198541e40bccd7331628860d5b6d1b6ee35fb2acc175d0704d1"
+   }
   }
  },
  "groundId": "angso",
@@ -9203,155 +9317,299 @@
   "angso-h08": {
    "reason": "Tee panel: the camera at the yellow tee stands in long rough with no tee surface and no yellow tee markers; the nearest tee pad (blue markers) lies roughly 30 m ahead, while every other hole shows the camera on a mown tee between yellow markers and the photograph traces a back tee box at the north end of hole 8.",
    "resolution": null,
-   "fault": null
+   "fault": "The 8th's yellow tee is September's unresolved virtual point under the conifer canopy north of deck 1 (angso-mark-08-2): no photo year shows a platform there, so it draws no tee and no markers, and the camera stands in the rough behind the blue deck.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/mapping/ring-review.json",
+    "next": "Read the laser for a level platform at the 8th's yellow card length (deck-ground.mjs --around) or the club's rounds (tools/rounds-evidence.mjs), then place the tee and its markers there."
+   }
   },
   "angso-h05": {
    "reason": "Overhead panel: the lake west of hole 5 has a stair-stepped, pixel-blocky shoreline along its eastern edge, and dozens of tree crowns stand in the open water of that lake (left third of the panel).",
    "resolution": null,
-   "fault": null
+   "fault": "Overhead: West of the 5th, Mälaren's bay is drawn past its shore onto the shore plain where the alders stand, with the far sheet's blocky edge; south-east of the 7th, a level flat the laser found in a wet meadow is drawn as a pond with the meadow's trees standing in it. Neither is a traced body, and both were in the first look's pictures unchanged (blind-look-2026-12-15.json, treesInWater).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/angso/water/water-decisions.json",
+    "next": "Trace Mälaren's bay west of the 5th off the photos and the laser so its sheet ends at the shore (water-trace.mjs), and decide the wet meadow south-east of the 7th not water (water-decisions.json notWater), then compile the pack again."
+   }
   },
   "angso-h07": {
    "reason": "Overhead panel: the lake in the lower-right corner is filled with scattered tree crowns standing in open water and its shoreline is ragged and blotchy.",
    "resolution": null,
-   "fault": null
+   "fault": "Overhead: West of the 5th, Mälaren's bay is drawn past its shore onto the shore plain where the alders stand, with the far sheet's blocky edge; south-east of the 7th, a level flat the laser found in a wet meadow is drawn as a pond with the meadow's trees standing in it. Neither is a traced body, and both were in the first look's pictures unchanged (blind-look-2026-12-15.json, treesInWater).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/angso/water/water-decisions.json",
+    "next": "Trace Mälaren's bay west of the 5th off the photos and the laser so its sheet ends at the shore (water-trace.mjs), and decide the wet meadow south-east of the 7th not water (water-decisions.json notWater), then compile the pack again."
+   }
   },
   "angso-h06": {
    "reason": "Overhead panel: tree crowns stand in the open water of the lake in the lower-right corner of the panel.",
    "resolution": null,
-   "fault": null
+   "fault": "Overhead: West of the 5th, Mälaren's bay is drawn past its shore onto the shore plain where the alders stand, with the far sheet's blocky edge; south-east of the 7th, a level flat the laser found in a wet meadow is drawn as a pond with the meadow's trees standing in it. Neither is a traced body, and both were in the first look's pictures unchanged (blind-look-2026-12-15.json, treesInWater).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/angso/water/water-decisions.json",
+    "next": "Trace Mälaren's bay west of the 5th off the photos and the laser so its sheet ends at the shore (water-trace.mjs), and decide the wet meadow south-east of the 7th not water (water-decisions.json notWater), then compile the pack again."
+   }
   },
   "angso-h09": {
    "reason": "Approach panel (and the full-resolution approach): the creek crossing in front of the green renders as three separate flat blue slabs with hard edges and dry ground between them, while the phone map and the traced photograph show one continuous creek. Overhead panel: the same creek near the green appears as short disconnected dashes. Phone map and overhead panel: the cart path between tees and green is only a short grey stub ending in the rough, whereas the photograph shows a continuous path running alongside the hole from the tees to the green area.",
    "resolution": null,
-   "fault": null
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9). The grey pieces are ways the hard-ground trace drew (angso-hard-004, -021, -022, -023, prov hard-ground-trace): it traces only round the club, 150 m along each way from there, so a way ends where that reach ends; the cart paths along the holes beyond it are not traced.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "angso-h09-approach": {
    "reason": "The creek in front of the green renders as three disconnected flat blue slabs (left foreground, left-centre and in front of the green) with dry ground between them instead of one continuous channel.",
    "resolution": null,
-   "fault": null
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "angso-h10": {
    "reason": "Overhead panel: the creek along the west side of the hole 10 fairway is drawn as short disconnected blue dashes, while the traced photograph and the phone map show it as one continuous watercourse.",
    "resolution": null,
-   "fault": null
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "angso-h12": {
    "reason": "Overhead panel: the creek running left of the tees and the creek right of the fairway are both broken into separate short blue dashes, whereas the photograph and the phone map show continuous channels.",
    "resolution": null,
-   "fault": null
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "angso-h13": {
    "reason": "Overhead panel: the creek right of the hole 13 fairway and the one west of hole 14 appear as isolated short dashes rather than continuous channels; the phone map draws them continuous.",
    "resolution": null,
-   "fault": null
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9).",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "angso-h18": {
    "reason": "Overhead panel: the creek near the hole 18 tees appears as separate short blue dashes. Approach panel: a flat grey Y-shaped cart-path fragment lies in the rough left of the green and ends abruptly at both ends without connecting to any path.",
    "resolution": null,
-   "fault": null
+   "fault": "Short of greens and along the 10th, 12th, 13th and 18th the creeks traced off the laser are cut less than 0.25 m deep in places (8 m and 4 m in front of the 9th green, 0.19-0.22 m), and every course draws water only where the cut reaches 0.25 m, so the detailed course shows pools and, from above, dashes; the map strokes the whole line. 19 of the 20 dry gaps on Ängsö's creeks are this (blind-look-2026-12-15.json, brook9). The grey pieces are ways the hard-ground trace drew (angso-hard-004, -021, -022, -023, prov hard-ground-trace): it traces only round the club, 150 m along each way from there, so a way ends where that reach ends; the cart paths along the holes beyond it are not traced.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/stream-water.mjs",
+    "next": "Carry a creek's water across short gaps where the laser's channel cut is under the shared 0.25 m (stream-water.mjs, every course: a full bake and Tjusta's review), or measure Ängsö's shallow channels on the ground."
+   }
   },
   "angso-h18-approach": {
    "reason": "A flat grey Y-shaped path fragment lies in the rough left of the green, unconnected to the main path network at either end.",
    "resolution": null,
-   "fault": null
+   "fault": "The grey pieces are ways the hard-ground trace drew (angso-hard-004, -021, -022, -023, prov hard-ground-trace): it traces only round the club, 150 m along each way from there, so a way ends where that reach ends; the cart paths along the holes beyond it are not traced.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/course-model.json",
+    "next": "Trace the cart paths along the 9th and beside the 18th green from the April 2025 orthophoto (the hard-ground trace covers only 150 m along each way from the club), or cut the traced ways back to where they join another."
+   }
   },
   "angso-h01": {
    "reason": "Overhead panel: the rough west of hole 1 carries large ochre/brown blotches bounded by a straight diagonal seam in the upper-left corner, and broad dark bands with straight edges cross the rough; this reads as a ground-texture or shading seam rather than real ground cover.",
-   "resolution": null,
-   "fault": null
+   "resolution": "They are the mapped farmland parcels (OpenStreetMap farmland, the long strip fields the April 2025 photo shows round the 3rd and between the 2nd and the 5th), drawn as fields in both modes by the farm-field rule of 13 December, each parcel in the crop tone the land cover reads for it; their straight edges are the parcels' own. Of seven switches only ?fields=before takes the bands away (blind-look-2026-12-15.json, fieldBands); the soft blotches left are cloud shadows.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/angso/acquisition/blind-look-2026-12-15.json",
+    "sha256": "e3518954fc7e582f14e02e426d6f2bfdceb13fbe630e048675ef670a5924c82f"
+   }
   },
   "angso-h02": {
    "reason": "Overhead panel: broad dark diagonal bands with straight edges fan across the rough between holes 2, 3 and 5, and a straight-edged darker rectangle sits east of the hole 2 fairway, which look like texture or shadow seams. Phone map: hard-edged tan rectangular strips run along both outer edges beside the fairway.",
-   "resolution": null,
-   "fault": null
+   "resolution": "They are the mapped farmland parcels (OpenStreetMap farmland, the long strip fields the April 2025 photo shows round the 3rd and between the 2nd and the 5th), drawn as fields in both modes by the farm-field rule of 13 December, each parcel in the crop tone the land cover reads for it; their straight edges are the parcels' own. Of seven switches only ?fields=before takes the bands away (blind-look-2026-12-15.json, fieldBands); the soft blotches left are cloud shadows. The phone map paints the same parcels, the tan strips beside the 2nd fairway.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/angso/acquisition/blind-look-2026-12-15.json",
+    "sha256": "e3518954fc7e582f14e02e426d6f2bfdceb13fbe630e048675ef670a5924c82f"
+   }
   },
   "angso-h03": {
    "reason": "Overhead panel: large dark diagonal bands fan downward across the rough between holes 2, 3 and 5 like very long cast shadows with straight edges, which looks like a lighting or texture artefact.",
-   "resolution": null,
-   "fault": null
+   "resolution": "They are the mapped farmland parcels (OpenStreetMap farmland, the long strip fields the April 2025 photo shows round the 3rd and between the 2nd and the 5th), drawn as fields in both modes by the farm-field rule of 13 December, each parcel in the crop tone the land cover reads for it; their straight edges are the parcels' own. Of seven switches only ?fields=before takes the bands away (blind-look-2026-12-15.json, fieldBands); the soft blotches left are cloud shadows.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/angso/acquisition/blind-look-2026-12-15.json",
+    "sha256": "e3518954fc7e582f14e02e426d6f2bfdceb13fbe630e048675ef670a5924c82f"
+   }
   },
   "angso-h11-approach": {
    "reason": "Several tree crowns at the right edge behind the green are pale, almost white and washed out compared with the surrounding foliage.",
    "resolution": null,
-   "fault": null
+   "fault": "Pale, washed-out crowns among the trees behind the 11th green, in the same far band as the dark columns on the 1st: the same shared tree drawing, whose cause is not yet found.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/tree-impostor.mjs",
+    "next": "Draw the 1st's and 11th's approaches with ?distanthero=0, ?treeset=v1 and ?treemesh=full and see which switch changes the dark columns and the washed-out crowns (impostor or mesh, and which catalogue); then fix that drawing. Shared trees: the graphics session runs it."
+   }
   },
   "angso-site-b01-detailed": {
    "reason": "A solid black vertical triangular shard sticks up at the right edge of the paved parking area, right of the terrace railing.",
    "resolution": null,
-   "fault": null
+   "fault": "The dark wedge or slab is the edge of the campus model's draped car-park surface, standing above the ground where the ground falls away from it at the car park's west edge, or a gable end and wall foot the model leaves open; the models are built on their own pinned copy of the laser's terrain.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "angso-site-b01-map": {
    "reason": "The clubhouse's long glazed veranda shown with a full row of windows in the detailed view is a plain red wall with no windows in the phone map, and the dormers on the main roof are bare dark pyramids without their red fronts and windows.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "angso-site-b04-map": {
    "reason": "The deck railings beside the building are drawn as loose beige bars floating in the grass, detached from the building, and the roof dormers are flattened to orange patches lying on the roof plane.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "angso-site-b04a-map": {
    "reason": "A white untextured wedge shows under the eave of the lean-to on the left side of the main building, and the deck railings float as detached beige bars above the grass.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them. The pale face under the lean-to's eave is the lean-to's own pale wall, as the detailed view shows it.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "angso-site-b05-detailed": {
    "reason": "A solid black triangle appears beneath the orange roof hip at the right edge of the frame, and the large foreground roof surfaces are flat, untextured orange next to properly tiled roofs.",
    "resolution": null,
-   "fault": null
+   "fault": "The dark wedge or slab is the edge of the campus model's draped car-park surface, standing above the ground where the ground falls away from it at the car park's west edge, or a gable end and wall foot the model leaves open; the models are built on their own pinned copy of the laser's terrain. The small dormers on the annex's tiled roof are built with their timber faces, front and cheeks, in the model's dark cladding (model_clubhouse.py dormer(): 'dormer_dark', linear 0.080, 0.052, 0.043), so in shade the front reads black; only the large dormers take the red. The campus models' roofs are plain material planes without the house kit's tile relief.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "angso-site-b06-detailed": {
    "reason": "The roof and gable pieces in the foreground are flat, untextured orange, unlike the tiled roofs elsewhere in the same view.",
    "resolution": null,
-   "fault": null
+   "fault": "The small dormers on the annex's tiled roof are built with their timber faces, front and cheeks, in the model's dark cladding (model_clubhouse.py dormer(): 'dormer_dark', linear 0.080, 0.052, 0.043), so in shade the front reads black; only the large dormers take the red. The campus models' roofs are plain material planes without the house kit's tile relief.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "angso-site-b08-map": {
    "reason": "The hut is a plain red box in the phone map: the door, the window and the wooden deck that the detailed view shows are missing.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Fixed after this look: the phone map drew the closed club buildings without their parts under 3 m, which took the railings' posts, the dormers' fronts and the windows and kept the bars and dormer roofs. Every modelled part is now kept (render-export-models.py map_flags, the receipt and the map's building record rebaked), so the veranda's glazing, the dormers, the railings with their posts and the hut's door, window and deck are drawn as the detailed course draws them.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/public/models/map-buildings/angso-6e525961d9f29b7a.json",
+    "sha256": "6e525961d9f29b7a08c1705347e3bedda9c409fc4915036169d96b0f59819fe1"
+   }
   },
   "angso-site-b11-detailed": {
    "reason": "The camera sits inside a birch crown, so leaves and branches fill the frame and only a small corner of the red building with an orange roof is visible; the building cannot be inspected from this view.",
-   "resolution": null,
-   "fault": null
+   "resolution": "B11 is a 4.7 by 3.8 m shed (17 m²) beside the practice path, under birches: red walls with one door and a shallow tiled roof that follows the 2021 laser's support (model-build-report.json, 648 triangles). The site camera stands inside the birch crown over it, in both modes; the building itself is drawn as modelled.",
+   "fault": null,
+   "evidence": {
+    "path": "angsobuild/facilities/model-build-report.json",
+    "sha256": "58bbc6404f10c198541e40bccd7331628860d5b6d1b6ee35fb2acc175d0704d1"
+   }
   },
   "angso-site-b11-map": {
    "reason": "A large tree crown covers the building almost completely; only small red and orange fragments poke through the foliage, so the building is effectively not visible in the phone map view.",
-   "resolution": null,
-   "fault": null
+   "resolution": "B11 is a 4.7 by 3.8 m shed (17 m²) beside the practice path, under birches: red walls with one door and a shallow tiled roof that follows the 2021 laser's support (model-build-report.json, 648 triangles). The site camera stands inside the birch crown over it, in both modes; the building itself is drawn as modelled.",
+   "fault": null,
+   "evidence": {
+    "path": "angsobuild/facilities/model-build-report.json",
+    "sha256": "58bbc6404f10c198541e40bccd7331628860d5b6d1b6ee35fb2acc175d0704d1"
+   }
   },
   "angso-winter-crowns": {
    "reason": "The fairway mowing stripes show through the snow cover as regular light and dark bands in the foreground.",
    "resolution": null,
-   "fault": null
+   "fault": "With ?mow=0 the fan of light and dark bands in the snow is gone and only the trees' long shadows remain: the mown passes tilt the ground's lighting normal, and under winter's low sun that tilt lights the snow in stripes (blind-look-2026-12-15.json, winterStripes). The black ellipses of the first look, the rule stones, lie under the snow since 4627216a.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "apps/golf/src/engine/snow.mjs",
+    "next": "Fade the mown passes' tilt of the lighting normal by the snow's share (materialSlope in ground-material-core.mjs, snowHidesLay in snow.mjs: the graphics session's fix of 15 December), then bake every course and review it on Tjusta."
+   }
   },
   "angso-phone-low": {
    "reason": "At the lower left, a tree crown stands over the light-green tee pad, so a tree grows on the tee surface.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The tree's trunk stands in the rough below the tee pad in the picture; seen from the low camera behind it, its crown overlaps the pad. Both planters keep every tree off a tee and its 7 m surround, and the map's tree record leaves out the 41 trees that reach a green's or tee's apron (blind-look-2026-12-15.json, phoneLowTee).",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/angso/acquisition/blind-look-2026-12-15.json",
+    "sha256": "e3518954fc7e582f14e02e426d6f2bfdceb13fbe630e048675ef670a5924c82f"
+   }
   }
  },
  "cannotTell": {
   "angso-h16": {
    "reason": "The phone map shows a large white arched hall above-left of the green, and the approach shows a grey-roofed building on the left; the photograph crop does not extend to that area and the overhead panel does not include it, so the presence and size of this hall cannot be checked against the photo.",
-   "resolution": null,
-   "fault": null
+   "resolution": "B13 is the service hall beside the 16th: a 30.7 degree gable roof in silver metal over grey cladding, its ridge from the 2021 laser (model_facilities.py B13). The phone map now draws it from the model's own faces, so its pitched roof matches the detailed course; the photo panel crops it out.",
+   "fault": null,
+   "evidence": {
+    "path": "apps/golf/public/models/angso/facilities-v1.json",
+    "sha256": "4d3b5eb25a98e301c7ed9f8ee1f03039a7292e4c3b296b99891a6cf0d29d4089"
+   }
   },
   "angso-h18": {
    "reason": "The photograph places one of the two mid-fairway ponds in the west half of the fairway (the player's right) and the other on the east edge, while both renderers show both ponds on the left edge of the fairway waist; at the available resolution I cannot confirm which side the upper pond belongs on.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Both ponds beside the 18th's fairway waist are drawn where the published water rings hold them, traced off the photos and the laser (traced-water.json); at the panel's scale the upper pond's side of the fairway cannot be read finer than its traced ring, which both modes draw alike.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/angso/water/traced-water.json",
+    "sha256": "5916fc9ae858809664a3644f3bad9b50a513ea2a7774b69739f168ab1681ea0d"
+   }
   },
   "angso-site-b13-map": {
    "reason": "The right gable end of the grey hall shows a dark opening; from this angle it cannot be told whether it is an open end, a door, or a missing wall face.",
    "resolution": null,
-   "fault": null
+   "fault": "The dark area at the hall's right gable end is the wall foot the campus model leaves open where the ground falls away under it; the model is built on its own pinned copy of the laser's terrain.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "angsobuild/facilities/model-inputs.json",
+    "next": "Re-pin the campus models' terrain input to Lantmäteriet's 14 September 2026 re-issue of tile 660_60 (the owner's decision), then rebuild them with the dormer fronts and open gables in the red cladding and the car park's edge at the ground."
+   }
   },
   "angso-phone-low-approach": {
    "reason": "A thin white sliver at the left edge behind the green sits where the creek appears in the detailed approach; the image cannot show whether this is the creek rendered with a reflection or a stray artefact.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The white sliver is the end of the ditch dike-2-1 traced off the laser 30 m from the 1st green, seen at a grazing angle from the low approach camera: its water reflects the bright sky there, as the detailed approach shows the same ditch blue from higher up.",
+   "fault": null,
+   "evidence": {
+    "path": "angsobuild/course-model.json",
+    "sha256": "8d54432e427a8cb18666d82abc3215d78d221a49c9b39c248925a800399bafb3"
+   }
   }
  },
- "open": {}
+ "open": {
+  "authoritative-assets": "The 1 m RH 2000 terrain, the 2021 laser and every playing-ground window of Lantmäteriet's April 2025 orthophoto are acquired and verified; full source-file checksums for the remaining topography and an approval against independent control are still outstanding, and the photo's sampling distance is not presented as surveyed accuracy. By the owner's decision of 27 November 2026 the course is released on the blind visual review of every hole in both modes.",
+  "canonical-frame": "No independent horizontal or RH 2000 ground control has been measured at Ängsö; the frame is the 1 m national terrain and the April 2025 orthophoto, aligned to each other (docs/courses/angso-orthophoto-alignment.md), as at every other published ground.",
+  "canonical-origin": "The shared EPSG:5845 origin is intentionally unset: the ground keeps its fixed software origin, as every published ground does, until an origin is approved against independent control.",
+  "legacy-imagery-rights": "The reviewed playing surfaces use dated Lantmäteriet windows (CC BY 4.0). The retained fairway cuts on holes 12 and 15, the fallback canopy, the campus models' older inputs and other surroundings still carry the September build's Esri and OSM lineage; the imagery stays in private caches and is not redistributed.",
+  "release-review": "The fourteen-gate release review (phone timings, offline and rollback rehearsal) is not run; by the owner's decision of 27 November 2026 the course is released on this blind visual review of every hole in both modes instead.",
+  "source-snapshot": "The source ledger names the course model rebuilt on 15 December (traced rock and hard ground, the practice ground and tee decks, the brooks and ditches smoothed, the campus paving as hard ground) and the review photos pinned in the production profile; the pack carries them. The ground generation itself (terrain and tree chunks) is September's and is not rebuilt in this release: Lantmäteriet re-issued terrain tile 660_60 on 14 September 2026, and adopting it is a terrain revision the owner has not approved."
+ }
 }
