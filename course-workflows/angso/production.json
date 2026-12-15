@@ -42,7 +42,11 @@
     },
     "reviewMode": "machine-v1",
     "observedOn": "2026-09-05",
-    "reviewNote": "The published trees are the machine-v1 generation over this canopy evidence. The 14 December tree review (geo_data/course-v2/angso/vegetation/review-2026-12-14) is open and changes no tree. This profile was written on 15 December 2026 so that the release camera can draw this ground: it approves nothing, and the six stages have not been run on it."
+    "reviewNote": "The published trees are the machine-v1 generation over this canopy evidence. The 14 December tree review (geo_data/course-v2/angso/vegetation/review-2026-12-14) is open and changes no tree. This profile was written on 15 December 2026 so that the release camera can draw this ground: it approves nothing, and the six stages have not been run on it.",
+    "identityBaseline": {
+      "path": "apps/golf/public/grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json",
+      "sha256": "0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec"
+    }
   },
   "courses": [
     {
@@ -50,7 +54,7 @@
       "holes": 18,
       "model": {
         "path": "angsobuild/course-model.json",
-        "sha256": "a082fb8e41d0ace2aea950f8c6d964635d45218d549a96ddce32510021e77f23"
+        "sha256": "f098975354f8545e20bb9d491972dc10c1c569686b92809c5c5e247c8828a240"
       },
       "heightfields": {
         "path": "angsobuild/heightfields.json",

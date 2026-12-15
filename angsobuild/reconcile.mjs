@@ -193,6 +193,31 @@ const laserPonds = (() => { try { return readJSON(path.join(HERE, 'laser-ponds.j
 const dtm = (() => { try { return readJSON(path.join(HERE, 'dtm-features.json')); } catch { return null; } })();
 const laserStreams = (() => { try { return readJSON(path.join(HERE, 'laser-streams.json')); } catch { return null; } })();
 const marking = (() => { try { return readJSON(path.join(HERE, 'marking.json')); } catch { return null; } })();
+/* A channel traced off the laser steps across its trough every few metres: the
+   9th's brook zigzags in 3-7 m teeth where the photo shows one gentle curve. The
+   water the detailed course reads along such a line turns with every tooth, and
+   the blind look of 15 December saw the brook short of the 9th green as broad,
+   angular slabs. A running mean over 5 m either side, on a 1 m resample, keeps
+   every bend longer than about 10 m; the water's own reading still finds the
+   floor within the line's half-width and 1.5 m of it. Measured on the published
+   ground: the 9th brook's strip turns more than 45 degrees between neighbours 16
+   times before and once after, and the channel's median cut is the same (0.57 and
+   0.54 m). OSM's mapped ditches are straight and keep their lines. */
+const smoothTrace = (line, reach = 5) => {
+  const dense = [line[0]];
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [ax, az] = line[i], [bx, bz] = line[i + 1], L = Math.hypot(bx - ax, bz - az);
+    for (let s = 1; s <= L; s++) dense.push([ax + (bx - ax) * s / L, az + (bz - az) * s / L]);
+    if (L - Math.floor(L) > 1e-6) dense.push(line[i + 1]);
+  }
+  const mean = dense.map((p, i) => {
+    const k = Math.min(reach, i, dense.length - 1 - i);
+    let x = 0, z = 0;
+    for (let j = i - k; j <= i + k; j++) { x += dense[j][0]; z += dense[j][1]; }
+    return [x / (2 * k + 1), z / (2 * k + 1)];
+  });
+  return mean.filter((p, i) => i % 2 === 0 || i === mean.length - 1).map(([x, z]) => [Math.round(x * 10) / 10, Math.round(z * 10) / 10]);
+};
 const SUPERSEDED_BY_LASER = new Set(laser ? ['w307899187'] : []);
 const water = [];
 for (const w of osm.water) {
@@ -322,10 +347,10 @@ let model = {
      12th's and 13th's brooks, and the dry dike beside the 10th */
   streams: [
     ...osm.waterway.map(w => ({ id: w.id, line: w.line, kind: w.kind, w: w.kind === 'stream' ? 1.6 : 1.0 })),
-    ...(laserStreams?.streams || []).map(s => ({ id: s.id, line: s.line, kind: s.kind, w: s.kind === 'stream' ? 1.6 : 1.0, hole: s.hole, prov: 'laser' })),
+    ...(laserStreams?.streams || []).map(s => ({ id: s.id, line: smoothTrace(s.line), kind: s.kind, w: s.kind === 'stream' ? 1.6 : 1.0, hole: s.hole, prov: 'laser' })),
     /* and the ditches the valley filter found crossing a playing line that no
        traced watercourse already carried (derive-dtm-features.mjs) */
-    ...(dtm?.ditches || []).map((d, i) => ({ id: `dike-${d.hole}-${i + 1}`, line: d.line, kind: d.kind, w: 1.0, hole: d.hole, prov: 'dtm', meanDepth: d.meanDepth, crossesAt: d.crossesAt })),
+    ...(dtm?.ditches || []).map((d, i) => ({ id: `dike-${d.hole}-${i + 1}`, line: smoothTrace(d.line), kind: d.kind, w: 1.0, hole: d.hole, prov: 'dtm', meanDepth: d.meanDepth, crossesAt: d.crossesAt })),
   ],
   coast: { chains: [], beaches: (osm.sand || []).map(s => ({ id: s.id, ring: s.ring })) },
   /* penalty and out-of-bounds stakes from Lokala regler 2026, placed by the
