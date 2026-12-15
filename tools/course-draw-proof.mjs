@@ -239,7 +239,10 @@ export function buildingDrawProof({ ground, map, publicRoot, heightAtWorld, reco
     const fields = new Set([...Object.keys(building), ...Object.keys(actual)]);
     const changed = [...fields].filter(key => JSON.stringify(actual[key]) !== JSON.stringify(building[key]));
     if (changed.length) {
-      errors.push(`${building.id}: map building differs from detailed GLB in ${changed.join(', ')}`);
+      /* a figure is named with both readings, so a reproduced last digit can be told from a moved building */
+      const named = changed.map(key => typeof building[key] === 'number' || typeof actual[key] === 'number'
+        ? `${key} (map ${actual[key]}, GLB ${building[key]})` : key);
+      errors.push(`${building.id}: map building differs from detailed GLB in ${named.join(', ')}`);
       continue;
     }
     if (!raiseClubBuilding(actual, heightAtWorld).length) {
