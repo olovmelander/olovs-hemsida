@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "groundId": "angso",
+  "visualSetup": "v2-ghibli",
+  "frame": {
+    "axisMapping": {
+      "worldX": "easting - originEasting",
+      "worldY": "heightRH2000 - originHeightRH2000",
+      "worldZ": "originNorthing - northing"
+    },
+    "compoundCrs": "EPSG:5845",
+    "fingerprint": "bfc6a0f04badb8e31cd874bc28e58ed679dd591164d8cb9a96ca9a96209b9318",
+    "horizontalCrs": "EPSG:3006",
+    "origin": {
+      "easting": 605665.5,
+      "heightRH2000": -1.75,
+      "northing": 6605721.5
+    },
+    "verticalCrs": "EPSG:5613"
+  },
+  "baselineGround": {
+    "path": "apps/golf/public/grounds/angso/ground-v2-0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec.json",
+    "sha256": "0327367adaf0561e23b19292aa549e92dc53c880f39bee8fc10d2524a4dc67ec"
+  },
+  "terrain": {
+    "directory": "packages/course-geo/toolchain/.cache/acquisition/angso-ground-rings",
+    "evidence": {
+      "path": "geo_data/course-v2/angso/acquisition/ground-rings.json",
+      "sha256": "ec83b7928dffea7ca1935066dec64c87bb0ef6e3d50081e16ed2c45c7d2f1094"
+    },
+    "maximumBaselineDifferenceMetres": 0.011
+  },
+  "vegetation": {
+    "directory": "packages/course-geo/toolchain/.cache/acquisition/angso-vegetation",
+    "campaigns": {
+      "path": "geo_data/course-v2/angso/acquisition/laser-campaigns.json",
+      "sha256": "e9b790155abcc1c0ee33920ddbffc6b3a3c1ec48830399694cce726ed944dd62"
+    },
+    "evidence": {
+      "path": "geo_data/course-v2/angso/vegetation/canopy-evidence.json",
+      "sha256": "5d3ea4e0b297bc0ef4a4f866f0535aff91e2689b8c8a0947bfb11c1f2eb6f6d1"
+    },
+    "reviewMode": "machine-v1",
+    "observedOn": "2026-09-05",
+    "reviewNote": "The published trees are the machine-v1 generation over this canopy evidence. The 14 December tree review (geo_data/course-v2/angso/vegetation/review-2026-12-14) is open and changes no tree. This profile was written on 15 December 2026 so that the release camera can draw this ground: it approves nothing, and the six stages have not been run on it."
+  },
+  "courses": [
+    {
+      "slug": "angso",
+      "holes": 18,
+      "model": {
+        "path": "angsobuild/course-model.json",
+        "sha256": "a082fb8e41d0ace2aea950f8c6d964635d45218d549a96ddce32510021e77f23"
+      },
+      "heightfields": {
+        "path": "angsobuild/heightfields.json",
+        "sha256": "d81d74ecaf27e7e8122728733090670072758bae119dad57abaa6265b08628e0"
+      },
+      "card": {
+        "path": "angsobuild/card.json",
+        "sha256": "55a7ef7a32dc003e81780fe36919b25e5b2d2bf0ede5490db0f2093f225ec37f"
+      },
+      "cover": {
+        "path": "angsobuild/tree-cover.json",
+        "sha256": "89578e3d98c4c8cfe3801974ac3a7484e9970536b3823fe6296174812340e785"
+      },
+      "strokeIndexStatus": "verified",
+      "accuracyTier": "D",
+      "player": {
+        "slug": "angso",
+        "name": "Ängsö GK",
+        "club": "Ängsö Golfklubb",
+        "title": "Ängsö Golfklubb — Banan i 3D",
+        "tag": "Ängsö",
+        "boot": "Stora Bodarna · Mälaren",
+        "build": "angsobuild",
+        "tees": {
+          "names": [
+            "Vit",
+            "Gul",
+            "Blå",
+            "Röd",
+            "Ora"
+          ],
+          "cols": [
+            16053486,
+            15780154,
+            4886496,
+            14702410,
+            14715706
+          ],
+          "hideFrom": 5,
+          "def": 1
+        }
+      },
+      "sidecars": {
+        "landcover": {
+          "path": "angsobuild/landcover.json",
+          "sha256": "4880286142f66befa3bbb344564f5441f65e9f057e472d15108b06c2919ef360"
+        }
+      }
+    }
+  ],
+  "mappingEvidence": [
+    {
+      "path": "angsobuild/mapping/orthophoto-review.json",
+      "sha256": "d09ddf3811bdab7c1bb6dcbbac0b4d6f41dbdd382e00a6dbf7727c02778d8a7c"
+    },
+    {
+      "path": "angsobuild/mapping/alignment-report.json",
+      "sha256": "84b90c6218029350d64c06dc22cc29ec30f52db023e9eccfda0bb550d7b814b1"
+    },
+    {
+      "path": "angsobuild/mapping/tee-decisions.json",
+      "sha256": "87718c26d07849dcd7f63b384bf42ee2ff97cbeec64201117e59eb63c485fb4b"
+    },
+    {
+      "path": "angsobuild/mapping/surface-redraws.json",
+      "sha256": "ce5a6b0f79a99b850c799420b2179ade08d5f9600929c465c9d7969f63d6bbd8"
+    },
+    {
+      "path": "angsobuild/mapping/ring-review.json",
+      "sha256": "60c3a45574ab72bb1a17965e3b6ddb3d61a67a0b94514e59b8a56ceb160c572e"
+    },
+    {
+      "path": "geo_data/course-v2/angso/reference/lm-ortho-acquisition-2026-09-09.json",
+      "sha256": "eb0c434035137e10f8d508ee5e7e2e5168d00f1fe26cf176e24d6e5cad0ffc7f"
+    }
+  ],
+  "review": {
+    "sourceDirectory": "angsobuild/cache/ortho/2025",
+    "captureBackend": [
+      "webgpu",
+      "webgl2"
+    ],
+    "captureQuality": [
+      "hi",
+      "lo"
+    ],
+    "capturePresets": [
+      "noon",
+      "host"
+    ],
+    "notes": "Imagery source pixels and captures stay local. The newest photo, Lantmäteriet's leaf-off spring orthophoto of 24 April 2025, in its two 0.16 m windows: the per-hole windows of 9 September 2026 were fetched again later and their TIFF bytes no longer match their pins. Empty or unknown categories require review; counts never approve geography.",
+    "acquisition": {
+      "path": "geo_data/course-v2/angso/acquisition/orthophoto-spring-2025.json",
+      "sha256": "61553be768dfd8af736e5b9211819a6a7e858f5c87b050e3267180a982ec00c4"
+    }
+  }
+}
