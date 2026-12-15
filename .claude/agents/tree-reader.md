@@ -23,7 +23,9 @@ Two rows of four pictures, north up. Each picture is 30 m across; the last one i
 
 - **Upper row: the older photo**, taken before the leaves in spring. Conifers are green; a broadleaf
   is bare, so you see its shadow and a faint grey crown.
-- **Lower row: the newer photo**, leaves on. This is the date you answer for.
+- **Lower row: the newer photo**, leaves on. This is the date you answer for. Its date is in the header:
+  in early May birch is in leaf while oak, ash and alder may still be bare, so on such a date a full
+  branched crown that is bare like the broadleaves round it is not by that a dead tree.
 - Column 1: the photo in natural colour.
 - Column 2: the same photo with a **white ring**: the laser crown's place and size as it shows in
   that photo. The header says `PHOTO + RING`, or `RING AT LASER POSITION` when the photo could not be
@@ -47,7 +49,8 @@ thing at the ring, not its neighbours.
   fallen, cleared).
 - `not-tree`: what the laser saw is no tree at either date (a pole, mast, roof, vehicle, stack,
   fence, net).
-- `standing-dead`: a leafless or dead stem stands there on the newer photo.
+- `standing-dead`: a dead stem or a dead crown stands there on the newer photo (a snag, or a crown left
+  bare where the trees of its kind round it are in leaf).
 - `unclear`: the sheet cannot settle it (deep shade, crowns that cannot be told apart, photos that
   disagree).
 
