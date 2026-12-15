@@ -861,7 +861,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/veckefjarden/migration/course-model.epsg3006.json",
-      "sha256": "34699a5400c6f4c3c053a0963afa048981aa177c02e4c1f1616e331ae72a6c3c",
+      "sha256": "beae938619febf623fc5088800b57699c51db44ff73e4474ab446c8f219b34f5",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -892,7 +892,7 @@
       "id": "migration-short-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/veckefjarden/migration/short-course-model.epsg3006.json",
-      "sha256": "06c0370bc45ca91518af3525b824dc4f515c1b6bc05be78ff78bffed64a01cb7",
+      "sha256": "d0ea9618d60b407d0fed2a011840697bf990aafb1e4c6437e3006949e862eba7",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -922,7 +922,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/veckefjarden/migration/residual-report.json",
-      "sha256": "1105a6f7b9e19e0ec150dead99572e105d0a9f9cde570d54cb2bf2aec3f5a8f9",
+      "sha256": "c7ef13ea45a8ebeddead53ef61cca17cc7730358e39e8c323bc9d932118355f1",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -975,7 +975,7 @@
       "id": "legacy-dtm-features",
       "kind": "surface",
       "path": "geobuild/dtm-features.json",
-      "sha256": "95b80b6c81afeae43051399f2edf00c0f47a625565ea082d41d082fec3c2fe07",
+      "sha256": "10d77ab401bebb88577ad3d9d998d6f768a5e3502bb0be0054b2d453308d2ab4",
       "derivedFrom": [
         "esri-imagery-legacy"
       ],
