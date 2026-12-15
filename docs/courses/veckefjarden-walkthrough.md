@@ -23,11 +23,12 @@ upgrade under that process starts from.
 | Tee decks on level ground in the terrain | not measured | not measured |
 | Posters, prepared data, scorecard | 5, 4 of 4, yes | 5, 4 of 4, yes |
 
-- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2020-06-18 to 2024-06-27, photo 2024-06-27, laser undated), 16 lakes and ponds, 26 creeks and ditches, 0 bridges. Generation `2ca0c5507168`.
+- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2020-06-18 to 2024-06-27, photo 2024-06-27, laser undated), 16 lakes and ponds, 25 creeks and ditches, 0 bridges. Generation `2ca0c5507168`.
 - **Trees:** automatic (236 object tiles, 256 stand tiles); not placed one by one.
 - **Buildings:** 344 mapped, 332 with a roof colour measured on the photo; an authored campus of 20 parts (R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, S01, S02, S03, S04, S05, S06, S07, S08), 44,422 triangles.
 - **Quality gate:** 3 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: veckefjarden-korthalsbanan: median green relief 2.57 m exceeds 1.6 m (error); facilities-v1: material "VECK MODEL | white.002" linear luminance 0.8956 exceeds bloom-safe ceiling 0.82 (GLOW.threshold=0.86) (error); facilities-v1: material "VECK MODEL | translucent.001" linear luminance 0.8267 exceeds bloom-safe ceiling 0.82 (GLOW.threshold=0.86) (error).
-- **Release:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
+- **Release:** admitted on the blind review of 2026-12-15.
+- **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 <!-- /generated:summary -->
 
 ## What is known not to be right
@@ -121,7 +122,7 @@ an empty cell is no promise that the hole is right.
 | 1 | Rakt uppför | 4 | 8 | 334 m | 3 | 2 |  |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=1&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=1&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=1&karta=1) |
 | 2 | Eaglechansen | 5 | 18 | 506 m | 3 | 2 | creek |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=2&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=2&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=2&karta=1) |
 | 3 | Ett av de svåraste | 4 | 4 | 396 m | 1 | 5 | creek |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=3&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=3&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=3&karta=1) |
-| 4 | Håll vänster | 3 | 10 | 177 m | 4 | 1 | creek |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=4&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=4&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=4&karta=1) |
+| 4 | Håll vänster | 3 | 10 | 177 m | 4 | 1 |  |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=4&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=4&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=4&karta=1) |
 | 5 | Strategiskt andraslag | 5 | 14 | 494 m | 2 | 6 | creek |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=5&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=5&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=5&karta=1) |
 | 6 | Diket | 4 | 2 | 417 m | 3 | 4 | water, creek |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=6&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=6&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=6&karta=1) |
 | 7 | Räcker klubban? | 3 | 16 | 158 m | 2 | 2 | creek |  |  | [tee](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=7&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=7&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=veckefjarden&hal=7&karta=1) |
@@ -184,6 +185,21 @@ Decided by the owner, as the records give it:
 - **8 November 2026** (owner report from a phone at the 10th; the same document and `CLAUDE.md`): no blocks of
   flats stand close to this course. A footprint is a block only in the company of another within 90 m, and the
   one by the 10th is drawn as the house with its garage that the orthophoto shows.
+- **15 December 2026** (owner, after Ängsö's campus laid a dark grey sheet over its car parks: "I dont want the
+  flst dark grey plate overlay on any of my courses"): no club model draws its own flat ground. The campus's six
+  ground sheets (S01's foundation, the car parks S04 to S06, the entrance island S07 and the range apron S08) are
+  taken out in Detaljerad 3D (`hideVeckefjardenDrapedGround`), the cars stand on the terrain, and the course's own
+  ground paints S01, S07 and S08 as hard ground from the model's outlines (`CAMPUS_GROUND` in
+  `geobuild/reconcile.mjs`), as it already painted the car parks. `tools/ground-plates.mjs` holds every club model
+  to it. With it the ground got a production profile, so that the change could be released on its own blind look.
+  The first look found the range apron drawn as a dark asphalt strip: its mats lie on light-grey paving (138 on
+  the 2024 photo, against the entrance's 108 and the car parks' 155-170), so it is gravel, the ground's light grey.
+- **15 December 2026** (owner, at the 4th's green: "Are there water in the bunker or bunker in the water?"): no
+  water in a bunker. The laser's valley filter had read the 4th's greenside bunker and the green's front slope as
+  a ditch, and the club's "ett dike till vänster" was pinned to it; the 2024 photo shows dry sand and no channel.
+  The 4th's ditch now follows its own channel south and east of the green (0.49 m deep on the laser), and the
+  17th's second trace, which began in its bunker, is gone (`geobuild/derive-dtm-features.mjs --ditches`).
+  `tools/water-in-bunkers.node-test.mjs` holds every course to it.
 
 The records give no owner decision on this ground's release, its cards or its outlines.
 

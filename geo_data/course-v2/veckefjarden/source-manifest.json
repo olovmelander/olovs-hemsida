@@ -693,7 +693,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "geobuild/course-model.json",
-      "sha256": "8a74378cd2b6727ac7b37f6bb7ace25a2db562d56eae3f317a4db2c70bb89d30",
+      "sha256": "9dd68f6279a656238f537755d69f09fd47825bcb9c68928d4643b8d2fbe7d8a4",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -819,7 +819,7 @@
       "id": "legacy-short-course-model",
       "kind": "composite",
       "path": "veckefjardenkortbuild/course-model.json",
-      "sha256": "0dcf7a83633456b38e14cbc9092bb06360e1c4a22c8eda5e8d6d920776882f5a",
+      "sha256": "2a25a39ea51e9d684c480f287f8b0b9ce053fab3c68a0a61c23c016e5014916b",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -861,7 +861,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/veckefjarden/migration/course-model.epsg3006.json",
-      "sha256": "a421b7d8c59b12869ec5f0f48b7c17a5a8223ff6154656e9e3e4e2d7f775bd3d",
+      "sha256": "beae938619febf623fc5088800b57699c51db44ff73e4474ab446c8f219b34f5",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -892,7 +892,7 @@
       "id": "migration-short-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/veckefjarden/migration/short-course-model.epsg3006.json",
-      "sha256": "155a87b7c81cecc4c8c40ba68c5c5a3b989d653b19c2b704001de45f7783effc",
+      "sha256": "d0ea9618d60b407d0fed2a011840697bf990aafb1e4c6437e3006949e862eba7",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -922,7 +922,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/veckefjarden/migration/residual-report.json",
-      "sha256": "c6f8aa3d77f307e2629f4b3e3ab7046cfb51199e666fd0dd18ec23c38ed24ee8",
+      "sha256": "c7ef13ea45a8ebeddead53ef61cca17cc7730358e39e8c323bc9d932118355f1",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -975,7 +975,7 @@
       "id": "legacy-dtm-features",
       "kind": "surface",
       "path": "geobuild/dtm-features.json",
-      "sha256": "95b80b6c81afeae43051399f2edf00c0f47a625565ea082d41d082fec3c2fe07",
+      "sha256": "10d77ab401bebb88577ad3d9d998d6f768a5e3502bb0be0054b2d453308d2ab4",
       "derivedFrom": [
         "esri-imagery-legacy"
       ],

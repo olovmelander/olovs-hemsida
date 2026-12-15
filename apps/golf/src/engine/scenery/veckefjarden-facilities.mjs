@@ -2,7 +2,7 @@
  * Only a fully verified asset can replace the corresponding source buildings. */
 import footprints from './veckefjarden-facility-footprints.json' with { type: 'json' };
 import { withinRing } from '../geom.js';
-import { applyFacilityGroundMaterials } from './veckefjarden-ground-materials.mjs';
+import { hideVeckefjardenDrapedGround } from './veckefjarden-ground-materials.mjs';
 import { buildParkingCars } from './veckefjarden-parking.mjs';
 
 export const FACILITY_IDS = Object.freeze([
@@ -133,7 +133,7 @@ export function fitGroundContact(geometry, terrainH, shift, clearance = .10) {
 }
 
 export async function loadFacilities({ THREE, scene, courseSlug, buildings, parking, terrainH,
-  v2Active, verticalDatumOffsetMetres, baseUrl, detailTexture, signal, isCurrentCourse = () => true,
+  v2Active, verticalDatumOffsetMetres, baseUrl, signal, isCurrentCourse = () => true,
   fetchImpl = globalThis.fetch, parseGlb = parseAsset, timeoutMs = 20000 }) {
   const replacedBuildingIds = new Set(), replacedBuildingIndices = new Set(), replacedParkingIndices = new Set();
   const report = { status: 'loading', courseSlug, replacedBuildingIds: [], replacedBuildingIndices: [],
@@ -220,12 +220,12 @@ export async function loadFacilities({ THREE, scene, courseSlug, buildings, park
     }
     root.traverse(o => assert(!o.isMesh || meshesOwned.has(o), 'Unowned facility mesh'));
     assert(report.triangles === 44422 && report.meshes <= 160, 'Facility geometry budget mismatch');
-    report.groundSurfaceMaterials = applyFacilityGroundMaterials(root, detailTexture);
+    report.drapedGroundRemoved = hideVeckefjardenDrapedGround(root);
     current();
     root.name = 'Veckefjarden authored facilities';
     root.userData.assetSha256 = hash;
     scene.add(root); root.updateMatrixWorld(true);
-    const parked = buildParkingCars({ THREE, facilitiesRoot: root, facilities: manifest.facilities });
+    const parked = buildParkingCars({ THREE, terrainH, facilities: manifest.facilities });
     parkingCarsRoot = parked.root;
     scene.add(parkingCarsRoot);
     report.parkingCars = parked.report;

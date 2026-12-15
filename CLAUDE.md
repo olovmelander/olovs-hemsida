@@ -342,6 +342,13 @@ land cover's WATER class is a colour verdict: never paint from it. See
   rings are (the `ring-reviewer` agent; its doubts bind), then written into each builder model (`--apply --write`:
   hardstanding, parking and ways, with a stamp that takes it out again), where both modes already draw it. The
   rebuild's `hard-ground` step runs it, before the stages. See [the hard-ground tracing](docs/hard-ground-tracing-2026-12-14.md).
+- No club model lays its own flat plate over the ground (owner, 15 December: "I dont want the flat dark grey plate
+  overlay on any of my courses"). A car park's, yard's, apron's or terrace's sheet in a Blender campus is taken out by
+  its ground's loader, and the course's own ground paints that outline as hard ground, in both modes; raised things
+  (plinths, decks, mats, courts) stay. `tools/ground-plates.mjs` finds every flat piece lying on the ground in a
+  published club model, and `ground-plates.node-test.mjs` holds each to `tools/ground-plates.json`: hidden (the
+  loader's hide takes it, and every layout's pack paints at least 90% of it), kept with a reason, or owed with the step
+  that takes it out. A new campus fails there until its pieces are declared.
 - `tools/gpu-pass.mjs` bakes
   prepared data and runs the GPU checks in one sitting (`--only <slugs>` for some courses);
   take pictures before it. Since 27 November each course's prepared data answers to its own

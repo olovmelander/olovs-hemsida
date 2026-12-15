@@ -1,52 +1,39 @@
-import { Color, MeshStandardNodeMaterial } from 'three/webgpu';
-import { color, positionWorld, texture } from 'three/tsl';
+/* THE CAMPUS'S DRAPED GROUND IS THE COURSE'S (15 December 2026).
 
-// Display colours reviewed against the 2024 campus/range orthophotos. These
-// sRGB literals are converted to linear once, like the surrounding course.
-// The Blender sheets used linear grey values of .30-.60, which read as pale
-// cream under the course lighting. Surface composition is not surveyed.
-const PARKING = Object.freeze({ profileId: 'weathered-grey-hardstanding', colorSrgb: 0x62635e, roughness: .97 });
-const SURFACES = Object.freeze({
-  S01: { profileId: 'grey-ground-paving', colorSrgb: 0x6b6d68, roughness: .93 },
-  S04: PARKING, S05: PARKING, S06: PARKING,
-  S07: { profileId: 'dark-grey-island-fill', colorSrgb: 0x585b56, roughness: .97 },
-  S08: { profileId: 'grey-range-apron', colorSrgb: 0x575d5e, roughness: .96 },
-});
+   Veckefjärden's club model of September (geobuild/facilities) laid its own ground: sheets of gravel and paving
+   draped 10 cm over the terrain (`groundContact`, fitted by fitGroundContact) for the clubhouse's dining terrace (S01),
+   the three car parks (S04-S06), the entrance's island (S07) and the range's mat apron (S08). Until 15 December this
+   file painted them dark grey (sRGB 0x575d5e-0x6b6d68, reviewed then against the 2024 photos), and they read as flat
+   plates over the ground. The owner, looking at Ängsö's, asked for no such plate on any course
+   (tools/ground-plates.mjs).
 
-export function applyFacilityGroundMaterials(root, detailTexture) {
-  const applied = [], originals = new Set(), materials = new Map();
+   So the sheets are not drawn. The course's own ground paints each outline as hard ground instead, with its grain,
+   relief and winter, in both modes, as the phone map always did: the car parks from the pack's own parking lots (92-98%
+   of each sheet), and the terrace, the island and the apron as hard standing from the model's own outlines
+   (geobuild/reconcile.mjs, CAMPUS_GROUND). The parked cars stand on that ground (veckefjarden-parking.mjs), and what
+   stands on the sheets (the mats, the flagpoles, the terrace's furniture) keeps its height over it. */
+export const VECKEFJARDEN_DRAPED_GROUND = Object.freeze(['S01', 'S04', 'S05', 'S06', 'S07', 'S08']);
+
+/** Take the draped ground sheets out of the campus, and only those: the ground-contact meshes of those sites. Returns
+ * what it took, for the load report. */
+export function hideVeckefjardenDrapedGround(root) {
+  const meshes = [];
   root.traverse(mesh => {
-    if (!mesh.isMesh || mesh.userData.groundContact !== true) return;
-    const featureId = mesh.userData.facilityId;
-    const spec = SURFACES[featureId];
-    if (!spec) return;
-    const original = mesh.material;
-    originals.add(original);
-    const key = `${spec.profileId}/${original.side}`;
-    let material = materials.get(key);
-    if (!material) {
-      material = new MeshStandardNodeMaterial({
-        color: new Color(spec.colorSrgb), roughness: spec.roughness, metalness: 0,
-        side: original.side, transparent: false, opacity: 1,
-      });
-      material.name = `Veckefjarden ${spec.profileId}`;
-      if (detailTexture) {
-        // The same packed grain and world scale as the course's gravel roads.
-        const grain = texture(detailTexture, positionWorld.xz.mul(.31)).g.sub(.5);
-        material.colorNode = color(spec.colorSrgb).mul(grain.mul(.20).add(1));
-      }
-      materials.set(key, material);
-    }
-    mesh.material = material;
-    applied.push({ featureId, profileId: spec.profileId,
-      colorSrgb: '#' + spec.colorSrgb.toString(16).padStart(6, '0'),
-      roughness: spec.roughness, detail: !!detailTexture });
+    if (mesh.isMesh && mesh.userData?.groundContact === true && VECKEFJARDEN_DRAPED_GROUND.includes(mesh.userData.facilityId)) meshes.push(mesh);
   });
-  // Some imported materials also serve foundations/trim. Dispose only those
-  // replaced everywhere, leaving shared architectural materials intact.
+  const removed = [], materials = new Set();
+  for (const mesh of meshes) {
+    const index = mesh.geometry.index, triangles = (index ? index.count : mesh.geometry.getAttribute('position').count) / 3;
+    removed.push({ facilityId: mesh.userData.facilityId, triangles });
+    materials.add(mesh.material);
+    mesh.removeFromParent();
+    mesh.geometry.dispose();
+  }
+  /* An imported material may also serve something kept (the foundation grey under walls). Dispose only those no mesh
+     still references. */
   root.traverse(mesh => {
-    if (mesh.isMesh) for (const material of [mesh.material].flat()) originals.delete(material);
+    if (mesh.isMesh) for (const material of [mesh.material].flat()) materials.delete(material);
   });
-  for (const material of originals) material.dispose();
-  return applied;
+  for (const material of materials) material.dispose();
+  return removed;
 }

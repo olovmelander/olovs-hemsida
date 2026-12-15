@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "groundId": "veckefjarden",
+  "visualSetup": "v2-ghibli",
+  "frame": {
+    "axisMapping": {
+      "worldX": "easting - originEasting",
+      "worldY": "heightRH2000 - originHeightRH2000",
+      "worldZ": "originNorthing - northing"
+    },
+    "compoundCrs": "EPSG:5845",
+    "fingerprint": "2e56c2fd7f8cbb04b684fb0222d2a0890201ccb23f635d068302be0569760fa6",
+    "horizontalCrs": "EPSG:3006",
+    "origin": {
+      "easting": 683909.5,
+      "heightRH2000": 0.16,
+      "northing": 7023002.5
+    },
+    "verticalCrs": "EPSG:5613"
+  },
+  "baselineGround": {
+    "path": "apps/golf/public/grounds/veckefjarden/ground-v2-2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83.json",
+    "sha256": "2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83"
+  },
+  "terrain": {
+    "directory": "packages/course-geo/toolchain/.cache/acquisition/veckefjarden-ground-rings",
+    "evidence": {
+      "path": "geo_data/course-v2/veckefjarden/acquisition/ground-rings.json",
+      "sha256": "7e0fb363c33ea6236c4fe9668173b9bdc731d90ad226753ac21633697a1f21fe"
+    },
+    "maximumBaselineDifferenceMetres": 0.011
+  },
+  "vegetation": {
+    "directory": "packages/course-geo/toolchain/.cache/acquisition/veckefjarden-vegetation",
+    "campaigns": {
+      "path": "geo_data/course-v2/veckefjarden/acquisition/laser-campaigns.json",
+      "sha256": "0086fc723396af85899743326f979aaef34f8e6f1fd8dc9891cc0259614b9ebc"
+    },
+    "evidence": {
+      "path": "geo_data/course-v2/veckefjarden/vegetation/canopy-evidence.json",
+      "sha256": "02239b7f8803634fc307590e1d532a7b41b1d93caa3964e210ef9a871e81fbba"
+    },
+    "reviewMode": "machine-v1",
+    "observedOn": "2026-09-19",
+    "reviewNote": "The published trees are the machine-v1 generation over this canopy evidence. This profile was written on 15 December 2026 so that the release camera can draw this ground for its blind look, after its club model's ground sheets were taken out (no ground plates): it approves nothing, and the six stages have not been run on it.",
+    "identityBaseline": {
+      "path": "apps/golf/public/grounds/veckefjarden/ground-v2-2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83.json",
+      "sha256": "2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83"
+    }
+  },
+  "courses": [
+    {
+      "slug": "veckefjarden",
+      "holes": 18,
+      "model": {
+        "path": "geobuild/course-model.json",
+        "sha256": "9dd68f6279a656238f537755d69f09fd47825bcb9c68928d4643b8d2fbe7d8a4"
+      },
+      "heightfields": {
+        "path": "geobuild/heightfields.json",
+        "sha256": "430a23850085662c0c2d6f36ce11fc0d0e5a49e49b356558480e6ffd67fd737d"
+      },
+      "card": {
+        "path": "geobuild/card.json",
+        "sha256": "298ff8affb49c356a0e6af6b5e2e8e8ef0dbe433d6a13d2554ccd068c0ae7992"
+      },
+      "cover": {
+        "path": "geobuild/tree-cover.json",
+        "sha256": "668ff6c18955685ce3b8f72d417cd1b15c78e518ebf748631d6b2007134c1931"
+      },
+      "strokeIndexStatus": "verified",
+      "accuracyTier": "D",
+      "player": {
+        "slug": "veckefjarden",
+        "name": "Veckefjärdens GC",
+        "club": "Veckefjärdens Golfklubb",
+        "title": "Veckefjärdens GC — Mästerskapsbanan i 3D",
+        "tag": "Mästerskapsbanan",
+        "boot": "Örnsköldsvik · Ångermanland",
+        "build": "geobuild",
+        "tees": {
+          "names": [
+            "65",
+            "61",
+            "58",
+            "55",
+            "48",
+            "40"
+          ],
+          "cols": [
+            1710618,
+            16053486,
+            15780154,
+            4886496,
+            14702410,
+            14715706
+          ],
+          "hideFrom": 5,
+          "def": 2
+        }
+      },
+      "sidecars": {
+        "landcover": {
+          "path": "geobuild/landcover.json",
+          "sha256": "b640ed1fe3504ca0c4f0c06b875cba3722ccda82d6af713ac19f29efa17b80ab"
+        },
+        "surroundings": {
+          "path": "geobuild/surroundings.json",
+          "sha256": "6999be8e7f131c688e3e4ea18140fd7c228c96b1f15b87be33525262d53e83c0"
+        }
+      }
+    },
+    {
+      "slug": "veckefjarden-korthalsbanan",
+      "holes": 9,
+      "model": {
+        "path": "veckefjardenkortbuild/course-model.json",
+        "sha256": "2a25a39ea51e9d684c480f287f8b0b9ce053fab3c68a0a61c23c016e5014916b"
+      },
+      "heightfields": {
+        "path": "veckefjardenkortbuild/heightfields.json",
+        "sha256": "430a23850085662c0c2d6f36ce11fc0d0e5a49e49b356558480e6ffd67fd737d"
+      },
+      "card": {
+        "path": "veckefjardenkortbuild/card.json",
+        "sha256": "1f79e52784bd987031d4f0751587d47604b443da741b23bc368939816bd581c3"
+      },
+      "cover": {
+        "path": "veckefjardenkortbuild/tree-cover.json",
+        "sha256": "668ff6c18955685ce3b8f72d417cd1b15c78e518ebf748631d6b2007134c1931"
+      },
+      "strokeIndexStatus": "not-applicable",
+      "accuracyTier": "D",
+      "player": {
+        "slug": "veckefjarden-korthalsbanan",
+        "name": "Korthålsbanan",
+        "club": "Veckefjärdens Golfklubb",
+        "title": "Veckefjärdens GC — Korthålsbanan i 3D",
+        "tag": "Korthålsbanan",
+        "boot": "Örnsköldsvik · Ångermanland",
+        "build": "veckefjardenkortbuild",
+        "tees": {
+          "names": [
+            "Gul",
+            "Röd"
+          ],
+          "cols": [
+            15780154,
+            14702410
+          ],
+          "hideFrom": 3,
+          "def": 0
+        }
+      },
+      "sidecars": {
+        "landcover": {
+          "path": "veckefjardenkortbuild/landcover.json",
+          "sha256": "b640ed1fe3504ca0c4f0c06b875cba3722ccda82d6af713ac19f29efa17b80ab"
+        },
+        "surroundings": {
+          "path": "veckefjardenkortbuild/surroundings.json",
+          "sha256": "6999be8e7f131c688e3e4ea18140fd7c228c96b1f15b87be33525262d53e83c0"
+        }
+      }
+    }
+  ],
+  "mappingEvidence": [
+    {
+      "path": "geobuild/mapping/lm-ortho-review.json",
+      "sha256": "96ccb7edf3a7b190a21415b4f60458658c93e965f9ad1b57c04a5060b25b2673"
+    },
+    {
+      "path": "geo_data/course-v2/veckefjarden/acquisition/ortho-review.json",
+      "sha256": "d6e9d158008bef0958c669e3146e7a8851d957c09968fe938839fb426f7dcce1"
+    },
+    {
+      "path": "geo_data/course-v2/veckefjarden/acquisition/ortho-alignment-audit.json",
+      "sha256": "26c54ab7cba9ea3db8676469f383bfd7a2b5585614cc3074f9a00f16182bf8ca"
+    },
+    {
+      "path": "geo_data/course-v2/veckefjarden/acquisition/tee-coordinate-review.json",
+      "sha256": "5f51fbadde2cd8f6bbd031b22289d23ef42281cedbd50b4bc256724a1985ef03"
+    }
+  ],
+  "review": {
+    "sourceDirectory": "geobuild/cache/ortho/2024",
+    "captureBackend": [
+      "webgpu",
+      "webgl2"
+    ],
+    "captureQuality": [
+      "hi",
+      "lo"
+    ],
+    "capturePresets": [
+      "noon",
+      "host"
+    ],
+    "notes": "Imagery source pixels and captures stay local. The newest photo, Lantmäteriet's leaf-on orthophoto of 27 June 2024, in the two 0.16 m windows the water trace was read from (fetched again on 15 December 2026, byte for byte as pinned on 5 December). Empty or unknown categories require review; counts never approve geography.",
+    "acquisition": {
+      "path": "geo_data/course-v2/veckefjarden/acquisition/orthophoto-water-2024.json",
+      "sha256": "f2a722db30da5e16a422a61e7e4552110d98a60686f6ed4037577ca182ec2313"
+    }
+  }
+}

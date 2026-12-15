@@ -29,27 +29,20 @@ export function parkingCarPlan(facilities) {
   return plan;
 }
 
-export function buildParkingCars({ THREE, facilitiesRoot, facilities }) {
+/* The cars stand on the course's own ground (15 December 2026): the car parks are the ground's hard standing since the
+   club model's gravel sheets were taken out (veckefjarden-ground-materials.mjs), so each wheel stands on terrainH. */
+export function buildParkingCars({ THREE, terrainH, facilities }) {
   const plan = parkingCarPlan(facilities);
   const root = new THREE.Group(); root.name = 'Veckefjarden parked cars';
   const report = { count: 0, draws: 0, triangles: 0, lots: {}, placements: [],
-    placement: 'Illustrative occupancy in orthophoto-guided rows; supported by the rendered paving' };
-  const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 2000);
-  facilitiesRoot.updateMatrixWorld(true);
-  const ground = new Map();
-  facilitiesRoot.traverse(m => {
-    if (m.isMesh && m.userData.groundContact && ['S04', 'S05', 'S06'].includes(m.userData.facilityId)) ground.set(m.userData.facilityId, m);
-  });
+    placement: 'Illustrative occupancy in orthophoto-guided rows; standing on the course\'s own ground' };
   const wheels = [[-.85, -1.35], [.85, -1.35], [-.85, 1.35], [.85, 1.35]];
   const matrices = plan.map(car => {
-    const paving = ground.get(car.lot);
-    assert(paving, 'Rendered parking surface unavailable: ' + car.lot);
     const c = Math.cos(car.yaw), s = Math.sin(car.yaw);
     const heights = wheels.map(([x, z]) => {
-      ray.ray.origin.set(car.x + x * c + z * s, 1000, car.z - x * s + z * c);
-      const hit = ray.intersectObject(paving, false)[0];
-      assert(hit && Number.isFinite(hit.point.y), 'Car wheel has no parking support');
-      return hit.point.y;
+      const height = terrainH(car.x + x * c + z * s, car.z - x * s + z * c);
+      assert(Number.isFinite(height), 'Car wheel has no ground under it');
+      return height;
     });
     const forward = new THREE.Vector3(s, ((heights[2] + heights[3]) - (heights[0] + heights[1])) / 5.4, c).normalize();
     let right = new THREE.Vector3(c, ((heights[1] + heights[3]) - (heights[0] + heights[2])) / 3.4, -s).normalize();

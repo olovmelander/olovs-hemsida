@@ -470,7 +470,7 @@ const streams = osm.waterway.filter(w => w.kind !== 'drain' || true).map(w => ({
 /* the ditches the laser terrain shows crossing the playing lines, which OSM has no
    waterway for; each carries the hole it crosses and how far from the green */
 for (const [i, d] of (DTM.ditches || []).entries()) {
-  streams.push({ id: `dtm-ditch-${i + 1}`, line: ring1(d.line), kind: 'ditch', w: 1.6, prov: 'dtm',
+  streams.push({ id: d.id || `dtm-ditch-${i + 1}`, line: ring1(d.line), kind: 'ditch', w: 1.6, prov: 'dtm',
                  hole: d.hole, crossesAt: d.crossesAt ?? null, depth: d.meanDepth ?? null, note: d.note || null });
 }
 say(`water: ${water.length} bodies (lake at ${hf.lakeLevel} m, ${water.filter(w => !w.isLake).length} ponds ${Math.min(...water.filter(w => !w.isLake).map(w => w.level))}..${Math.max(...water.map(w => w.level))} m), ${streams.length} watercourses`);
@@ -824,6 +824,28 @@ if (fs.existsSync(orthoReviewFile)) {
   const before = model.marking.filter(m => m.color === 'w').length;
   model.marking = out;
   say(`white: ${before} runs kept clear of play as ${out.filter(m => m.color === 'w').length}; ${moved} stakes moved off a hole's ground, ${dropped} dropped, ${splits} runs split where they crossed it`);
+}
+
+/* THE CAMPUS'S GROUND IS THE COURSE'S (15 December 2026). The club model of September laid its own draped sheets for
+   the dining terrace (S01), the car parks (S04-S06), the entrance's island (S07) and the range's mat apron (S08); the
+   owner asked for no such plate on any course, so the detailed course no longer draws them
+   (scenery/veckefjarden-ground-materials.mjs) and the course's ground paints them, in both modes. The car parks are
+   the pack's own parking lots already. The other three are written here as hard standing from the model's own traced
+   outlines (geobuild/facilities/ortho-traces.json, 0.5-0.8 m), each the material its own sunlit tone on the 2024 photo
+   reads as, by the hard-ground tracer's rule (halfway between the dark and the pale means): the terrace is dark
+   paving, 108, so asphalt; the apron's mat strip is light grey paving, 138, and the island 166, as pale as the car
+   parks' gravel (155-170), so both gravel, the ground's light grey (the apron as asphalt drew a dark strip the photo
+   does not show: the blind look of 15 December). tools/ground-plates.mjs fails when a hidden sheet is not painted. */
+const CAMPUS_GROUND = { S01: 'asphalt', S07: 'gravel', S08: 'gravel' };
+{
+  const receipt = readJSON(path.join(ROOT, 'apps/golf/public/models/veckefjarden/facilities-v1.json'));
+  const ground = Object.entries(CAMPUS_GROUND).map(([id, material]) => {
+    const ring = receipt.facilities.find(f => f.id === id)?.planRingLocal;
+    if (!(ring?.length >= 3)) throw new Error(`campus ground ${id}: no plan ring in the facility receipt`);
+    return { id: `campus-${id}`, kind: 'hardstanding', material, rings: [ring.map(([x, z]) => [r1(x), r1(z)])], prov: 'campus-model' };
+  });
+  model.scenery.mappedFeatures = [...(model.scenery.mappedFeatures ?? []), ...ground];
+  say(`campus ground: ${ground.map(g => `${g.id} (${g.material})`).join(', ')} as hard standing`);
 }
 
 const dest = path.join(ROOT, 'geobuild/course-model.json');

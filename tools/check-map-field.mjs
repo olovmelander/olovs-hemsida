@@ -539,7 +539,12 @@ expect(card.round.scores[card.hole].strokes === card.par + 1, 'the card takes a 
 expect(card.round.scores[card.hole].putts === 2, 'and the putts in another');
 const scoreStored = await page.evaluate(slug => localStorage.getItem(`banvy-map-round-v1:${slug}`), SLUG);
 expect(scoreStored?.includes('"strokes"'), 'and keeps them on the phone');
-expect(/poäng/.test(await page.textContent('[data-score-sum]')), 'and adds up Stableford with a handicap');
+/* A card with every hole's stroke index ranks the holes for a handicap; a short course's card (Korthålsbanan's)
+   has none, and Stableford is then not counted rather than guessed (map-score.mjs difficultyRanks). */
+const ranked = await page.evaluate(() => V3DMap.course.holes.every(hole => Number.isFinite(hole.index)));
+const pointsShown = /poäng/.test(await page.textContent('[data-score-sum]'));
+expect(ranked ? pointsShown : !pointsShown, ranked ? 'and adds up Stableford with a handicap'
+  : 'and, with no stroke indexes on the card, counts no Stableford points');
 /* Since 22 November the dock's Meny carries the round's standing (Score is in Meny). */
 expect(await page.isVisible('[data-menu-score-tag]') && (await page.textContent('[data-menu-score-tag]')).includes('+1'), 'the Meny button shows how the round stands');
 await closeSheet('[data-score-sheet]');
@@ -708,10 +713,25 @@ const onGreen = await wheelState();
 const greenFix = await page.evaluate(() => {
   const { course, state } = V3DMap, { origin, source, status, mode, target, recommendedClub } = state.guidance;
   return { viewed: state.hole, played: state.playing, approximate: course.greensApproximate, player: state.player?.point,
-    origin, source, status, mode, target, recommended: recommendedClub?.id, shots: V3DMap.shots().slice(-1) };
+    origin, source, status, reason: state.guidance.reason, mode, target, recommended: recommendedClub?.id, shots: V3DMap.shots().slice(-1) };
 });
-expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter',
-  `on the green the wheel turns to the putter by itself (${JSON.stringify({ greenCentre, ...greenFix })})`);
+/* On a drawn green the golfer takes the putter from Alla klubbor, as on any lie. */
+async function takePutter() {
+  if ((await wheelState()).chosen === 'putter') return;
+  await page.click('[data-club-grid-btn]');
+  await page.locator('[data-club-grid] .map-club-grid-item.is-putter').click();
+}
+if (greenFix.approximate) {
+  /* Greens drawn to one size (the short course's circles) cannot tell the green from its fringe: the map claims no
+     putter there (map-session.js onMeasuredGreen) and the golfer takes it, as on any lie. */
+  expect(onGreen.suggested !== 'putter' && greenFix.status === 'unavailable' && greenFix.reason === 'approximate-green',
+    `on a drawn green the wheel claims no putter (${JSON.stringify({ greenCentre, ...greenFix })})`);
+  await takePutter();
+  expect((await wheelState()).chosen === 'putter', 'and the putter is one tap away in Alla klubbor');
+} else {
+  expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter',
+    `on the green the wheel turns to the putter by itself (${JSON.stringify({ greenCentre, ...greenFix })})`);
+}
 await logShot();
 expect(await page.isVisible('[data-prompt]'), 'the putter asks for the putts');
 await page.reload({ waitUntil: 'domcontentloaded' });
@@ -730,6 +750,7 @@ await page.click('[data-putts-key="2"]');
 const written = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));
 expect(written.score.putts === 2 && written.score.strokes === card.par + 1, `and the score entered by hand stays: ${written.score.strokes}, with the log at ${written.tally}`);
 await page.evaluate(() => { delete V3DMap.round().scores[V3DMap.state.hole]; });
+if (greenFix.approximate) await takePutter();
 await logShot();
 await page.click('[data-putts-key="2"]');
 const logged2 = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));

@@ -1,0 +1,64 @@
+{
+ "schemaVersion": 1,
+ "rule": "No club model lays its own flat plate over the ground (the owner, 15 December 2026). Every flat piece lying on the ground in a published club model is declared here: hidden (its ground's loader takes it out, and the course's own ground paints it as hard ground), kept (a raised thing, with the reason), or owed (a plate still drawn, with the step that takes it out). tools/ground-plates.mjs finds them; ground-plates.node-test.mjs holds every model to this file.",
+ "grounds": {
+  "angso": {
+   "hide": { "module": "apps/golf/src/engine/scenery/angso-ground-materials.mjs", "export": "hideAngsoDrapedGround" },
+   "pieces": [
+    { "group": "S01", "material": "campus_gravel", "verdict": "hidden", "reason": "the car parks' gravel; the ground paints the campus rings as hard standing (angsobuild/reconcile.mjs PAVED_SITES)" },
+    { "group": "S07", "material": "campus_gravel", "verdict": "hidden", "reason": "the service yard's gravel; PAVED_SITES" },
+    { "group": "S04", "material": "range_paving", "verdict": "hidden", "reason": "the range's paved mat strip; PAVED_SITES" },
+    { "group": "B09", "material": "foundation", "verdict": "kept", "reason": "B09's plinth, under its own walls" }
+   ]
+  },
+  "bro-hof": {
+   "pieces": [
+    { "group": "halfway-stadium", "material": "stone", "verdict": "kept", "reason": "the halfway house's stone base: it fills the building's own octagonal footprint (190 m²), under its walls" },
+    { "group": "range-mat-line", "material": "turf_mat", "verdict": "kept", "reason": "the range's hitting mats" },
+    { "group": "range-mat-line", "material": "turf_strip", "verdict": "kept", "reason": "the range tee's artificial turf strip the mats stand on: a green hitting surface, not a grey plate" }
+   ]
+  },
+  "lidingo": {
+   "pieces": [
+    { "group": "range-south-open-mats", "material": "202c28_0.8_0_1", "verdict": "kept", "reason": "the range's open hitting mats" }
+   ]
+  },
+  "puttom": {
+   "pieces": [
+    { "group": "site-range-apron", "material": "paving-rose", "verdict": "owed", "until": "Puttom's pipeline run", "reason": "the range's paved apron, a plate: Puttom's builder does not reproduce its committed model and Puttom publishes through the six production stages, whose acquisitions this machine lacks; it is taken out, and painted by the ground, in Puttom's pipeline run, next in the queue" },
+    { "group": "site-range-mats", "material": "range-mat", "verdict": "kept", "reason": "the range's hitting mats" }
+   ]
+  },
+  "ribbingsfors": {
+   "pieces": [
+    { "group": "manor-wing-north", "material": "stone", "verdict": "kept", "reason": "the manor wing's stone plinth, under its own walls" },
+    { "group": "manor-wing-south", "material": "stone", "verdict": "kept", "reason": "the manor wing's stone plinth, under its own walls" }
+   ]
+  },
+  "veckefjarden": {
+   "hide": { "module": "apps/golf/src/engine/scenery/veckefjarden-ground-materials.mjs", "export": "hideVeckefjardenDrapedGround" },
+   "pieces": [
+    { "group": "S01", "material": "foundation", "verdict": "hidden", "reason": "the dining terrace's paving; painted as asphalt hard standing (geobuild/reconcile.mjs CAMPUS_GROUND)" },
+    { "group": "S04", "material": "parking_gravel", "verdict": "hidden", "reason": "the north-west car park; the pack's own parking lot" },
+    { "group": "S05", "material": "parking_gravel", "verdict": "hidden", "reason": "the central car park; the pack's own parking lot" },
+    { "group": "S06", "material": "parking_gravel", "verdict": "hidden", "reason": "the eastern car park; the pack's own parking lot" },
+    { "group": "S07", "material": "island_gravel", "verdict": "hidden", "reason": "the entrance's island; painted as gravel hard standing (CAMPUS_GROUND)" },
+    { "group": "S08", "material": "range_apron", "verdict": "hidden", "reason": "the range's mat apron; painted as asphalt hard standing (CAMPUS_GROUND)" },
+    { "group": "R02", "material": "roof_grey", "verdict": "kept", "reason": "the clubhouse's west porch roof by the terrace" },
+    { "group": "R02", "material": "foundation", "verdict": "kept", "reason": "the porch's plinth, under its posts" },
+    { "group": "R06", "material": "foundation", "verdict": "kept", "reason": "R06's plinth, under its own walls" },
+    { "group": "R09", "material": "foundation", "verdict": "kept", "reason": "the range building's plinth, under its own walls" },
+    { "group": "S02", "material": "wood", "verdict": "kept", "reason": "the pool's timber deck, raised round the water" },
+    { "group": "S03", "material": "foundation", "verdict": "kept", "reason": "the padel court's base, inside its fence" },
+    { "group": "S03", "material": "blue", "verdict": "kept", "reason": "the padel court's blue playing surface" }
+   ]
+  },
+  "visby": {
+   "pieces": [
+    { "group": "way/530655627", "material": "rangegrass", "verdict": "kept", "reason": "the range building's artificial turf hitting floor, under its roof" },
+    { "group": "range-east-shelter-2026", "material": "rangegrass", "verdict": "kept", "reason": "the east range shelter's artificial turf hitting floor, under its roof" },
+    { "group": "service-north-small-2026", "material": "stone", "verdict": "kept", "reason": "the service building's plinth, under its own walls" }
+   ]
+  }
+ }
+}

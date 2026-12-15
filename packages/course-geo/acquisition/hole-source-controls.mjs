@@ -102,8 +102,13 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      johannesbergbuild/mapping/pin-registries.mjs; the frame and every played surface are unchanged. */
   johannesberg: 'f16a4548f9436a3a4930f1cd46a83fbb933430abee8f70f877f4ece0a5ef9b8f',
   'johannesberg-9': '3be9e54e56a30c34b4adc506d848cf6377b709ae7a67ffac2ddfc2dc0e0c11d4',
-  veckefjarden: 'a421b7d8c59b12869ec5f0f48b7c17a5a8223ff6154656e9e3e4e2d7f775bd3d',
-  'veckefjarden-korthalsbanan': '155a87b7c81cecc4c8c40ba68c5c5a3b989d653b19c2b704001de45f7783effc',
+  /* 2026-12-15: the club model's car park, entrance and range-apron sheets drawn by the course's own ground
+     instead (geobuild/reconcile.mjs CAMPUS_GROUND, no ground plates), the range apron as the photo's light-grey gravel,
+     and two laser ditches that ran through dry bunkers (the 4th's, the 17th's) taken out, the 4th's ditch traced along
+     its own channel beside the green (geobuild/derive-dtm-features.mjs --ditches); the frame and every played surface
+     are unchanged. */
+  veckefjarden: 'beae938619febf623fc5088800b57699c51db44ff73e4474ab446c8f219b34f5',
+  'veckefjarden-korthalsbanan': 'd0ea9618d60b407d0fed2a011840697bf990aafb1e4c6437e3006949e862eba7',
 });
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
