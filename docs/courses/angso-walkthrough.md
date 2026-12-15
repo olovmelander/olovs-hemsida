@@ -89,6 +89,24 @@ the laser under every deck, a blind second look, and a decision file for every t
   track north of the range meets the club's zone. The campus model's own path by the practice green runs about 10 m
   past the photo's bend onto grass (the blind look of 15 December saw it; the trace leaves the campus's paving alone). The yards of private houses and the camping
   ground beyond the club's zone are left as the builder drew them, by rule.
+- **Dark dormers, open gables and a car park's edge in Detaljerad 3D.** The annex's small dormers are built with their
+  timber faces, front and cheeks, in the campus model's dark cladding (`model_clubhouse.py` `dormer()`, `dormer_dark`), so
+  in shade the fronts read black; an open gable end shows its roof's dark underside; and the large car park's draped
+  surface stands above the ground at its west edge as a dark skirt (the blind look of 15 December). What would fix it:
+  rebuild the campus models (`angsobuild/facilities/build_facility_models.py`) with the fronts and gable ends in the red
+  cladding. The builder pins its terrain input by checksum (`model-inputs.json`), and Lantmäteriet re-issued tile 660_60
+  on 14 September 2026, so the rebuild waits for the owner to approve re-pinning it.
+- **Lätt 3D stands a tree inside the long cart shelter and at the range shelter's corner,** which Detaljerad 3D clears by
+  Ängsö's own rule (`isFacilityTreeObstruction` in `scenery/angso.js`: a trunk within 0.3 m of a club building, or a
+  crown reaching it below its roof). The phone map drops such trees only from a per-course tree record
+  (`tools/bake-map-tree-placement.mjs`), which needs a detailed/map tree comparison that a ground without reviewed
+  crossings or a landmark survey does not get. What would fix it: carry Ängsö's facility rule into the tree draw proof
+  and bake its map tree record.
+- **Dark columns among the far trees** on the 1st and right of the range (the blind look of 15 December): dark brown
+  shapes about twice a trunk's width, 60 to 150 m out, most likely one species' impostor drawn without its leaves.
+  Shared tree drawing, not Ängsö's data; the graphics change of 15 December did not add them (measured on Tjusta). What
+  would fix it: draw the 1st's approach with `?distanthero=0`, `?treeset=v1` and `?treemesh=full` to see which switch
+  changes them, then fix that drawing.
 - **One rock outline may not be rock:** 36 m² on a reddish-brown mound in a grazed meadow (rock sheet t605312_6605952),
   perhaps a heather-covered knoll or a clearance cairn.
 - **The trees are automatic,** the campus model is 84,653 triangles against an advisory 80,000, and the release is advisory
@@ -107,6 +125,12 @@ the laser under every deck, a blind second look, and a decision file for every t
   above: a tee drawn on a bank shows as a tilted tee.
 - **The practice ground by the clubhouse:** the practice green and its two bunkers, new on 15 December, and the
   car parks and forecourt round the clubhouse, drawn by the campus model, and the traced paths and roads round them.
+- **The 9th's brook in front of the green** (approach view): the brooks and ditches traced off the laser follow one
+  smooth line since 15 December; the brook's water was drawn as angular slabs along a line that zigzagged across its
+  trough.
+- **The club in Lätt 3D:** the club's buildings drawn from the models' own faces (open carports and shelters on posts,
+  the dormers, the hall's pitched roof), and the car parks, the service yard and the restaurant's terrace painted as the
+  campus model drapes them, both since 15 December.
 - **The greens:** all 18 sit on the putting surface inside the collar on both spring photos (2023, 2025), September's
   hand tracing at its best.
 
