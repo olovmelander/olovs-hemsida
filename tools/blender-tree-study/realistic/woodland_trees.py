@@ -903,7 +903,7 @@ def bake_tree(tree, key, h, r, seed, tier, limit):
 
     for stem, (path, radii, fine, coarse, small) in enumerate(tree.wood):
         if not hero:
-            if small:
+            if small or (stem > 0 and radii[0] < .026):
                 continue
             # Smooth spline decimation on Full tier so limbs keep graceful curvature without zig-zag elbows!
             n_keep = max(3, (len(path) + 1) // 2)
@@ -992,8 +992,9 @@ def bake_tree(tree, key, h, r, seed, tier, limit):
         raise ValueError(f'{key}/{tier} wood ({len(wood.I)//3} tris) leaves only {rem_tris} crown tris')
 
     # On Hero, outer silhouette/drape/dome plumes are 4-triangle 3D-curved shells (ZERO flat razor edges!),
-    # while inner core cards are 2-triangle twisted quads; on Full, all cards are 2-triangle twisted quads.
-    curved_share = .65 if hero else 0.0
+    # and on Full tier, outer silhouette cards also carry 3D camber so Band B and woodland-fill LOD trees
+    # read softly rounded instead of flat razor-edged billboards.
+    curved_share = .65 if hero else .28
     avg_tris = 2.0 + 2.0 * curved_share
     est_cards = int(rem_tris / avg_tris)
 
@@ -1018,7 +1019,7 @@ def bake_tree(tree, key, h, r, seed, tier, limit):
         pass_n = i // max(1, len(population))
         i += 1
 
-        use_curved = hero and (rem_tris - tris_used >= 4) and (lie != 'core') and ((i % 20) < 13)
+        use_curved = (rem_tris - tris_used >= 4) and (lie != 'core') and ((hero and (i % 20) < 13) or ((not hero) and (i % 10) < 3))
         card_tris = 4 if use_curved else 2
         if tris_used + card_tris > rem_tris:
             use_curved = False

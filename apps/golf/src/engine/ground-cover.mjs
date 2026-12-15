@@ -36,12 +36,27 @@ export function tourTussockBlades(count = 14) {
   }
   return { positions, normals };
 }
-/* a reed: three crossed blades, 2.1 m tall */
+/* a reed cluster: nine slender, natural lakeside reed stalks (6-9 cm wide, 1.2-2.1 m tall)
+   fanning gently outward instead of three massive 60 cm dark triangles.
+   Keeps the legacy normal sign (facing(n, face) < 0 before bladeNormalsFront, n.y > 0). */
 export function reedBlades() {
   const positions = [], normals = [];
-  for (let k = 0; k < 3; k++) {
-    const a = k / 3 * TAU + 0.7, c2 = Math.cos(a), s2 = Math.sin(a);
-    positions.push(c2 * 0.3, 0, s2 * 0.3, -c2 * 0.3, 0, -s2 * 0.3, c2 * 0.12, 2.1, s2 * 0.12);
+  const count = 9;
+  for (let k = 0; k < count; k++) {
+    const a = k * 2.39996 + 0.55;
+    const c2 = Math.cos(a), s2 = Math.sin(a);
+    const step = ((k * 7919) % 97) / 97;
+    const step2 = ((k * 104729) % 89) / 89;
+    const ox = c2 * (0.04 + 0.14 * step), oz = s2 * (0.04 + 0.14 * step);
+    const half = 0.032 + 0.018 * step2;
+    const tall = 1.25 + 0.85 * step;
+    const lean = 0.14 + 0.24 * step2;
+    /* base edges along (+c2, +s2) to (-c2, -s2), tip leaning outward */
+    positions.push(
+      ox + c2 * half, 0, oz + s2 * half,
+      ox - c2 * half, 0, oz - s2 * half,
+      ox + c2 * lean - s2 * 0.06, tall, oz + s2 * lean + c2 * 0.06,
+    );
     for (let q = 0; q < 3; q++) normals.push(-s2, 0.25, c2);
   }
   return { positions, normals };

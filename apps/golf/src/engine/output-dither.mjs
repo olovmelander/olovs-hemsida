@@ -1,7 +1,9 @@
 import { CustomToneMapping } from 'three/webgpu';
-import { Fn, acesFilmicToneMapping, interleavedGradientNoise, screenCoordinate, float, max, mix, select, smoothstep, vec3 } from 'three/tsl';
+import { Fn, acesFilmicToneMapping, dot, interleavedGradientNoise, screenCoordinate, screenUV, float, max, mix, select, smoothstep, vec2, vec3 } from 'three/tsl';
 
-/* ACES, then a static dither of half an 8-bit step before the output quantizes.
+/* ACES, a subtle broadcast filmic grade (anchored shadows + midtone vibrance
+   that recovers ACES's green desaturation without clipping clouds or snow),
+   then a static dither of half an 8-bit step before the output quantizes.
    Every canvas the app draws to is 8-bit, and the smooth gradients of the
    painted sky, the haze and the water banded into visible steps -- worst in
    blue hour, where the sky sits in ACES's dark toe. The noise goes in where the
@@ -13,8 +15,27 @@ import { Fn, acesFilmicToneMapping, interleavedGradientNoise, screenCoordinate, 
    own output -- so phones and desktops dither alike. */
 export const DITHER_STEP = 1 / 255;
 
+const broadcastGrade = Fn(([mapped]) => {
+  const c = max(mapped, vec3(0));
+  /* gentle shadow-safe S-curve in perceptual space: keeps dark conifer shadows open while adding midtone punch */
+  const p = c.sqrt();
+  const sCurve = p.mul(p).mul(vec3(3).sub(p.mul(2)));
+  const lumaP = dot(p, vec3(0.2126, 0.7152, 0.0722));
+  const shadowProtect = smoothstep(0.24, 0.50, lumaP);
+  const contrasted = mix(p, sCurve, shadowProtect.mul(0.09));
+  /* subtle midtone-weighted vibrance: natural broadcast richness without neon greens or clipped clouds */
+  const midMask = smoothstep(0.18, 0.42, lumaP).mul(float(1).sub(smoothstep(0.72, 0.94, lumaP)));
+  const vibrantP = max(mix(vec3(lumaP), contrasted, float(1).add(midMask.mul(0.08))), vec3(0));
+  /* ultra-subtle outer-corner broadcast lens vignette (zero across central 80%, <= 3% at extreme corners) */
+  const lens = screenUV.sub(0.5).mul(vec2(1.06, 1.0));
+  const vig = float(1).sub(smoothstep(0.62, 1.0, lens.length()).mul(0.03));
+  const graded = vibrantP.mul(vig);
+  return graded.mul(graded);
+});
+
 export const ditheredAcesToneMapping = Fn(([colour, exposure]) => {
-  const encoded = acesFilmicToneMapping(colour, exposure).sqrt()
+  const graded = broadcastGrade(acesFilmicToneMapping(colour, exposure));
+  const encoded = graded.sqrt()
     .add(interleavedGradientNoise(screenCoordinate.xy).sub(0.5).mul(DITHER_STEP)).max(0);
   return encoded.mul(encoded);
 });

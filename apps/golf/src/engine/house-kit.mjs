@@ -16,9 +16,11 @@
    The footprint is never moved or changed: the plan reads it and the walls stand
    on it. `?houses=before` draws every house as it was. */
 import * as THREE from 'three/webgpu';
-import { attribute, float, mix, normalWorld, positionWorld, smoothstep, vec3, vec4, vertexColor } from 'three/tsl';
+import { attribute, cameraPosition, color, float, floor, fract, mix, normalize, normalWorld, positionWorld, pow, saturate, sin, smoothstep, vec2, vec3, vec4, vertexColor } from 'three/tsl';
 import { inspectBuildingGlb } from './authored-buildings.mjs';
 import { BUILDING_PAINT } from './building-paint.mjs';
+import { foliageLight } from './ghibli-foliage-material.mjs';
+import { paintedWet } from './painted-world-lighting.mjs';
 import { snowOnRoof } from './snow.mjs';
 
 export const HOUSE_KIT_ASSET = Object.freeze({
@@ -956,7 +958,7 @@ export function partMatrix(p, out = new THREE.Matrix4()) {
     0, 0, 0, 1);
 }
 
-const ROUGHNESS = { wall: 0.86, trim: 0.62, roof: 0.72, accent: 0.5, fixed: 0.7, glass: 0.06 };
+const ROUGHNESS = { wall: 0.86, trim: 0.56, roof: 0.64, accent: 0.44, fixed: 0.64, glass: 0.06 };
 
 /* the share of its colour a surface keeps at its foot, as wallFootColour reckons it */
 function footFactor(shade) {
@@ -981,8 +983,21 @@ export function buildHouseKitMeshes(kit, placements, { wallFoot = true, snow = f
     let node = vec4(colour, 1);
     if (wallFoot) node = node.mul(vec4(vec3(footFactor(shade)), 1));
     if (snow) node = snowOnRoof(node, normalWorld);
-    const m = new THREE.MeshStandardNodeMaterial({ roughness: ROUGHNESS[channel], metalness: channel === 'glass' ? 0.0 : 0.0 });
+    const m = new THREE.MeshStandardNodeMaterial({ roughness: ROUGHNESS[channel], metalness: channel === 'glass' ? 0.14 : 0.0 });
     m.colorNode = node;
+    if (channel === 'glass') {
+      /* Architectural window glass: crisp Fresnel sky sheen + subtle warm interior glow at twilight/dusk */
+      const V = normalize(cameraPosition.sub(positionWorld));
+      const fres = pow(float(1).sub(saturate(normalize(normalWorld).dot(V).abs())), 3.5);
+      const skyTint = color(0x8aa8c6).mul(fres.mul(0.28)).mul(foliageLight.r.max(0.35));
+      const winCell = floor(positionWorld.mul(vec3(0.45, 0.35, 0.45)));
+      const winSeed = fract(sin(winCell.x.mul(12.9898).add(winCell.y.mul(78.233)).add(winCell.z.mul(37.719))).mul(43758.5453));
+      const litRoom = smoothstep(0.32, 0.78, winSeed);
+      const twilight = smoothstep(0.84, 0.46, foliageLight.r);
+      m.emissiveNode = skyTint.add(color(0xffc978).mul(litRoom.mul(twilight).mul(0.55)));
+    } else if (channel === 'wall' || channel === 'roof' || channel === 'trim') {
+      m.roughnessNode = mix(float(ROUGHNESS[channel]), float(ROUGHNESS[channel] * 0.56), paintedWet);
+    }
     m.name = `house-kit-${channel}`;
     return (materials[channel] = m);
   };

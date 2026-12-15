@@ -30,12 +30,12 @@ describe('the water from above', () => {
       expect(k.g).toBeGreaterThan(k.r);
     }
     /* deepest under a high sun, lightest where a low sun lights level ground little
-       (the lights audit lowered noon's sun and lifted golden hour's shade: 0.673 and 0.852 before) */
-    expect(lum(deepest('noon'))).toBeCloseTo(0.683, 2);
-    expect(lum(deepest('golden'))).toBeCloseTo(0.849, 2);
-    expect(lum(deepest('host'))).toBeCloseTo(0.903, 2);
-    expect(lum(deepest('dawn'))).toBeGreaterThan(0.95);
-    expect(lum(deepest('midnight'))).toBeGreaterThan(0.95);
+       (the graphics pass of 14 December deepened the lights' shade: 0.683, 0.849 and 0.903 before) */
+    expect(lum(deepest('noon'))).toBeCloseTo(0.574, 2);
+    expect(lum(deepest('golden'))).toBeCloseTo(0.788, 2);
+    expect(lum(deepest('host'))).toBeCloseTo(0.813, 2);
+    expect(lum(deepest('dawn'))).toBeGreaterThan(0.92);
+    expect(lum(deepest('midnight'))).toBeGreaterThan(0.94);
   });
 
   it('reckons the share from the lights as three lights level ground', () => {

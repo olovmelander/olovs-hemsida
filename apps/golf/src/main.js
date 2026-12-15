@@ -125,11 +125,11 @@ import { createSunShadowFilter, GRID_SHADOW_TAPS } from './engine/sun-shadow.mjs
 import { createShadowTint, shadowTintFor, sunUnderClouds } from './engine/shadow-tint.mjs';
 import { treeTint, vistaTint } from './engine/stand-tint.mjs';
 import { groundReliefBytes } from './engine/ground-relief.mjs';
-import { createAir, stepAir, applyAir, swayOnWind, treeSwing, reedSwing, skyDrift, lightWind, windSway as airSway } from './engine/one-wind.mjs';
+import { createAir, stepAir, applyAir, swayOnWind, treeSwing, reedSwing, skyDrift, lightWind, windSway as airSway, pinSwayClock } from './engine/one-wind.mjs';
 import { createCloudShadow } from './engine/cloud-shadow.mjs';
 import { setNordicWaterPreset, waterSun, waterSkyGlow, waterTreeLine, createWaterMotion, stepWaterMotion, applyWaterMotion } from './engine/nordic-water.mjs';
 import { GLOW, glowThresholdOf } from './engine/glow.mjs';
-import { BUILDING_PAINT, wallFootColour, groundCache, stampGround, groundModel, roofSlope, roofSnowColour } from './engine/building-paint.mjs';
+import { BUILDING_PAINT, wallFootColour, groundCache, stampGround, groundModel, roofSlope, roofSnowColour, applyBuildingSurface } from './engine/building-paint.mjs';
 import { houseKitAllowed, loadHouseKit, buildHouseKitMeshes, classifyBuilding, housePalette, planHouse, seedOf, ringArea as houseArea, inside as insideRing, nearestRoadDirection, measuredRoofs, measuredRoofFor, measuredRoofsAllowed, PARTS_REACH, partAt, allPartsEverywhere, orientedBox, genericHouseTag, blockCompany } from './engine/house-kit.mjs';
 import { waterShading } from './engine/water-shading.mjs';
 import { createWaterReflection } from './engine/water-reflection.mjs';
@@ -157,7 +157,7 @@ import { createButterflies } from './engine/butterflies.mjs';
 import { createFallingLeaves } from './engine/falling-leaves.mjs';
 import { createRain } from './engine/rain.mjs';
 import { puffyBushGeometry, roundedStoneGeometry, woodlandShrubGeometry } from './engine/cover-shapes.mjs';
-import { rockStoneMeshes } from './engine/rock-stones-mesh.mjs';
+import { createNordicGraniteMaterial, rockStoneMeshes } from './engine/rock-stones-mesh.mjs';
 import { cirrusFor } from './engine/painted-sky.mjs';
 import { guardParallelCompile } from './engine/webgl-compile-guard.mjs';
 import { warmFramePipelines } from './engine/warm-pipelines.mjs';
@@ -233,6 +233,8 @@ const cloudMapReady = new URLSearchParams(location.search).get('cloudlight') ===
 });
 const surfaceDebugMode = requestedSurfaceDebugMode(location.search);
 const time = DET ? float(3.25) : __liveTime;
+/* and the plants' sway on the one wind (engine/one-wind.mjs), so a frame and its repeat agree */
+if (DET) pinSwayClock(time);
 
 /* The pin flag's cloth, baked in Blender (engine/flag-cloth.mjs): asked for
    here so the download overlaps the boot, awaited where the flags are built.
@@ -346,7 +348,8 @@ const COURSE_SOURCE_REVISION = __COURSE_SOURCE_REVISIONS__[CMETA.slug] ?? null;
 // course, camera and normal rendering pipeline with ?playerArt=0.
 const PLAYER_ART_PILOT = ['norrfallsviken', 'bro-hof-stadium'].includes(CMETA.slug)
   && new URLSearchParams(location.search).get('playerArt') !== '0';
-const surfaceMaterialsReady = PLAYER_ART_PILOT && new URLSearchParams(location.search).get('turf') !== 'painted'
+const surfaceMaterialsReady = new URLSearchParams(location.search).get('playerArt') !== '0'
+  && new URLSearchParams(location.search).get('turf') !== 'painted'
   ? import('./engine/course-surface-materials.mjs').then(module => module.loadCourseSurfaceMaterials()).catch(error => {
     console.warn('Playing-height surface materials:', error.message);
     return null;
@@ -514,7 +517,8 @@ const M = MODEL;
 /* ?waterislands=0: the pack's islands are dropped here, before any reader sees them */
 if (!WATER_ISLANDS_ON) for (const w of M.water || []) delete w.innerRings;
 const bridgeReliefReady = M.infra.bridges?.length ? loadBridgeRelief().catch(() => null) : null;
-const bankGraniteReady = PLAYER_ART_PILOT && M.infra.bulkheads?.some(wall => wall.kind === 'stone')
+const bankGraniteReady = new URLSearchParams(location.search).get('playerArt') !== '0'
+  && M.infra.bulkheads?.some(wall => wall.kind === 'stone')
   ? loadBankGranite().catch(() => null) : null;
 // Source corrections precede every consumer of the inherited pack, including
 // the atlas, tint, natural-ground classifier and measured-tree exclusions.
@@ -2197,6 +2201,7 @@ const startGhibliLoad = async () => {
       /* low quality -- every phone -- keeps its models and leaf colours and leaves out the relief:
          7.3 MB of maps, fifteen textures and their per-pixel normals. ?treerelief=1 is the before */
       relief: !LOWQ || new URLSearchParams(location.search).get('treerelief') === '1',
+      lowQuality: LOWQ,
       bandTier: TREE_BANDS ? 'full' : null,
       /* ?crowndepth=0 is the before: every card of a crown one flat colour */
       crownDepth: new URLSearchParams(location.search).get('crowndepth') !== '0',
@@ -5439,9 +5444,11 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
       const mat = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide, roughness: 0.9, metalness: 0 });
       {
         const V = normalize(cameraPosition.sub(positionWorld));
-        const lit = pow(saturate(V.dot(uSun.negate())), 2.2).mul(0.7).mul(uSunThrough).mul(SUNLIT ?? 1);
-        const tall = saturate(LOCAL_HEIGHT.div(2.1)).mul(0.7);
-        mat.colorNode = mix(color(0x53583a), uReedC, tall).mul(float(1).add(lit));
+        const lit = pow(saturate(V.dot(uSun.negate())), 2.2).mul(0.85).mul(uSunThrough).mul(SUNLIT ?? 1);
+        const hFrac = saturate(LOCAL_HEIGHT.div(2.1));
+        const midStalk = mix(color(0x2d3a22), color(0x5d6e39), smoothstep(0.0, 0.55, hFrac));
+        const plume = mix(midStalk, uReedC, smoothstep(0.50, 0.96, hFrac));
+        mat.colorNode = plume.mul(float(1).add(lit));
         if (COVER_LIGHT_ON) mat.normalNode = seenBladeNormal();
 
         /* GPU vertex sway for water reeds */
@@ -7202,18 +7209,21 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
     tuftMat.colorNode = COVER_COLOUR_ON ? grassCover(tuftGraded) : tuftGraded;
     if (COVER_LIGHT_ON) tuftMat.normalNode = seenBladeNormal();
   }
-  const bushMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0, flatShading: !COVER_SHAPES_ON });
+  const bushMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, flatShading: !COVER_SHAPES_ON });
   {
     const leaf = texture(DETAIL, positionWorld.xz.mul(0.017)).g;
-    bushMat.colorNode = mix(color(PAINTED_SCENERY.bush[0]),
-      mix(color(PAINTED_SCENERY.bush[1]), color(0xb8894c), uAutumn), COVER_COLOUR_ON ? leaf.mul(COVER_TUNED_SHARE) : leaf);
+    const V = normalize(cameraPosition.sub(positionWorld));
+    const bushBack = pow(saturate(V.dot(uSun.negate())), 2.5).mul(0.52).mul(uSunThrough).mul(SUNLIT ?? 1);
+    const crownGrad = mix(float(0.46), float(1.10), smoothstep(0.0, 0.62, LOCAL_HEIGHT));
+    const bushBase = mix(color(PAINTED_SCENERY.bush[0]),
+      mix(color(PAINTED_SCENERY.bush[1]), color(0xb87e3c), uAutumn), COVER_COLOUR_ON ? leaf.mul(COVER_TUNED_SHARE) : leaf);
+    bushMat.colorNode = bushBase.mul(crownGrad).mul(float(1).add(bushBack));
     if (shrubSprigs) shadeShrubSprigs(bushMat, shrubSprigs, CROWN_COVERAGE_ON);
   }
   /* a reviewed ground's photographed stone (Johannesberg), where it has one */
   const reviewedStone = SCENERY?.groundAppearance?.palette?.rock;
   const stoneColour = COVER_COLOUR_ON && reviewedStone !== undefined ? reviewedStone : PAINTED_SCENERY.stone;
-  const stoneMat = new THREE.MeshStandardNodeMaterial({
-    color: new THREE.Color(stoneColour), roughness: 0.86, metalness: 0, flatShading: !COVER_SHAPES_ON });
+  const stoneMat = createNordicGraniteMaterial(DETAIL, { baseColor: stoneColour, flatShading: !COVER_SHAPES_ON });
 
   /* the tour turf draws no tussocks or edge tufts: from the tee they read as tall spikes (owner, 3 November);
      the plantings are still made, so the prepared scatter is unchanged. ?turf=painted draws them */
@@ -7254,9 +7264,7 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
   const ROCK_STONES_ON = new URLSearchParams(location.search).get('rockstones') !== '0';
   stats.rockStones = { on: ROCK_STONES_ON, packed: M.rock?.stones?.length ?? 0, stones: 0, draws: 0, unseated: 0 };
   if (ROCK_STONES_ON && M.rock?.stones?.length) {
-    const granite = new THREE.MeshStandardNodeMaterial({ roughness: 0.92, metalness: 0, flatShading: true });
-    /* each stone's own colour (its instance colour), mottled as lichen mottles granite */
-    granite.colorNode = mix(color(0xc9c7c0), color(0xffffff), texture(DETAIL, positionWorld.xz.mul(0.35)).g);
+    const granite = createNordicGraniteMaterial(DETAIL, { baseColor: 0xffffff, flatShading: true });
     const { meshes, stones, unseated } = rockStoneMeshes(M.rock.stones, terrainH, granite);
     for (const mesh of meshes) { scene.add(mesh); stats.draws++; }
     Object.assign(stats.rockStones, { stones, draws: meshes.length, unseated });
@@ -7944,7 +7952,7 @@ const teeMarkerGeometry = TEE_MARKER_BEFORE ? new THREE.SphereGeometry(0.13, 8, 
 })();
 instancedFurniture(teeMarkerGeometry,
   new THREE.MeshStandardNodeMaterial(TEE_MARKER_BEFORE ? { color: new THREE.Color(0xffffff), roughness: 0.45, metalness: 0.15 }
-    : { color: 0xffffff, vertexColors: !!hardware, roughness: 0.49 }), FURN.markers, { cast: true, colour: true, into: flagGroup, tag: 'markers' });
+    : { color: 0xffffff, vertexColors: !!hardware, roughness: 0.34, metalness: 0.04 }), FURN.markers, { cast: true, colour: true, into: flagGroup, tag: 'markers' });
 if (FURNITURE_SHADOW) addFootContacts(flagGroup, FURN.markers, 0.18, meshH, DEPTH_SIGN);
 
 /* Mapped OSM point identities, anchored to their source coordinates. Generic
@@ -8682,6 +8690,7 @@ if (M.infra.objectPlacement === 'mapped-only') {
     stats.buildingPaint.stampMs += performance.now() - started;
     buildingMaterial.colorNode = wallFootColour(BUILDING_PAINT.foot.batch);
   }
+  if (!LOWQ) applyBuildingSurface(buildingMaterial, DETAIL);
   /* winter's snow on the roofs, over the batch's vertex colours, which it takes in itself (engine/building-paint.mjs) */
   if (SNOW_ON) {
     buildingMaterial.colorNode = roofSnowColour(buildingMaterial.colorNode ?? materialColor, { vertexColours: true });

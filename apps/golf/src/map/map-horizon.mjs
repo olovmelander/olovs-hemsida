@@ -29,7 +29,7 @@ export function bakeHillShade({ node, sun, heightAt, exaggeration, ceiling }) {
   /* A dawn sun would put the whole course in shade, and a map that dark shows
      nothing: shadows are cast as if it stood no lower than an evening sun. */
   const dx = sun[0] / across, dz = sun[2] / across, climb = Math.max(sun[1] / across, LOWEST_CLIMB);
-  const first = Math.max(FIRST_STEP_METRES, node.spacing * 4);
+  const first = Math.max(FIRST_STEP_METRES, node.spacing * 2);
   const tall = exaggeration * SHADOW_REACH, top = ceiling * SHADOW_REACH;
   for (let j = 0; j < SHADE_SIZE; j++) for (let i = 0; i < SHADE_SIZE; i++) {
     const x = node.x0 + i / (SHADE_SIZE - 1) * node.size, z = node.z0 + j / (SHADE_SIZE - 1) * node.size;

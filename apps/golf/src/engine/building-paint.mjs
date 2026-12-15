@@ -14,12 +14,13 @@
      and lightens in a band along its ridge, baked into the vertex colours.
    The distant town is left as it is: a kilometre of haze would take it all. */
 import { BufferAttribute } from 'three/webgpu';
-import { float, materialColor, mix, normalWorld, positionWorld, smoothstep, attribute, vec3, vec4, vertexColor } from 'three/tsl';
+import { abs, cos, cross, dFdx, dFdy, dot, float, fwidth, materialColor, mix, normalView, normalWorld, positionView, positionWorld, sign, sin, smoothstep, attribute, texture, vec2, vec3, vec4, vertexColor, normalize } from 'three/tsl';
+import { paintedWet } from './painted-world-lighting.mjs';
 import { snowOnRoof, snowDrawn } from './snow.mjs';
 
 export const BUILDING_PAINT = Object.freeze({
   /* the wall's foot: this share of its colour at the ground line, all of it this high above */
-  foot: { batch: { floor: 0.72, metres: 0.9 }, model: { floor: 0.84, metres: 0.55 } },
+  foot: { batch: { floor: 0.64, metres: 1.0 }, model: { floor: 0.76, metres: 0.62 } },
   /* a wall is steep: its foot fades out as |normal.y| rises through these */
   steep: [0.5, 0.8],
   /* a roof slope: this share of its colour at the eaves; a band this share of the slope along the ridge, lit to this */
@@ -52,6 +53,53 @@ export function wallFootColour(shade) {
     `vertexColours` they are taken in here first, and the caller turns the material's own pass off. */
 export function roofSnowColour(colour, { vertexColours = false } = {}) {
   return snowOnRoof(vertexColours ? colour.mul(vec4(vertexColor().rgb, 1)) : colour, normalWorld);
+}
+
+/** Procedural Nordic building patina and micro-relief (vertical board-and-batten wall siding,
+    pitched roof standing seams & tile courses, weathering grain, screen-derivative bump, and
+    rain-wet darkening/sheen). Zero extra geometry or vertex attributes; fades cleanly via fwidth. */
+export function applyBuildingSurface(material, detail = null) {
+  const N = normalize(normalWorld);
+  const wp = positionWorld;
+  const wallMask = float(1).sub(smoothstep(0.45, 0.78, N.y.abs()));
+  const roofMask = smoothstep(0.32, 0.72, N.y);
+  const wallT = normalize(vec2(N.z.negate(), N.x).add(vec2(1e-5, 0)));
+  const wallU = wp.xz.dot(wallT);
+  /* Vertical Nordic timber board-and-batten siding (~18 cm spacing) */
+  const plankPhase = wallU.mul(2 * Math.PI / 0.18);
+  const plankAA = float(1).sub(smoothstep(0.55, 2.2, fwidth(plankPhase)));
+  const plankGroove = smoothstep(-0.92, -0.45, cos(plankPhase)).mul(plankAA);
+  const plankHeight = sin(plankPhase).mul(plankAA).mul(0.0055).mul(wallMask);
+  /* Pitched roof standing seams (~36 cm) and horizontal tile courses (~28 cm) */
+  const ribPhase = wallU.mul(2 * Math.PI / 0.36);
+  const coursePhase = wp.y.mul(2 * Math.PI / 0.28);
+  const ribAA = float(1).sub(smoothstep(0.55, 2.2, fwidth(ribPhase)));
+  const courseAA = float(1).sub(smoothstep(0.55, 2.2, fwidth(coursePhase)));
+  const roofWave = sin(ribPhase).mul(ribAA).mul(0.55).add(sin(coursePhase).mul(courseAA).mul(0.45));
+  const roofHeight = roofWave.mul(0.007).mul(roofMask);
+  /* Weathered paint / timber / slate grain */
+  const grain = detail
+    ? texture(detail, vec2(wallU.add(wp.x.mul(0.27)), wp.y.add(wp.z.mul(0.27))).mul(0.24)).g.sub(0.5)
+    : float(0);
+  const wallTone = mix(float(0.92), float(1.02), plankGroove).add(grain.mul(0.11));
+  const roofTone = float(1).add(roofWave.mul(0.055)).add(grain.mul(0.14));
+  const surfaceShade = float(1)
+    .mul(mix(float(1), wallTone, wallMask))
+    .mul(mix(float(1), roofTone, roofMask))
+    .mul(mix(float(1), float(0.84), paintedWet));
+  const base = material.colorNode ?? materialColor;
+  material.colorNode = base.mul(vec4(vec3(surfaceShade), 1));
+  const dryRough = mix(mix(float(0.84), float(0.88), wallMask), float(0.62), roofMask).add(grain.mul(0.12)).clamp(0.42, 0.96);
+  material.roughnessNode = mix(dryRough, dryRough.mul(0.54).clamp(0.22, 0.65), paintedWet);
+  /* Screen-space Mikkelsen bump for grazing sunlight across siding & roof seams */
+  const h = plankHeight.add(roofHeight).add(grain.mul(0.0025));
+  const dpdx = dFdx(positionView), dpdy = dFdy(positionView);
+  const nv = normalize(normalView);
+  const r1 = cross(dpdy, nv), r2 = cross(nv, dpdx);
+  const det = dot(dpdx, r1);
+  const grad = r1.mul(dFdx(h)).add(r2.mul(dFdy(h))).mul(sign(det));
+  material.normalNode = normalize(abs(det).max(1e-12).mul(nv).sub(grad));
+  return material;
 }
 
 /** A ground sampler that reads each small cell once: vertices crowd the same spots. */

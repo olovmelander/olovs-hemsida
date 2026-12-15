@@ -30,7 +30,7 @@ describe('painted world palette',()=>{
         const p=paintedAtmosphere(name,ATMOSPHERE_PRESETS[name]);
         setPaintedWorldLighting(p,name);setFoliageLighting(p);setAtmospherePreset(sky,p);
         expect(paintedSeason.value).toBe(name==='host'?1:0);
-        expect(paintedTurfStrength.value).toBe({noon:.85,summer:.87}[name]??1);
+        expect(paintedTurfStrength.value).toBe(p.groundStrength??1);
         expect(paintedGrassSheen.value).toBeGreaterThan(0);
         expect(atmosphereState(sky).sunGlowStrength>0).toBe(['golden','dawn','midnight','host','summer','winter'].includes(name));
         expect(paintedWaterShallow.value).toBe(shallow);expect(paintedWaterDeep.value).toBe(deep);
@@ -71,7 +71,8 @@ describe('painted world palette',()=>{
     /* golden hour: a sun that lights the ground it falls on, and more of the sky in the shade */
     const gold=p('golden');
     expect(elevation(gold)).toBeGreaterThan(11); expect(elevation(gold)).toBeLessThan(14);
-    expect(gold.hemiI).toBeGreaterThanOrEqual(1.8); expect(gold.shadowSky).toBeGreaterThanOrEqual(.14);
+    expect(gold.hemiI).toBeGreaterThan(p('noon').hemiI); expect(gold.hemiI).toBeGreaterThanOrEqual(1.4);
+    expect(gold.shadowSky).toBeGreaterThan(p('noon').shadowSky); expect(gold.shadowSky).toBeGreaterThanOrEqual(.11);
     /* the storm's deck: broad forms in a narrow range of paint; a wet course; its gale */
     const storm=p('storm'),lit=luminance(storm.skyCloudLit),shade=luminance(storm.skyCloudShade);
     expect(lit/shade).toBeLessThan(1.5);

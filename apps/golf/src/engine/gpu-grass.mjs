@@ -51,8 +51,8 @@ export const GPU_GRASS = Object.freeze({
   /* each ring's blades this much wider than the ring's inside it: fewer but wider with distance */
   widen: 1.55,
   /* a blade is whole to `fadeFrom` of its class's fade distance and gone by it, metres */
-  fadeMetres: Object.freeze({ [SURFACE.ROUGH]: 62, [SURFACE.SEMI]: 40, [SURFACE.HEATH]: 55, [SURFACE.WETLAND]: 60,
-    [SURFACE.FAIRWAY]: 7.5, [SURFACE.TEE]: 7, [SURFACE.FRINGE]: 7, [SURFACE.GREEN]: 6 }),
+  fadeMetres: Object.freeze({ [SURFACE.ROUGH]: 62, [SURFACE.SEMI]: 42, [SURFACE.HEATH]: 56, [SURFACE.WETLAND]: 60,
+    [SURFACE.FAIRWAY]: 8, [SURFACE.TEE]: 8, [SURFACE.FRINGE]: 7.5, [SURFACE.GREEN]: 6.5 }),
   fadeFrom: 0.5,
   /* a blade is never narrower than this many pixels: sub-pixel far blades flickered (1080p against a 4K render
      scaled down); the rings' 0.9 */
@@ -62,9 +62,9 @@ export const GPU_GRASS = Object.freeze({
   mownLean: Object.freeze([0.35, 0.55]),
   /* the share of the candidates the mown turf keeps: dense laid blades a pixel wide flickered under the
      temporal AA's jitter (frame-to-frame difference over the tee, reduced motion) */
-  mownKeep: 0.34,
-  /* a mown blade's root and tip tones against the ground's colour (the wild grass's 0.42 and 1.22) */
-  mownRoot: 0.9, mownTip: 1.1,
+  mownKeep: 0.44,
+  /* a mown blade's root and tip tones against the ground's colour (the wild grass's 0.36 and 1.28) */
+  mownRoot: 0.86, mownTip: 1.14,
   /* the mowing's passes, metres a pass (ground-material-core.mjs MOW_BAND_METRES) */
   passMetres: Object.freeze({ fairway: 3.2, green: 1.1, tee: 1.1 }),
   /* the far blades' normal leans to the ground's and their gloss goes, between these distances */
