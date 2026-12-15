@@ -102,8 +102,10 @@ export const COURSE_MODEL_SHA256 = Object.freeze({
      johannesbergbuild/mapping/pin-registries.mjs; the frame and every played surface are unchanged. */
   johannesberg: 'f16a4548f9436a3a4930f1cd46a83fbb933430abee8f70f877f4ece0a5ef9b8f',
   'johannesberg-9': '3be9e54e56a30c34b4adc506d848cf6377b709ae7a67ffac2ddfc2dc0e0c11d4',
-  veckefjarden: 'a421b7d8c59b12869ec5f0f48b7c17a5a8223ff6154656e9e3e4e2d7f775bd3d',
-  'veckefjarden-korthalsbanan': '155a87b7c81cecc4c8c40ba68c5c5a3b989d653b19c2b704001de45f7783effc',
+  /* 2026-12-15: the club model's car park, entrance and range-apron sheets drawn by the course's own ground
+     instead (geobuild/reconcile.mjs CAMPUS_GROUND, no ground plates); the frame and every played surface are unchanged. */
+  veckefjarden: '34699a5400c6f4c3c053a0963afa048981aa177c02e4c1f1616e331ae72a6c3c',
+  'veckefjarden-korthalsbanan': '06c0370bc45ca91518af3525b824dc4f515c1b6bc05be78ff78bffed64a01cb7',
 });
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

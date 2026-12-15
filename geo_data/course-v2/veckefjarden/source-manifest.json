@@ -693,7 +693,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "geobuild/course-model.json",
-      "sha256": "8a74378cd2b6727ac7b37f6bb7ace25a2db562d56eae3f317a4db2c70bb89d30",
+      "sha256": "51d9500d6fb0383f73ea13fb4d77c423dd978e1e090401b93abf319488fd8653",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -819,7 +819,7 @@
       "id": "legacy-short-course-model",
       "kind": "composite",
       "path": "veckefjardenkortbuild/course-model.json",
-      "sha256": "0dcf7a83633456b38e14cbc9092bb06360e1c4a22c8eda5e8d6d920776882f5a",
+      "sha256": "e20b1d18f44ca0c97e37cb5a6ba4edc94bb43fb5a1ccbba524a9c91193c688e3",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -861,7 +861,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/veckefjarden/migration/course-model.epsg3006.json",
-      "sha256": "a421b7d8c59b12869ec5f0f48b7c17a5a8223ff6154656e9e3e4e2d7f775bd3d",
+      "sha256": "34699a5400c6f4c3c053a0963afa048981aa177c02e4c1f1616e331ae72a6c3c",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -892,7 +892,7 @@
       "id": "migration-short-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/veckefjarden/migration/short-course-model.epsg3006.json",
-      "sha256": "155a87b7c81cecc4c8c40ba68c5c5a3b989d653b19c2b704001de45f7783effc",
+      "sha256": "06c0370bc45ca91518af3525b824dc4f515c1b6bc05be78ff78bffed64a01cb7",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -922,7 +922,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/veckefjarden/migration/residual-report.json",
-      "sha256": "c6f8aa3d77f307e2629f4b3e3ab7046cfb51199e666fd0dd18ec23c38ed24ee8",
+      "sha256": "1105a6f7b9e19e0ec150dead99572e105d0a9f9cde570d54cb2bf2aec3f5a8f9",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
