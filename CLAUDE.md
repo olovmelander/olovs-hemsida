@@ -326,6 +326,22 @@ land cover's WATER class is a colour verdict: never paint from it. See
   compiled byte for byte as before. Both modes stand the stones from `engine/rock-stones.mjs` (Detaljerad 3D's
   instances in `rock-stones-mesh.mjs`, Lätt 3D's faces in its houses' batch; `rock-stones.test.mjs` holds them
   equal; `?rockstones=0`). The rebuild's `rock` step runs it. See [the rock tracing](docs/rock-tracing-2026-12-14.md).
+- The hard ground round the club (its yards, car parks, terraces and the ways through them) is traced from the
+  newest leaf-on photo and the laser (`tools/hard-ground-trace.mjs`, owner request, 14 December: "the ground around
+  the clubhouse and parkinglots look quite off"), whatever builder made the ground:
+  - only round the club: its buildings, practice ground and car parks, and 150 m along each mapped way from there;
+  - bare by the ground's own turf and ways, read apart in shade; not warm (soil, sand, heaps), but a gravel road in its
+    own band is hard whatever its colour, as is tan gravel or paving the looks found (`warmHard`); open to the sky by
+    the laser; never on ground mapped as something else;
+  - mapped ways moved onto the photo's; each yard and corridor one material, asphalt or gravel, by its own sunlit tone;
+  - car parks are decisions (`parking` in `hard-ground/hard-ground-decisions.json`, a point in the yard or a ring), as
+    are a leaning roof or a lawn the photo misleads on (`notHard`): reading each parked car or each roof's lean off the
+    photo was tried and failed.
+
+  The record (`geo_data/course-v2/<ground>/hard-ground/traced-hard-ground.json`) is looked at and blind-reviewed as
+  rings are (the `ring-reviewer` agent; its doubts bind), then written into each builder model (`--apply --write`:
+  hardstanding, parking and ways, with a stamp that takes it out again), where both modes already draw it. The
+  rebuild's `hard-ground` step runs it, before the stages. See [the hard-ground tracing](docs/hard-ground-tracing-2026-12-14.md).
 - `tools/gpu-pass.mjs` bakes
   prepared data and runs the GPU checks in one sitting (`--only <slugs>` for some courses);
   take pictures before it. Since 27 November each course's prepared data answers to its own

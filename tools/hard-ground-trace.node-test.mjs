@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { applyHardGround, hardGroundDecisionsOf, hardGroundDecisionsPath, hardGroundLooked, hardGroundPath, hardGroundProblems, PROV, sheetsToLookAt, unapplied } from './hard-ground-trace.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const GROUNDS = path.join(ROOT, 'geo_data/course-v2');
+
+/* a builder's ground: two car parks, a road and a path, and a mapped yard of its own */
+const builder = () => ({
+  scenery: { mappedFeatures: [{ id: 'yard', kind: 'hardstanding', material: 'gravel', rings: [[[50, 50], [60, 50], [60, 60]]] }] },
+  infra: {
+    parking: [{ id: 'lawn-lot', ring: [[0, 0], [10, 0], [10, 10], [0, 10]] }, { id: 'far-lot', ring: [[90, 90], [99, 90], [99, 99]] }],
+    roads: [{ id: 'r1', kind: 'service', line: [[0, 0], [40, 0]], surface: 'asphalt' }],
+    paths: [{ id: 'p1', kind: 'footway', line: [[0, 5], [20, 5]] }],
+  },
+});
+const layout = (shift = 0) => ({
+  areas: [{ id: 'g-hard-001', material: 'gravel', rings: [[[shift, 0], [30, 0], [30, 20], [0, 20]]] }],
+  parking: [{ id: 'hotel-car-park', ring: [[2, 2], [12, 2], [12, 9]], surface: 'gravel' }],
+  replacedParking: ['parking:lawn-lot'],
+  ways: [{ key: 'roads:r1', line: [[0, 1 + shift], [40, 1]], surface: 'gravel' }, { key: 'paths:p1', line: null, surface: 'gravel' }],
+});
+
+test('the trace is drawn as hardstanding, car parks and ways, and the builder keeps what it does not replace', () => {
+  const model = builder();
+  const out = applyHardGround(model, layout(), 'stamp-1');
+  assert.deepEqual(out.infra.parking.map(lot => lot.id), ['far-lot', 'hotel-car-park'], 'the replaced car park goes, the other stays');
+  assert.equal(out.infra.parking[1].prov, PROV);
+  assert.deepEqual(out.scenery.mappedFeatures.map(f => f.id), ['yard', 'g-hard-001'], "the builder's own yard is kept");
+  assert.deepEqual(out.infra.roads[0].line, [[0, 1], [40, 1]], 'a moved way takes its line');
+  assert.equal(out.infra.roads[0].surface, 'gravel', 'and its read surface');
+  assert.deepEqual(out.infra.paths[0].line, [[0, 5], [20, 5]], 'a way only resurfaced keeps its line');
+  assert.equal(out.infra.paths[0].surface, 'gravel');
+  assert.equal(out.hardGroundTrace.id, 'stamp-1');
+  assert.deepEqual(model, builder(), 'the builder model passed in is not changed');
+});
+
+test('taken back, a model is its builder\'s again; applied again, or after a new trace, it starts from there', () => {
+  const model = builder();
+  const once = applyHardGround(model, layout(), 'stamp-1');
+  assert.deepEqual(unapplied(once), model, 'every car park at its place, every line and surface as it was, no traced feature');
+  assert.deepEqual(applyHardGround(once, layout(), 'stamp-1'), once, 'applying twice is applying once');
+  assert.deepEqual(applyHardGround(once, layout(1), 'stamp-2'), applyHardGround(model, layout(1), 'stamp-2'), 'a new trace replaces the old one');
+  const bare = builder(); delete bare.scenery.mappedFeatures;
+  assert.deepEqual(unapplied(applyHardGround(bare, layout(), 's')), bare, 'a model that had no mapped features has none again');
+});
+
+test('a record is applied only once both looks have seen every sheet as it is', () => {
+  const sheets = [{ id: 't0_0', signature: 'a'.repeat(64) }, { id: 't128_0', signature: 'b'.repeat(64) }];
+  const seen = Object.fromEntries(sheets.map(s => [s.id, s.signature]));
+  assert.equal(hardGroundLooked({ sheets }), false, 'no look');
+  assert.equal(hardGroundLooked({ sheets, look: { sheets: seen } }), false, 'no blind look');
+  assert.equal(hardGroundLooked({ sheets, look: { sheets: seen }, second: { seen: { ...seen, t128_0: 'c'.repeat(64) } } }), false, 'a sheet the blind look saw otherwise');
+  assert.equal(hardGroundLooked({ sheets, look: { sheets: seen }, second: { seen } }), true);
+  assert.deepEqual(sheetsToLookAt({ sheets: [...sheets, { id: 't256_0', signature: 'd'.repeat(64) }] }, { sheets: seen }), ['t256_0'], 'a new sheet asks for a look; the others do not');
+});
+
+const traced = fs.readdirSync(GROUNDS).filter(g => fs.existsSync(path.join(ROOT, hardGroundPath(g))));
+
+test("every ground's traced hard ground is looked at, its doubts answered, carried by its models and drawn by every pack", () => {
+  assert.deepEqual(traced.flatMap(ground => hardGroundProblems(ground)), [], 'every ground at once');
+});
+
+test("every ground's hard-ground decisions say what they decide and why, and its record was traced with them", () => {
+  for (const ground of fs.readdirSync(GROUNDS).filter(g => fs.existsSync(path.join(ROOT, hardGroundDecisionsPath(g))))) {
+    const decisions = hardGroundDecisionsOf(ground);
+    const ids = ['zone', 'notHard', 'warmHard', 'parking'].flatMap(kind => (decisions[kind] ?? []).map(d => `${kind}:${d.id}`));
+    assert.equal(new Set(ids).size, ids.length, `${ground}: a decision id twice`);
+    const file = path.join(ROOT, hardGroundPath(ground));
+    if (!fs.existsSync(file)) continue;
+    const record = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const kind of ['zone', 'notHard', 'warmHard', 'parking']) {
+      assert.deepEqual(record.decisions?.[kind] ?? [], (decisions[kind] ?? []).map(d => d.id), `${ground}: the record was traced with other ${kind} decisions; trace again`);
+    }
+  }
+});
