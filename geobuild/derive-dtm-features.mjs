@@ -17,7 +17,12 @@
    bunkers to match against) and before reconcile's final pass, which reads what
    it writes. Needs the imagery cache (fetched here) and Chromium for the JPEGs.
 
-     node geobuild/derive-dtm-features.mjs        -> geobuild/dtm-features.json    */
+     node geobuild/derive-dtm-features.mjs        -> geobuild/dtm-features.json
+     node geobuild/derive-dtm-features.mjs --ditches
+                                                  the ditches alone, from the laser alone:
+                                                  the recorded bunkers and decks are kept
+                                                  as they are (the imagery they were read
+                                                  from is a live mosaic that has moved on) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJSON, writeJSON, alongLine } from './lib.mjs';
@@ -31,9 +36,13 @@ const T = loadTerrain('veckefjarden');
 const { hAt } = T;
 console.log(`terrain: ${T.tiles} tiles, ${T.W}x${T.H} at 1 m`);
 const BOX = { x0: -950, z0: -1300, x1: 450, z1: 540 };
-console.log('imagery:', await ensureImagery(BOX.x0, BOX.z0, BOX.x1, BOX.z1));
+const DITCHES_ONLY = process.argv.includes('--ditches');
+const KEPT = DITCHES_ONLY ? readJSON(path.join(ROOT, 'geobuild/dtm-features.json')) : null;
+if (!DITCHES_ONLY) console.log('imagery:', await ensureImagery(BOX.x0, BOX.z0, BOX.x1, BOX.z1));
 
 /* ------------------------------------------------------------------ bunkers */
+const bunkers = DITCHES_ONLY ? KEPT.bunkers : deriveBunkers();
+function deriveBunkers() {
 const sandy = c => c && c[0] > 105 && c[0] >= 0.85 * c[1] && c[2] > 85 && (c[0] + c[1] + c[2]) / 3 > 105;
 const STEP = 0.5;
 const NX = Math.round((BOX.x1 - BOX.x0) / STEP), NZ = Math.round((BOX.z1 - BOX.z0) / STEP);
@@ -94,6 +103,8 @@ for (const [k, c] of extras) {
   log.push(`hole ${c.hole} extra bunker at (${c.c}) ${c.area} m² dish ${c.dish}`);
 }
 console.log(log.join('\n'));
+return bunkers;
+}
 
 /* ------------------------------------------------------------------ ditches */
 const th = blackTopHat(T, 6);
@@ -132,6 +143,45 @@ function snap(a, b) {
 const inWater = (x, z) => m.water.some(w => inRing(x, z, w.ring));
 const ditches = [];
 const nearDitch = line => ditches.some(d => line.reduce((a, p) => a + lineD(p[0], p[1], d.line), 0) / line.length < 10);
+/* A bunker's dish is a hollow, not a channel. The valley filter scores the sand's floor
+   and the green's slope beside it as a valley, and the 4th's and the 17th's traces ran
+   through dry sand, drawn as water in the bunker (owner, 15 December: "Are there water
+   in the bunker or bunker in the water?"; the 2024 photo shows dry sand and no channel
+   at either). No ditch runs more than a metre inside a bunker. */
+const BUNKER_RINGS = [...m.holes.flatMap(h => h.bunkers.map(b => b.ring)), ...(m.scenery.bunkers || []), ...bunkers.map(b => b.ring)].filter(Boolean);
+function inBunker(line) {
+  let len = 0;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let t = 0.25; t < L; t += 0.5) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (BUNKER_RINGS.some(r => inRing(x, z, r))) len += 0.5; }
+  }
+  return len;
+}
+/* the 4th's ditch is the club's ("ett dike till vänster", at the green): the channel
+   that comes south at x -160 and turns south-west along the green's left side, left of
+   the line as the hole plays south-west. It was first taken as the valley crossing the
+   line 22 m short of the green (score 0.35), which is the bunker's dish and the green's
+   front slope; the laser's channel is 0.4-0.8 m deep. Traced between its ends read off
+   the black top-hat. */
+function clubDitch4() {
+  const s4 = snap([-161, 16], [-200, 72]);
+  return { hole: 4, club: 'left-of-green', line: s4.line, kind: 'ditch', meanDepth: s4.meanDepth, crossesAt: null, src: 'dtm', note: 'the club: "ett dike till vänster" at the green -- the channel south and east of the green, traced along its bottom from (-161, 16) to (-200, 72); it never crosses the line' };
+}
+if (DITCHES_ONLY) {
+  /* the recorded ditches keep their ids; only the rules above take any out */
+  for (const [i, d] of KEPT.ditches.entries()) {
+    const id = d.id || `dtm-ditch-${i + 1}`;
+    if (d.hole === 4 && (d.club === 'left-of-green' || /22 m from the green/.test(d.note || ''))) { console.log(`  ${id} (hole 4): replaced by the club's ditch along its own channel`); continue; }
+    const sand = inBunker(d.line);
+    if (sand > 1) { console.log(`  ${id} (hole ${d.hole}): ${sand} m inside a bunker, dropped`); continue; }
+    ditches.push({ id, ...d });
+  }
+  const used = new Set(KEPT.ditches.map((d, i) => d.id || `dtm-ditch-${i + 1}`));
+  const prior = KEPT.ditches.find(d => d.club === 'left-of-green');
+  let n = KEPT.ditches.length + 1; while (used.has(`dtm-ditch-${n}`) && !prior) n++;
+  ditches.push({ id: prior?.id || `dtm-ditch-${n}`, ...clubDitch4() });
+} else deriveDitches();
+function deriveDitches() {
 for (const h of m.holes) {
   const L = h.line; let total = 0; const segs = []; for (let i = 0; i < L.length - 1; i++) { const d = Math.hypot(L[i + 1][0] - L[i][0], L[i + 1][1] - L[i][1]); segs.push(d); total += d; }
   const at = s => { let acc = 0; for (let i = 0; i < segs.length; i++) { if (s <= acc + segs[i]) { const t = (s - acc) / segs[i]; return [L[i][0] + (L[i + 1][0] - L[i][0]) * t, L[i][1] + (L[i + 1][1] - L[i][1]) * t, i]; } acc += segs[i]; } return [L[L.length - 1][0], L[L.length - 1][1], segs.length - 1]; };
@@ -147,10 +197,9 @@ for (const h of m.holes) {
     let sd = 1e9; for (const st of m.streams) if (st.prov !== 'dtm') sd = Math.min(sd, lineD(p.p.x, p.p.z, st.line));
     if (sd < 12) continue;                                             /* OSM already has it */
     /* adopted on a strong valley signature, or on the club's word: the 17th's crossing
-       ditch is a club fact the model lacked */
-    /* the 4th's is the club's too ("till vänster ett dike" at the green): a 99 m valley
-       crossing the line 22 m short of the green, score 0.35, depth 0.32 */
-    const byWord = (h.n === 17 && p.toGreen < 90) || (h.n === 4 && p.toGreen >= 15 && p.toGreen < 40);
+       ditch is a club fact the model lacked (the 4th's runs beside the green and is
+       traced on its own, below) */
+    const byWord = h.n === 17 && p.toGreen < 90;
     if (p.score < 0.4 && !byWord) continue;
     if (Math.hypot(p.p.x - L[0][0], p.p.z - L[0][1]) < 30 || (p.toGreen < 25 && !byWord)) continue;
     if (h.tees.pads.some(q => q.prov === 'osm' && Math.hypot(q.c[0] - p.p.x, q.c[1] - p.p.z) < 10)) continue;
@@ -167,7 +216,7 @@ for (const h of m.holes) {
     let mean = 0; for (const q of run) mean += thAt(q[0], q[1]); mean /= run.length;
     if (mean < 0.3) continue;
     const line = simplify(run, 0.8).map(q => [+q[0].toFixed(1), +q[1].toFixed(1)]);
-    if (nearDitch(line)) continue;
+    if (nearDitch(line) || inBunker(line) > 1) continue;
     ditches.push({ hole: h.n, line, kind: 'ditch', meanDepth: +mean.toFixed(2), crossesAt: p.toGreen, src: 'dtm', note: `crosses the playing line ${p.toGreen} m from the green (valley score ${p.score.toFixed(2)})` });
   }
 }
@@ -189,6 +238,9 @@ const h3 = snap([-53, -23], [-78, 77]);
 ditches.push({ hole: 3, line: h3.line, kind: 'ditch', meanDepth: h3.meanDepth, src: 'dtm', note: 'the club: "ett dike längs den högra" -- traced along the valley bottom right of the 3rd between two points read off the hillshade' });
 const h1 = snap([12.4, -92.7], [45.1, 51.1]);
 ditches.push({ hole: 1, line: h1.line, kind: 'ditch', meanDepth: h1.meanDepth, src: 'dtm', note: 'the club: penalty area right of the 1st "mellan klippgräns och anlagd väg" -- the roadside ditch' });
+ditches.push(clubDitch4());
+ditches.forEach((d, i) => { d.id = `dtm-ditch-${i + 1}`; });
+}
 console.log(`ditches: ${ditches.length}`);
 for (const d of ditches) console.log(`  hole ${d.hole} ${d.crossesAt ? d.crossesAt + ' m to green' : 'along'} depth ${d.meanDepth} (${d.line[0]})->(${d.line.at(-1)})`);
 
@@ -200,8 +252,8 @@ function decks(cx, cz, R) {
   for (const [k] of cells) { if (seen.has(k)) continue; const comp = [], st = [k]; seen.add(k); while (st.length) { const kk = st.pop(); const c = cells.get(kk); comp.push(c); for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nk = `${c[0] + dx},${c[1] + dz}`; if (cells.has(nk) && !seen.has(nk)) { seen.add(nk); st.push(nk); } } } if (comp.length >= 40) { const ring = hull(comp); out.push({ n: comp.length, ring, c: meanPt(ring) }); } }
   return out;
 }
-const deckOut = [];
-for (const h of m.holes) for (const p of h.tees.pads) {
+const deckOut = DITCHES_ONLY ? KEPT.decks : [];
+if (!DITCHES_ONLY) for (const h of m.holes) for (const p of h.tees.pads) {
   if (p.prov !== 'synth' && p.prov !== 'dtm') continue;   /* a deck found on an earlier run is re-measured, not kept by inheritance */
   const cand = decks(p.c[0], p.c[1], 20).filter(d => inRing(p.c[0], p.c[1], d.ring) || Math.hypot(d.c[0] - p.c[0], d.c[1] - p.c[1]) < 9).sort((a, b) => b.n - a.n);
   if (!cand.length || areaOf(cand[0].ring) > 400) continue;              /* a whole fairway is flat too */
@@ -211,7 +263,7 @@ for (const h of m.holes) for (const p of h.tees.pads) {
 console.log(`decks: ${deckOut.length}`);
 
 writeJSON(path.join(ROOT, 'geobuild/dtm-features.json'), {
-  source: 'Derived from Lantmäteriet\'s 1 m Markhöjdmodell as published in apps/golf/public/grounds/veckefjarden (64 level-0 tiles, RH 2000, sampled through legacyGridBridge) and Esri World Imagery z18 (0.27 m/px, orthorectified) by geobuild/derive-dtm-features.mjs. A bunker is sand in the imagery (R>105, R>=0.85G) over a dish in the DTM (rim minus floor >= 0.15 m); its outline is the hull of the sand pixels. Every OSM bunker with a clear dish reproduces to 1-2 m by the same rule, which is the calibration. A ditch is a linear valley crossing a playing line (directional valley score >= 0.4, mean black-top-hat depth >= 0.3 m), traced by least-cost path along its bottom. A deck is a flat plateau (5x5 m spread < 0.10 m) under a card tee mark.',
+  source: 'Derived from Lantmäteriet\'s 1 m Markhöjdmodell as published in apps/golf/public/grounds/veckefjarden (64 level-0 tiles, RH 2000, sampled through legacyGridBridge) and Esri World Imagery z18 (0.27 m/px, orthorectified) by geobuild/derive-dtm-features.mjs. A bunker is sand in the imagery (R>105, R>=0.85G) over a dish in the DTM (rim minus floor >= 0.15 m); its outline is the hull of the sand pixels. Every OSM bunker with a clear dish reproduces to 1-2 m by the same rule, which is the calibration. A ditch is a linear valley crossing a playing line (directional valley score >= 0.4, mean black-top-hat depth >= 0.3 m), traced by least-cost path along its bottom, and never runs more than 1 m inside a bunker (a dish is not a channel); the club names four more, traced between their ends. A deck is a flat plateau (5x5 m spread < 0.10 m) under a card tee mark.',
   bunkers, ditches, decks: deckOut,
 });
 console.log('wrote geobuild/dtm-features.json');
