@@ -129,6 +129,7 @@ import { treeTint, vistaTint } from './engine/stand-tint.mjs';
 import { groundReliefBytes } from './engine/ground-relief.mjs';
 import { createAir, stepAir, applyAir, swayOnWind, treeSwing, reedSwing, skyDrift, lightWind, windSway as airSway, pinSwayClock } from './engine/one-wind.mjs';
 import { createCloudShadow } from './engine/cloud-shadow.mjs';
+import { airOverLowGround, createSkyReturn, lowlandLightOptions, skyReturnFor } from './engine/lowland-light.mjs';
 import { setNordicWaterPreset, waterSun, waterSkyGlow, waterTreeLine, createWaterMotion, stepWaterMotion, applyWaterMotion } from './engine/nordic-water.mjs';
 import { GLOW, glowThresholdOf } from './engine/glow.mjs';
 import { BUILDING_PAINT, wallFootColour, groundCache, stampGround, groundModel, roofSlope, roofSnowColour, applyBuildingSurface } from './engine/building-paint.mjs';
@@ -2322,6 +2323,7 @@ const CLOUD_SHADOWS_ON = new URLSearchParams(location.search).get('cloudshadows'
 /* Mist lies in the low ground at dawn and in the mist preset
    (aerial-perspective.mjs); ?valleymist=0 is the before. */
 const VALLEY_MIST_ON = new URLSearchParams(location.search).get('valleymist') !== '0';
+const LOWLAND_LIGHT = lowlandLightOptions(location.search, { phone: phoneDevice });
 /* The lakes' light: the sun's road, the sky's glow and the far shore in the
    reflection (nordic-water.mjs); ?nordicwater=0 is the before. */
 const NORDIC_WATER_ON = new URLSearchParams(location.search).get('nordicwater') !== '0';
@@ -2385,7 +2387,6 @@ if (CLOUD) {
   sun.colorNode = clouded.colorNode;
   if (clouded.shadowNode) sun.shadow.shadowNode = clouded.shadowNode;
 }
-const SUNLIT = CLOUD ? CLOUD.vertex : null;
 /* the one air: eased toward the flags' target wind every frame (the frame loop) */
 const AIR = createAir();
 /* the water it carries: ripple drift, chop and patches */
@@ -2406,6 +2407,9 @@ sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.22;
 scene.add(sun, sun.target);
 
 const hemi = new THREE.HemisphereLight(0xdff0ff, 0x4c5842, 1.15);
+/* ?skyreturn=0 keeps the previous light in cloud shade. */
+const SKY_RETURN = CLOUD && LOWLAND_LIGHT.sky ? createSkyReturn(hemi, CLOUD.vertex) : null;
+const SUNLIT = SKY_RETURN ? SKY_RETURN.sunlit : CLOUD?.vertex ?? null;
 scene.add(hemi);
 
 let preset = PRESETS.golden;
@@ -2600,6 +2604,7 @@ function setPreset(name, overrides = null, choice = null) {
   const d = new THREE.Vector3(...p.dir).normalize();
   uSun.value.copy(d);
   if (CLOUD) { CLOUD.setPreset(p); CLOUD.setSun(d); }
+  if (SKY_RETURN) { p.skyReturn = skyReturnFor(p); SKY_RETURN.setPreset(p); }
   uThroughSun.value.setHex(p.sun).multiplyScalar(Math.min(1, p.int / 2.5));
   { const t = Math.min(1, Math.max(0, (Math.min(1, p.int / 2.5) - 0.15) / 0.35));
     uSunThrough.value = COVER_GLOW_ALWAYS ? 1 : t * t * (3 - 2 * t); }
@@ -2629,7 +2634,9 @@ function setPreset(name, overrides = null, choice = null) {
   /* and the body's cloud shade the share of its light level ground keeps there (engine/water-above.mjs) */
   setWaterAbovePreset(p, { environment: GRAPHICS_POLISH });
   hemi.intensity = p.hemiI * p.paintedFill;
-  aerialPerspective.setPreset(skyPreset(p, presetName));
+  /* ?hollowair=0 keeps the dawn and mist layers alone. */
+  const sky = skyPreset(p, presetName);
+  aerialPerspective.setPreset(LOWLAND_LIGHT.air ? airOverLowGround(sky) : sky);
   airMotes?.setPreset(presetName, { sunDirection: p.dir, sunColour: p.sun });
   birds?.setPreset(presetName, { sunDirection: p.dir, sunColour: p.sun, sky: fog.color.getHex() });
   butterflies?.setPreset(presetName, { sunDirection: p.dir, sunColour: p.sun });

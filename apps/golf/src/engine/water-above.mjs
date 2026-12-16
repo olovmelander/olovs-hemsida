@@ -80,7 +80,9 @@ export function groundCloudShadeFor(p, { environment = true } = {}, out = new Co
   const share = c => {
     const fill = sky[c] * hemi + (palette.horizon[c] * horizon + palette.zenith[c] * zenith) * intensity;
     const d = sun[c] * direct;
-    return fill + d > 0 ? (fill + d * tint[c]) / (fill + d) : 1;
+    // The extra skylight at full cloud shade also falls on the lake.
+    const returned = sky[c] * (p.skyReturn ?? 0) / Math.PI;
+    return fill + d > 0 ? (fill + returned + d * tint[c]) / (fill + d) : 1;
   };
   return out.setRGB(share('r'), share('g'), share('b'));
 }
