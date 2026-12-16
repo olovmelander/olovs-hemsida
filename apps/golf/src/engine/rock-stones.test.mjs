@@ -85,7 +85,7 @@ describe('the traced stones', () => {
     const mesh = read('./rock-stones-mesh.mjs'), main = read('../main.js');
     expect(mesh).toMatch(/varyingProperty\('vec3', 'vInstanceColor'\)/);
     expect(mesh).toMatch(/snowOnGround\(\{ colour: albedo\.mul\(tint\), \.\.\.snowCap \}\)\.div\(tint\)/);
-    expect(main).toMatch(/createNordicGraniteMaterial\(DETAIL, \{ baseColor: 0xffffff, flatShading: true, instanceTint: true \}\)/);
+    expect(main).toMatch(/createNordicGraniteMaterial\(DETAIL, \{ baseColor: 0xffffff, flatShading: true, instanceTint: true, foot: !!WORN_GROUND\?\.foot \}\)/);
     expect(main).toMatch(/name === 'bushes' \|\| name === 'stones'\) \{ WINTER\.cover\.push\(im\)/);
   });
 });

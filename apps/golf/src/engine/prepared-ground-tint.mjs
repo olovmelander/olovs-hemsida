@@ -61,6 +61,8 @@ export function preparedTintAllowed(search) {
     'turfgrain', 'groundwear', 'bareground',
     // Surface response and the bend of existing blades only, after tint preparation.
     'nap', 'cutwear', 'tuftblend', 'liecontact',
+    // Rake runs, wear bands and a stone's foot: colour on surfaces and stones already placed.
+    'rakerun', 'wearband', 'stonefoot',
     // nor does the green grid's bead: its size, run and rim are drawn
     'greengrid',
     // nor does the grass round the ball: its blades are drawn round the eye, from the ground's own fields

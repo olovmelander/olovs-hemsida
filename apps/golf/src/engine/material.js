@@ -119,5 +119,5 @@ export function makeGround(options) {
 
 export function createV2GroundMaterialDecorator(options) {
   return createV2DecoratorCore(options, { ...PAINTED_SHADING, turfLight: options.turfLight, lieContact: options.lieContact,
-    winterFinish: options.winterFinish });
+    winterFinish: options.winterFinish, wornGround: options.wornGround });
 }

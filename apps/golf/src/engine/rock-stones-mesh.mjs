@@ -7,10 +7,11 @@
    shadows, and they are drawn on every ground whose pack carries them, whatever its vegetation policy: they are
    measured, or placed by rule inside a traced rock area, never scattered. `?rockstones=0` is the before. */
 import * as THREE from 'three/webgpu';
-import { color, float, mix, normalView, normalWorld, oneMinus, positionGeometry, positionView, positionWorld, smoothstep, texture, varyingProperty, vec2, vec3 } from 'three/tsl';
+import { attribute, color, float, mix, normalView, normalWorld, oneMinus, positionGeometry, positionView, positionWorld, smoothstep, texture, varying, varyingProperty, vec2, vec3 } from 'three/tsl';
 import { ROCK_STONES, stoneColour, stoneLump, stoneOf, stoneSeat, stoneVariant } from './rock-stones.mjs';
 import { paintedWet } from './painted-world-lighting.mjs';
 import { snowOnGround } from './snow.mjs';
+import { stoneFoot } from './worn-ground.mjs';
 
 function rockReliefNormal(height) {
   const dx = positionView.dFdx(), dy = positionView.dFdy();
@@ -24,8 +25,10 @@ function rockReliefNormal(height) {
  *  multi-scale granite mineral grain, micro-normal relief, moss/lichen on upper faces,
  *  earthy ground-contact base shading, wet storm darkening, and winter snow caps.
  *  `instanceTint`: the meshes carry each stone's own colour as their instance colour (rockStoneMeshes), which three
- *  multiplies into whatever the material makes, its snow included. */
-export function createNordicGraniteMaterial(detail, { baseColor = 0xffffff, flatShading = true, instanceTint = false } = {}) {
+ *  multiplies into whatever the material makes, its snow included.
+ *  `foot` (worn-ground.mjs, ?stonefoot=0): the foot in metres up from the stone's seat, from each instance's own
+ *  height (`aStoneHeight`, which rockStoneMeshes sets): earth and moss climb it raggedly, and it stays wetter. */
+export function createNordicGraniteMaterial(detail, { baseColor = 0xffffff, flatShading = true, instanceTint = false, foot = false } = {}) {
   const material = new THREE.MeshStandardNodeMaterial({
     color: new THREE.Color(baseColor), roughness: 0.90, metalness: 0, flatShading,
   });
@@ -48,19 +51,28 @@ export function createNordicGraniteMaterial(detail, { baseColor = 0xffffff, flat
   const mossPatch = smoothstep(0.58, 0.82, coarse.g).mul(upFace).mul(oneMinus(lichenPatch.mul(0.5)));
   albedo = mix(albedo, vec3(0.56, 0.59, 0.50), lichenPatch.mul(0.26));
   albedo = mix(albedo, vec3(0.24, 0.34, 0.17), mossPatch.mul(0.32));
-  /* Ground-contact earthy AO near the base where the stone sits in soil & grass */
-  const footAO = mix(float(0.62), float(1.0), smoothstep(-0.08, 0.32, positionGeometry.y));
-  albedo = albedo.mul(footAO);
-  /* Wet storm/mist darkening */
-  albedo = albedo.mul(float(1).sub(paintedWet.mul(0.18)));
+  const tint = instanceTint ? varyingProperty('vec3', 'vInstanceColor').max(0.04) : null;
+  if (foot) {
+    /* the foot in metres: three applies the instance matrix before the fragment reads a position, so the height
+       up the lump is its template's, times the stone's own */
+    const base = stoneFoot({ metres: varying(positionGeometry.y.mul(attribute('aStoneHeight', 'float'))), blotch: coarse.g, fine: fine.r });
+    /* the earth in its own colour, whatever grey three multiplies the stone by */
+    albedo = mix(albedo, tint ? base.colour.div(tint) : base.colour, base.share).mul(base.shade);
+    albedo = albedo.mul(float(1).sub(paintedWet.mul(0.18).mul(base.wet)));
+  } else {
+    /* Ground-contact earthy AO near the base where the stone sits in soil & grass */
+    const footAO = mix(float(0.62), float(1.0), smoothstep(-0.08, 0.32, positionGeometry.y));
+    albedo = albedo.mul(footAO);
+    /* Wet storm/mist darkening */
+    albedo = albedo.mul(float(1).sub(paintedWet.mul(0.18)));
+  }
   /* Winter snow cap on upward rock tops. Three multiplies an instanced mesh's colour by each instance's own
      (NodeMaterial setupDiffuseColor), so a traced stone's snow came out in its grey: about 0.3 linear, and every
      boulder stood dark and bare on the snow (Ängsö's first look and Tjusta's winter, 15 December). The snow is laid
      over the stone in its own colour and divided by it again, so after three's multiplication the stone keeps its
      grey and its cap is the ground's snow. */
   const snowCap = { normal: normalWorld, turf: float(0), blotch: coarse.b.sub(0.5), fine: fine.r.sub(0.5) };
-  if (instanceTint) {
-    const tint = varyingProperty('vec3', 'vInstanceColor').max(0.04);
+  if (tint) {
     albedo = snowOnGround({ colour: albedo.mul(tint), ...snowCap }).div(tint);
   } else albedo = snowOnGround({ colour: albedo, ...snowCap });
   material.colorNode = albedo;
@@ -106,7 +118,10 @@ export function rockStoneMeshes(packStones, heightAt, material) {
   const colour = new THREE.Color(), matrix = new THREE.Matrix4();
   byVariant.forEach((list, variant) => {
     if (!list.length) return;
-    const mesh = new THREE.InstancedMesh(lumpGeometry(variant), material, list.length);
+    const geometry = lumpGeometry(variant);
+    /* each stone's height, for its foot in metres (createNordicGraniteMaterial `foot`) */
+    geometry.setAttribute('aStoneHeight', new THREE.InstancedBufferAttribute(Float32Array.from(list, ({ stone }) => stone.height), 1));
+    const mesh = new THREE.InstancedMesh(geometry, material, list.length);
     list.forEach(({ stone, seat }, k) => {
       mesh.setMatrixAt(k, stoneMatrix(stone, seat, matrix));
       mesh.setColorAt(k, colour.setRGB(...stoneColour(stone), THREE.SRGBColorSpace));

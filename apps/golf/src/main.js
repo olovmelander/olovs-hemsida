@@ -114,6 +114,7 @@ import {
 } from './engine/surface-render-policy.mjs';
 import { createV2GroundMaterialDecorator, makeGround, paintedGround, setWindSheen, setTourTurf } from './engine/material.js';
 import { turfLightOptions } from './engine/turf-light.mjs';
+import { wornGroundOptions } from './engine/worn-ground.mjs';
 import { createLieContact } from './engine/lie-contact.mjs';
 import { createTurfDetailTexture } from './engine/turf-detail.mjs';
 import { tussockBlades, tourTussockBlades, reedBlades, clumpBlades, seenBladeNormal, bladeNormalsFront, COVER_TUNED_SHARE, grassCover,
@@ -2280,6 +2281,9 @@ const TOUR_TURF_ON = new URLSearchParams(location.search).get('turf') !== 'paint
 const TOUR_TURF = TOUR_TURF_ON ? createTurfDetailTexture() : null;
 setTourTurf(TOUR_TURF_ON);
 const TURF_LIGHT = turfLightOptions(location.search, { low: LOWQ, phone: phoneDevice, tour: TOUR_TURF_ON });
+/* SAND AND WORN EDGES (worn-ground.mjs): the rake's runs in a bunker, the wear bands on paths, gravel and tarmac,
+   and a traced stone's foot. ?rakerun=0, ?wearband=0 and ?stonefoot=0 are the befores; a phone keeps them. */
+const WORN_GROUND = wornGroundOptions(location.search, { phone: phoneDevice });
 const LIE_CONTACT = TURF_LIGHT?.contact ? createLieContact() : null;
 /* The ground cover (ground-cover.mjs): the blades of tussocks, clumps and reeds
    lit from the side that is seen; every piece of it in the trees' shadows; its
@@ -3679,6 +3683,7 @@ if (TERRAIN_PREVIEW.ready) {
     /* the tour turf's grain and bump (turf-look.mjs); ?turf=painted is the before */
     turf: TOUR_TURF,
     turfLight: TURF_LIGHT,
+    wornGround: WORN_GROUND,
     lieContact: LIE_CONTACT,
     winterFinish: WINTER_FINISH,
     surfaceMaterials: await surfaceMaterialsReady,
@@ -7291,7 +7296,7 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
   const ROCK_STONES_ON = new URLSearchParams(location.search).get('rockstones') !== '0';
   stats.rockStones = { on: ROCK_STONES_ON, packed: M.rock?.stones?.length ?? 0, stones: 0, draws: 0, unseated: 0 };
   if (ROCK_STONES_ON && M.rock?.stones?.length) {
-    const granite = createNordicGraniteMaterial(DETAIL, { baseColor: 0xffffff, flatShading: true, instanceTint: true });
+    const granite = createNordicGraniteMaterial(DETAIL, { baseColor: 0xffffff, flatShading: true, instanceTint: true, foot: !!WORN_GROUND?.foot });
     const { meshes, stones, unseated } = rockStoneMeshes(M.rock.stones, terrainH, granite);
     for (const mesh of meshes) { scene.add(mesh); stats.draws++; }
     Object.assign(stats.rockStones, { stones, draws: meshes.length, unseated });

@@ -15,6 +15,7 @@ import { groundReliefTier } from './ground-surface-relief.mjs';
 import { TURF_LOOK, flipStripes, tourGradeOf, tourTurf } from './turf-look.mjs';
 import { courseSurfaceFinish } from './course-surface-materials.mjs';
 import { cutLight, cutResponse, cutWear } from './turf-light.mjs';
+import { RAKE_RUNS, WEAR_BANDS, rakeRuns, wearBand } from './worn-ground.mjs';
 import { packedSnow } from './snow.mjs';
 
 const MIGRATED = [
@@ -1081,27 +1082,31 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
         const rimPhase = inSand.mul(2 * Math.PI / .072);
         const sweepResolved = oneMinus(smoothstep(.65, 2.5, fwidth(sweepPhase)));
         const rimResolved = oneMinus(smoothstep(.65, 2.5, fwidth(rimPhase)));
-        const grooveTone = mix(cos(sweepPhase).mul(sweepResolved), cos(rimPhase).mul(rimResolved), rimWeight);
-        const grooveWave = mix(sin(sweepPhase).mul(sweepResolved), sin(rimPhase).mul(rimResolved), rimWeight);
+        const sweepStroke = across.mul(2 * Math.PI / RAKE_RUNS.head).add(cos(turn.mul(.48)).mul(1.4));
+        /* THE RAKE'S RUNS (worn-ground.mjs): one pass round the lip, then passes across the bowl, each on its
+           own heading, with smooth sand between. ?rakerun=0 is the one sheet of crossing grooves. */
+        const run = shading.wornGround?.rake ? rakeRuns({ across, along: wp.dot(tangent), lane: sweepStroke, inSand,
+          bearing, tangent, headingSlope: cos(turn).mul(.38 * .39) }) : null;
+        const grooveTone = run ? run.tone : mix(cos(sweepPhase).mul(sweepResolved), cos(rimPhase).mul(rimResolved), rimWeight);
+        const grooveWave = run ? run.wave : mix(sin(sweepPhase).mul(sweepResolved), sin(rimPhase).mul(rimResolved), rimWeight);
         const rakeWeight = weights[sandIndex].mul(cutTone);
         if (surfaceMaterials) {
           // Broad rake-head lanes (concentric around the lip, sweeping across the bowl)
           // remain subtly readable from approach distance after individual teeth mip out.
-          const sweepStroke = across.mul(2 * Math.PI / .58).add(cos(turn.mul(.48)).mul(1.4));
           const rimStroke = inSand.mul(2 * Math.PI / .52);
-          const strokeVal = mix(
+          const strokeVal = run ? run.lanes : mix(
             cos(sweepStroke).mul(oneMinus(smoothstep(.55, 2.4, fwidth(sweepStroke)))),
             cos(rimStroke).mul(oneMinus(smoothstep(.55, 2.4, fwidth(rimStroke)))),
             rimWeight,
           );
           const bowlDamp = smoothstep(.6, 2.4, inSand).mul(-.035);
-          const compaction = strokeVal.mul(.056).add(clumpAt().mul(.15)).add(bowlDamp);
+          const compaction = strokeVal.mul(run ? RAKE_RUNS.lane : .056).add(clumpAt().mul(.15)).add(bowlDamp);
           litBase = litBase.mul(float(1).add(compaction.mul(weights[sandIndex])));
         }
-        litBase = litBase.mul(float(1).add(grooveTone.mul(.062 * display).mul(rakeWeight)));
+        litBase = litBase.mul(float(1).add(grooveTone.mul((run ? RAKE_RUNS.tone : .062) * display).mul(rakeWeight)));
         if (turf && material.normalNode) {
-          const rakeSlope = bearing.add(tangent.mul(cos(turn).mul(.38 * .39)))
-            .mul(grooveWave.mul(.24).mul(rakeWeight));
+          const rakeSlope = (run ? run.heading : bearing.add(tangent.mul(cos(turn).mul(.38 * .39))))
+            .mul(grooveWave.mul(run ? RAKE_RUNS.slope : .24).mul(rakeWeight));
           materialSlope = materialSlope ? materialSlope.add(rakeSlope) : rakeSlope;
         }
         if (sandBowl && uSun) {
@@ -1163,6 +1168,7 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
            sides in the colour of the ground beside it, raggedly -- the rough's own
            clumps move the line, so it wanders as the grass does. */
         const nearAll = oneMinus(smoothstep(0.3, 1.2, footprint)).mul(cutTone);
+        const wearBands = !!(shading.wornGround?.wear && taps);
         for (const sid of GROWN_EDGE_SURFACES) {
           const index = channels.indexOf(sid);
           if (index < 0) continue;
@@ -1170,8 +1176,20 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
           /* a path's edges run with it: the pixel across them */
           const near = pixelAcross ? oneMinus(smoothstep(0.3, 1.2, pixelAcross[index].min(footprint))).mul(cutTone) : nearAll;
           const grown = oneMinus(smoothstep(0.06, 0.45, inPath.add(clump.mul(0.6)))).mul(PATH_EDGE_GRASS).mul(weights[index]).mul(near);
-          const worn = smoothstep(0.4, 1.0, inPath).mul(PATH_WORN_LIFT).mul(weights[index]).mul(near);
+          /* with the wear bands the middle's lift is theirs (below) */
+          const worn = smoothstep(0.4, 1.0, inPath).mul(wearBands ? 0 : PATH_WORN_LIFT).mul(weights[index]).mul(near);
           litBase = mix(litBase.mul(float(1).add(worn)), roughColour, grown);
+        }
+        /* WEAR BANDS (worn-ground.mjs): the packed lines a stride in from a way's edges, the loose crown and
+           shoulders, and the patches along it, on paths, gravel, dirt and tarmac. ?wearband=0 is the before. */
+        if (wearBands) {
+          for (const key of Object.keys(WEAR_BANDS.classes)) {
+            const sid = Number(key), index = channels.indexOf(sid);
+            if (index < 0) continue;
+            const band = wearBand(sid, { inWay: sdfs[index].max(0), pixel: pixelAcross ? pixelAcross[index].min(footprint) : footprint,
+              footprint, broad: taps.broad, far: taps.far, near: taps.near, weight: weights[index].mul(cutTone) });
+            litBase = mix(litBase.mul(band.tone), groundSurfaceAlbedo(band.grit, float(0), shading.atlasLinearShare), band.gritShare);
+          }
         }
       }
       if (groundWear) {
@@ -1279,6 +1297,7 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
     material.userData.surfaceChannels = [...channels];
     material.userData.groundEdges = { across: !!pixelAcross, stripeReach: !!(exactEdges && mowStrength > 0 && atlas.data.mowDirections && stripeReach),
       hardGround };
+    material.userData.wornGround = { rake: !!(exactEdges && cutTone > 0 && shading.wornGround?.rake), wear: !!(exactEdges && cutTone > 0 && surfaceEdges && shading.wornGround?.wear && taps) };
     material.userData.groundDetail = { turfGrain: !!taps, groundWear: !!(exactEdges && cutTone > 0 && groundWear), bareGround: bareIndices.length > 0,
       tourTurf: !!(turf && exactEdges) };
     return material;
