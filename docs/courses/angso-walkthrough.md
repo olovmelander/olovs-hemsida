@@ -28,7 +28,7 @@ the laser under every deck, a blind second look, and a decision file for every t
 - **Trees:** published trees are automatic. Candidate review (review-2026-12-14). Ground 0327367adaf0 has 14,991 tree records (0 reviewed individual placements) and 83,630 potential stand trees before played-surface rejection and display thinning. r1, 127 unseen crowns, precision 0.959, recall 0.740. The 90% gate is **missed**. Released on the tree check of 2026-12-15; 1,598 doubtful trees held back. [Review](../../geo_data/course-v2/angso/vegetation/review-2026-12-14/README.md).
 - **Buildings:** 142 mapped, 131 with a roof colour measured on the photo; an authored campus of 19 parts (B01, B03, B04, B04a, S06, B05, B06, B07, B08, B09, B10, B11, B12, B13, S07, S01, S02, S04, S05), 84,539 triangles.
 - **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: facilities-v1: triangle count 84539 exceeds advisory budget 80000.
-- **Release:** admitted on the blind review of 2026-12-15.
+- **Release:** blind review blocked (capture belongs to another served candidate, renderer or view specification).
 - **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
   - `angso-mark-08-1`: Hole 8's Vit stands under the conifer canopy north of deck 1 on all four photo years: September's unresolved virtual point, which draws no tee marker. Read the laser for a level platform at its card length (deck-ground.mjs --around), or the rounds (tools/rounds-evidence.mjs), whose extract is the owner's.

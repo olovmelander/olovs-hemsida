@@ -30,7 +30,7 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
 - **Trees:** individual placement review (review-2026-12-06). Ground 693bd8b1b751 has 20,409 tree records (14,035 placed one by one) and 82,035 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground 203d3faaff2f. r3, 2 unseen crowns, precision 0.400, recall 1.000. The 90% gate is **missed**. Owner exception dated 2026-12-12; 2,139 doubtful trees held back. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 7 parts (clubhouse, clubhouse-terrace, machine-hall, farm-silo, farm-silo-mast, grey-hall, range-shelter), 3,082 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
-- **Release:** admitted on the blind review of 2026-12-15.
+- **Release:** admitted on the blind review of 2026-12-16.
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
