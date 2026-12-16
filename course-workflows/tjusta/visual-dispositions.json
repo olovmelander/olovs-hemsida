@@ -218,6 +218,27 @@
    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
    "next": "Obtain a dated club plan or ground photograph locating any holes on the chipping green separately from the three targets.",
    "observation": "In the single detailed panel the chipping practice green (dark inner surface inside the lighter apron) has no flag stick or cup, while the three separate chipping targets do have flags; the images cannot tell whether this green should carry a target."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Phone map, farm silo: the caged ladder is fixed to the free-standing dark mast in front of the silo rather than to the silo wall, and the ladder ends in mid-air at roughly the silo-base line in the image while the mast foot is clearly lower; the ladder shadow on the ground likewise starts well away from the mast foot, so the ladder does not reach the ground or touch the silo."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-mast-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Phone map, silo mast: same as the silo view. The ladder and safety cage hang on the separate mast, standing clear of the silo wall, and the lower end of the ladder stops well above the ground beside the mast."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Detailed silo close-up: the ladder and cage run down the separate mast in front of the silo instead of along the silo shell, and the ladder's lower end (lower centre-right) stops above ground level beside the mast."
   }
  ]
 }

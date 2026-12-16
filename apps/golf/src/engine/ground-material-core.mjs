@@ -15,6 +15,7 @@ import { groundReliefTier } from './ground-surface-relief.mjs';
 import { TURF_LOOK, flipStripes, tourGradeOf, tourTurf } from './turf-look.mjs';
 import { courseSurfaceFinish } from './course-surface-materials.mjs';
 import { cutLight, cutResponse, cutWear } from './turf-light.mjs';
+import { packedSnow } from './snow.mjs';
 
 const MIGRATED = [
   SURFACE.SEMI, SURFACE.FAIRWAY, SURFACE.FRINGE, SURFACE.GREEN,
@@ -1007,6 +1008,7 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
       });
       litBase = litBase.mul(oneMinus(pixelAcross ? contact : contact.mul(oneMinus(smoothstep(0.12, 0.5, footprint)))));
     }
+    let snowRecess = null;
     if (exactEdges && cutTone > 0) {
       const footprint = fwidth(wp).length();
       const display = shading.toneExponent;
@@ -1122,6 +1124,13 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
           const lipShadow = oneMinus(smoothstep(reachLip.mul(facing).mul(0.6), reachLip.mul(facing).add(0.05), inSand))
             .mul(smoothstep(0, 0.25, facing)).mul(B.lipShade);
           const near = oneMinus(smoothstep(B.fade[0], B.fade[1], sandPixel)).mul(weights[sandIndex]).mul(cutTone);
+          if (shading.winterFinish?.rim) {
+            // The same surveyed lip and its existing sun-facing crescent.
+            // The snow has filled the teeth, but the bowl still sees less sky.
+            const shelter = oneMinus(smoothstep(.15, 2.4, inSand)).mul(facing).mul(.16);
+            const roll = smoothstep(0, .4, inSand).mul(.58).add(.42);
+            snowRecess = weights[sandIndex].mul(.076).add(shelter.add(lipShadow.mul(.18)).mul(roll).mul(near));
+          }
           litBase = litBase.mul(oneMinus(lipShadow.mul(near)));
           /* and a warmer, less papery sand at every distance: from above at noon the bunkers read as white paper */
           litBase = litBase.mul(mix(vec3(1), vec3(...B.warm), weights[sandIndex].mul(cutTone)));
@@ -1253,7 +1262,8 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
        the rough's paint, sand nor hard ground) takes more of the broad one */
     const finishTaps = taps ? { taps: { a: taps.broad.b, b: taps.far.g, c: taps.near.r },
       broadLift: oneMinus(meta.g.max(meta.b).max(meta.a)).mul(TURF_BROAD_LIFT) } : {};
-    shading.finishV2({ material, litBase, wp, DETAIL, uSun, mow: mowNode,
+    const pack = exactEdges && shading.winterFinish?.pack ? packedSnow(classes, weights, fieldSdfs) : null;
+    shading.finishV2({ material, litBase, wp, DETAIL, uSun, mow: mowNode, pack, recess: snowRecess,
       shade, meta, graphicsPolish, surfaceRelief, seasonal: meta.a, surfaceGloss, ...finishTaps });
     if (shading.lieContact) material.colorNode = material.colorNode.mul(shading.lieContact.transmission());
     if (fineFinish && material.roughnessNode) {

@@ -54,7 +54,7 @@ import { createDaylightClouds, loadCloudMap } from './engine/daylight-clouds.mjs
 import { ATMOSPHERE_PRESETS as PRESETS } from './engine/atmosphere-presets.mjs';
 import { paintedGroundPalette, PAINTED_SCENERY, paintedAtmosphere } from './engine/painted-world-palette.mjs';
 import { setPaintedWorldLighting, paintedWaterShallow, paintedWaterDeep, paintedWaterLight, paintedWaterSparkle } from './engine/painted-world-lighting.mjs';
-import { setSnowDrawn, isBroadleaf, iceColour, lakeFrozen } from './engine/snow.mjs';
+import { setSnowDrawn, isBroadleaf, iceColour, lakeFrozen, winterFinish } from './engine/snow.mjs';
 import { createAerialPerspective, SPECTRAL_HAZE, valleyMistBase, VALLEY_MIST } from './engine/aerial-perspective.mjs';
 import { createAirMotes } from './engine/air-motes.mjs';
 import { createGodRays } from './engine/god-rays.mjs';
@@ -2271,6 +2271,7 @@ setWindSheen(new URLSearchParams(location.search).get('windsheen') !== '0');
    is the before: no snow and no bare trees in any light. Set before any material is made. */
 const SNOW_ON = new URLSearchParams(location.search).get('snow') !== '0';
 setSnowDrawn(SNOW_ON);
+const WINTER_FINISH = winterFinish(location.search, { enabled: SNOW_ON, phone: phoneDevice });
 /* THE TOUR TURF (turf-detail.mjs, turf-look.mjs; owner request 3 November): the turf's own grain,
    its bump, stronger stripes that swap as you turn, and grass lit as grass. ?turf=painted is the before */
 const TOUR_TURF_ON = new URLSearchParams(location.search).get('turf') !== 'painted';
@@ -3671,6 +3672,7 @@ if (TERRAIN_PREVIEW.ready) {
     turf: TOUR_TURF,
     turfLight: TURF_LIGHT,
     lieContact: LIE_CONTACT,
+    winterFinish: WINTER_FINISH,
     surfaceMaterials: await surfaceMaterialsReady,
     /* the grain's screen-derivative bump: off, since on detail finer than a pixel it sparkled
        (measured 3 November: 6x the aliasing of the grain alone); ?turfbump=1 draws it */
@@ -4595,7 +4597,8 @@ function makeWater({ mask = null, showBed = true, ocean = false, sea = false, fr
   /* winter: a lake frozen and snowed over, opaque, in level ground's light; the sea stays open (engine/snow.mjs) */
   if (freezes && SNOW_ON) {
     const frozen = lakeFrozen();
-    m.colorNode = mix(m.colorNode, iceColour({ light: uIceLight, blotch: texture(DETAIL, wp.mul(0.021)).g }), frozen);
+    const shore = WINTER_FINISH?.ice ? attribute('aShore', 'float') : null;
+    m.colorNode = mix(m.colorNode, iceColour({ light: uIceLight, blotch: texture(DETAIL, wp.mul(0.021)).g, shore }), frozen);
     opacity = mix(opacity, float(1), frozen);
   }
   if (mask) {

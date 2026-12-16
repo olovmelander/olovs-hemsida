@@ -24,7 +24,7 @@ export function setWindSheen(on) { WIND_SHEEN_ON = !!on; }
 export const TOUR_TURF_FINISH = Object.freeze({ flatten: 0.8 });
 let TOUR_TURF_ON = false;
 export function setTourTurf(on) { TOUR_TURF_ON = !!on; }
-export function paintedGround({ base, wp, DETAIL, uSun, mow = float(0), turf = float(1), seasonal = float(0), gloss = null, sand = null, taps = null, broadLift = null, laid: laidAt = null }) {
+export function paintedGround({ base, wp, DETAIL, uSun, mow = float(0), turf = float(1), seasonal = float(0), gloss = null, sand = null, taps = null, broadLift = null, laid: laidAt = null, pack = null, recess = null }) {
   const blotchA = (taps ? taps.a : texture(DETAIL, wp.mul(0.012)).b).sub(0.5);
   const blotchB = (taps ? taps.b : texture(DETAIL, wp.mul(0.038)).g).sub(0.5);
   const blotchC = (taps ? taps.c : texture(DETAIL, wp.mul(0.11)).r).sub(0.5);
@@ -73,7 +73,7 @@ export function paintedGround({ base, wp, DETAIL, uSun, mow = float(0), turf = f
   // sun catches the turf at grazing angles and tree shadows still occlude it.
   // Reuse the existing blotch/mowing samples; no glints, normal map or pass.
   /* winter's snow over all of it, thinner on mown turf and steep faces (snow.mjs) */
-  c = snowOnGround({ colour: c, normal: normalWorld, turf, gloss, blotch: blotchA, fine: blotchC });
+  c = snowOnGround({ colour: c, normal: normalWorld, turf, gloss, blotch: blotchA, fine: blotchC, pack, recess });
   if (TOUR_TURF_ON && gloss) {
     // Grass is a microfiber velvet, never glossy plastic: keep roughness high enough
     // to eliminate white sky/sun mirror blowout while preserving subtle dew/wet sheen.
@@ -107,9 +107,9 @@ export const PAINTED_SHADING = {
       mow: band.mul(strength.min(1.8)).mul(0.05), turf: oneMinus(sandWeight.max(hardWeight)),
       gloss: surfaceGloss ? gls : null, sand: sandWeight }));
   },
-  finishV2({ material, litBase, wp, DETAIL, uSun, mow, meta, seasonal, shade, surfaceGloss = false, taps = null, broadLift = null }) {
+  finishV2({ material, litBase, wp, DETAIL, uSun, mow, meta, seasonal, shade, surfaceGloss = false, taps = null, broadLift = null, pack = null, recess = null }) {
     Object.assign(material, paintedGround({ base: litBase, wp, DETAIL, uSun, mow,
-      turf: oneMinus(meta.g.max(meta.b)), seasonal, gloss: surfaceGloss ? shade.z : null, sand: meta.g, taps, broadLift }));
+      turf: oneMinus(meta.g.max(meta.b)), seasonal, gloss: surfaceGloss ? shade.z : null, sand: meta.g, taps, broadLift, pack, recess }));
   },
 };
 
@@ -118,5 +118,6 @@ export function makeGround(options) {
 }
 
 export function createV2GroundMaterialDecorator(options) {
-  return createV2DecoratorCore(options, { ...PAINTED_SHADING, turfLight: options.turfLight, lieContact: options.lieContact });
+  return createV2DecoratorCore(options, { ...PAINTED_SHADING, turfLight: options.turfLight, lieContact: options.lieContact,
+    winterFinish: options.winterFinish });
 }
