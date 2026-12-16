@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "recordedOn": "2026-12-16",
+  "purpose": "Independent review of the shared winter finish against the staged Tjusta views. Measurements only.",
+  "captureReportSha256": "7c657562a057264104afd95cf17ab00585a6528cf0918eec681e5551c8ac1ca6",
+  "heightCurves": {
+    "method": "Use the camera fit in tools/course-review-pictures.mjs with the paired detailed camera and the same corners. Capture 824 by 1830 PNGs with Höjdkurvor on, off, on using the existing checkbox. Keep pixels with exactly equal RGB in the two on frames. Count grey differences of 5 levels or more in the mean of the three 8-bit channels. Moving pixels are excluded. The effect comes from uContour in apps/golf/src/map/map-gl.mjs.",
+    "views": {
+      "tjusta-site-chipping-target-1-map": {
+        "sheetSha256": "9d2933d2f79d891a97b23c237662a82e6a1a351e126c9d04f146afc47473851d",
+        "controlSha256": [
+          "202df4d3732ae7117e0aa3177f1a0a58841de5cb8fb128be8763a96175192e73",
+          "aca6ac2fd5f0debc39858983a60a05a45441885fa8a0d7de47f47cb5c3a1d4e0",
+          "814577c5fae56e7c459b0d98d60d2e3b442f9ea5e1a82d77be686287da468dc7"
+        ],
+        "maximumAbsoluteEyeOrTargetErrorMetres": 5.756828954872617e-06,
+        "stablePixels": 444001,
+        "darkerWithContours": 2248,
+        "lighterWithContours": 0
+      },
+      "tjusta-site-chipping-target-2-map": {
+        "sheetSha256": "2dad01757506582b3624801c0136a2c5da0ff9412fd444c034735126fd7f2c04",
+        "controlSha256": [
+          "272a22600705741c158ef5f56a2cc71e0f6fd136d6acd3171aa9836182a2d0ed",
+          "440caa839ae7816e9cd5b08fff40abed7e9badea85e0be79bee0c63469ae9eae",
+          "ea478c27bc27a674742a0501f2ffd1a9316b8963e6de3242862461455ce3b4c4"
+        ],
+        "maximumAbsoluteEyeOrTargetErrorMetres": 1.5750351053611666e-05,
+        "stablePixels": 367055,
+        "darkerWithContours": 1030,
+        "lighterWithContours": 0
+      },
+      "tjusta-site-chipping-target-3-map": {
+        "sheetSha256": "292447c40d39aebdff08287bba83b09308f993d113bc121a9e3613fa3f3cccbc",
+        "controlSha256": [
+          "92e5ddd7931307e2d5fbf6d9223f3a484c5cd2038338237e00e176aee68a1f79",
+          "cf775b24f14c12abc6f4d7cd7f5a07437066909ec02df365be5486ec34eb8ce8",
+          "de86ec5bea0a9edfe3e26f29351d71c729c853a8ba84376fefce74e87312b8db"
+        ],
+        "maximumAbsoluteEyeOrTargetErrorMetres": 5.538246512060141e-06,
+        "stablePixels": 606915,
+        "darkerWithContours": 4364,
+        "lighterWithContours": 1
+      },
+      "tjusta-site-practice-green-chipping-map": {
+        "sheetSha256": "0f43a4c2cf7ec576cf92ea200c893d05f5730b483dee0ab843189dfb07dd428e",
+        "controlSha256": [
+          "f9d52fc05791a5f6eeedd7b1c174c188c3ee59c4631c9ecf942ede53413031cd",
+          "80d9ced0bdb2d5263442fef4ce1a2261f89fbb83a70c8876b9815a37a99800af",
+          "527af2aca6c8f8e96885a543e2d56013f939aee66d1624e793b4a9ac3de9fa63"
+        ],
+        "maximumAbsoluteEyeOrTargetErrorMetres": 2.4048439911439345e-05,
+        "stablePixels": 683427,
+        "darkerWithContours": 8736,
+        "lighterWithContours": 2
+      }
+    }
+  },
+  "projectionMethod": "Fit the phone camera as for the contour control. Project the 35 corners of scenery.bunkers[0] at the map surface with camera.project. Use V3D.project with the detailed chipping camera at ground height and the current hole 11 shot plan at pond height. Widths are CSS pixels.",
+  "hole11": {
+    "sheetSha256": "f94b3673c5bc4d31c6bff601a9e40403a642228c7ab0fdc246544243caa030a5",
+    "controlSha256": "c0c6909c22f44361961ff31d78362dec461fcd603447fe9b9ea34302810122d0",
+    "camera": {
+      "pos": [
+        -488.3951692506918,
+        28.074759412705333,
+        497.28557466351236
+      ],
+      "look": [
+        -430.8100944368717,
+        18.71332763658121,
+        544.2758796129389
+      ],
+      "ground": 13.074759412705342
+    },
+    "width": 1280,
+    "points": 25,
+    "inFrame": 0,
+    "projectedX": [
+      1920.12,
+      20100.19
+    ],
+    "pond": {
+      "cam": {
+        "pos": [
+          -518.4803999999999,
+          81.44,
+          580.3084000000506
+        ],
+        "look": [
+          -518.4803999999999,
+          11.44,
+          580.2984
+        ],
+        "ground": 10.601490330399868
+      },
+      "id": "lm-water-661_66-7",
+      "level": 11.44,
+      "errors": [],
+      "overheadSha256": "36bf415b0e48e67c7ac7891aaf54cf758711fac138cdc32b8992202657b6a2e9",
+      "bluePixels": 171795,
+      "rule": "Blue exceeding both red and green by more than 15 levels in a 1280 by 720 detailed view from 70 metres above the ring mean."
+    }
+  },
+  "practiceSand": {
+    "sheetSha256": "129bd3db5dbf2f22943949ad6e2d87ae33c3ebc42c97e4e10db5e0f2edbba415",
+    "controlSha256": "ae1559947fc996256394d7a5632d98172f14ac7bc6ac182b460cfba0fab558a1",
+    "camera": {
+      "pos": [
+        -69.7,
+        25.998692,
+        -435.04
+      ],
+      "look": [
+        -62.42,
+        18.158692,
+        -421.74
+      ],
+      "ground": 18.50092
+    },
+    "width": 1280,
+    "points": 35,
+    "inFrame": 9,
+    "projectedX": [
+      1099.92,
+      2250.67
+    ],
+    "map": {
+      "width": 412,
+      "projectedX": [
+        507.26,
+        777.97
+      ],
+      "points": 35,
+      "inFrame": 0
+    }
+  },
+  "mast": {
+    "sheetSha256": {
+      "tjusta-site-farm-silo-map": "9d89f14f121982545a07806192851a2a2bf8b3b71ee25a17c0b337799a459902",
+      "tjusta-site-farm-silo-mast-map": "34e69e0952bed6f655b66a0ca5a3b0d79c99d684e17ce9e6fa6bc0a83844ebce",
+      "tjusta-site-farm-silo-detailed": "987164cebcbf4cba571c88c8754eb8d6eac59dca9b349084c47e615acfbceeb2"
+    },
+    "reading": "In both modes the ladder is on its own mast. The rail stops at the last height established in the April view, 24.50 m RH2000. The mast extends farther to 20.63 m. Yard clutter hides the actual ladder endpoint and any continuation to grade."
+  },
+  "field": {
+    "sheetSha256": "739c253d2e1122283d67ab94b83d191707db63f808b4b59103377de4e120cbef",
+    "reading": "The left side of the overhead shows a lighter yellow-green field beside darker rough. The published outline is farmland r401226. The mapped crop is green in the June photograph. The drawing omits the tramlines visible in the April soil."
+  },
+  "records": {
+    "mappedFieldAndRailHeights": {
+      "file": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+      "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+    },
+    "separateMast": {
+      "file": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
+      "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+    },
+    "mast": {
+      "file": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+      "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
+    },
+    "fieldRule": {
+      "file": "apps/golf/src/engine/field-ground.mjs",
+      "sha256": "e1a62fe7bae57783e7058bfd50eaf655c8b3556e59cbdeae48aa6faafae8d774"
+    },
+    "building": {
+      "file": "apps/golf/public/models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+      "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6"
+    },
+    "course": {
+      "file": "tjustabuild/course-model.json",
+      "sha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211"
+    }
+  }
+}

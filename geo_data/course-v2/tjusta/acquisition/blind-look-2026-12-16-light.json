@@ -1,0 +1,362 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-16",
+ "purpose": "Independent review of the shared daylight response against the staged Tjusta views. Measurements only.",
+ "captureReportSha256": "1fbbd3e7f8b08487787599497b931d4e8ce34677274cfc857e913782661b3560",
+ "heightCurves": {
+  "method": "Use the camera fit in tools/course-review-pictures.mjs with the paired detailed camera and the same corners. For holes 3 and 4 call V3DMap.goHole as in the review in portrait at 412 by 915 CSS pixels, DPR 2, and compare the on image to the native JPEG from the review. Capture 824 by 1830 PNGs with Höjdkurvor on, off, on using the existing checkbox. Keep pixels with exactly equal RGB in the two on frames. Count grey differences of 5 levels or more in the mean of the three 8-bit channels. Moving pixels are excluded. The effect comes from uContour in apps/golf/src/map/map-gl.mjs.",
+  "views": {
+   "tjusta-h03": {
+    "sheetSha256": "5fe4a483927cb7d39526dcce2a12d1910fba49f86d056d8da08afcfe293d4bba",
+    "controlSha256": [
+     "787fe063f684602dbc756be319f2e0b4a42d60e5dd3de43cbfb49d9a022d12bc",
+     "a607ca55d275326840c063f3021a192d4afd830d99abca6fd5e74989bb6348fe",
+     "3ecef8ec53feadddc9a4eef85dbda6d1d1a57e376e0644796da7e9ae5f6317ff"
+    ],
+    "stablePixels": 1507919,
+    "darkerWithContours": 16470,
+    "lighterWithContours": 0,
+    "nativeJpegSha256": "aa6a4188839e57e00f5815daa4a39988e0ee35fd0ad38136710b9bd4a4c729c5",
+    "nativeMeanAbsoluteRgbLevels": 3.728,
+    "goHole": 3
+   },
+   "tjusta-h04": {
+    "sheetSha256": "ffc2d137d0ac7c7b94c02e6a9ce4639464bc1ddfb9695cfba3c0b688668077a0",
+    "controlSha256": [
+     "e3cb7e440e2e27858bd6aca179f040c61e159b8c11d42a3197b433e221826621",
+     "4a58f2f31de003b85300f8310c90234a1308abc23d20c801117de4548aaa4cda",
+     "291169acd919e627f5c1851992ee43047a7031bea065e88bb34f8c1b75ff5612"
+    ],
+    "stablePixels": 1507919,
+    "darkerWithContours": 26126,
+    "lighterWithContours": 0,
+    "nativeJpegSha256": "dbf44adcab2fb2cec0c9861473eb3aecce1f5dc7919eca8fe7c84fa807b8dd90",
+    "nativeMeanAbsoluteRgbLevels": 3.696,
+    "goHole": 4
+   },
+   "tjusta-site-chipping-target-1-map": {
+    "sheetSha256": "84031429be871abeeec2d67396488cf5397af8c4494c4760796ff33862f34b9b",
+    "controlSha256": [
+     "de98f4790ad8d6599a3be0c319e4143b9a67309c43b849a0a06c831fc67f02c7",
+     "17dfdd53ec35fdcd8dcbe7af485c33d0beda9a68b098c6294ef61f5c6ba646b1",
+     "686de9a82a75d8871511ef2949ad98aa012f42aa7c9644a3e22951c16dc4f989"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 3.111559237822803e-06,
+    "stablePixels": 397673,
+    "darkerWithContours": 1569,
+    "lighterWithContours": 3,
+    "nativeJpegSha256": "84031429be871abeeec2d67396488cf5397af8c4494c4760796ff33862f34b9b",
+    "nativeMeanAbsoluteRgbLevels": 5.57
+   },
+   "tjusta-site-chipping-target-2-map": {
+    "sheetSha256": "352be1359c368814c5fd45100f9a02897cbb548aafac94e2faae580b24953dbb",
+    "controlSha256": [
+     "23aa9f8724c816b892a85d6ad7da9b54b962cd994832a50ca6cafc3da547b5e7",
+     "bb262d70125c0d3ce6081f0473071b7c31fb61acac518b0e397aad5ce2a108b3",
+     "81ada09429c3cce19c16e287a656d1ce8be60a56ba8c612b27677c9dd71862a0"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 3.0250602094383794e-06,
+    "stablePixels": 322519,
+    "darkerWithContours": 1009,
+    "lighterWithContours": 0,
+    "nativeJpegSha256": "352be1359c368814c5fd45100f9a02897cbb548aafac94e2faae580b24953dbb",
+    "nativeMeanAbsoluteRgbLevels": 4.361
+   },
+   "tjusta-site-chipping-target-3-map": {
+    "sheetSha256": "2aa353a41f71f3c5bf4bb1ddd445847e1bc149237e315731f3e5820fb8dd52d0",
+    "controlSha256": [
+     "334978d0f7beb7bc31764bc5fd84621b8f66119b58d8ef7bc1b2ed209208dc2c",
+     "29220682a69ecf8b1438b875bd10b53fefdb22fe331b2f6def366df3c379f3c7",
+     "2f4d1b8ec2cadb27e73aa81d98ee7f5b244d98954f1e538d9a1f793918e6d754"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 2.8682503057098074e-06,
+    "stablePixels": 606918,
+    "darkerWithContours": 4364,
+    "lighterWithContours": 1,
+    "nativeJpegSha256": "2aa353a41f71f3c5bf4bb1ddd445847e1bc149237e315731f3e5820fb8dd52d0",
+    "nativeMeanAbsoluteRgbLevels": 1.792
+   },
+   "tjusta-site-practice-green-chipping-map": {
+    "sheetSha256": "257d653da9ca18945d01a600c7bcf647a0d8fcd51bbcdcae921237e398726492",
+    "controlSha256": [
+     "4d5179b02edebc8ce2a2f3896a5cbaa89ded916e85529d0458eb6e97692d40e7",
+     "99c97f37b147c5994455ff9715c69cd661b38c9007c2d429ff0b13c77eb57209",
+     "1f40c1343751180290b727072458e5da08d2372dc3041a0d000ef88d972dc52e"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 2.3192880746591982e-05,
+    "stablePixels": 600264,
+    "darkerWithContours": 6856,
+    "lighterWithContours": 2,
+    "nativeJpegSha256": "257d653da9ca18945d01a600c7bcf647a0d8fcd51bbcdcae921237e398726492",
+    "nativeMeanAbsoluteRgbLevels": 3.946
+   },
+   "tjusta-site-practice-green-range-map": {
+    "sheetSha256": "f320d9b3dc2d6f8efb2977b34a2fec294be54103809a35783b0c71b7071f5057",
+    "controlSha256": [
+     "2c054666f8d79ea2f7378944b637944fb1c9acf5304fc200b177a9f49d7ac4f0",
+     "54a775ff144b21f65c5f5ce75556badd10247b22a191e9299b0f33b9844281c9",
+     "60c26506e15d7602ad270d4b00ee4a257770af7b7df3d419290bb7a7917c4e59"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 1.6599202695033455e-05,
+    "stablePixels": 386373,
+    "darkerWithContours": 2372,
+    "lighterWithContours": 3,
+    "nativeJpegSha256": "f320d9b3dc2d6f8efb2977b34a2fec294be54103809a35783b0c71b7071f5057",
+    "nativeMeanAbsoluteRgbLevels": 4.892
+   }
+  }
+ },
+ "water": {
+  "method": "Read the runtime V3D.M.water after terrain settles on the baked course. Use the original setApproachCamera and hole 8 top camera at 1280 by 720. Take the dot product of each vertex minus the eye with the normalised camera direction before testing screen coordinates. Perspective division alone also projects points behind the eye. Match the LM source IDs and the four-year water-trace records at the reported runtime levels.",
+  "trace": "geo_data/course-v2/tjusta/water/traced-water.json",
+  "mapping": "geo_data/course-v2/tjusta/mapping/water-breakgeometry-epsg3006.geojson",
+  "tjusta-h05-approach": {
+   "sheetSha256": "8ce8aebf119c0f54942abed3a31bd380f7decafa70d86d8ca6040de3c0320daf",
+   "id": "lm-water-661_66-9",
+   "source": "water-breaks-lm-1m",
+   "trace": "tjusta-w24",
+   "photoYears": [
+    2025,
+    2023,
+    2021,
+    2019
+   ],
+   "yearsAgree": 0.911,
+   "overlapAtRuntime": 0.878,
+   "level": 14.47,
+   "camera": {
+    "pos": [
+     323.5956533458356,
+     30.903886841180785,
+     -11.198760589941543
+    ],
+    "look": [
+     336.91358751171947,
+     18.75515405942855,
+     67.68490457308941
+    ],
+    "ground": 15.90388684118079
+   },
+   "vertices": 629,
+   "localXZMetres": [
+    [
+     339.0,
+     392.3
+    ],
+    [
+     -223.99,
+     -40.91
+    ]
+   ],
+   "forwardMetres": [
+    -195.16,
+    -18.24
+   ],
+   "xyScreenPx": null,
+   "inFrontAndInFrame": 0
+  },
+  "tjusta-h08": {
+   "sheetSha256": "25bfabf35c4e4923c7e5162ce0283febee1380e9db91fa1fba9c04b911d3c8f9",
+   "id": "lm-water-661_66-4",
+   "source": "water-breaks-lm-1m",
+   "trace": "tjusta-w19",
+   "photoYears": [
+    2025,
+    2023,
+    2021,
+    2019
+   ],
+   "yearsAgree": 0.898,
+   "overlapAtRuntime": 0.951,
+   "level": 13.65,
+   "camera": {
+    "pos": [
+     99.6129778663703,
+     460.3846924219163,
+     558.7450084406914
+    ],
+    "look": [
+     99.51499999999999,
+     14.411198749999999,
+     558.725
+    ],
+    "ground": 14.409879652538528
+   },
+   "vertices": 1002,
+   "localXZMetres": [
+    [
+     40.25,
+     304.0
+    ],
+    [
+     686.97,
+     764.8
+    ]
+   ],
+   "forwardMetres": [
+    446.68,
+    446.74
+   ],
+   "xyScreenPx": [
+    [
+     301.07,
+     482.76
+    ],
+    [
+     311.36,
+     779.29
+    ]
+   ],
+   "inFrontAndInFrame": 790
+  }
+ },
+ "rangePoleSouth": {
+  "source": "on-course-footage.json, rangePoleSurvey. Place the 5.5 m southern pole at local x and z using the live ground height. Compare blind-look-2026-12-15-graphics.json, rangePoles.",
+  "foot": {
+   "sheetSha256": "141eded44c9c08686c0e39d67bc3d6cdbaa077655ececeaf9ef99a577c240f4a",
+   "xyzM": [
+    -41.5,
+    17.165,
+    -284.5
+   ],
+   "projectedPx": [
+    242.31,
+    412.82
+   ]
+  },
+  "top": {
+   "sheetSha256": "141eded44c9c08686c0e39d67bc3d6cdbaa077655ececeaf9ef99a577c240f4a",
+   "xyzM": [
+    -41.5,
+    22.665,
+    -284.5
+   ],
+   "projectedPx": [
+    193.99,
+    227.16
+   ]
+  }
+ },
+ "winter": {
+  "method": "Mean RGB in inclusive top-left image coordinates. The first four boxes repeat blind-look-2026-12-16-turf.json on the current sheet. Reproject the measured bank in blind-look-2026-12-13.json at the same camera.",
+  "sheetSha256": "4e8a69f0b74cb3ce3f6fc6352cc18c40caf07ba5ee460864081192e50db85e65",
+  "bank": {
+   "sheetSha256": "4e8a69f0b74cb3ce3f6fc6352cc18c40caf07ba5ee460864081192e50db85e65",
+   "xyzM": [
+    111.62,
+    18.59,
+    -88.62
+   ],
+   "projectedPx": [
+    84.91,
+    244.63
+   ]
+  },
+  "boxes": {
+   "cap": [
+    514,
+    173,
+    540,
+    176
+   ],
+   "body": [
+    514,
+    179,
+    540,
+    199
+   ],
+   "snowGround": [
+    600,
+    290,
+    639,
+    309
+   ],
+   "roof": [
+    320,
+    225,
+    339,
+    234
+   ],
+   "bank": [
+    79,
+    240,
+    90,
+    250
+   ]
+  },
+  "meanRgb": {
+   "cap": [
+    164.8,
+    163.3,
+    176.5
+   ],
+   "body": [
+    127.5,
+    56.1,
+    58.2
+   ],
+   "snowGround": [
+    163.7,
+    177.1,
+    200.4
+   ],
+   "roof": [
+    125.7,
+    151.7,
+    188.7
+   ],
+   "bank": [
+    113.1,
+    142.7,
+    181.6
+   ]
+  },
+  "originalAsset": {
+   "url": "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+   "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6",
+   "bytes": 201844
+  },
+  "baseColorFactors": {
+   "facade_silo_cap": [
+    0.0578,
+    0.0578,
+    0.0561,
+    1
+   ],
+   "facade_silo_red": [
+    0.7157,
+    0.0865,
+    0.0704,
+    1
+   ],
+   "facade_red": [
+    0.3185,
+    0.0452,
+    0.0369,
+    1
+   ]
+  }
+ },
+ "powerLine": {
+  "sheetSha256": "dd1e2acad23b0df6defa7bc15e9012f7e827280232b9b55b16f1d9255b18b873",
+  "method": "Same native range camera. In the visible power-wires mesh take the endpoints of each quad, V3D.project them and keep both endpoints within x 597 to 1034 and y 200 to 542 on the mapped route from campus-r4-yard-range-line.json. Sample floor(x,y) at 24 evenly spaced points per segment. Deduplicate. Keep pixels with maximum channel change at most 2 on repeat. Measure change in RGB mean when hiding just power-wires. Repeat 8 pixels below as a control.",
+  "hashes": [
+   "8a79047d29bd49e0526c65717637257d896b4ef83a68ab177bc6b26d0bd95174",
+   "992c04cb19d2e5face0e781d3ef8b52058785a378d0f14222cef084eb4c8fac9",
+   "e501cf3ab84ed45ba846ef5cf93fd852952ee7c4e7654463c16bc72ddf8597aa"
+  ],
+  "segments": 96,
+  "meshSegments": 1328,
+  "onRoute": {
+   "stablePixels": 1102,
+   "meanLightening": 3.09,
+   "lighterByAtLeast3": 588
+  },
+  "below": {
+   "stablePixels": 1135,
+   "meanLightening": 0.23,
+   "lighterByAtLeast3": 67
+  }
+ }
+}

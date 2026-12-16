@@ -22,7 +22,7 @@ from realistic_trees import Wood, flat, preview
 from playing_height_trees import GOLDEN, UP, along, fit, radial
 
 BARK = {'björk': 'birch', 'al': 'alder', 'ek': 'oak', 'gran': 'spruce'}
-BIRCH_SLANT = (.38, .48)   # smooth outward-and-downward weeping cascade lean (hero and full)
+BIRCH_SLANT = (.21, .26)   # outward lean of a hanging shoot, Hero and Full
 BIRCH_CARD = (13.2, .68)   # card size factor and aspect matching woodland_sprigs.CURTAIN (scaled for ~2,450 hero plumes)
 BIRCH_HEM = .19            # average lowest reach of the weeping skirt (undulating +/-0.05 by azimuth)
 BIRCH_FOOT = .088          # where the birch's dark fissured foot ends on average, a share of its height
@@ -498,6 +498,9 @@ def birch_envelope(t, ascending=False):
 
 def birch_spray(tree, branch, angle, h, t, rng, ascending=False, secondary=False):
     bough = along(branch, .58) - UP * (h * .028 * (1.0 - .45 * t))
+    # One side of a branch has longer current growth. Keep that rhythm
+    # through the two tiers, independent of how many cards each can draw.
+    fall = .5 + .5 * math.sin(angle * 2.0 + branch[-1].y * 1.7)
     n = (5 if secondary else 8) if ascending else (5 if secondary else 9)
     for j in range(n):
         u = (.15 if not secondary else .18) + (.83 if not secondary else .80) * (j + rng.uniform(.15, .85)) / n
@@ -516,18 +519,20 @@ def birch_spray(tree, branch, angle, h, t, rng, ascending=False, secondary=False
         weep_start = .44 if ascending else .16
         if u >= weep_start:
             reach = rng.uniform(.16, .44) * (1.0 - .32 * t)
-            drop_scale = (.48 if ascending else 1.08) * (1.0 - .48 * t)
-            drop = h * rng.uniform(.050, .106) * drop_scale
+            drop_scale = (.83 if ascending else 1.22) * (1.0 - .48 * t)
+            drop = h * rng.uniform(.046, .112) * drop_scale * (.68 + .72 * fall)
             elbow = root + out * reach * .55 + UP * rng.uniform(.01, .08)
             tip = elbow + out * reach * .45 - UP * drop
             if tip.y < h * (BIRCH_HEM - .04):
                 tip = Vector((tip.x, max(h * (BIRCH_HEM - .04), min(elbow.y - .15, tip.y)), tip.z))
             hang = (tip - elbow).normalized()
-            steps = (0.35,) if (secondary or ascending) else (0.22, 0.68)
+            # along() spaces the elbow at 0.5. The old single sample
+            # stopped before that elbow, hiding the fall on upright trees.
+            steps = (.59 + .20 * u,) if (secondary or ascending) else (.34, .82)
             for frac in steps:
                 p_w = along([root, elbow, tip], frac)
                 w_vigor = (.84 + .30 * (1.0 - .42 * t)) * (.86 if secondary else 1.0) * rng.uniform(.86, 1.16)
-                tree.shoot(p_w, hang * rng.uniform(.36, .66), w_vigor, 'weep', bough)
+                tree.shoot(p_w, hang * rng.uniform(.36, .66), w_vigor * (.86 + .24 * fall), 'weep', bough)
             if not ascending and not secondary and u > .44 and j % 2 == 1:
                 out2 = radial(angle - side_sign * rng.uniform(.25, .85))
                 p_w2 = root + out2 * rng.uniform(.10, .28) - UP * rng.uniform(.10, .35)
@@ -1039,15 +1044,18 @@ def bake_tree(tree, key, h, r, seed, tier, limit):
                 horiz = radial(i * GOLDEN)
             horiz.normalize()
             if lie == 'arch':
-                direction = (horiz * .56 - UP * rng.uniform(.66, .88)).normalized()
+                direction = (horiz * .48 - UP * rng.uniform(.42, 1.06)).normalized()
             elif lie == 'asc':
-                direction = (horiz * .80 + UP * rng.uniform(-.12, .44)).normalized()
+                # The white limbs climb. Their fine tips turn over, more
+                # so low in the crown, where a radial fan showed against sky.
+                turn = rng.uniform(-.86, .24) + .36 * foot.y / h
+                direction = (horiz * .64 + UP * turn).normalized()
             elif lie == 'core':
                 direction = (horiz * .64 - UP * rng.uniform(.46, .74)).normalized()
             elif lie == 'spire':
                 direction = (horiz * .54 - UP * rng.uniform(.62, .84)).normalized()
             else:
-                slant = BIRCH_SLANT[0 if hero else 1] * rng.uniform(.74, 1.20)
+                slant = BIRCH_SLANT[0 if hero else 1] * rng.uniform(.24, 1.65)
                 direction = (horiz * slant - UP * .90).normalized()
         elif key == 'gran' and lie == 'drape':
             horiz = Vector((direction.x, 0, direction.z))
@@ -1102,13 +1110,13 @@ def bake_tree(tree, key, h, r, seed, tier, limit):
             if lie == 'arch':
                 diameter, aspect = size * vigor * rng.uniform(.74, 1.04), (BIRCH_CARD[1] * 1.06) * rng.uniform(.86, 1.14)
             elif lie == 'asc':
-                diameter, aspect = size * vigor * rng.uniform(.76, 1.06), (BIRCH_CARD[1] * 1.12) * rng.uniform(.86, 1.14)
+                diameter, aspect = size * vigor * rng.uniform(.58, .98), BIRCH_CARD[1] * rng.uniform(.82, 1.14)
             elif lie == 'core':
                 diameter, aspect = size * vigor * rng.uniform(.66, .94), (BIRCH_CARD[1] * 1.04) * rng.uniform(.88, 1.12)
             elif lie == 'spire':
                 diameter, aspect = size * vigor * rng.uniform(.60, .88), BIRCH_CARD[1] * rng.uniform(.86, 1.12)
             else:
-                diameter, aspect = size * vigor * rng.uniform(.88, 1.26), (BIRCH_CARD[1] * .94) * rng.uniform(.84, 1.12)
+                diameter, aspect = size * vigor * rng.uniform(.72, 1.39), (BIRCH_CARD[1] * .78) * rng.uniform(.79, 1.14)
             az_a = math.atan2(anchor.z, anchor.x)
             hem_y = h * (BIRCH_HEM + .040 * math.sin(3 * az_a + seed) + .026 * math.cos(5 * az_a + 1.4))
             drop = max(-direction.y * .88, .05)

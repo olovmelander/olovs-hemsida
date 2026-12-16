@@ -35,6 +35,7 @@ import { paintedGround, PAINTED_SHADING } from './material.js';
 import { paintedWet } from './painted-world-lighting.mjs';
 import { applyGroundRelief, classStyle, groundClassColour, groundTintColour, isGroundTintClass, GROUND_DETAIL } from './ground-material-core.mjs';
 import { tourGradeOf } from './turf-look.mjs';
+import { bladeLight, cutResponse, cutWear, fanTuft } from './turf-light.mjs';
 import { NEAR_GRASS, NEAR_GRASS_TOUR, createNearGrassClip } from './near-grass.mjs';
 
 export const GPU_GRASS = Object.freeze({
@@ -97,7 +98,7 @@ const OFFSET = 2 ** 20;
  * fields: { texF, lateralStepMetres }) for the mown blades.
  */
 export function createGpuGrass({ renderer, atlas, fields = null, tint = null, DETAIL = null, C, SHADE, cutTone = 1, uSun,
-  sunThrough = float(1), sunlit = null, groundAt, ground = {}, params = GPU_GRASS, mown = true } = {}) {
+  sunThrough = float(1), sunlit = null, groundAt, ground = {}, turfLight = null, params = GPU_GRASS, mown = true } = {}) {
   const G = params;
   const terms = { relief: true, wear: true, grain: true, gloss: true, ...ground };
   if (!renderer) throw new TypeError('the GPU grass needs the renderer');
@@ -256,6 +257,12 @@ export function createGpuGrass({ renderer, atlas, fields = null, tint = null, DE
             colour = colour.mul(float(1).sub(damp.mul(GROUND_DETAIL.DAMP_SHADE * display))).mul(vec3(1).add(vec3(...GROUND_DETAIL.DAMP_COOL).mul(damp)));
           }
           if (terms.relief) colour = applyGroundRelief(colour, tintAtRoot.a, seasonal);
+          if (turfLight) {
+            const cut = cutResponse(atlas.channels, weights);
+            if (turfLight.wear && terms.grain) colour = colour.mul(cutWear(cut, nearTap, farTap));
+            if (turfLight.nap) colour = colour.mul(bladeLight(cut, uSun,
+              uEye.sub(vec3(root.x, groundY, root.y)), terms.relief ? tintAtRoot.a : null));
+          }
           const dry = step(clumpHash(14), float(T.dry)).mul(seasonal);
           colour = colour.mul(mix(vec3(1), vec3(...T.dryTint), dry)).mul(clumpHash(15).sub(0.5).mul(T.tone * 2).add(1));
           const own = r(7), dead = step(r(8), float(T.deadShare)).mul(seasonal);
@@ -286,6 +293,9 @@ export function createGpuGrass({ renderer, atlas, fields = null, tint = null, DE
           const lean = mix(wildLean, mix(float(G.mownLean[0]), float(G.mownLean[1]), r(6)), mownShare);
           const ringWide = pick(layout.rings.map((_, k) => float(G.widen ** k)));
           const width = max(length.mul(T.widthShare).mul(ringWide), distance.mul(pixelPerMetre).mul(G.minPixels));
+          const blade = turfLight?.tufts
+            ? fanTuft(leanDir, lean, width, scattered.sub(clumpCentre), clumpHash(13), roughWeight, distance, r(4))
+            : { facing: leanDir, lean, width };
           const sway = swayOnWind({ p: root, weight: length.mul(0.9), rate: 2.6, scale: 3, swing: reedSwing, lean: 0.1 });
           /* the far blades lose their gloss, as their normals lean to the ground's (in the draw) */
           const calm = smoothstep(G.calm[0], G.calm[1], distance);
@@ -299,7 +309,7 @@ export function createGpuGrass({ renderer, atlas, fields = null, tint = null, DE
           If(room, () => {
             const at = select(isNear, slot, slot.add(uint(capNear)));
             A.element(at).assign(vec4(root.x, groundY, root.y, length));
-            B.element(at).assign(vec4(leanDir.x, leanDir.y, lean, width));
+            B.element(at).assign(vec4(blade.facing.x, blade.facing.y, blade.lean, blade.width));
             /* the tone, and (its whole part) whether the blade is mown turf: no output is spare for a flag */
             Cb.element(at).assign(vec4(colour, r(9).mul(0.98).add(step(0.5, mownShare).mul(2))));
             D.element(at).assign(vec4(blotchTaps, windSheenAt(root)));

@@ -143,9 +143,9 @@ def birch_blade(s, p, angle, length, rng, depth_shade=1.0):
     deltoid shoulders, crisp double-serrated margins, acuminate pointed tip, fine midrib/vein detail
     and natural 3D fold/curl so individual leaves sparkle cleanly in sunlight and stay crisp at range."""
     width, stalk = .42, .24
-    pitch = rng.uniform(-.42, .42)
+    pitch = rng.uniform(-.60, .60)
     along = plan(math.cos(angle), math.sin(angle), pitch).normalized()
-    roll = rng.uniform(-.58, .58)
+    roll = rng.uniform(-.88, .88)
     side = plan(-along.y, along.x, roll).normalized()
     side = (side - along * side.dot(along)).normalized()
     mid = along.cross(side).normalized()
@@ -218,15 +218,21 @@ def birch_branchlet(seed, cell):
             p = pts[i].lerp(pts[i + 1], steps - i)
             d = pts[i + 1] - pts[i]
             dir_ang = math.atan2(d.y, d.x)
-            taper = 1.0 - .42 * (s ** 1.15)
-            l_len = rng.uniform(*leaf_range) * taper
-            l_ang = dir_ang + side * rng.uniform(.40, 1.05)
+            # Short shoots gather a few leaves together. Vary their size,
+            # pitch and the bare stretch between them, especially at the
+            # end of a hanging switch seen against the sky.
+            taper = 1.0 - .31 * (s ** 1.15)
+            l_len = rng.uniform(*leaf_range) * taper * rng.uniform(.83, 1.16)
+            l_ang = dir_ang + side * rng.uniform(.18, 1.31)
             z_bias = depth_shade * (1.0 + .07 * rng.uniform(-1, 1))
             birch_blade(twig, p, l_ang, l_len, rng, z_bias)
             if rng.random() < (.44 if full else .22) and s < .80:
                 birch_blade(twig, p, dir_ang - side * rng.uniform(.42, .98), l_len * rng.uniform(.70, .90), rng, z_bias * .92)
             side = -side
-            s += (rng.uniform(.030, .045) / density) / max(.20, length)
+            gap = rng.uniform(.022, .051)
+            if rng.random() < (.10 if full else .16):
+                gap *= 1.82
+            s += (gap / density) / max(.20, length)
         d_end = pts[-1] - pts[-2]
         birch_blade(twig, pts[-1], math.atan2(d_end.y, d_end.x) + rng.uniform(-.22, .22),
                     rng.uniform(*leaf_range) * .54, rng, depth_shade * 1.04)
@@ -258,8 +264,8 @@ def birch_branchlet(seed, cell):
         for u_b, side, frac, spread, curve_back, z_off, shade in branches:
             idx = min(len(main_pts) - 2, int(u_b * (len(main_pts) - 1)))
             start = main_pts[idx].lerp(main_pts[idx + 1], u_b * (len(main_pts) - 1) - idx)
-            b_len = frac * rng.uniform(.86, 1.12)
-            ang0 = math.pi / 2 + spread * rng.uniform(.84, 1.16)
+            b_len = frac * rng.uniform(.73, 1.17)
+            ang0 = math.pi / 2 + spread * rng.uniform(.71, 1.23)
             clothed_shoot(start, b_len, ang0, curve_back * rng.uniform(.82, 1.18), rng.uniform(.05, .11),
                           z_off, (.052, .076), shade, .0024, density=1.12, depth=1)
     else:
@@ -273,17 +279,21 @@ def birch_branchlet(seed, cell):
             -main_lean * 1.2 + rng.uniform(-.10, .10), rng.uniform(.05, .10),
             .016, (.048, .072), 1.06, .0036, density=.96, depth=0
         )
-        # Paired cascading weeping strands fanning outward cleanly (note: +angle = left, -angle = right)
-        # and sweeping back toward vertical (+y = hanging down on the tree)
+        # Leave space for the leader. The two cells put their long side
+        # shoot on opposite sides, with much shorter twigs in its shadow.
+        hand = 1 if cell == 2 else -1
         specs = [
-            (.04,  1, .56,  .62, -.58, -.016, .82),
-            (.06, -1, .58, -.60,  .56, -.012, .86),
-            (.11,  1, .76,  .44, -.42,  .014, 1.04),
-            (.14, -1, .80, -.42,  .40,  .016, 1.08),
-            (.22,  1, .68,  .26, -.24, -.010, .90),
-            (.26, -1, .64, -.24,  .22,  .010, .96),
+            (.04,  1, .39,  .85, -.70, -.016, .82),
+            (.09, -1, .61, -.59,  .61, -.012, .86),
+            (.15,  1, .78,  .48, -.51,  .014, 1.04),
+            (.24, -1, .52, -.31,  .21,  .016, 1.08),
+            (.41,  1, .43,  .34, -.22, -.010, .90),
+            (.52, -1, .28, -.44,  .28,  .010, .96),
         ]
         for u_b, side, frac, spread, curve_back, z_off, shade in specs:
+            side *= hand
+            spread *= hand
+            curve_back *= hand
             idx = min(len(main_pts) - 2, int(u_b * (len(main_pts) - 1)))
             start = main_pts[idx].lerp(main_pts[idx + 1], u_b * (len(main_pts) - 1) - idx)
             length = frac * rng.uniform(.86, 1.12)

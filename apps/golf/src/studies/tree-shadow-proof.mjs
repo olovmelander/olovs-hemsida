@@ -80,6 +80,7 @@ const species = GHIBLI.species.map((speciesRecord, s) => {
     framesPerSide: +q.get('views') || null, frameSize: +q.get('pixels') || null });
   const atlas = q.has('cut') ? { ...baked, shadowThreshold: +q.get('cut') } : baked;
   const crownOptions = { key: sp.foliage.key, map: sp.foliage.map, sunDirection: uSun, tint: vec3(1), seed: float(0.5), autumn: float(0),
+    autumnStands: sp.foliage.autumnStands,
     ...(sp.foliage.realistic ? { realistic: true, woodland: sp.foliage.woodland, normals: sp.foliage.normals, mean: sp.foliage.mean } : {}) };
   const crownMat = makeGhibliFoliageMaterial(crownOptions), crownRef = REF_FOLIAGE.makeGhibliFoliageMaterial(crownOptions);
   const crown = new THREE.Mesh(near.crown, crownMat), trunk = new THREE.Mesh(near.trunk, new THREE.MeshStandardNodeMaterial({ color: 0x806040 }));
@@ -101,10 +102,17 @@ const species = GHIBLI.species.map((speciesRecord, s) => {
 });
 const chosen = species.filter(sp => !onlySpecies || onlySpecies.includes(sp.s));
 
+// Three updates the shadow once per camera per animation frame. A fast
+// readback can otherwise leave the previous caster in the empty exposure
+// that serves as the reference for an entire set of box sizes.
+let lastCaptureFrame = -1;
 async function capture(camera) {
+  await new Promise(resolve => requestAnimationFrame(resolve));
   renderer.setRenderTarget(rt);
   renderer.render(scene, camera);
   renderer.setRenderTarget(null);
+  if (renderer.info.frame === lastCaptureFrame) throw Error('Shadow proof reused the previous frame');
+  lastCaptureFrame = renderer.info.frame;
   return new Uint8Array(await renderer.readRenderTargetPixelsAsync(rt, 0, 0, W, W));
 }
 const luma = (px, i) => (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3;

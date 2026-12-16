@@ -54,7 +54,7 @@ import { createDaylightClouds, loadCloudMap } from './engine/daylight-clouds.mjs
 import { ATMOSPHERE_PRESETS as PRESETS } from './engine/atmosphere-presets.mjs';
 import { paintedGroundPalette, PAINTED_SCENERY, paintedAtmosphere } from './engine/painted-world-palette.mjs';
 import { setPaintedWorldLighting, paintedWaterShallow, paintedWaterDeep, paintedWaterLight, paintedWaterSparkle } from './engine/painted-world-lighting.mjs';
-import { setSnowDrawn, isBroadleaf, iceColour, lakeFrozen } from './engine/snow.mjs';
+import { setSnowDrawn, isBroadleaf, iceColour, lakeFrozen, winterFinish } from './engine/snow.mjs';
 import { createAerialPerspective, SPECTRAL_HAZE, valleyMistBase, VALLEY_MIST } from './engine/aerial-perspective.mjs';
 import { createAirMotes } from './engine/air-motes.mjs';
 import { createGodRays } from './engine/god-rays.mjs';
@@ -113,6 +113,8 @@ import {
   requestedMowing,
 } from './engine/surface-render-policy.mjs';
 import { createV2GroundMaterialDecorator, makeGround, paintedGround, setWindSheen, setTourTurf } from './engine/material.js';
+import { turfLightOptions } from './engine/turf-light.mjs';
+import { createLieContact } from './engine/lie-contact.mjs';
 import { createTurfDetailTexture } from './engine/turf-detail.mjs';
 import { tussockBlades, tourTussockBlades, reedBlades, clumpBlades, seenBladeNormal, bladeNormalsFront, COVER_TUNED_SHARE, grassCover,
   seatHeight, SEAT_RIM, reedWaterAt, inStillWater, mownBankWaters, onMownBank } from './engine/ground-cover.mjs';
@@ -127,6 +129,7 @@ import { treeTint, vistaTint } from './engine/stand-tint.mjs';
 import { groundReliefBytes } from './engine/ground-relief.mjs';
 import { createAir, stepAir, applyAir, swayOnWind, treeSwing, reedSwing, skyDrift, lightWind, windSway as airSway, pinSwayClock } from './engine/one-wind.mjs';
 import { createCloudShadow } from './engine/cloud-shadow.mjs';
+import { airOverLowGround, createSkyReturn, lowlandLightOptions, skyReturnFor } from './engine/lowland-light.mjs';
 import { setNordicWaterPreset, waterSun, waterSkyGlow, waterTreeLine, createWaterMotion, stepWaterMotion, applyWaterMotion } from './engine/nordic-water.mjs';
 import { GLOW, glowThresholdOf } from './engine/glow.mjs';
 import { BUILDING_PAINT, wallFootColour, groundCache, stampGround, groundModel, roofSlope, roofSnowColour, applyBuildingSurface } from './engine/building-paint.mjs';
@@ -2187,7 +2190,7 @@ const TREE_BANDS = !LOWQ && new URLSearchParams(location.search).get('treebands'
 const STAND_FILL_BANDS = TREE_BANDS && standFillBands(location.search);
 const startGhibliLoad = async () => {
   try {
-    const { loadGhibliTrees, playerTreeMeshTier, playerTreeSet } = await import('./engine/ghibli-trees.mjs');
+    const { loadGhibliTrees, playerTreeMeshTier, playerTreeSet, woodlandOptions } = await import('./engine/ghibli-trees.mjs');
     /* One mesh tier near the course, and it supplies the distant impostor
        too: Hero at high quality, the same catalogue's Full model at low
        quality -- every phone -- at about 40% of Hero's triangles, fitted to
@@ -2195,6 +2198,7 @@ const startGhibliLoad = async () => {
        comparison; old ?hero=0 links change nothing. No Lite downloads. */
     const loaded = await loadGhibliTrees({ baseUrl: import.meta.env.BASE_URL, courseSlug: CMETA.slug, playingHeight: PLAYER_ART_PILOT,
       treeArt: !['treeArt', 'playerArt'].some(key => new URLSearchParams(location.search).get(key) === '0'),
+      woodlandStyle: woodlandOptions(location.search, phoneDevice),
       /* Visby's martall grows each habit as three trees (owner request, 30 November); ?martallforms=3 is the before,
          the three originals alone */
       ...(new URLSearchParams(location.search).get('martallforms') === '3' ? { variants: 3 } : {}),
@@ -2269,11 +2273,14 @@ setWindSheen(new URLSearchParams(location.search).get('windsheen') !== '0');
    is the before: no snow and no bare trees in any light. Set before any material is made. */
 const SNOW_ON = new URLSearchParams(location.search).get('snow') !== '0';
 setSnowDrawn(SNOW_ON);
+const WINTER_FINISH = winterFinish(location.search, { enabled: SNOW_ON, phone: phoneDevice });
 /* THE TOUR TURF (turf-detail.mjs, turf-look.mjs; owner request 3 November): the turf's own grain,
    its bump, stronger stripes that swap as you turn, and grass lit as grass. ?turf=painted is the before */
 const TOUR_TURF_ON = new URLSearchParams(location.search).get('turf') !== 'painted';
 const TOUR_TURF = TOUR_TURF_ON ? createTurfDetailTexture() : null;
 setTourTurf(TOUR_TURF_ON);
+const TURF_LIGHT = turfLightOptions(location.search, { low: LOWQ, phone: phoneDevice, tour: TOUR_TURF_ON });
+const LIE_CONTACT = TURF_LIGHT?.contact ? createLieContact() : null;
 /* The ground cover (ground-cover.mjs): the blades of tussocks, clumps and reeds
    lit from the side that is seen; every piece of it in the trees' shadows; its
    colours where they were tuned, in the light's grass strength and autumn's
@@ -2317,6 +2324,7 @@ const CLOUD_SHADOWS_ON = new URLSearchParams(location.search).get('cloudshadows'
 /* Mist lies in the low ground at dawn and in the mist preset
    (aerial-perspective.mjs); ?valleymist=0 is the before. */
 const VALLEY_MIST_ON = new URLSearchParams(location.search).get('valleymist') !== '0';
+const LOWLAND_LIGHT = lowlandLightOptions(location.search, { phone: phoneDevice });
 /* The lakes' light: the sun's road, the sky's glow and the far shore in the
    reflection (nordic-water.mjs); ?nordicwater=0 is the before. */
 const NORDIC_WATER_ON = new URLSearchParams(location.search).get('nordicwater') !== '0';
@@ -2380,7 +2388,6 @@ if (CLOUD) {
   sun.colorNode = clouded.colorNode;
   if (clouded.shadowNode) sun.shadow.shadowNode = clouded.shadowNode;
 }
-const SUNLIT = CLOUD ? CLOUD.vertex : null;
 /* the one air: eased toward the flags' target wind every frame (the frame loop) */
 const AIR = createAir();
 /* the water it carries: ripple drift, chop and patches */
@@ -2401,6 +2408,9 @@ sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.22;
 scene.add(sun, sun.target);
 
 const hemi = new THREE.HemisphereLight(0xdff0ff, 0x4c5842, 1.15);
+/* ?skyreturn=0 keeps the previous light in cloud shade. */
+const SKY_RETURN = CLOUD && LOWLAND_LIGHT.sky ? createSkyReturn(hemi, CLOUD.vertex) : null;
+const SUNLIT = SKY_RETURN ? SKY_RETURN.sunlit : CLOUD?.vertex ?? null;
 scene.add(hemi);
 
 let preset = PRESETS.golden;
@@ -2595,6 +2605,7 @@ function setPreset(name, overrides = null, choice = null) {
   const d = new THREE.Vector3(...p.dir).normalize();
   uSun.value.copy(d);
   if (CLOUD) { CLOUD.setPreset(p); CLOUD.setSun(d); }
+  if (SKY_RETURN) { p.skyReturn = skyReturnFor(p); SKY_RETURN.setPreset(p); }
   uThroughSun.value.setHex(p.sun).multiplyScalar(Math.min(1, p.int / 2.5));
   { const t = Math.min(1, Math.max(0, (Math.min(1, p.int / 2.5) - 0.15) / 0.35));
     uSunThrough.value = COVER_GLOW_ALWAYS ? 1 : t * t * (3 - 2 * t); }
@@ -2624,7 +2635,9 @@ function setPreset(name, overrides = null, choice = null) {
   /* and the body's cloud shade the share of its light level ground keeps there (engine/water-above.mjs) */
   setWaterAbovePreset(p, { environment: GRAPHICS_POLISH });
   hemi.intensity = p.hemiI * p.paintedFill;
-  aerialPerspective.setPreset(skyPreset(p, presetName));
+  /* ?hollowair=0 keeps the dawn and mist layers alone. */
+  const sky = skyPreset(p, presetName);
+  aerialPerspective.setPreset(LOWLAND_LIGHT.air ? airOverLowGround(sky) : sky);
   airMotes?.setPreset(presetName, { sunDirection: p.dir, sunColour: p.sun });
   birds?.setPreset(presetName, { sunDirection: p.dir, sunColour: p.sun, sky: fog.color.getHex() });
   butterflies?.setPreset(presetName, { sunDirection: p.dir, sunColour: p.sun });
@@ -3665,6 +3678,9 @@ if (TERRAIN_PREVIEW.ready) {
     turfGrain: TURF_GRAIN_ON, groundWear: GROUND_WEAR_ON, bareGround: BARE_GROUND_ON, sandBowl: SAND_BOWL_ON,
     /* the tour turf's grain and bump (turf-look.mjs); ?turf=painted is the before */
     turf: TOUR_TURF,
+    turfLight: TURF_LIGHT,
+    lieContact: LIE_CONTACT,
+    winterFinish: WINTER_FINISH,
     surfaceMaterials: await surfaceMaterialsReady,
     /* the grain's screen-derivative bump: off, since on detail finer than a pixel it sparkled
        (measured 3 November: 6x the aliasing of the grain alone); ?turfbump=1 draws it */
@@ -4589,7 +4605,8 @@ function makeWater({ mask = null, showBed = true, ocean = false, sea = false, fr
   /* winter: a lake frozen and snowed over, opaque, in level ground's light; the sea stays open (engine/snow.mjs) */
   if (freezes && SNOW_ON) {
     const frozen = lakeFrozen();
-    m.colorNode = mix(m.colorNode, iceColour({ light: uIceLight, blotch: texture(DETAIL, wp.mul(0.021)).g }), frozen);
+    const shore = WINTER_FINISH?.ice ? attribute('aShore', 'float') : null;
+    m.colorNode = mix(m.colorNode, iceColour({ light: uIceLight, blotch: texture(DETAIL, wp.mul(0.021)).g, shore }), frozen);
     opacity = mix(opacity, float(1), frozen);
   }
   if (mask) {
@@ -5900,6 +5917,7 @@ const TREE_LOD = {
     const tint = attribute('aTint', 'vec4');
     const mat = makeGhibliFoliageMaterial({ key: foliage.key, map: foliage.map,
       sunDirection: uSun, tint: tint.xyz, seed: tint.w, autumn: uAutumn,
+      autumnStands: foliage.autumnStands,
       /* ?foliagenoise=pixel is the before: the noise per pixel instead of per vertex */
       noisePerPixel: new URLSearchParams(location.search).get('foliagenoise') === 'pixel',
       /* ?foliageshadow=mip is the before: the cards' shadow cut on the mip the shadow map picks */
@@ -7315,6 +7333,7 @@ if (NEAR_GRASS_ON && M.infra.vegetationPlacement !== 'measured-only' && groundAt
     quality: LOWQ ? 'lo' : 'hi',
     /* the ground's own terms, as the ground material takes them, so a blade has its root's colour */
     ground: { relief: GROUND_RELIEF_ON, wear: GROUND_WEAR_ON, grain: TURF_GRAIN_ON, gloss: SURFACE_GLOSS },
+    turfLight: TURF_LIGHT,
     groundAt: (x, z) => {
       const h = terrainH(x, z);
       const covered = grassExclusions.list.length > 0 && grassExclusions.at(x, z).some(ring => inRing(x, z, ring));
@@ -13978,6 +13997,7 @@ if (__GOLFER_LAB__ && new URLSearchParams(location.search).get('golfer') === '1'
   if (query.get('spela') === '1' || query.has('aterupplev')) {
     import('./play/play-mode.mjs').then(async ({ mountPlay }) => {
       playMode = await mountPlay({
+        lieContact: LIE_CONTACT,
         scene, camera, controls, renderer, slug: rawBana, courseName: CMETA.name,
         /* the ground the map records shots in (map/map-frames.mjs carries them into this course's frame) */
         ground: V2_SELECTION.graph ? { groundId: V2_SELECTION.graph.groundId, frame: V2_SELECTION.graph.ground.frame } : null,

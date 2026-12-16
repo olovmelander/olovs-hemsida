@@ -14,6 +14,8 @@ import { SURFACE, surfaceTransitionWidthMetres } from './surface.js';
 import { groundReliefTier } from './ground-surface-relief.mjs';
 import { TURF_LOOK, flipStripes, tourGradeOf, tourTurf } from './turf-look.mjs';
 import { courseSurfaceFinish } from './course-surface-materials.mjs';
+import { cutLight, cutResponse, cutWear } from './turf-light.mjs';
+import { packedSnow } from './snow.mjs';
 
 const MIGRATED = [
   SURFACE.SEMI, SURFACE.FAIRWAY, SURFACE.FRINGE, SURFACE.GREEN,
@@ -838,7 +840,7 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
     const ringDistance = fields.g.mul(255 * atlas.data.ringStepMetres);
     const routeValid = lateral ? float(1) : oneMinus(step(0.999, fields.r));
     const diagonal = wp.x.sub(wp.y).mul(0.70710678);
-    let mowNode, materialSlope = null;
+    let mowNode, materialSlope = null, cutLay = null;
     if (exactEdges && mowStrength > 0 && atlas.data.mowDirections) {
       /* THE MOWING, AS IT IS DONE. A stripe is grass laid toward you or away from
          you, and this engine drew it as a soft sine wave at +/-2-4% in the
@@ -941,6 +943,7 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
           .add(share(SURFACE.TEE).mul(.032));
         const greenLay = share(SURFACE.GREEN).mul(.018).mul(oneMinus(cleanUp));
         materialSlope = dir.mul(holeLay).add(greenPasses.mul(greenLay)).mul(max(settled, ranged)).mul(mowStrength);
+        cutLay = materialSlope;
       }
       const amplitudeOf = sid => (turf ? TURF_LOOK.stripes[sid] : MOW_AMPLITUDE[sid]);
       /* the grass is not uniform along a pass */
@@ -1005,6 +1008,7 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
       });
       litBase = litBase.mul(oneMinus(pixelAcross ? contact : contact.mul(oneMinus(smoothstep(0.12, 0.5, footprint)))));
     }
+    let snowRecess = null;
     if (exactEdges && cutTone > 0) {
       const footprint = fwidth(wp).length();
       const display = shading.toneExponent;
@@ -1120,6 +1124,13 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
           const lipShadow = oneMinus(smoothstep(reachLip.mul(facing).mul(0.6), reachLip.mul(facing).add(0.05), inSand))
             .mul(smoothstep(0, 0.25, facing)).mul(B.lipShade);
           const near = oneMinus(smoothstep(B.fade[0], B.fade[1], sandPixel)).mul(weights[sandIndex]).mul(cutTone);
+          if (shading.winterFinish?.rim) {
+            // The same surveyed lip and its existing sun-facing crescent.
+            // The snow has filled the teeth, but the bowl still sees less sky.
+            const shelter = oneMinus(smoothstep(.15, 2.4, inSand)).mul(facing).mul(.16);
+            const roll = smoothstep(0, .4, inSand).mul(.58).add(.42);
+            snowRecess = weights[sandIndex].mul(.076).add(shelter.add(lipShadow.mul(.18)).mul(roll).mul(near));
+          }
           litBase = litBase.mul(oneMinus(lipShadow.mul(near)));
           /* and a warmer, less papery sand at every distance: from above at noon the bunkers read as white paper */
           litBase = litBase.mul(mix(vec3(1), vec3(...B.warm), weights[sandIndex].mul(cutTone)));
@@ -1207,6 +1218,16 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
     /* THE TOUR TURF (turf-look.mjs): the turf's own grain and its bump, by class. ?turf=painted is the before */
     let fineFinish = null;
     if (turf && exactEdges && material.normalNode) {
+      const light = shading.turfLight;
+      if (light?.wear || light?.nap) {
+        const cut = cutResponse(classes, weights);
+        if (light.wear && taps) litBase = litBase.mul(cutWear(cut, taps.near, taps.far));
+        if (light.nap) {
+          // Give some of the contrast of the painted passes to the light.
+          mowNode = mowNode.mul(oneMinus(cut.mul(.12)));
+          litBase = litBase.mul(cutLight(cut, uSun, material.normalNode, fwidth(wp).length(), cutLay, groundRelief ? roughTint.a : null));
+        }
+      }
       let dir = null;
       if (atlas.data.mowDirections) {
         const raw = vec2(fields.b, fields.a).mul(255).sub(127.5).div(127);
@@ -1241,8 +1262,10 @@ function createClassSdfDecorator({ atlas, DETAIL, C, SHADE, debugMode, tint = nu
        the rough's paint, sand nor hard ground) takes more of the broad one */
     const finishTaps = taps ? { taps: { a: taps.broad.b, b: taps.far.g, c: taps.near.r },
       broadLift: oneMinus(meta.g.max(meta.b).max(meta.a)).mul(TURF_BROAD_LIFT) } : {};
-    shading.finishV2({ material, litBase, wp, DETAIL, uSun, mow: mowNode,
+    const pack = exactEdges && shading.winterFinish?.pack ? packedSnow(classes, weights, fieldSdfs) : null;
+    shading.finishV2({ material, litBase, wp, DETAIL, uSun, mow: mowNode, pack, recess: snowRecess,
       shade, meta, graphicsPolish, surfaceRelief, seasonal: meta.a, surfaceGloss, ...finishTaps });
+    if (shading.lieContact) material.colorNode = material.colorNode.mul(shading.lieContact.transmission());
     if (fineFinish && material.roughnessNode) {
       material.userData.courseSurfaceSwatches = true;
       const dry = fineFinish.roughness.sub((shading.wetness ?? float(0)).mul(.12));

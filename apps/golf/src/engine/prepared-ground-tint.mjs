@@ -26,8 +26,9 @@ export function preparedTintAllowed(search) {
     'shadowtint', 'sunglow', 'hazewarm', 'crowndepth', 'backlight',
     // nor do the landscape batch's: tree colour from the planted positions, and ground shading
     'standtint', 'surfacegloss', 'surfaceedges', 'groundrelief',
+    'pineboughs', 'birchveil', 'birchsprigs', 'autumnstands',
     // nor do the air batch's: sway, sky drift, cloud shade and mist are drawn, not prepared
-    'onewind', 'cloudshadows', 'valleymist',
+    'onewind', 'cloudshadows', 'valleymist', 'skyreturn', 'hollowair',
     // nor do the water batch's: the water's light and ripples are drawn; its prepared fields are untouched
     'nordicwater', 'waterwind',
     // nor do the glow batch's: the glow's threshold and the clouds' shine are drawn
@@ -50,7 +51,7 @@ export function preparedTintAllowed(search) {
     // nor does the lights audit's: the lights' colours, the glaze on the land and the storm's wind are drawn
     'lights',
     // nor does winter's snow, nor Nu's moment: snow, bare broadleaves, ice and the sun's place are drawn
-    'snow', 'klocka',
+    'snow', 'klocka', 'snowpack', 'snowrim', 'iceedge',
     // nor do the clouds batch's: the clouds' light and their shadows' stretch are drawn
     'cloudlight', 'cloudstretch',
     // nor do the ground batch's: the class edges, the stripes' reach, the hard ground's finish, and the
@@ -58,6 +59,8 @@ export function preparedTintAllowed(search) {
     'groundedges', 'stripereach', 'hardground', 'coverlight', 'covershadow', 'covercolour', 'coverseat',
     // nor do the turf batch's: the turf's grain, the wear and damp, and the bare ground's mottle and edges are drawn
     'turfgrain', 'groundwear', 'bareground',
+    // Surface response and the bend of existing blades only, after tint preparation.
+    'nap', 'cutwear', 'tuftblend', 'liecontact',
     // nor does the green grid's bead: its size, run and rim are drawn
     'greengrid',
     // nor does the grass round the ball: its blades are drawn round the eye, from the ground's own fields

@@ -1,0 +1,52 @@
+{
+  "base": "2105e2cecab68a9836587283f9798877b2593c29",
+  "device": "GeForce RTX 5080 Laptop GPU",
+  "date": "2026-12-16",
+  "batches": [
+    {
+      "idlePercent": 1,
+      "runs": 36
+    },
+    {
+      "idlePercent": 5,
+      "runs": 20
+    },
+    {
+      "idlePercent": 2,
+      "runs": 28
+    },
+    {
+      "idlePercent": 3,
+      "runs": 24
+    }
+  ],
+  "fields": [
+    "batch",
+    "side",
+    "frames",
+    "medianMs",
+    "p95Ms",
+    "separateGpuSamples",
+    "separateGpuMedianMs"
+  ],
+  "views": [
+    {"course":"johannesberg","hole":1,"view":"tee","light":"sommar","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-89.53569063443776,29.415799754702796,-749.4379722397507],"look":[-111.0157530599556,20.10513820054006,-557.4313523730574],"ground":27.7157997547028},"runs":[[1,"before",360,4.9,6.8,4,0.918],[1,"after",360,4.8,6.6,4,0.786],[1,"after",360,5.8,7.1,3,0.918],[1,"before",360,5.1,6.1,4,0.786],[2,"after",540,5,6.6,0,null],[2,"before",540,5.1,6.5,0,null],[2,"before",540,4.8,5.8,0,null],[2,"after",540,4.9,5.9,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"fairway","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-111.25614188520498,19.121310897146607,-633.6210204106962],"look":[-110.18846777780367,17.174163603037456,-552.2837995063336],"ground":17.42131089714661},"runs":[[1,"before",360,5.4,6.3,4,0.918],[1,"after",360,5.2,5.9,4,0.852],[1,"after",360,6.2,7.5,3,0.852],[1,"before",360,5.5,6.3,3,0.918],[2,"after",540,5.3,6.5,0,null],[2,"before",540,5.8,7.3,0,null],[2,"before",540,5.4,6.3,0,null],[2,"after",540,5.4,6.5,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"rough","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-142.57218924326625,19.6992990415863,-648.7454992235255],"look":[-140.85984386431005,17.461178621979236,-642.657160098348],"ground":17.999299041586323},"runs":[[1,"before",360,6,6.8,4,1.049],[1,"after",360,6.2,7.1,4,1.114],[1,"after",360,12.3,28.8,3,1.18],[1,"before",360,6.3,7.5,4,1.18],[2,"after",540,6.2,7.5,0,null],[2,"before",540,6.7,8.1,0,null],[2,"before",540,6.1,7.3,0,null],[2,"after",540,6.1,7.2,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"putt","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-91.19523817562516,22.423604708269202,-491.9024804279736],"look":[-89.39373510032637,20.842889318562726,-488.2357914578025],"ground":20.723604708269203},"runs":[[1,"before",360,5.7,6.8,4,1.18],[1,"after",360,5.4,6.3,4,1.114],[1,"after",360,5.9,8.1,3,1.245],[1,"before",360,5.5,7.3,4,1.18],[2,"after",540,5.7,6.9,0,null],[2,"before",540,6.1,7.4,0,null],[2,"before",540,5.5,6.7,0,null],[2,"after",540,5.6,6.9,0,null]]},
+    {"course":"tjusta","hole":1,"view":"tee","light":"kvall","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-16.37368239970769,19.01426828453553,-208.68148883785344],"look":[202.49078696080548,21.654952828625806,-343.0090685335597],"ground":17.314268284535505},"runs":[[1,"after",360,6,7.7,3,0.852],[1,"before",360,6,7.7,4,0.918],[1,"before",360,5.4,6.5,3,0.852],[1,"after",360,5.5,6.6,3,0.852],[4,"before",540,5.6,7.9,0,null],[4,"after",540,6.1,8.6,0,null],[4,"after",540,5.3,6.2,0,null],[4,"before",540,5,5.7,0,null]]},
+    {"course":"tjusta","hole":9,"view":"tee","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-6.35261314525809,44.415564399456144,409.2909296021355],"look":[-44.96886202470094,40.38743735587793,154.00375572333803],"ground":42.644142966883805},"runs":[[1,"after",360,15.3,31.7,3,0.918],[1,"before",360,15.6,32.4,3,0.918],[1,"before",360,14.3,15.8,3,0.918],[1,"after",360,15.6,32.7,3,0.983],[4,"before",540,16,32.4,0,null],[4,"after",540,14.4,16.3,0,null],[4,"after",540,14.1,15.6,0,null],[4,"before",540,13.4,14.6,0,null]]},
+    {"course":"tjusta","hole":9,"view":"fritt","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[36.10704928131142,71.40122395306678,470.1822496924259],"look":[-45.52833913509923,42.06149554832788,250.91210516463792],"ground":29.71870939072421},"runs":[[1,"after",360,21.1,22.5,3,0.918],[1,"before",360,21.4,24,3,1.311],[1,"before",360,19.6,22.1,3,0.918],[1,"after",360,20,22.1,3,0.983],[4,"before",540,21.1,23.1,0,null],[4,"after",540,19.4,20.8,0,null],[4,"after",540,18.2,19.6,0,null],[4,"before",540,18.3,19.9,0,null]]},
+    {"course":"tjusta","hole":13,"view":"green","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-332.3383071626547,27.99895172682841,739.215476123972],"look":[-250.22864485504107,15.446875893419481,753.0994578094718],"ground":12.998951726828412},"runs":[[1,"after",360,11.2,12.7,3,0.983],[1,"before",360,11.5,14.7,3,0.983],[1,"before",360,10.7,13.1,3,0.983],[1,"after",360,10.4,12.4,4,0.918],[4,"before",540,11.1,12.9,0,null],[4,"after",540,9.7,10.5,0,null],[4,"after",540,9.5,10.6,0,null],[4,"before",540,9.7,10.9,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"address","light":"sommar","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-89.82964032882775,29.55900666647036,-748.060011885689],"look":[-111.0157530599556,20.10513820054006,-557.4313523730574],"ground":27.69014005933201},"runs":[[1,"before",360,6.2,9.1,23,0.983],[1,"after",360,8.1,12.4,42,0.852],[1,"after",360,5.8,8.6,18,0.918],[1,"before",360,6.8,11.4,58,0.852],[4,"after",540,4.8,5.8,0,null],[4,"before",540,5,6.3,0,null],[4,"before",540,5,7,0,null],[4,"after",540,5,6.5,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"rough","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"tuftblend","camera":{"pos":[-142.57218924326625,19.699299041586304,-648.7454992235255],"look":[-140.85984386431005,17.461178621979236,-642.657160098348],"ground":17.999299041586323},"runs":[[2,"after",540,6.1,7.4,0,null],[2,"before",540,5.9,7.3,0,null],[2,"before",540,5.9,7.4,0,null],[2,"after",540,6,7.4,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"tee","light":"sommar","backend":"webgpu","quality":"lo","size":"touch emulation 844x390","controls":"all","camera":{"pos":[-89.53569063443776,29.415799754702796,-749.4379722397507],"look":[-111.0157530599556,20.10513820054006,-557.4313523730574],"ground":27.7157997547028},"runs":[[3,"before",540,1.6,3.1,0,null],[3,"after",540,1.6,2.9,0,null],[3,"after",540,1.6,3,0,null],[3,"before",540,1.7,3.2,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"rough","light":"dag","backend":"webgpu","quality":"lo","size":"touch emulation 844x390","controls":"all","camera":{"pos":[-142.57218924326625,19.699299041586276,-648.7454992235255],"look":[-140.85984386431005,17.461178621979236,-642.657160098348],"ground":17.999299041586323},"runs":[[3,"before",540,1.6,2.9,0,null],[3,"after",540,1.6,2.9,0,null],[3,"after",540,1.6,2.8,0,null],[3,"before",540,1.6,2.7,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"tee","light":"sommar","backend":"webgpu","quality":"hi","size":"touch emulation 844x390","controls":"all","camera":{"pos":[-89.53569063443776,29.415799754702796,-749.4379722397507],"look":[-111.0157530599556,20.10513820054006,-557.4313523730574],"ground":27.7157997547028},"runs":[[3,"before",540,3.1,4,0,null],[3,"after",540,3.2,4,0,null],[3,"after",540,3.2,3.8,0,null],[3,"before",540,3.1,3.7,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"rough","light":"dag","backend":"webgpu","quality":"hi","size":"touch emulation 844x390","controls":"all","camera":{"pos":[-142.57218924326625,19.69929904158629,-648.7454992235255],"look":[-140.85984386431005,17.461178621979236,-642.657160098348],"ground":17.999299041586323},"runs":[[3,"before",540,3.2,4,0,null],[3,"after",540,3.3,4.1,0,null],[3,"after",540,3.2,4.1,0,null],[3,"before",540,3.2,4,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"tee","light":"sommar","backend":"webgl2","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-89.53569063443776,29.415799754702796,-749.4379722397507],"look":[-111.0157530599556,20.10513820054006,-557.4313523730574],"ground":27.7157997547028},"runs":[[3,"after",540,7.3,9.4,0,null],[3,"before",540,7.2,11.3,0,null],[3,"before",540,7.8,9.9,0,null],[3,"after",540,8.1,10,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"fairway","light":"dag","backend":"webgl2","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-111.25614188520498,19.121310897146607,-633.6210204106962],"look":[-110.18846777780367,17.174163603037456,-552.2837995063336],"ground":17.42131089714661},"runs":[[3,"after",540,8.2,9.8,0,null],[3,"before",540,8.2,9.4,0,null],[3,"before",540,8.4,9.7,0,null],[3,"after",540,8.9,10.2,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"rough","light":"dag","backend":"webgl2","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-142.57218924326625,19.699299041586308,-648.7454992235255],"look":[-140.85984386431005,17.461178621979236,-642.657160098348],"ground":17.999299041586323},"runs":[[3,"after",540,8.8,10.5,0,null],[3,"before",540,8.8,10,0,null],[3,"before",540,8.7,9.9,0,null],[3,"after",540,9.2,10.5,0,null]]},
+    {"course":"johannesberg","hole":1,"view":"address","light":"sommar","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"liecontact","camera":{"pos":[-89.82964032882775,29.55900666647036,-748.060011885689],"look":[-111.0157530599556,20.10513820054006,-557.4313523730574],"ground":27.69014005933201},"runs":[[4,"after",540,5.2,6.6,0,null],[4,"before",540,6.3,9.3,0,null],[4,"before",540,5.3,7.6,0,null],[4,"after",540,4.8,6.2,0,null]]}
+  ]
+}

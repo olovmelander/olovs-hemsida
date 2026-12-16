@@ -27,7 +27,7 @@ upgrade under that process starts from.
 - **Trees:** automatic (236 object tiles, 256 stand tiles); not placed one by one.
 - **Buildings:** 344 mapped, 332 with a roof colour measured on the photo; an authored campus of 20 parts (R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, S01, S02, S03, S04, S05, S06, S07, S08), 44,422 triangles.
 - **Quality gate:** 3 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: veckefjarden-korthalsbanan: median green relief 2.57 m exceeds 1.6 m (error); facilities-v1: material "VECK MODEL | white.002" linear luminance 0.8956 exceeds bloom-safe ceiling 0.82 (GLOW.threshold=0.86) (error); facilities-v1: material "VECK MODEL | translucent.001" linear luminance 0.8267 exceeds bloom-safe ceiling 0.82 (GLOW.threshold=0.86) (error).
-- **Release:** admitted on the blind review of 2026-12-15.
+- **Release:** blind review blocked (capture belongs to another served candidate, renderer or view specification).
 - **Release policy:** policy `advisory`, frame `pending-control-approval`, open: `canonical-origin`, `authoritative-assets`, `legacy-imagery-rights`.
 <!-- /generated:summary -->
 

@@ -100,11 +100,30 @@ const REALISTIC_FOLIAGE = {
 // `rider`: one more per-vertex number carried in the same varying (the sun through the crown, crownSunShare): a
 // crown material stands at 14 of the 15 vertex outputs this project allows itself, and a varying of its own took the 15th.
 function foliageNoise(position,noisePerPixel,rider=null){
-  const noise=vec2(mx_noise_float(position.mul(.30)),mx_noise_float(position.mul(.70)));
-  if(noisePerPixel)return {noise,rider:rider?rider.toVertexStage():null};
+  const noiseAt = p => vec2(mx_noise_float(p.mul(.30)),mx_noise_float(p.mul(.70)));
+  if(noisePerPixel && rider){
+    // At pixel frequency the noise needs the local position itself. Its
+    // spare component carries the sun, as it does in the vertex version.
+    const packed=vec4(position,rider).toVarying('vFoliagePosition');
+    return {noise:noiseAt(packed.xyz),rider:packed.w};
+  }
+  const noise=noiseAt(position);
+  if(noisePerPixel)return {noise,rider:null};
   if(!rider)return {noise:noise.toVarying('vFoliageNoise'),rider:null};
   const packed=vec3(noise,rider).toVarying('vFoliageNoise');
   return {noise:packed.xy,rider:packed.z};
+}
+
+// treeTint and vistaTint carry the same warm and lush washes. A lush
+// stand turns later, a warm one has more copper. Use the existing tint
+// and seed at the point of shading so summer keeps its exact pigment.
+function autumnWeights(tint, seed, family) {
+  const lush = tint.y.sub(1);
+  const wash = tint.x.sub(tint.z).sub(lush);
+  return {
+    family: smoothstep(-2, 2, family.sub(.54).mul(1.65).add(wash.mul(4))),
+    turn: smoothstep(.03, .14, seed.sub(lush)),
+  };
 }
 
 // Meshes and all impostor rings share this light/season response. Impostors
@@ -113,17 +132,19 @@ function foliageNoise(position,noisePerPixel,rider=null){
 // per vertex): in a cloud's shade its direct light, highlight and back-light
 // give way to the sky's, as on its own shaded side, and it dims as open ground
 // does (foliageCloudShade). Without it, the before.
-export function paintedFoliageColour({key,normal,sunDirection,position=null,tint=vec3(1),autumn=float(0),seed=float(.5),lighting=foliageLight,noisePerPixel=false,backLight=null,sunlit=null,canopy=false,openness=null,perVertex=false,throughScale=null,realistic=false,crownSun=null,crownSunPerVertex=false}){
+export function paintedFoliageColour({key,normal,sunDirection,position=null,tint=vec3(1),autumn=float(0),seed=float(.5),lighting=foliageLight,noisePerPixel=false,backLight=null,sunlit=null,canopy=false,openness=null,perVertex=false,throughScale=null,realistic=false,crownSun=null,crownSunPerVertex=false,autumnStands=false}){
   const palette=(realistic ? REALISTIC_FOLIAGE : FOLIAGE_PALETTES)[key];
   if(!palette)throw new Error(`Unknown foliage palette: ${key}`);
   const seasonal=AUTUMN_FOLIAGE[key];
   const family=fract(seed.mul(7.13).add(.17));
-  const turned=autumn.mul(smoothstep(.03,.14,seed));
+  const stand=seasonal && autumnStands ? autumnWeights(tint,seed,family) : null;
+  const autumnFamily=stand?.family ?? family;
+  const turned=autumn.mul(stand?.turn ?? smoothstep(.03,.14,seed));
   const shades=palette.map((hex,i)=>{
     if(!seasonal)return color(hex);
     const warm=mix(mix(color(seasonal.ramps[0][i]),color(seasonal.ramps[1][i]),
-      smoothstep(seasonal.breaks[0]-.025,seasonal.breaks[0]+.025,family)),
-      color(seasonal.ramps[2][i]),smoothstep(seasonal.breaks[1]-.025,seasonal.breaks[1]+.025,family));
+      smoothstep(seasonal.breaks[0]-.025,seasonal.breaks[0]+.025,autumnFamily)),
+      color(seasonal.ramps[2][i]),smoothstep(seasonal.breaks[1]-.025,seasonal.breaks[1]+.025,autumnFamily));
     return mix(color(hex),warm,turned);
   });
   const alignment=normal.dot(sunDirection);
@@ -318,7 +339,7 @@ export function crownSunToward(fit,normal,sunDirection){
   return smoothstep(CROWN_SUN.edges[0],CROWN_SUN.edges[1],toward);
 }
 
-export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn,seed,lighting=foliageLight,noisePerPixel=false,mipShadow=false,backLight=true,sunlit=null,coverage=true,canopy=false,bandsPerVertex=false,realistic=false,normals=null,mean=null,woodland=false,crownSun=false}){
+export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn,seed,lighting=foliageLight,noisePerPixel=false,mipShadow=false,backLight=true,sunlit=null,coverage=true,canopy=false,bandsPerVertex=false,realistic=false,normals=null,mean=null,woodland=false,crownSun=false,autumnStands=false}){
   /* the realistic crowns are lit as a volume, without the painted canopy's bands */
   if(realistic)canopy=false;
   const m=new MeshBasicNodeMaterial({vertexColors:true,side:DoubleSide});
@@ -326,7 +347,7 @@ export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn
   const nTexel=realistic&&normals?texture(normals).bias(REALISTIC_LEAVES.bias):null;
   const lightNormal=nTexel?leafNormal({normals,texel:nTexel}):normalWorldGeometry;
   /* the crown-depth bake's openness rides in the vertex colours the material already multiplies */
-  m.colorNode=paintedFoliageColour({key,normal:lightNormal,sunDirection,position:positionLocal,tint,autumn,seed,lighting,noisePerPixel,
+  m.colorNode=paintedFoliageColour({key,normal:lightNormal,sunDirection,position:positionLocal,tint,autumn,seed,lighting,noisePerPixel,autumnStands,
     backLight:backLight?foliageBackLight({normal:normalWorldGeometry,sunDirection}):null,sunlit,
     canopy,openness:canopy?vertexColor().r:null,perVertex:canopy&&!noisePerPixel&&bandsPerVertex,throughScale:nTexel?nTexel.b:null,realistic,
     crownSun:realistic&&crownSun?crownSunShare(sunDirection):null,crownSunPerVertex:realistic&&crownSun});

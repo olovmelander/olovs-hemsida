@@ -1,0 +1,41 @@
+{
+  "base": "b45b24786c115a47540467bf0e21e3133f24d60e",
+  "device": "GeForce RTX 5080 Laptop GPU",
+  "date": "2026-12-16",
+  "batches": [
+    {
+      "idlePercent": 10,
+      "runs": 44
+    },
+    {
+      "idlePercent": 10,
+      "runs": 44
+    },
+    {
+      "idlePercent": 10,
+      "runs": 12
+    }
+  ],
+  "fields": [
+    "batch",
+    "side",
+    "frames",
+    "medianMs",
+    "p95Ms",
+    "separateGpuSamples",
+    "separateGpuMedianMs"
+  ],
+  "views": [
+    {"course":"puttom","hole":5,"view":"green","light":"vinter","backend":"webgpu","quality":"lo","size":"touch emulation 844x390","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"before",540,3.9,6.3,0,null],[1,"after",540,3.2,6.3,0,null],[1,"after",540,4.2,6.5,0,null],[1,"before",540,1.8,3.1,0,null],[2,"after",540,3.3,4.9,0,null],[2,"before",540,2.9,7.6,0,null],[2,"before",540,4.5,6.6,0,null],[2,"after",540,3.4,5.1,0,null]]},
+    {"course":"puttom","hole":5,"view":"green","light":"vinter","backend":"webgpu","quality":"hi","size":"touch emulation 844x390","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"before",540,4.6,7.2,0,null],[1,"after",540,4.9,8.5,0,null],[1,"after",540,4.5,7.5,0,null],[1,"before",540,2.8,4.6,0,null],[2,"after",540,7.9,13.2,0,null],[2,"before",540,6.4,9.1,0,null],[2,"before",540,7.3,10.8,0,null],[2,"after",540,6.2,9.3,0,null]]},
+    {"course":"puttom","hole":5,"view":"green","light":"vinter","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"before",540,7.2,10.9,0,null],[1,"after",540,8.6,11.7,0,null],[1,"after",540,7.3,9.3,0,null],[1,"before",540,7.4,9.4,0,null],[2,"after",540,6.2,10,0,null],[2,"before",540,9,12.4,0,null],[2,"before",540,7.1,11.6,0,null],[2,"after",540,8.4,12.5,0,null],[3,"before",540,9.4,18.7,86,0.786],[3,"after",540,5.9,9.2,5,0.59],[3,"after",540,6.1,8.7,101,0.59],[3,"before",540,9,12.8,111,0.655]]},
+    {"course":"puttom","hole":5,"view":"putt","light":"vinter","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[246.66494227135365,76.4379953873778,-324.7425199222649],"look":[249.3004031251704,74.80071245757352,-324.29978996813446],"ground":74.7379953873778},"runs":[[1,"before",540,3.9,5.8,0,null],[1,"after",540,5.6,7.8,0,null],[1,"after",540,4.3,6.6,0,null],[1,"before",540,3.8,6,0,null],[2,"after",540,5.5,8.7,0,null],[2,"before",540,7.2,9.8,0,null],[2,"before",540,6.2,9.2,0,null],[2,"after",540,7.7,10.1,0,null],[3,"before",540,8.3,11.9,114,0.721],[3,"after",540,5.6,8.2,95,0.721],[3,"after",540,5.6,7.2,106,0.721],[3,"before",540,7.7,9.7,116,0.721]]},
+    {"course":"puttom","hole":5,"view":"green","light":"dag","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"before",540,9.7,13.6,0,null],[1,"after",540,9.9,12.8,0,null],[1,"after",540,8.6,11.4,0,null],[1,"before",540,8.9,13.3,0,null],[2,"after",540,7.4,11.3,0,null],[2,"before",540,7.5,11.1,0,null],[2,"before",540,7,10.8,0,null],[2,"after",540,9.8,13.6,0,null],[3,"before",540,9.1,14.6,72,0.59],[3,"after",540,6.2,10.7,5,0.59],[3,"after",540,7.1,10.8,6,0.655],[3,"before",540,10.3,14.1,111,0.524]]},
+    {"course":"angso","hole":3,"view":"water","light":"vinter","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[179.25199026087313,4.20190681212057,694.2734135985287],"look":[192.82806855791137,1.12,728.3700424358886],"ground":2.0019068121205708},"runs":[[1,"before",540,5.1,8,0,null],[1,"after",540,4.6,10.6,0,null],[1,"after",540,7.2,10.9,0,null],[1,"before",540,8.3,11.2,0,null],[2,"after",540,8.2,11.4,0,null],[2,"before",540,8.2,11.2,0,null],[2,"before",540,7.8,12.4,0,null],[2,"after",540,8.8,11.4,0,null]]},
+    {"course":"angso","hole":1,"view":"tee","light":"vinter","backend":"webgpu","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[-46.76039998646081,8.003913215694746,371.4070939110253],"look":[-111.20501358893672,6.182522547430503,618.6547803526737],"ground":6.103130223694571},"runs":[[1,"before",540,6.8,10.1,0,null],[1,"after",540,6.7,9.5,0,null],[1,"after",540,7.7,10.9,0,null],[1,"before",540,8.8,12.9,0,null],[2,"after",540,6.3,9.3,0,null],[2,"before",540,5.2,8.2,0,null],[2,"before",540,8.3,23.7,0,null],[2,"after",540,7.9,11.5,0,null]]},
+    {"course":"puttom","hole":5,"view":"green","light":"vinter","backend":"webgl2","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"after",540,17.7,60.8,0,null],[1,"before",540,18.7,32.6,0,null],[1,"before",540,16,55.2,0,null],[1,"after",540,24.5,43.7,0,null],[2,"before",540,14.1,31.4,0,null],[2,"after",540,10.4,15.9,0,null],[2,"after",540,15.6,32.6,0,null],[2,"before",540,20.9,46,0,null]]},
+    {"course":"puttom","hole":5,"view":"green","light":"dag","backend":"webgl2","quality":"hi","size":"desktop 1920x1080","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"after",540,22.3,45.2,0,null],[1,"before",540,35.9,85.8,0,null],[1,"before",540,33.4,77.1,0,null],[1,"after",540,28.7,46.3,0,null],[2,"before",540,17.2,32.7,0,null],[2,"after",540,13.5,30.2,0,null],[2,"after",540,20.3,32.2,0,null],[2,"before",540,18.9,45.1,0,null]]},
+    {"course":"puttom","hole":5,"view":"green","light":"vinter","backend":"webgpu","quality":"lo","size":"desktop 1920x1080","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"before",540,3.4,5.6,0,null],[1,"after",540,3.4,6.6,0,null],[1,"after",540,5.3,7.9,0,null],[1,"before",540,6.5,9.1,0,null],[2,"after",540,2.5,5.8,0,null],[2,"before",540,2.5,4.3,0,null],[2,"before",540,2.5,4.3,0,null],[2,"after",540,2.5,4,0,null]]},
+    {"course":"puttom","hole":5,"view":"green","light":"dag","backend":"webgpu","quality":"lo","size":"desktop 1920x1080","controls":"all","camera":{"pos":[193.14325951404558,89.12815892207405,-349.95779804787765],"look":[249.3004031251704,76.30071245757352,-324.29978996813446],"ground":74.12815892207406},"runs":[[1,"before",540,5.8,10.5,0,null],[1,"after",540,5.8,9.3,0,null],[1,"after",540,5.6,8.2,0,null],[1,"before",540,4.1,8.7,0,null],[2,"after",540,2.8,5.5,0,null],[2,"before",540,5.3,8.8,0,null],[2,"before",540,2.6,4.6,0,null],[2,"after",540,2.8,5.7,0,null]]}
+  ]
+}

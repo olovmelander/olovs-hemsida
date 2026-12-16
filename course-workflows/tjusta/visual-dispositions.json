@@ -204,6 +204,69 @@
    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
    "observation": "Phone map chipping practice green: no cups or flags, and thin dark meandering lines cross the green. The image cannot tell whether these are intended contour lines or a texture fault."
+  },
+  {
+   "sheet": "tjusta-site-practice-green-range-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+   "next": "Obtain a dated, geolocated photograph or a club plan identifying cup positions on the putting green by the range.",
+   "observation": "In the single detailed panel the large practice putting green shows no cups or flag sticks anywhere on its surface, and the matching map view shows none either; the images cannot tell whether holes are expected on this practice green."
+  },
+  {
+   "sheet": "tjusta-site-practice-green-chipping-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+   "next": "Obtain a dated club plan or ground photograph locating any holes on the chipping green separately from the three targets.",
+   "observation": "In the single detailed panel the chipping practice green (dark inner surface inside the lighter apron) has no flag stick or cup, while the three separate chipping targets do have flags; the images cannot tell whether this green should carry a target."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Phone map, farm silo: the caged ladder is fixed to the free-standing dark mast in front of the silo rather than to the silo wall, and the ladder ends in mid-air at roughly the silo-base line in the image while the mast foot is clearly lower; the ladder shadow on the ground likewise starts well away from the mast foot, so the ladder does not reach the ground or touch the silo."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-mast-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Phone map, silo mast: same as the silo view. The ladder and safety cage hang on the separate mast, standing clear of the silo wall, and the lower end of the ladder stops well above the ground beside the mast."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Detailed silo close-up: the ladder and cage run down the separate mast in front of the silo instead of along the silo shell, and the ladder's lower end (lower centre-right) stops above ground level beside the mast."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-mast-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "The ladder cage is fixed to a free-standing dark mast that stands about 1-2 m in front of the silo wall, not on the silo. The ladder ends well above the ground, at roughly the height of the silo base line, while the mast continues to the lawn. The pictures cannot show whether this detached mast-and-ladder arrangement matches the real site."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "Like the mast close-up, this view shows the ladder cage on a separate mast in front of the silo, with the ladder stopping above the ground. The images cannot confirm whether this is intended."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "The phone map shows the same arrangement as the detailed views: the ladder cage hangs on the separate mast in front of the silo, and its lowest rung is near the silo base line, well above the mast foot. Whether this is intended cannot be confirmed from the images."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-mast-map",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
+   "observation": "The mast stands apart from the silo, and the ladder cage, mounted on the mast, ends about one-fifth of the mast height above the ground. The images cannot confirm whether this matches the real structure."
   }
  ]
 }
