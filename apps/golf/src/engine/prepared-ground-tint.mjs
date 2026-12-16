@@ -58,6 +58,8 @@ export function preparedTintAllowed(search) {
     'groundedges', 'stripereach', 'hardground', 'coverlight', 'covershadow', 'covercolour', 'coverseat',
     // nor do the turf batch's: the turf's grain, the wear and damp, and the bare ground's mottle and edges are drawn
     'turfgrain', 'groundwear', 'bareground',
+    // Surface response and the bend of existing blades only, after tint preparation.
+    'nap', 'cutwear', 'tuftblend', 'liecontact',
     // nor does the green grid's bead: its size, run and rim are drawn
     'greengrid',
     // nor does the grass round the ball: its blades are drawn round the eye, from the ground's own fields

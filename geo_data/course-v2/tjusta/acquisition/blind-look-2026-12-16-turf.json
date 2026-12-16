@@ -1,0 +1,163 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-16",
+ "purpose": "Independent review of the shared turf change against the staged Tjusta views. Measurements only.",
+ "captureReportSha256": "cd919f3291b746700b4593c5175aad15aa04f9a161b7f4a0fc0b03f72ca1e4a8",
+ "heightCurves": {
+  "method": "Use the camera fit in tools/course-review-pictures.mjs with the paired detailed camera and the same corners. Capture 824 by 1830 PNGs with Höjdkurvor on, off, on using the existing checkbox. Keep pixels with exactly equal RGB in the two on frames. Count grey differences of 5 levels or more in the mean of the three 8-bit channels. Moving pixels are excluded. The effect comes from uContour in apps/golf/src/map/map-gl.mjs.",
+  "views": {
+   "tjusta-site-chipping-target-1-map": {
+    "sheetSha256": "b2ac02eede742c4dabcaea5f6b935874d553ba1b98e8bab3995570e1a21f8a45",
+    "controlSha256": [
+     "ec44d38ae20537324f1ad19f630b0eae977e4b8f9b0b863349eb7b36d9ad7136",
+     "258e62012567e56bd40b97173fd141e0f439f620bc83c873dd7438126691790e",
+     "37617a5b34c13e47e63c41d35327fb5ec7149eca127419d9f40f36f3a23250e3"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 0.000005756828954872617,
+    "stablePixels": 397660,
+    "darkerWithContours": 1569,
+    "lighterWithContours": 3
+   },
+   "tjusta-site-chipping-target-2-map": {
+    "sheetSha256": "31dad198741059ae212cba78ed29f8f9779cf7229ed928fb644a70cf1dd55b83",
+    "controlSha256": [
+     "bbc1f34ac12fcd08f8a58d27c3d377ed10bd5d2cce192285adc05af1320e4b93",
+     "e11af80acf2388a6af84e4012fe1312294dc8a18c969b8bb73254b96f065cc7b",
+     "5395dbd300fc110d4c443502db391f35c65f1ce26e9e60b646dcc6923ef413ee"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 0.000015750351053611666,
+    "stablePixels": 367052,
+    "darkerWithContours": 1030,
+    "lighterWithContours": 0
+   },
+   "tjusta-site-chipping-target-3-map": {
+    "sheetSha256": "adca24c74d0737d48c853a166084db3ef51547551686d3eb7a06fb58c9b13ecf",
+    "controlSha256": [
+     "44735511f4a1af78c458a49a12a9695687d1b07191e6cf8618fa327b064e58bd",
+     "73006e0c6ca12efeff3ab586fd1e9b3406df67ff5760c83f8f1f348043fa67ec",
+     "8bcf1aa5c08654cc5b08f056cf33bf3561070644c0fa70ec09de626f21141003"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 0.000005538246512060141,
+    "stablePixels": 563518,
+    "darkerWithContours": 4106,
+    "lighterWithContours": 1
+   },
+   "tjusta-site-practice-green-chipping-map": {
+    "sheetSha256": "7e4a765a5fbab9bb3b3023bf394f6e8da5b10fd86874dd6961537561bca25d82",
+    "controlSha256": [
+     "9efea99257d67ed027c8364ce912e23de252c2a306bd12327de70a8216b23fca",
+     "266e993a361fbe906209e02f544378d53d5bc5d6de3bdda28a3cebddfcb528f5",
+     "9717a9da7a6da94400eed639444aa798412c4f9a43c72df652131e27f239f221"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 0.000024048439911439345,
+    "stablePixels": 526884,
+    "darkerWithContours": 5371,
+    "lighterWithContours": 1
+   }
+  }
+ },
+ "siloCap": {
+  "sheetSha256": "a59874b2b0744a5aeee23d2e13229060ed72506c491d0775771400fbe761bb21",
+  "method": "Mean of the RGB channels in the current 1280 by 720 JPEG at the same inclusive pixel boxes as the 15 December inspection. Coordinates start at the top left. The mast crosses both the cap and the wall.",
+  "boxes": {
+   "cap": [
+    514,
+    173,
+    540,
+    176
+   ],
+   "body": [
+    514,
+    179,
+    540,
+    199
+   ],
+   "snowGround": [
+    600,
+    290,
+    639,
+    309
+   ],
+   "roof": [
+    320,
+    225,
+    339,
+    234
+   ]
+  },
+  "grey": {
+   "cap": 169.1,
+   "body": 80.43,
+   "snowGround": 180.23,
+   "roof": 155.39
+  }
+ },
+ "records": {
+  "capGeometry": {
+   "file": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+   "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+  },
+  "mast": {
+   "file": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
+  },
+  "floors": {
+   "file": "geo_data/course-v2/tjusta/acquisition/range-shelter-map-relief.json",
+   "sha256": "22066d3fbc4d594eb3c8565a0f3b9fde0818de91bd421ad35569e1316293b7f1"
+  },
+  "practice": {
+   "file": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+   "sha256": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c"
+  },
+  "shelter": {
+   "file": "apps/golf/public/models/map-buildings/tjusta-af0ac1ab4b230a8b.json",
+   "sha256": "af0ac1ab4b230a8b9fe86f0b50bc34e15d6b6de261eeb45ce04d9cb5477840f5"
+  }
+ },
+ "reading": {
+  "heightCurves": "The lines crossing each target and the apron of the chipping green disappear with contours off and return at the same locations. The flags and the mow pattern stay in place.",
+  "mast": "The silo and the separate shaft are 7.16 m apart centre to centre. The guard ends aloft. The narrow rails continue down the shaft as far as the dated views support. Access below the visible rails is unknown.",
+  "shelter": "The divider meets a deliberate 0.44 m step. Both levels match the authored floors in the earlier relief check. The foundation remains visible where the ground falls away.",
+  "practice": "The three targets have supported positions. The separate practice greens have no fixed cups located by the available sources."
+ },
+ "shelter": {
+  "measurement": "In the current range-shelter openMesh, select horizontal triangles above 5 square metres in plan. Both triangles on each side share the same height. Add the Y ordinate in centimetres to the reference level of 17.59 m. The two floor planes are independent of the buried vertices in openBuildingFaces in apps/golf/src/map/map-club-buildings.mjs.",
+  "floors": [
+   {
+    "triangles": [
+     [
+      219,
+      218,
+      221
+     ],
+     [
+      219,
+      221,
+      220
+     ]
+    ],
+    "yCm": 64,
+    "levelM": 18.23,
+    "areaM2": 33.9152
+   },
+   {
+    "triangles": [
+     [
+      226,
+      225,
+      228
+     ],
+     [
+      226,
+      228,
+      227
+     ]
+    ],
+    "yCm": 20,
+    "levelM": 17.79,
+    "areaM2": 33.8564
+   }
+  ]
+ }
+}

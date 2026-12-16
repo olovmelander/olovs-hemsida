@@ -230,6 +230,7 @@ async function startPlay(h, query) {
   const mood = createGolferMood();
   hud.closeSheet();
   h.scene.add(golfer.root);
+  const updateContact = h.lieContact?.bind(golfer.root);
   hud.hideBanner();
   hud.root.classList.remove('is-loading');
   const audio = createPlayAudio({ enabled: settings.sound, gallery: settings.gallery });
@@ -2475,6 +2476,7 @@ async function startPlay(h, query) {
       // with a soft halo in flight so the eye can follow it against the sky.
       const d = h.camera.position.distanceTo(ballMesh.position);
       ballMesh.scale.setScalar(Math.max(1, d * .085));
+      updateContact?.(ballMesh);
       const flying = state === 'flight' || (state === 'replay' && replay?.phase === 'flight');
       halo.visible = flying && !(state === 'flight' ? putting() : last?.putt) && d > 6;
       if (halo.visible) { halo.position.copy(ballMesh.position); halo.scale.setScalar(d * .016); }
@@ -2540,6 +2542,7 @@ async function startPlay(h, query) {
     look(eye, target) { cam.frame(new THREE.Vector3(...eye), new THREE.Vector3(...target)); cam.snap(); },
     club(id) { const i = bag.findIndex(c => c.id === id); if (i >= 0 && state === 'address') { const from = club(); clubIndex = i; changeClub(0, from); } },
     dispose() {
+      updateContact?.(null);
       clearTimeout(inputSave);
       abort.abort(); pad.dispose(); holeMap.dispose(); hud.dispose(); golfer.dispose(); audio.dispose(); tracer.dispose(); greenRead.dispose();
       fx.dispose();

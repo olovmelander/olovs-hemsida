@@ -49,16 +49,16 @@
     "sha256": "b16d53c9c4de48017a1b9fe8201d842c59e65f7058a22158d0e2520ab7db0c46"
    },
    "preparedWater": {
-    "identity": "904f023d8ba7016ee6b04e2670db4d640bffa4c8d2f571f28744df77d6ab12f5",
-    "url": "courses/angso/prepared/water-7b03ea06cff1063aa8d39a83437a844e16debbf9ff043e427bacd05db8af6c1f.bin",
-    "bytes": 482803,
+    "identity": "a8e8eab975e5a7b34bb239098e0791411e4936856ea8a17d699cbe017db896e3",
+    "url": "courses/angso/prepared/water-9c4e9a11d91f43ca81c6363379d44665341b5a151ebfeb13ca08695656728427.bin",
+    "bytes": 482800,
     "decodedBytes": 63197413,
-    "sha256": "7b03ea06cff1063aa8d39a83437a844e16debbf9ff043e427bacd05db8af6c1f",
-    "decodedSha256": "57d2542e1f00288f0c4d06656df2a91cce19899a7e5464546d88349262dbdf85"
+    "sha256": "9c4e9a11d91f43ca81c6363379d44665341b5a151ebfeb13ca08695656728427",
+    "decodedSha256": "5f21da742da7e98f80104c4a3214c2abf36a8a36d83e0e27dfe121ee4a87b334"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "9b03520b78054fab5e094a6c5d86b20029c9fb754ed142043805acd8612e127e",
+     "identity": "c25a6d5f76ad74fb069f4526171719698b3341aec9a4a4cf3eb5a958df8023d9",
      "url": "courses/angso/prepared/tint-a9e055a4ee2bb804d0a291137dd7512267c9f4ee899c14c0d60310ea25042020.bin",
      "bytes": 1274866,
      "decodedBytes": 3052072,
@@ -92,7 +92,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "0a91d81f26efd12066c2e67b12000e80336f86b7b35716528b505069cc420986",
+     "identity": "ef1267fbe9834d28d39aafe2502f7a8e9d18d22f61cbcfe947e24bebbe659e41",
      "url": "courses/angso/prepared/tint-a9e055a4ee2bb804d0a291137dd7512267c9f4ee899c14c0d60310ea25042020.bin",
      "bytes": 1274866,
      "decodedBytes": 3052072,
@@ -128,7 +128,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "a5c00bfb24b09ddca3753405d1f98dbe914a6ad11c67ce94af82d7a2b5ed17cc",
+     "identity": "48c3564d1c38e516699ae113571997b87dd50d574e5a54cd658701591f55d5dd",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/angso/prepared/vista-cdfe34971b82327670f10928f079a17b08011f2acc5984db348ec417877445a1.bin",
      "bytes": 111790,
@@ -141,7 +141,7 @@
      "points": 283104
     },
     "vista-lo": {
-     "identity": "5a15cfc2d8daf0d87de59c6319436087558a61a91a323b0dd51e84907a2bc918",
+     "identity": "a34b426167852cec86a2e84153d9ec3c2a94fced0ee3731968b436a4d3dfc0ce",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/angso/prepared/vista-388f336fbf891f8bdbf2092c60d60e1d96654957ace9664e601f153924adc1a2.bin",
      "bytes": 64780,
@@ -156,7 +156,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "6317cf8fcf90c722645a5f6d48875e62378418a0bda3f761a3b08e256a46cf80",
+     "identity": "c57759c1d2d8fbb5c54e4972dcc9242ab297643ed721fb6557ac96d61e24249a",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/angso/prepared/scatter-99694a3f6ee1baaf8ecfe73e89a474789e2113b0afea9f1fa5fb75d65da96827.bin",
      "bytes": 25259,
@@ -187,7 +187,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "53608e81ea51fe005a7b5a0196a5b3463028a8ac36d0904ab3b2c9b0f797c6a4",
+     "identity": "c1e2f1fb9cf178558578eea283422cb71e25dadb95256ffca1daf4de73f3efeb",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/angso/prepared/scatter-5462ce9c0e8bd17db409c21edd85266cdd574b142034c966c36a56c90ead686e.bin",
      "bytes": 24307,
@@ -263,16 +263,16 @@
     "sha256": "6f56dba4dadc203ed95f3cd79f7a9a146c1e49272cdee2f2576505e7280180cb"
    },
    "preparedWater": {
-    "identity": "a8455dbbbd79b8e09b6dc20e162cbcda098f965e1d16348cab9d93222752d878",
-    "url": "courses/norrfallsviken/prepared/water-7a49364249115567cbfc53ee151e53f1dd7ea9d3e741d6ba3aaf8c984759e69e.bin",
-    "bytes": 93553,
+    "identity": "02322a6086b87d95cc1e38a97d54c023643279ec6d8934112eb3f4e68cbccb2b",
+    "url": "courses/norrfallsviken/prepared/water-d10952bc80e9c5b0da581e1ff8b2f85eeb3f686570c68180acfb5de15b008534.bin",
+    "bytes": 93552,
     "decodedBytes": 63019873,
-    "sha256": "7a49364249115567cbfc53ee151e53f1dd7ea9d3e741d6ba3aaf8c984759e69e",
-    "decodedSha256": "19770a5e5852519cd0ef2ffce0b3c117f88d12a02405c35988624ecaff44349e"
+    "sha256": "d10952bc80e9c5b0da581e1ff8b2f85eeb3f686570c68180acfb5de15b008534",
+    "decodedSha256": "ae02bfae785b6d6e95e5fd7201efcb93171ff0e8c1317a180ddbeb83e3c2dd0a"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "c6e535f593907cd1f43f141901e3e20de3f05748ddbd5720db6b0b31aa001a01",
+     "identity": "4fe8c6303f7177c60ea709aa60f352a812ae71ba2c1f11f8bae85bdda43299ba",
      "url": "courses/norrfallsviken/prepared/tint-0304d4fece561a5cf59bc9edcd88c2210a3bf72e999d2906a13525a8979b5c78.bin",
      "bytes": 924334,
      "decodedBytes": 3213576,
@@ -306,7 +306,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "7096f48ec00e719eefccabf8ebb41ceea99a9319a6032f960cc40c365701e16d",
+     "identity": "16205de4adefe23c6d02442b382e22061e2f03a2cdbb7f5030454cec7b92deae",
      "url": "courses/norrfallsviken/prepared/tint-0304d4fece561a5cf59bc9edcd88c2210a3bf72e999d2906a13525a8979b5c78.bin",
      "bytes": 924334,
      "decodedBytes": 3213576,
@@ -342,7 +342,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "b5dc2dd6f47c11f8d5989c827a95e6c40f592b9b61ab7838f2018728b18486de",
+     "identity": "3ec7acbede17c53998d5d4f13713a82021e55b380bd195fed98a09d56632168e",
      "inputs": "{\"flags\":{\"coastal\":true,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":true,\"ocean\":true,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/norrfallsviken/prepared/vista-0f4ab247f636395d6b09f276de8fe4510f50d321cb09f922436d7a72a5cb1071.bin",
      "bytes": 65222,
@@ -355,7 +355,7 @@
      "points": 164241
     },
     "vista-lo": {
-     "identity": "1667d2da20de7f4db487b1ccee3950bb58dd166561d6a1bb0d7c8a3b83ead13e",
+     "identity": "60158fc3356e3c27570775c8222a4cf63a29313e5915417be82a3b1f937dbb63",
      "inputs": "{\"flags\":{\"coastal\":true,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":true,\"ocean\":true,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/norrfallsviken/prepared/vista-c5ccd8eaa6f7815aa8d0ad6ad3c731d6d93cea98e438d49f60da9c12c1f19c9f.bin",
      "bytes": 37372,
@@ -370,7 +370,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "c71985320cb88f49766ea2976680c6befbc6247a4802f28554e483acb8a91578",
+     "identity": "e20fe73b9c8ac8c98dbfed5cf950e34fec43cfb80da1315aae1b5a9ce0ba0724",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":true,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":true,\"ocean\":true,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/norrfallsviken/prepared/scatter-0589cfa3019ea24dd225dcd492056c4d16d0de7f63ed18a07246e03826f993cc.bin",
      "bytes": 13124,
@@ -396,7 +396,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "61614b43ac050eba7fa6a30a3f7111f2e0f27fcab9e292bacb987bc988369c89",
+     "identity": "b8277ec305eabfb676a61caed4b424ff9972d31b287c64931834b23e85677e3f",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":true,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":true,\"ocean\":true,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/norrfallsviken/prepared/scatter-7bb16d24dc3a55cfc55f8730fd5ac0eab9748afbc1fd7aa8886216500006afc4.bin",
      "bytes": 17301,
@@ -469,16 +469,16 @@
     "sha256": "bd70bd4a431e65a1eaee338f53560c445def35154a218d3467dff765160f4204"
    },
    "preparedWater": {
-    "identity": "45fff216c653488e6d7976403d1dec374f77ff8d3e9f8ee77f33abe9fba0d744",
-    "url": "courses/puttom/prepared/water-54b9ec72d543bbcd8a1924138793d31e91647ce1278be5ab99b5ce367835b8f3.bin",
-    "bytes": 372889,
+    "identity": "e48e02d576257c3d2e8bad6f4f4551d5ccc72cbd2a5fb9977535e013e58adf4d",
+    "url": "courses/puttom/prepared/water-dca264e2402cda1b272ef80eda5f6a0f9ad50e74875ff5aa24cda366640d9e21.bin",
+    "bytes": 372892,
     "decodedBytes": 63093985,
-    "sha256": "54b9ec72d543bbcd8a1924138793d31e91647ce1278be5ab99b5ce367835b8f3",
-    "decodedSha256": "207e7ae50e8788178ce77609722685ca53680863f02083aa4148e980aacd2eac"
+    "sha256": "dca264e2402cda1b272ef80eda5f6a0f9ad50e74875ff5aa24cda366640d9e21",
+    "decodedSha256": "448f0c2b95cc847366a160f40f7fbc646879948be0fe374978825512f31f014c"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "7b8d8a6ba70b0b809724fc1cdb29a9c0b66b2d6696b5d773932fd62f222eb7d3",
+     "identity": "34bc020367a59b512c8fa3909bd5edbb2a6ac329fed72217b00ed7542edbd848",
      "url": "courses/puttom/prepared/tint-48c4b207cc2aa83c95bc4d5b85ce8b7d21926810ccd900cb29ef030fd83d6376.bin",
      "bytes": 1488294,
      "decodedBytes": 3007080,
@@ -512,7 +512,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "30b40b4ee4db162b5ef93535d2c52f32a87a3311cb102f125a240bb6a37e68a1",
+     "identity": "2ccce80a4128c5c53ff3ed224f387253a7387da436e4561d334e0a89ed531ad4",
      "url": "courses/puttom/prepared/tint-48c4b207cc2aa83c95bc4d5b85ce8b7d21926810ccd900cb29ef030fd83d6376.bin",
      "bytes": 1488294,
      "decodedBytes": 3007080,
@@ -548,7 +548,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "2491eb24c5dc32c7dc7482b7a6cbeeac9d746298c0e4bc7f959b0064f64feaf3",
+     "identity": "8e797f3fd977be502752eb59123c42c413b1d54a3a605fe7bcc2ba1ac5b7f47e",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/puttom/prepared/vista-e88d0796b763622d566b1fc053d38cbb98f794e4056bf715edd4f65dbe2f2080.bin",
      "bytes": 194477,
@@ -561,7 +561,7 @@
      "points": 597001
     },
     "vista-lo": {
-     "identity": "47970f08646afa0002add119851ac482892b1ae1e956c9ce4e49bff1300fb1b8",
+     "identity": "6c1ae9b34e2fe22f10d2a76859b6b8eeccc40ae83eddfb2a08ae65e56d8b1910",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/puttom/prepared/vista-ac571979feb0afd623ae5607e34d8ea74742ea731c88d131044236ad4dfa3dd9.bin",
      "bytes": 110111,
@@ -576,7 +576,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "8acd00fb84a9f2edcc0a945aeb3b0a55c3d85d3d948d9211fe6c264359405114",
+     "identity": "cd6107d14f003a531d36b219d379a387df4ee05c73a74600a97956add0b0769e",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/puttom/prepared/scatter-93cb85425bb5bfc84f0c8728785893dfee5171e39bb1e5e922f53b0defa6e80e.bin",
      "bytes": 17914,
@@ -607,7 +607,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "fabd64bf7e1aab882de14df6007261d795dde223464d3818270cdd39431a924d",
+     "identity": "eb907d6ac50b3277f79168e01eb07a1caf584d121e9c2dc9778d1a06c32d31dc",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/puttom/prepared/scatter-9c435e029df104a6f8ca93ebee4c9b1fbcb231d89bc5f02169c097cbc5044f37.bin",
      "bytes": 16064,
@@ -689,16 +689,16 @@
     "sha256": "12bdda5fe56393126a76061f8e6535e8731bca166f42f19eaa6ebceac4c32e17"
    },
    "preparedWater": {
-    "identity": "947144fb48c8d057e7f8994b77f071ec7309a1d0c4f1968535c5f7eeeedb415e",
-    "url": "courses/upsala/prepared/water-2dccca38ff342696e8e81b8adde77bbd8d24211eae2d225ad18d1c07ac0cae46.bin",
-    "bytes": 363222,
+    "identity": "3bfb9ed72c54339559ce92e09e7fa645098a6ed6eae92b6ef8cf8bff2441643f",
+    "url": "courses/upsala/prepared/water-f7749edfa4d1a877de6748f39e6e8441b302ac1db877171366c823aecc7e892a.bin",
+    "bytes": 363224,
     "decodedBytes": 63105681,
-    "sha256": "2dccca38ff342696e8e81b8adde77bbd8d24211eae2d225ad18d1c07ac0cae46",
-    "decodedSha256": "11c9e1413af2df26ff0636f7df6228d294fd7d31021982c14d22ae3fa7ab4a67"
+    "sha256": "f7749edfa4d1a877de6748f39e6e8441b302ac1db877171366c823aecc7e892a",
+    "decodedSha256": "b69f0e31ac16ddbec30297b8d43aaab3a2cdadc586d0f9d33cd3a82bd3addc9b"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "87f23519df32a6d88cf1994070d48c75390917dfcb13697a9b3dc1db3b13ed17",
+     "identity": "595e116d694190d97fb883b53c5fe0122afb04857bbfac7e581505ef3c7d2a2f",
      "url": "courses/upsala/prepared/tint-53b9218d9e263e5fac7573239523ff219aa8a5fb521a2c352c0439d360987517.bin",
      "bytes": 1428081,
      "decodedBytes": 3074760,
@@ -732,7 +732,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "3ee4eb58c30097e7c5222c5f440462107b1b497b6c80e403eb4f21466243c058",
+     "identity": "2b00684dc3b896a6fc2aa9a9f95cc0defa508720f189a10b9c4362126626345d",
      "url": "courses/upsala/prepared/tint-53b9218d9e263e5fac7573239523ff219aa8a5fb521a2c352c0439d360987517.bin",
      "bytes": 1428081,
      "decodedBytes": 3074760,
@@ -768,7 +768,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "0ddd275e7356cf39b0d1f2920a7a54c95319a6694bbed614fe369873637a5535",
+     "identity": "b3ca45add50d5bd35c8b7702d4ede6d8460ee733bdb74fbcb25a8e96e53fb230",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":20206,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/vista-7a33fef76c9784a611072b6add9ef07c3111999f7b9eb96ce992c5b9bd1af220.bin",
      "bytes": 9949,
@@ -781,7 +781,7 @@
      "points": 64374
     },
     "vista-lo": {
-     "identity": "dbf57401cd1346cd701e96889b4c715b7c07f9740a8d2b6d9c24097086e1f64c",
+     "identity": "e6e0a7420bd426a7948684ee431b6d65ea8015526ef82da668ae7e51931ddfa2",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":11242,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/vista-13958ebf27eb2c0f8f6fff387316ddbd05f1e5fdf9a0ac206fa0785c85596e3b.bin",
      "bytes": 5604,
@@ -796,7 +796,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "691384289669295a1dc061ceaba9b1de8ce643a524cb25284bcd994d60f150b0",
+     "identity": "afdc1369ca67eccc85b4c821a99702936236da803cf7601d336c6c9fc62dffe2",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/scatter-3bd35b3d4467985ba4d60c3770bd664e8bfee33bf8eaf0b5ed8a35f0589894f3.bin",
      "bytes": 14539,
@@ -822,7 +822,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "d4336cd39d2517cf5819835943b915938e1e85db632b9adb21072fd2e6941643",
+     "identity": "1b5bc8af385c32cc27583e4a3f3f7f66343f4fbfb7100b25ba120650d690b3ed",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/scatter-5d9f18dc3d2cdfb61c07c05e50a5a968a31ca5a2ccf79bbea45bdbecb0fa2d15.bin",
      "bytes": 14840,
@@ -897,16 +897,16 @@
     "sha256": "12bdda5fe56393126a76061f8e6535e8731bca166f42f19eaa6ebceac4c32e17"
    },
    "preparedWater": {
-    "identity": "57199909a69dfb0717addec0b3f19a898b500f2f0437458304f8ff7b1c9f9293",
-    "url": "courses/upsala-mellanbanan/prepared/water-442396b08e0e922733c8bb52dfb6396806f971743a53a84de6498ce0ffd2f3ba.bin",
-    "bytes": 363219,
+    "identity": "320a520a90a8ae549b9debb9da01c787e540fbba401b28d21ed29e2e10c0d60a",
+    "url": "courses/upsala-mellanbanan/prepared/water-3826add503707e409e32a43ea6f4894ed1ca2be3a7042cb43f18f4020d3603e7.bin",
+    "bytes": 363224,
     "decodedBytes": 63105681,
-    "sha256": "442396b08e0e922733c8bb52dfb6396806f971743a53a84de6498ce0ffd2f3ba",
-    "decodedSha256": "f29d0194df459461e366f00824080cedb00577129535ccf650cee45df20b95ec"
+    "sha256": "3826add503707e409e32a43ea6f4894ed1ca2be3a7042cb43f18f4020d3603e7",
+    "decodedSha256": "3efb9f3beb8654145475a146acdb230b821af1824de8c7d836631311ea6edbb1"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "552d8138ea8310b398092e09fd009d2636630a957b9e6ef7454a28679f624510",
+     "identity": "4ea73e36d5508e086b229756220fd662881bc2e0304db82e3bfea484cbd6adf4",
      "url": "courses/upsala-mellanbanan/prepared/tint-30d13b4670aac8392211d03f6f984641f72e7e29055307e8eba86d2145e1655d.bin",
      "bytes": 1425173,
      "decodedBytes": 3074760,
@@ -940,7 +940,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "227746530da2004232f38cd97a16f03c086ad27d7e3a7003191bdd2ce9160bd4",
+     "identity": "66585a52f97d84285fcbd9c6cf142f4856b3f97a722c3cc924b3d4cebe44d73c",
      "url": "courses/upsala-mellanbanan/prepared/tint-30d13b4670aac8392211d03f6f984641f72e7e29055307e8eba86d2145e1655d.bin",
      "bytes": 1425173,
      "decodedBytes": 3074760,
@@ -976,7 +976,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "dcb9404400228a2b26f0cd04a47bc5335c3632747cb3a4bffc47a08fed93500d",
+     "identity": "ba6a098e1df3d13403d9ac5f5be7a4675f8ac10690107d3332fda75b3d2ddd30",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":20206,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/vista-7a33fef76c9784a611072b6add9ef07c3111999f7b9eb96ce992c5b9bd1af220.bin",
      "bytes": 9949,
@@ -989,7 +989,7 @@
      "points": 64374
     },
     "vista-lo": {
-     "identity": "0e65cbeecf87d59c91624a862ab6cf9828c7e58d4ba6cbba260dafa3893a9f29",
+     "identity": "be1cf053db0a2aa16321165e6325db427504f4b7a8e7d0ea1d4a5461078e0028",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":11242,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/vista-13958ebf27eb2c0f8f6fff387316ddbd05f1e5fdf9a0ac206fa0785c85596e3b.bin",
      "bytes": 5604,
@@ -1004,7 +1004,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "b0a173e3d835f32787a55a9b6ddf51f5d608cefa615dbdf6ad7e845fe81594cb",
+     "identity": "3126738b178e6d2ba00315ecd7eff4fbcfb1b444a202cacd6266884666d7ba07",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/scatter-cf0067d2ba114a43c20e002c4789306b688367c9184cd889dfd46267d85f7468.bin",
      "bytes": 7651,
@@ -1030,7 +1030,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "c549ddb0e60698b36bbe0d366be15caa894bf1b0453f2ba97c2fc5bb0b018988",
+     "identity": "67657cbd4456309c84f32f18913f31af81c1c5c7f0c66c8df47bd26508fd7f4b",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/scatter-29a61b07c228d61c836f7d3b169a138039e9488aedeb035e053dbd6157f62d93.bin",
      "bytes": 7608,
@@ -1110,16 +1110,16 @@
     "sha256": "5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7"
    },
    "preparedWater": {
-    "identity": "e512a594138d1dd67caa3720bdee7a15c81b874b4cd7fea758226153bcebf1c2",
-    "url": "courses/johannesberg/prepared/water-e1bdbd74933e891710f3bd74ebe4cc88892a004228184d831c39ecf994375194.bin",
-    "bytes": 617850,
+    "identity": "c2ffcbd24e2efab085f546b06927a8288202ccef4d7140c5101149581c30c101",
+    "url": "courses/johannesberg/prepared/water-9dc286ab7c7b9a3b902d53bdac9e0bddbccebec5c7addb1aa47dd911a069b1d2.bin",
+    "bytes": 617847,
     "decodedBytes": 63199009,
-    "sha256": "e1bdbd74933e891710f3bd74ebe4cc88892a004228184d831c39ecf994375194",
-    "decodedSha256": "856683258cde180ca9d0ef8b0db52f28f608da3143930157cebccade21b020de"
+    "sha256": "9dc286ab7c7b9a3b902d53bdac9e0bddbccebec5c7addb1aa47dd911a069b1d2",
+    "decodedSha256": "d3e978da9a7dac6593fc79d5d333eb16648e629c3df68b750d1e438edaac1871"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "cd57cc340bded26c4eb6e481f6d1f0065ffa8cdde89298e6ae6f0b30d3c7402c",
+     "identity": "bcadc71fe5010be3e42909666c58bbe17b517544663c377342cc2db87b4278ef",
      "url": "courses/johannesberg/prepared/tint-7270de131f389cbc6ec559c5548f6885db058f58dc581d47feb6ad2e4c9dc31c.bin",
      "bytes": 1413120,
      "decodedBytes": 2951560,
@@ -1153,7 +1153,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "a788bb67213d155c80b640974001b9f36390857c12fcbf446c1527108f501f06",
+     "identity": "a0265da066d485b695440ddc97c2e909b03188333675506a5923af54dc03751d",
      "url": "courses/johannesberg/prepared/tint-7270de131f389cbc6ec559c5548f6885db058f58dc581d47feb6ad2e4c9dc31c.bin",
      "bytes": 1413120,
      "decodedBytes": 2951560,
@@ -1189,7 +1189,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "445555d62ee59f1498df91ca4d28031f31158ae227ba554c8e66073a9dc13c9c",
+     "identity": "3ad944b84e80e2e30dd345681e3c8c27a00bea031399aa679c67f1923dedec6a",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg/prepared/vista-3ab81951ee0a1cd457db6558ae511b8b9934e0d8fe2e1b6cc5c330aea2472a7d.bin",
      "bytes": 174841,
@@ -1202,7 +1202,7 @@
      "points": 542075
     },
     "vista-lo": {
-     "identity": "a674332fbb871f2edfaff5d2ef4a3ba755bf5e16c30ee568bae28ef3dce1d92c",
+     "identity": "0f40c93fc610a9f66677b5ae54a8317b772f42f7bb4a7ce4813959aa42471fda",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg/prepared/vista-b7a0ef46c3915d314dee9b1e50522f50ae24b020522280fce09dabf4adffb77b.bin",
      "bytes": 99892,
@@ -1217,7 +1217,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "3436f7c99ce7087b0abca20290985baf56d6a19c9425565b36bc6e16da23587a",
+     "identity": "e426ecdedfb22f9988d461ba152fe613e3b483d99a95ed2c8bc5cff4759432b9",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/johannesberg/prepared/scatter-54606aa74ab70924dd9dd6c13206b1ddf3f88b950917d36a14f5635db6d9805e.bin",
      "bytes": 18028,
@@ -1248,7 +1248,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "917b7a40ba0e614aa1c3a378ba53f910b426bacb12c95b40602931574092d5e4",
+     "identity": "df30e26ec783682adaed6ef19fb81096564f4e0688f15b70dc741cce4d1ee879",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/johannesberg/prepared/scatter-af76ecc704c038c151a306eb829a6543857ef2f52a66ebf830641cef74d08bea.bin",
      "bytes": 19616,
@@ -1322,16 +1322,16 @@
     "sha256": "5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7"
    },
    "preparedWater": {
-    "identity": "e69ebee44d6347d8b1d0dc5b57e6d42adc7d15f9340fde838c07d631f040a5ba",
-    "url": "courses/johannesberg-9/prepared/water-72265199de3760728f4f01bceb10c43fb1624a443d4d86d93f0b0ce1223def46.bin",
-    "bytes": 617848,
+    "identity": "59dc85c3a5dc581dad606436f51d4d278146577a73f1a93d11e29c674b8779a0",
+    "url": "courses/johannesberg-9/prepared/water-bd84844458c1061bf6e443f5698dda4f8bc86a6fc7083549e4d93f13188611c9.bin",
+    "bytes": 617843,
     "decodedBytes": 63199009,
-    "sha256": "72265199de3760728f4f01bceb10c43fb1624a443d4d86d93f0b0ce1223def46",
-    "decodedSha256": "b4c10542a863472531179a3ceb5490943aefd913cf0e9f08c6a90fe83fdacde6"
+    "sha256": "bd84844458c1061bf6e443f5698dda4f8bc86a6fc7083549e4d93f13188611c9",
+    "decodedSha256": "32b665f8ef413d0aac7642094f717b2ae342020173ec5adae377f8cfb0fb0450"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "02b668f6382d9eb65b253629ff69f380ea24aae511348717fdd2747e37f1f209",
+     "identity": "5c145d6835aaebe8acf8d72a3375ad2e54acff44e03753a1e6c91cfa8c36ad35",
      "url": "courses/johannesberg-9/prepared/tint-773de74ada122237b00895b08828d5a92bb391c95b6bc3006f6c093da0cc5b10.bin",
      "bytes": 1403294,
      "decodedBytes": 2951560,
@@ -1365,7 +1365,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "b4aebb3a46515fb98dff5a625ac326c156ec0c07cdf7aa69bdd1fc07e1af0b91",
+     "identity": "1d2850beae33e9d5bff1c7e004df1bfe4611134ad3f8dfc8637998da162d6af3",
      "url": "courses/johannesberg-9/prepared/tint-773de74ada122237b00895b08828d5a92bb391c95b6bc3006f6c093da0cc5b10.bin",
      "bytes": 1403294,
      "decodedBytes": 2951560,
@@ -1401,7 +1401,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "83465a3c004b812c4c3abcf39b73c1e3d48f5f944aa0c692121a3a5d7446de73",
+     "identity": "b2e7c783a63258236f5b11f8171a092bc4b60de258f59922f6f63fdd5cb1f4bc",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg-9/prepared/vista-3ab81951ee0a1cd457db6558ae511b8b9934e0d8fe2e1b6cc5c330aea2472a7d.bin",
      "bytes": 174841,
@@ -1414,7 +1414,7 @@
      "points": 542075
     },
     "vista-lo": {
-     "identity": "fcdea78208699f9000808c84b3436fb5f4a995269cdf28b7cf94f9e9bb6e7d23",
+     "identity": "9ce2a929839d678c92092aad52377e49624ced17666fe61db05ee4e04e9a3f5b",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg-9/prepared/vista-b7a0ef46c3915d314dee9b1e50522f50ae24b020522280fce09dabf4adffb77b.bin",
      "bytes": 99892,
@@ -1429,7 +1429,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "19ca8c320647c31b0f459e45e07c9a400608b85dc2d2eafe6bad8f95aa7c9057",
+     "identity": "afc2b9efb9deab30d1862a34be36250319187f208b47722e76f648bcd19195b0",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/johannesberg-9/prepared/scatter-2ff24fd0fe0a78bacb37f7d7168fd98bfcc859828d5647eafb66d9bec2159aab.bin",
      "bytes": 8914,
@@ -1460,7 +1460,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "483ab812fd3e5b329df9f48fe58d4f0b317dfbfa8503ec8bd35bbb95b15ea4ed",
+     "identity": "b606a705604a7caeb5fa7572762cc4fcbe08f94fdc8957a5cdbc3e76f8cbf7a1",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/johannesberg-9/prepared/scatter-99e53b7b2967bb1b6644e78778069c3022981321fe92db395ebbcfd415407e13.bin",
      "bytes": 8759,
@@ -1547,16 +1547,16 @@
     "sha256": "eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc"
    },
    "preparedWater": {
-    "identity": "f381ef21bfa27c9e3942f66b64b8f65faf68952c444f8a85a4cfe6eb1c43934f",
-    "url": "courses/veckefjarden/prepared/water-8e41bc30ec2df4bd50f04f9e69d40381dcc4ede624f89d77fa8cdfaf3780a116.bin",
-    "bytes": 347076,
+    "identity": "9f44567dabd30a6549d58ac03b6da27259547d741fe028cb9f4af5a574686963",
+    "url": "courses/veckefjarden/prepared/water-a9a1c1fc1aa70dbe90ffdceac7acaf746fef07ca7daa4451a6dab4da357c20d9.bin",
+    "bytes": 347079,
     "decodedBytes": 63198261,
-    "sha256": "8e41bc30ec2df4bd50f04f9e69d40381dcc4ede624f89d77fa8cdfaf3780a116",
-    "decodedSha256": "e36e3ef01f4c648bbddb2c6cfa2b15f6fd540308460524da680c025ddcc0e0ea"
+    "sha256": "a9a1c1fc1aa70dbe90ffdceac7acaf746fef07ca7daa4451a6dab4da357c20d9",
+    "decodedSha256": "4dac43c621b1f476e5c39fbee7843446e09c0aa3d949ad16fbb6d91dfe89f8a3"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "25e0561346f744263686ed9c774fa6b9d9ea4bf0d8e1e380e06f9c8efa28ee43",
+     "identity": "decf764791856519a23b592d44d1faec8e23ada51c70aac71683bc846dc763b0",
      "url": "courses/veckefjarden/prepared/tint-5e8fcd2031acbf124b61dc68610f765fe95ae9dfb2e211b99e548664773193c3.bin",
      "bytes": 1487432,
      "decodedBytes": 3132040,
@@ -1590,7 +1590,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "dd9bc9bc57356310719d99fabafc8c525499310a87f591aa965565df42adc34c",
+     "identity": "0ec0dcd1405a02b41f7dd76a195b096d1c691e4fa4b9b40b08d5b3208350c6bf",
      "url": "courses/veckefjarden/prepared/tint-5e8fcd2031acbf124b61dc68610f765fe95ae9dfb2e211b99e548664773193c3.bin",
      "bytes": 1487432,
      "decodedBytes": 3132040,
@@ -1626,7 +1626,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "b7fe1e03ad0e5f7c2c8608db732c8e723838a180253c655ac45f8099f04e5c04",
+     "identity": "9b58b9250e2d4e524eb2190c5c474d713bf2fccf845551df701eea6bdcd63e43",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
      "url": "courses/veckefjarden/prepared/vista-ee0c1fd03b87f5f89c1322c35032af6683cada7ebdb6ee7cc2b649a8a7cd94a0.bin",
      "bytes": 145013,
@@ -1639,7 +1639,7 @@
      "points": 378908
     },
     "vista-lo": {
-     "identity": "781e3c29558aed9eb30814b335f66cd102a2c828f6d186f74ebe3bbbd7f56c85",
+     "identity": "563d2bbd7e44baf250090f391046165ea262c51dd6736f1e6c79d119ec0758e6",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
      "url": "courses/veckefjarden/prepared/vista-44a227928692577e9b456c81df6ed55f8eed3262f99bb6a443ca69c4e09d3398.bin",
      "bytes": 83045,
@@ -1654,7 +1654,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "ab1479d46cce6e6d6d96823bd81f619109fa4c00b6578863b326cdc2a80785ed",
+     "identity": "219d1d441508ef0f85d87d99f1f862e52582ec9c6d030ac704a4e2dfa9972e21",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/veckefjarden/prepared/scatter-4ca2dfed9e8ce22ea60034a384245a7e62d7cb57da9429414dc81b027edd310b.bin",
      "bytes": 17744,
@@ -1685,7 +1685,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "ceb54eaca1938cdd4be0b9a6d8a238a6aad0ede068f9851d38b5def86e574d37",
+     "identity": "d65c4499ac4f24f1b29719b61eab78e1ab6d1ecb5dcb75680d3ad33c063ae346",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/veckefjarden/prepared/scatter-0ea916a47b7683e642fc7b75795f8a147d418ba0b970d8018ad02a8434075e1f.bin",
      "bytes": 17762,
@@ -1764,16 +1764,16 @@
     "sha256": "eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc"
    },
    "preparedWater": {
-    "identity": "ff61d933a15046fd2ff2edc012583214ed9c2a53270553e936ba4d691b6d9e0a",
-    "url": "courses/veckefjarden-korthalsbanan/prepared/water-6509b398ab94eaa5e299294e6b415384b2833a810f5216cab5b4689bee5d397e.bin",
-    "bytes": 347080,
+    "identity": "bc71d6267b54f449395cd496d6525464b4ed12f05d94134157dbcbdc7215fc17",
+    "url": "courses/veckefjarden-korthalsbanan/prepared/water-15eb2e88ef2195f51017206420e58c1a7f405e2a84f55f3ce8cf7a7df9b6c5ed.bin",
+    "bytes": 347074,
     "decodedBytes": 63198265,
-    "sha256": "6509b398ab94eaa5e299294e6b415384b2833a810f5216cab5b4689bee5d397e",
-    "decodedSha256": "8c130f09cc208c7af8ad4bc1ad7894f8396455c6c708b7c8f8b15fe79c1f22a8"
+    "sha256": "15eb2e88ef2195f51017206420e58c1a7f405e2a84f55f3ce8cf7a7df9b6c5ed",
+    "decodedSha256": "6e1f578cce0ac03c57fbd4d38bcb6600e85184b89649ec3e564b9e7a139efa8f"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "a81683bbd1179a871dcfbfcf3cbe6c0fcd80f6b34f41059307557c363fecd7ae",
+     "identity": "802198cf54d2531b8baf0682facdc34f0bd6f0e502b7f40ab6d57d7f3ec3736e",
      "url": "courses/veckefjarden-korthalsbanan/prepared/tint-eb068b856d08fc743e027b0de2b8ef64caf7d3b8fb50fd71d4aefb15444d45fe.bin",
      "bytes": 1484203,
      "decodedBytes": 3132040,
@@ -1807,7 +1807,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "385b749748f3f608031977e9ee40bf5ca3df1363b36f1d0cb087eba96f6eae8a",
+     "identity": "16c0af5060693b6667cadcb559099cd18b030cc0b8dbbf65315aaa8f616afc66",
      "url": "courses/veckefjarden-korthalsbanan/prepared/tint-eb068b856d08fc743e027b0de2b8ef64caf7d3b8fb50fd71d4aefb15444d45fe.bin",
      "bytes": 1484203,
      "decodedBytes": 3132040,
@@ -1843,7 +1843,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "17934a1e8ccc658699b21a6995f5bab1b4f7159042a7a6c2e3f251d0783e0f71",
+     "identity": "d3f76b99c93454634449692446f8247fd3c3cd0105598eec7a2efb624090f031",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
      "url": "courses/veckefjarden-korthalsbanan/prepared/vista-0fc194d4e39627003b90c8a9642ae8b89f70497927cf5c21f008e6598e72a9e7.bin",
      "bytes": 145017,
@@ -1856,7 +1856,7 @@
      "points": 378898
     },
     "vista-lo": {
-     "identity": "b670cfe1ce55e6a962715e2832bdf992a3980b000dc290ce339ae87754e1c9a5",
+     "identity": "ae63c36b7f1f123c8f48db0258497f3a4f70ba2d30595d7649a708fbfc300aed",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[\"w104048726\",\"w70606159\"]}",
      "url": "courses/veckefjarden-korthalsbanan/prepared/vista-15b81a027b1813c29420b07e14eed5c943fdb2ab08ce5582fdaef182aaf36f58.bin",
      "bytes": 83046,
@@ -1871,7 +1871,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "9dad0e49b815968c5438e300157e0c05cb90bc5b7711a660785fe5b1ee1f10cd",
+     "identity": "7575d5e6241bc7b0dcd1cc697fcfd5e56b5e09bb11b6042f0411dae52f583b64",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/veckefjarden-korthalsbanan/prepared/scatter-0b1cd076346b592280170b5150285623bbc8581841dd9501ec81525b8ab62769.bin",
      "bytes": 5548,
@@ -1902,7 +1902,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "a255761903abad6fd3289e0e602eea5665571888b7de84ad970dac9c01f787a1",
+     "identity": "dffac50f1c263ec6d15da1cd78216e6c8d28cfc06876bf870d08d4502ab2cbb4",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/veckefjarden-korthalsbanan/prepared/scatter-0c1d30e283ade67c2ec9a8c60fed8fd91ecbb011fa79200d410926ebec368c65.bin",
      "bytes": 5022,
@@ -1974,16 +1974,16 @@
     "sha256": "bad0d5aac769a6441d24f1240087c0d35ea2eda972ac3139dbd5ebb3d10cb46b"
    },
    "preparedWater": {
-    "identity": "a0f2ce9f601457a166725bafb56ae4c47bc73d1406cacb48a713f0b806e4edfd",
-    "url": "courses/ribbingsfors/prepared/water-9291ccbc15a382de76ea96bf8215fe4bebd0e8ef76060800a8e36c02f470ac8d.bin",
-    "bytes": 700675,
+    "identity": "1b3e863855bb2735a5ba89c6ef6e95a66b76bfcf643cd183fbc69c9e929da845",
+    "url": "courses/ribbingsfors/prepared/water-551da36ceb576217e4f9d74f531c04819977c783c31961f9bfce9f6786dd68aa.bin",
+    "bytes": 700666,
     "decodedBytes": 63181829,
-    "sha256": "9291ccbc15a382de76ea96bf8215fe4bebd0e8ef76060800a8e36c02f470ac8d",
-    "decodedSha256": "3bce9cbf7e7069a349c8189f91ab752f137f5bda118e51235a567926a03dd2c9"
+    "sha256": "551da36ceb576217e4f9d74f531c04819977c783c31961f9bfce9f6786dd68aa",
+    "decodedSha256": "a294809bfcf4c71278b67bd0fe10b1baf9441d1906a8899e94240a11f250380f"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "273e90661ed25cf6aabb27dd8f7b81e61acb95306b355a62545092a3bae5120d",
+     "identity": "e8df0e9325b9f5615f0df48830467d6b3baa75d2e9973d74be2e93dc9ab87efa",
      "url": "courses/ribbingsfors/prepared/tint-17bf8d5d4ba633da12e5b7866e7fd8afc77ac3b04d39dafb6e1bb8c03f480f57.bin",
      "bytes": 1216959,
      "decodedBytes": 2929576,
@@ -2017,7 +2017,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "94daf82c8c4f7abe941fefe3104908d9468805e793a0d6705f4a181021441fb2",
+     "identity": "85fcfc4ab6ea7a56e00ac40874f7d0fae9ea9f85260589ef38974b337fab32c7",
      "url": "courses/ribbingsfors/prepared/tint-17bf8d5d4ba633da12e5b7866e7fd8afc77ac3b04d39dafb6e1bb8c03f480f57.bin",
      "bytes": 1216959,
      "decodedBytes": 2929576,
@@ -2053,7 +2053,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "67246adefb66974320be58b016bb3b63cc6a40c5183a9e00ebeb08dceb789aa7",
+     "identity": "754518d55513f0a4ba814b340fd73e582ee42588d088e28986ce3e1c9753a9b0",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/ribbingsfors/prepared/vista-cad6858750b6c5c33bd8208e5dd41a940736581da7a93794667c59684a748c36.bin",
      "bytes": 201701,
@@ -2066,7 +2066,7 @@
      "points": 543845
     },
     "vista-lo": {
-     "identity": "593d8c340665888a9770f777f3b8d133324b5e479ef3e4b827992687b9fb46e5",
+     "identity": "aa16b58e062079386448f821cda5791f7aca5e987ebcc1a69875169b5848601b",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/ribbingsfors/prepared/vista-67a5ae79be0468fac6477adb85dafcd5924c0af2e3111182963f98c720022e69.bin",
      "bytes": 114539,
@@ -2081,7 +2081,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "aee4decd4d8f685e5529629b338cff1ecaa9bf3e3d963f9cc6023442ecc90e4a",
+     "identity": "1bfecff00002b046113000de91123df06f8bb3cdc87dc5a924b5177bdc5979d9",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/ribbingsfors/prepared/scatter-22f8aa12a689ce178432d3f2b55fbb562d008abe71314c55ef2cff7d7031353c.bin",
      "bytes": 15539,
@@ -2112,7 +2112,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "6e29223fa65d89b471f8a56541c76c0fe11fefc1e91c407e3fce615495933247",
+     "identity": "ec3eba9dc21730bf15f6dab3ee14612a460981850b6298cfbb55102b418872aa",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/ribbingsfors/prepared/scatter-79b4ae0c0ca93f7ee3e789c20a6de0e9c3058ac56c5b55c29af9e24550ce9e08.bin",
      "bytes": 17499,
@@ -2195,12 +2195,12 @@
     "sha256": "0fa53559b1132bb3cd36f1e62944cd0c128731645cb05a08e6abe669fc70546d"
    },
    "preparedWaterUnsupported": {
-    "revision": "0ca38d8e0d09336c56150a671996c2c9a4fb015d43759357218ebf8d010a758a",
-    "identity": "95ab2da450fb6f9905180b3454e9c475bc304646c5a2f0b094b3973af15f93af"
+    "revision": "6b4178999129e2151ec048b1a61a756defeda6ea443b95660a6466598b2b6089",
+    "identity": "3837e33e744c7819833006d40aba2ae5ffc48e5c01f8deebc65ed7246f01841f"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "2de5d2a79d29ea378d7f1df78863de61dad353d8743d4ab9b68fd0f7ff9b7dff",
+     "identity": "e10bb52113f2fbbaf50c8fcc58f77e06d5bdad16cd6d46e01259fa8458f1c2a6",
      "url": "courses/visby/prepared/tint-eb56956cdf711ab55bd0022b5ed491da99f4b4bc6c812b31b5c744ddbd76ce63.bin",
      "bytes": 716728,
      "decodedBytes": 2929576,
@@ -2234,7 +2234,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "8ba8bda6d9ba16a422ecb262c74b6a42c52f8f5f64e35ed4f622d4e1f27f8761",
+     "identity": "dbf15d364ee8fb67a09191edff9037ce852c81b4cf11edcffabd69704028a29f",
      "url": "courses/visby/prepared/tint-eb56956cdf711ab55bd0022b5ed491da99f4b4bc6c812b31b5c744ddbd76ce63.bin",
      "bytes": 716728,
      "decodedBytes": 2929576,
@@ -2270,7 +2270,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "12ade51d8b133539e8bf3996686009ea52638749e05a103917d25e49da76595a",
+     "identity": "74e7a3ac9450a7ee1d1d9b3b6130f9350959d7c6fb56a8dc0268be360d2cde21",
      "inputs": "{\"flags\":{\"coastal\":true,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/visby/prepared/vista-38b37248fd7e3efa996a97b361e6b68917a9f9c799549b8282f29add0c09f8c8.bin",
      "bytes": 86482,
@@ -2283,7 +2283,7 @@
      "points": 209068
     },
     "vista-lo": {
-     "identity": "f069393de171784f72a970cd4b4950db760369912afdd9d0bb0a0431a3d4ccd2",
+     "identity": "367f0a32fb065fc1d4763c4d4f56c5b3697cf4c857fd28bbc2cab7f5da3075e7",
      "inputs": "{\"flags\":{\"coastal\":true,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/visby/prepared/vista-78611a69c045dab22bbae8b638fedff67280a7feb1dcc743ce2e3483b0c48bee.bin",
      "bytes": 49390,
@@ -2299,11 +2299,11 @@
    "preparedScatter": {
     "scatter-hi": {
      "none": true,
-     "identity": "6944120104f346088a00b9e5c8f1687206c66ea33f2b35e4d81b8d88e28a4000"
+     "identity": "bf48033d8992e5edcbf33bee827831161bf42d4d3b10564bab4d4776efcb3630"
     },
     "scatter-lo": {
      "none": true,
-     "identity": "00ddf4705833aa50e6cc034739fc7f0232676acc0a1ab31fbcf5aef1ad2382e2"
+     "identity": "99e0b4e5c5019946e003012efa73d18989163976ab77ca6fb85eae15a588de8d"
     }
    },
    "startup": {
@@ -2354,12 +2354,12 @@
     "sha256": "7d49033519f7a052a7cd28df32b14ae08dea97a89955dea24a83dd21514f57ed"
    },
    "preparedWaterUnsupported": {
-    "revision": "2959b616dfce77a95ad7942cf100a6ff83590362c255d2e4d4ae48a331da01c8",
-    "identity": "00d08c11bb009079b411b3da27c5c9d73a4ed780bf6ab3197154b74c0bdbc184"
+    "revision": "aa9e9bdc8da72d505f6bd38cf930520452cb5e835927a27319b4e0ac3d9fd40f",
+    "identity": "4bcb259d355eb3125367118feae3b51ab77d4693d9486d65796c0e1ea3729082"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "30fd378e7450cc5bae300b1195b47c641ed497fc453a207668692399a71b5cc6",
+     "identity": "4ca9761ded0d9d7543cc636a2cb1574e190fecc34c55624d036ddd9feb7417ad",
      "url": "courses/tortuna/prepared/tint-181cbd2f010bf8e23f98c3eada261dc02802592892668c504880f3e0d7601357.bin",
      "bytes": 1309683,
      "decodedBytes": 2929576,
@@ -2393,7 +2393,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "046ba10f3282b17a3b00de214b1f767751949719e96abee7fd3db12180e52b81",
+     "identity": "27c56648273b358896814f8646492d236b423a7f9efcc60af58ad28c24ea6a6c",
      "url": "courses/tortuna/prepared/tint-181cbd2f010bf8e23f98c3eada261dc02802592892668c504880f3e0d7601357.bin",
      "bytes": 1309683,
      "decodedBytes": 2929576,
@@ -2429,7 +2429,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "3a5d3aa3cb4b0f3652d22cf530cf6a0904bd6ae6366bd61393f2e717fa8b324a",
+     "identity": "b2db8a7f3668587ef6a551583ef4d5f46663ba296ec1e59f478c2cb9b58217f5",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/tortuna/prepared/vista-0ced941cb48bc9df8752a7404507c8135abae909d7d3dfcf31b5baedbde1180d.bin",
      "bytes": 153673,
@@ -2442,7 +2442,7 @@
      "points": 293628
     },
     "vista-lo": {
-     "identity": "d127729d558c75dc00c7ef1cc895fe5291d86587810cbd7adfb2bf55936884db",
+     "identity": "1b927472328d58adb55332f0151968532df5b2089c4d4e6518263c291664068e",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/tortuna/prepared/vista-01e4fdca9059b45285f4892e1ab6d01c5c10831f2b84297179352fd083deec0d.bin",
      "bytes": 87267,
@@ -2458,11 +2458,11 @@
    "preparedScatter": {
     "scatter-hi": {
      "none": true,
-     "identity": "42204ca1ea1ed10ae42ef4dfafd30f1f317798315f2f3f794c33f676ea6d693b"
+     "identity": "6e38941c75707d4a3a3a217526932f64ac2bf6fefba982022bd0f514445736d6"
     },
     "scatter-lo": {
      "none": true,
-     "identity": "a3662a377616ddcd5d9786ab5e859b8d1c6fe96cd719f56202075add60afff54"
+     "identity": "77411f7ba3b1e463479e319de9c23d04df3b6fd19421cec60f0e83378a99a457"
     }
    },
    "startup": {
@@ -2515,12 +2515,12 @@
     "sha256": "07a0bb5a4dfad488af22894545350c4540c84ae4580ef86d1d0a1b2d7a5a1233"
    },
    "preparedWaterUnsupported": {
-    "revision": "529fb4e01e4d8ffd43daa4e442b28d340fa58df45201285ae2a7bd5aad0eb842",
-    "identity": "863fcd2934133d1bf5ede50f02e1f3e1756478d52d6cbd3b34015fb89b94377b"
+    "revision": "fcc854e9ea817ac48e24fa0f3197474c0f5496fd52d497efeb15bc563c23e3eb",
+    "identity": "26610973789c8f4aee8beab84a1553ff5f3821754eaa68d614c1052a88c15e8f"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "dc24b7d44b7e42d9efc960f9e769e6cd10dfbb6e22979fe5a7a010b463c36473",
+     "identity": "70faa54cb02d7a6313e296d746f2a89ceec4ca2f8b79869ab0c8863ab166bd6d",
      "url": "courses/lidingo/prepared/tint-545dee646834f99cbf61a1b60dae304249698cd5a01b277f6e0dcca0e638cc03.bin",
      "bytes": 1455791,
      "decodedBytes": 2929576,
@@ -2554,7 +2554,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "5a81ea3a12afb87d7467393adb65b00f3aef771bcfb6b2abdedca6cd34b3b455",
+     "identity": "d4b0823370192d5b9db8c56d665f4934b59f3cbdbee71b46f42b29340540fa35",
      "url": "courses/lidingo/prepared/tint-545dee646834f99cbf61a1b60dae304249698cd5a01b277f6e0dcca0e638cc03.bin",
      "bytes": 1455791,
      "decodedBytes": 2929576,
@@ -2590,7 +2590,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "9e714a83e85fa0accfd1aaa5bd2f6997ad9e7856d614215da2b2d22f2b516680",
+     "identity": "d779f7d6225c68428c241010a4208b7dd82f0e5e52b1ab58e567b7e20343a29e",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/lidingo/prepared/vista-4a72f6212e4b40d889f9586e9e65def20b8f475481b57792583a17327ae16d65.bin",
      "bytes": 221888,
@@ -2603,7 +2603,7 @@
      "points": 417133
     },
     "vista-lo": {
-     "identity": "0a670a47a70fecd1083efc246b87369c1bfafebee1157b59358b956ca1b1bcab",
+     "identity": "0447b9ae80fed5be936799c7b1665d8ea121fe46a32b59fd036f26336efb90f8",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/lidingo/prepared/vista-5b4a04d66e694353dbf015b8501011949cf64666e51578d6a87dba8c96694eca.bin",
      "bytes": 124392,
@@ -2619,11 +2619,11 @@
    "preparedScatter": {
     "scatter-hi": {
      "none": true,
-     "identity": "f7a3768687f8f7c8108845ab4d4ab666f10a0b92e8a47f3b5fbc7fbd773ed926"
+     "identity": "aaa8b56a25f2b6d139708a0ac6039da3ebff5e80292ac683df7a49deac8ce132"
     },
     "scatter-lo": {
      "none": true,
-     "identity": "7ca6ba338a89712267621f2aa68c8f01bc237d71a61097e833027ca8a78b1c83"
+     "identity": "86b5e31e9a4a92a4225cb4c566054786685a083bfb88241b1682f704ba91f134"
     }
    },
    "startup": {
@@ -2680,16 +2680,16 @@
     "sha256": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c"
    },
    "preparedWater": {
-    "identity": "6336fe8a755e816d3709edc8ad26410b9ef0df8909af51636f1f9c2b86a97967",
-    "url": "courses/bro-hof-stadium/prepared/water-03587db6e6356b0be37eea4d0f4f1e22bb1a3e6fcd052e1785a98fb54562cbd1.bin",
-    "bytes": 585030,
+    "identity": "70a99f0435d2071d6c2d5cfc9d8bc07c4a64a1b68698ae15b9acd371217532f1",
+    "url": "courses/bro-hof-stadium/prepared/water-5ab306299a9a7ecafc14aa777583a54cfd81bfa34fefc9b2deeef8f8a0abacbc.bin",
+    "bytes": 585034,
     "decodedBytes": 63391429,
-    "sha256": "03587db6e6356b0be37eea4d0f4f1e22bb1a3e6fcd052e1785a98fb54562cbd1",
-    "decodedSha256": "6dc4a95225f18076b74a19084725e53093c563e8ac53bd9c40a87451ef102e13"
+    "sha256": "5ab306299a9a7ecafc14aa777583a54cfd81bfa34fefc9b2deeef8f8a0abacbc",
+    "decodedSha256": "984c20f790ff89a08af0929d14a88b848232f66a4dbaca9bf3ddca08b73c77d2"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "29496ce71548586085b5e1242210a017da85b786b7e2d39ae853f3e03f54218c",
+     "identity": "c5fe6f96a42981bd3677e80ac5c03412b4cba24eea21dfcebf8b7c704f504095",
      "url": "courses/bro-hof-stadium/prepared/tint-17a13bd6d5f53da63b639b1781716c42cd1ec853c19dd2468a96489ec6f41a3c.bin",
      "bytes": 1156540,
      "decodedBytes": 2929576,
@@ -2723,7 +2723,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "daff3847f80af2a47b5cab0e3e6c19d2b34b0cbf93325fc9ae262f8a6768d8f2",
+     "identity": "0d300e760346275b2b4c7ce50d4350d9d30c4a289b4f4a9aa77929ff54f91b6c",
      "url": "courses/bro-hof-stadium/prepared/tint-17a13bd6d5f53da63b639b1781716c42cd1ec853c19dd2468a96489ec6f41a3c.bin",
      "bytes": 1156540,
      "decodedBytes": 2929576,
@@ -2759,7 +2759,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "7336a37184eebe0f7d5ff412bdaa8ddd75fe44a325c581e046539eb4ad9a157c",
+     "identity": "2adb22b8c358bbb12145291f327c3e193a827de8be7becebdf6e80f8b206e325",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":6543,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/vista-5212e52bc3f1bfdb6457638286d9dbb2b1138f716d603345b1a5ecdc73334715.bin",
      "bytes": 8907,
@@ -2772,7 +2772,7 @@
      "points": 52614
     },
     "vista-lo": {
-     "identity": "cccad4640f7fd38d81592532d17ccb7e4ab2d68930d949e258be747433747617",
+     "identity": "d5f7b1d0125c81e09ab1900959b045c8cea14b7d4ab5238dd1ae9897fa8355df",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":3603,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/vista-fe72ce798edf0e16c9e0d3f58e55085fca59848b0934652348a84768f17644c0.bin",
      "bytes": 5182,
@@ -2787,7 +2787,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "f587c9c25b45861d87f0e6d8cb40cafa854fb92604adaa293696facdf4619eea",
+     "identity": "22a0e6e05f47e1b2394c6cbbad20baf5517daf407c99a1de8f729914e940873a",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/scatter-a29f07af736e5826d890ef4d1e1ba9bb4059c5cd6c171d0fa0a4a68e2857f9ff.bin",
      "bytes": 32198,
@@ -2818,7 +2818,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "c328c881827e2b13fe2265159999a17ef6dde52e0b4201fe07c2ee7678e3178c",
+     "identity": "2307c72dd42a6f1618bbf5a2fb013cacafd328bba3edc68206b8d006ecb728df",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/scatter-ebb56a0bb643c4d46816fb993a1d819f2a195927c26b550b66ac5777926af3ac.bin",
      "bytes": 28730,
@@ -2896,16 +2896,16 @@
     "sha256": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c"
    },
    "preparedWater": {
-    "identity": "534af97ecb455ea75cdb8e8fdcaf934e4c031148630ccff6430b60f65c392b6c",
-    "url": "courses/bro-hof-castle/prepared/water-db6498e80d562b72bc97edf9bf67f901533a5df24d01e8d00e841cea25c598a6.bin",
-    "bytes": 585034,
+    "identity": "cdad79b981632b9be435ab1d96bc5b0a7f54bae0ca5a6f099779c5c1f437af12",
+    "url": "courses/bro-hof-castle/prepared/water-8ec205833def284ba8c713eef5b09b88c9f8b008ec1de7d6eefa8d25367ce9a9.bin",
+    "bytes": 585038,
     "decodedBytes": 63391429,
-    "sha256": "db6498e80d562b72bc97edf9bf67f901533a5df24d01e8d00e841cea25c598a6",
-    "decodedSha256": "4aae205c25e08813feb39d74d8acec59849b66a89e76ee54e1e419d4376c18c1"
+    "sha256": "8ec205833def284ba8c713eef5b09b88c9f8b008ec1de7d6eefa8d25367ce9a9",
+    "decodedSha256": "1cd2d3a5e0270b85c194ce66944c525572308420d9ce1134b1af05eb744e2d58"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "0d5c0b545d2854601be22a4e8bb555b09c689c91752910d1ecebf9cf838d0c3b",
+     "identity": "566ed355c5151c513bf2719039f8d3c39a7291752a5f75addd31c85f2c247e05",
      "url": "courses/bro-hof-castle/prepared/tint-e5ee2ae910dbd56f72609db83701c5878e98fe82e44d916e23dd075912c81d14.bin",
      "bytes": 1167929,
      "decodedBytes": 2929576,
@@ -2939,7 +2939,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "6e3417897ee70d48cc70761a5f4718832f6678e71c9152b91520ad7f607fd729",
+     "identity": "fda601a1e2eeba23e0dfee8d8f0e903f109e2a033d5ea1f2517a4a126005f937",
      "url": "courses/bro-hof-castle/prepared/tint-e5ee2ae910dbd56f72609db83701c5878e98fe82e44d916e23dd075912c81d14.bin",
      "bytes": 1167929,
      "decodedBytes": 2929576,
@@ -2975,7 +2975,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "0c037882179dbf2deea3c2cd646e4f224da9c96c327d6c3ee5d9e28bcebb6aed",
+     "identity": "4dda30b23ad4809086bae2452fd236cd5ad4a336703639e5166d3c8c808d7ca7",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":6543,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/vista-5212e52bc3f1bfdb6457638286d9dbb2b1138f716d603345b1a5ecdc73334715.bin",
      "bytes": 8907,
@@ -2988,7 +2988,7 @@
      "points": 52614
     },
     "vista-lo": {
-     "identity": "005d6d97b594e081a39bb6d8601502b3d4c1f3424e1a96038939f4334f028b7f",
+     "identity": "4e6da4cdd1b7b74208a7cae3d7d29d140616b43958528b455051443fe9b1589c",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":3603,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/vista-fe72ce798edf0e16c9e0d3f58e55085fca59848b0934652348a84768f17644c0.bin",
      "bytes": 5182,
@@ -3003,7 +3003,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "152e017aa93c62211e7c12424fb06b4dc2ae3e818cb8918f0103281191f34dab",
+     "identity": "d069d6e21a187441ea3aa93c882342c35b9e5878b3b3bd905f5fdd230129271f",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/scatter-f407f71726aaf453bff6c4df2df5eff3364416d88f04ef3a9f5c8c329325fb8d.bin",
      "bytes": 34051,
@@ -3034,7 +3034,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "c0df378710ab72061e7dd4ba95c96051463d4416da7aa7e9712e0c5736927265",
+     "identity": "45169e9a76d90a4a68f6c618c9ab13629f20999ea858a219d579b2d59d771086",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/scatter-d7f4e7ac22b3e6e3a65dfc1d69e35fe27c4af7299cb692b2ee74475d3f89df4f.bin",
      "bytes": 31392,
@@ -3113,16 +3113,16 @@
     "sha256": "5dfc84397caafaf0bcb9365b97a230395b981f9ca61230ae4b92868ee3ffcfe0"
    },
    "preparedWater": {
-    "identity": "4e61269a4445959fdafb8a4f286fafbd5f92a3415823acf3f76d3f41eaa8b7bf",
-    "url": "courses/tjusta/prepared/water-cff5b0117ab1101f332ba201db069d0936bafede761b5e03e149927d99122fc9.bin",
+    "identity": "c7b98e3075e91775d58849268f1edfcdea227fb789d45ac928b4626131bfcebc",
+    "url": "courses/tjusta/prepared/water-a65bc82bfbc185e3b30f3897c230f41b659ce5b62317af5f44baae2835ecdcab.bin",
     "bytes": 459698,
     "decodedBytes": 63237037,
-    "sha256": "cff5b0117ab1101f332ba201db069d0936bafede761b5e03e149927d99122fc9",
-    "decodedSha256": "b75c3c0ac91542089dbf55027a6c4bdb24a5724cae1e4dbb9fb006ff3639f4e0"
+    "sha256": "a65bc82bfbc185e3b30f3897c230f41b659ce5b62317af5f44baae2835ecdcab",
+    "decodedSha256": "bd57c63a939db41714ff1fb5a4599c0268ccd1e6f63b7b92995dd89c5cdfd4b9"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "d11d4c3fe9cf86844690f2f9e89ba03d76d4211b03e325baf66ecef158d1e9dc",
+     "identity": "6783315f115370752cfef09b8469067b3cabdf28674be461100855bc2d32553e",
      "url": "courses/tjusta/prepared/tint-8001aeed02d17143aed35198da28b31a4bf594507dd0e6470b736955fb05435d.bin",
      "bytes": 1566860,
      "decodedBytes": 2929576,
@@ -3156,7 +3156,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "43e5a1ba7254d22d2118aeb65e4c039e75e2fd1998591e17029225bc9d887704",
+     "identity": "69c36b17a28540c9a9de8ee6dcdb20275d339f355d6b64b84ff41282be0621ff",
      "url": "courses/tjusta/prepared/tint-8001aeed02d17143aed35198da28b31a4bf594507dd0e6470b736955fb05435d.bin",
      "bytes": 1566860,
      "decodedBytes": 2929576,
@@ -3192,7 +3192,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "07825b44455d035c62fab38f26a19324a7c63e3e67b6485b79e2da7d07fa8def",
+     "identity": "15699a121811b3782f8a27fecfdaa6ac55831f2ad6875d555fe0a2824531645e",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":29834,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/vista-4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a.bin",
      "bytes": 10023,
@@ -3205,7 +3205,7 @@
      "points": 65819
     },
     "vista-lo": {
-     "identity": "df4caa49171fbefc1664a06beec99d626760e6998062be5233dd1072566dc89b",
+     "identity": "4104b76bcf8d67797d446e9885cee79a8be56e307c485a6b032056233917fd83",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":16351,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/vista-4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c.bin",
      "bytes": 5723,
@@ -3220,7 +3220,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "a1cc21b79f76168c9fb3c525b575244d9569b78969f3747d4fc344c74995e520",
+     "identity": "f767d12827835a46062437f35732a80d69badd484c15577f310a3233f48e8bec",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/scatter-8c3142d5962ad0efe2189f97fffbb894d8396d9d90e2ac9516da65c52098063d.bin",
      "bytes": 18314,
@@ -3251,7 +3251,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "b867a918d05e145a535d5f2145605282055510104849362f7597d330a3feb28d",
+     "identity": "9754ff339f96e7edcd66725fd05108f6435f15fd89df97022cefca9a00bb54cc",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/scatter-95715f5c377b0c3fd15f8e98cca68b3949487a48fb3e91629ea489eed02f8862.bin",
      "bytes": 17515,

@@ -37,6 +37,7 @@ import { paintedGround, PAINTED_SHADING } from './material.js';
 import { paintedWet } from './painted-world-lighting.mjs';
 import { applyGroundRelief, classStyle, groundClassColour, groundTintColour, isGroundTintClass, GROUND_DETAIL } from './ground-material-core.mjs';
 import { tourGradeOf } from './turf-look.mjs';
+import { bladeLight, cutResponse, cutWear, fanTuft } from './turf-light.mjs';
 
 export const NEAR_GRASS = Object.freeze({
   /* a blade's length on each class, metres, from its height of cut (CUT_HEIGHT_MM):
@@ -247,7 +248,7 @@ const OFFSET = 2 ** 20;
  *   blotches) and `gloss` (?surfacegloss).
  */
 export function createNearGrass({ atlas, tint = null, DETAIL = null, C, SHADE, cutTone = 1, uSun, sunThrough = float(1), sunlit = null, tourGrade = false,
-  groundAt, quality = 'hi', budget, ground = {} } = {}) {
+  groundAt, quality = 'hi', budget, ground = {}, turfLight = null } = {}) {
   const terms = { relief: true, wear: true, grain: true, gloss: true, ...ground };
   if (!atlas?.texSdf?.length || !atlas.channels?.length || !atlas.bounds) throw new TypeError('the near grass needs the exact class fields');
   if (typeof groundAt !== 'function') throw new TypeError('the near grass needs the visible ground');
@@ -414,6 +415,12 @@ export function createNearGrass({ atlas, tint = null, DETAIL = null, C, SHADE, c
     colour = colour.mul(float(1).sub(damp.mul(GROUND_DETAIL.DAMP_SHADE * display))).mul(vec3(1).add(vec3(...GROUND_DETAIL.DAMP_COOL).mul(damp)));
   }
   if (terms.relief) colour = applyGroundRelief(colour, tintAtRoot.a, seasonal);
+  if (turfLight) {
+    const cut = cutResponse(atlas.channels, weights);
+    if (turfLight.wear && terms.grain) colour = colour.mul(cutWear(cut, nearTap, farTap));
+    if (turfLight.nap) colour = colour.mul(bladeLight(cut, uSun,
+      cameraPosition.sub(positionWorldOf(root, groundY)), terms.relief ? tintAtRoot.a : null));
+  }
   if (tourGrade) {
     /* each clump its own: some dry, the rest a shade lighter or darker */
     const T = NEAR_GRASS_TOUR;
@@ -441,7 +448,15 @@ export function createNearGrass({ atlas, tint = null, DETAIL = null, C, SHADE, c
   const leanDir = tourGrade
     ? normalize(mix(vec2(sin(ownYaw).negate(), cos(ownYaw)), vec2(sin(clumpYaw).negate(), cos(clumpYaw)), NEAR_GRASS_TOUR.align))
     : vec2(sin(ownYaw).negate(), cos(ownYaw));
-  const facing = leanDir;
+  const rawLean = tourGrade
+    ? mix(float(NEAR_GRASS_TOUR.lean[0]), float(NEAR_GRASS_TOUR.lean[1]), r6.mul(r6.mul(0.5).add(r4.mul(0.5))))
+    : r6.mul(NEAR_GRASS.lean[1]).add(NEAR_GRASS.lean[0]);
+  /* fewer but wider with distance: each ring's blades wider than the ring inside it */
+  const ringWide = tourGrade ? pick(layout.rings.map((_, k) => float(NEAR_GRASS_TOUR.ringWiden ** k))) : float(1);
+  const rawWidth = max(length.mul(tourGrade ? NEAR_GRASS_TOUR.widthShare : NEAR_GRASS.widthShare).mul(ringWide), distance.mul(pixelPerMetre).mul(NEAR_GRASS.minPixels)).mul(step(1e-4, length));
+  const { facing, lean, width } = tourGrade && turfLight?.tufts
+    ? fanTuft(leanDir, rawLean, rawWidth, scattered.sub(clumpCentre), clumpHash(13), roughWeight, distance, r4)
+    : { facing: leanDir, lean: rawLean, width: rawWidth };
   let across = vec2(facing.y, facing.x.negate());
   if (tourGrade) {
     /* seen edge-on, the blade turns toward the eye (Tsushima's view-space thickening) */
@@ -450,12 +465,6 @@ export function createNearGrass({ atlas, tint = null, DETAIL = null, C, SHADE, c
     const edgeOn = abs(across.dot(toEye));
     across = normalize(mix(across, square.mul(across.dot(square).greaterThanEqual(0).select(float(1), float(-1))), edgeOn.mul(NEAR_GRASS_TOUR.faceEye)));
   }
-  const lean = tourGrade
-    ? mix(float(NEAR_GRASS_TOUR.lean[0]), float(NEAR_GRASS_TOUR.lean[1]), r6.mul(r6.mul(0.5).add(r4.mul(0.5))))
-    : r6.mul(NEAR_GRASS.lean[1]).add(NEAR_GRASS.lean[0]);
-  /* fewer but wider with distance: each ring's blades wider than the ring inside it */
-  const ringWide = tourGrade ? pick(layout.rings.map((_, k) => float(NEAR_GRASS_TOUR.ringWiden ** k))) : float(1);
-  const width = max(length.mul(tourGrade ? NEAR_GRASS_TOUR.widthShare : NEAR_GRASS.widthShare).mul(ringWide), distance.mul(pixelPerMetre).mul(NEAR_GRASS.minPixels)).mul(step(1e-4, length));
   /* up the blade: how far up the blade (0 at its root, 1 at its tip). It rises and bends over toward its
      facing, lean x t^2 out and (1 - lean^2 t^2 / 2) of its length up, so the one-segment blade's
      tip lies where the triangle's did; its width tapers to the tip, widest a little above the

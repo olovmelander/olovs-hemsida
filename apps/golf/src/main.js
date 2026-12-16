@@ -113,6 +113,8 @@ import {
   requestedMowing,
 } from './engine/surface-render-policy.mjs';
 import { createV2GroundMaterialDecorator, makeGround, paintedGround, setWindSheen, setTourTurf } from './engine/material.js';
+import { turfLightOptions } from './engine/turf-light.mjs';
+import { createLieContact } from './engine/lie-contact.mjs';
 import { createTurfDetailTexture } from './engine/turf-detail.mjs';
 import { tussockBlades, tourTussockBlades, reedBlades, clumpBlades, seenBladeNormal, bladeNormalsFront, COVER_TUNED_SHARE, grassCover,
   seatHeight, SEAT_RIM, reedWaterAt, inStillWater, mownBankWaters, onMownBank } from './engine/ground-cover.mjs';
@@ -2274,6 +2276,8 @@ setSnowDrawn(SNOW_ON);
 const TOUR_TURF_ON = new URLSearchParams(location.search).get('turf') !== 'painted';
 const TOUR_TURF = TOUR_TURF_ON ? createTurfDetailTexture() : null;
 setTourTurf(TOUR_TURF_ON);
+const TURF_LIGHT = turfLightOptions(location.search, { low: LOWQ, phone: phoneDevice, tour: TOUR_TURF_ON });
+const LIE_CONTACT = TURF_LIGHT?.contact ? createLieContact() : null;
 /* The ground cover (ground-cover.mjs): the blades of tussocks, clumps and reeds
    lit from the side that is seen; every piece of it in the trees' shadows; its
    colours where they were tuned, in the light's grass strength and autumn's
@@ -3665,6 +3669,8 @@ if (TERRAIN_PREVIEW.ready) {
     turfGrain: TURF_GRAIN_ON, groundWear: GROUND_WEAR_ON, bareGround: BARE_GROUND_ON, sandBowl: SAND_BOWL_ON,
     /* the tour turf's grain and bump (turf-look.mjs); ?turf=painted is the before */
     turf: TOUR_TURF,
+    turfLight: TURF_LIGHT,
+    lieContact: LIE_CONTACT,
     surfaceMaterials: await surfaceMaterialsReady,
     /* the grain's screen-derivative bump: off, since on detail finer than a pixel it sparkled
        (measured 3 November: 6x the aliasing of the grain alone); ?turfbump=1 draws it */
@@ -7315,6 +7321,7 @@ if (NEAR_GRASS_ON && M.infra.vegetationPlacement !== 'measured-only' && groundAt
     quality: LOWQ ? 'lo' : 'hi',
     /* the ground's own terms, as the ground material takes them, so a blade has its root's colour */
     ground: { relief: GROUND_RELIEF_ON, wear: GROUND_WEAR_ON, grain: TURF_GRAIN_ON, gloss: SURFACE_GLOSS },
+    turfLight: TURF_LIGHT,
     groundAt: (x, z) => {
       const h = terrainH(x, z);
       const covered = grassExclusions.list.length > 0 && grassExclusions.at(x, z).some(ring => inRing(x, z, ring));
@@ -13978,6 +13985,7 @@ if (__GOLFER_LAB__ && new URLSearchParams(location.search).get('golfer') === '1'
   if (query.get('spela') === '1' || query.has('aterupplev')) {
     import('./play/play-mode.mjs').then(async ({ mountPlay }) => {
       playMode = await mountPlay({
+        lieContact: LIE_CONTACT,
         scene, camera, controls, renderer, slug: rawBana, courseName: CMETA.name,
         /* the ground the map records shots in (map/map-frames.mjs carries them into this course's frame) */
         ground: V2_SELECTION.graph ? { groundId: V2_SELECTION.graph.groundId, frame: V2_SELECTION.graph.ground.frame } : null,

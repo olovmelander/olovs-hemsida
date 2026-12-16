@@ -204,6 +204,20 @@
    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
    "observation": "Phone map chipping practice green: no cups or flags, and thin dark meandering lines cross the green. The image cannot tell whether these are intended contour lines or a texture fault."
+  },
+  {
+   "sheet": "tjusta-site-practice-green-range-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+   "next": "Obtain a dated, geolocated photograph or a club plan identifying cup positions on the putting green by the range.",
+   "observation": "In the single detailed panel the large practice putting green shows no cups or flag sticks anywhere on its surface, and the matching map view shows none either; the images cannot tell whether holes are expected on this practice green."
+  },
+  {
+   "sheet": "tjusta-site-practice-green-chipping-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+   "next": "Obtain a dated club plan or ground photograph locating any holes on the chipping green separately from the three targets.",
+   "observation": "In the single detailed panel the chipping practice green (dark inner surface inside the lighter apron) has no flag stick or cup, while the three separate chipping targets do have flags; the images cannot tell whether this green should carry a target."
   }
  ]
 }
