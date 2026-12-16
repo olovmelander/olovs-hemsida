@@ -51,9 +51,18 @@ export const SPECIES_RULES = Object.freeze({
 /* Courses that use alder and oak need their pictures both online and offline. */
 export const speciesCount = slug => (/^(?:angso|tjusta|veckefjarden)/.test(slug) ? 5 : 3);
 
-export const catalogueFor = groundId => {
+// The phone and the comparison keep the previous atlas for the shared
+// pine and birch. Use the same selection for online tiles and offline packs.
+const phoneMap = () => globalThis.matchMedia?.('(pointer: coarse) and (hover: none)').matches
+  && Math.min(globalThis.screen?.width ?? Infinity, globalThis.screen?.height ?? Infinity) <= 768;
+
+export const catalogueFor = (groundId, search = globalThis.location?.search ?? '', phone = phoneMap()) => {
   const named = Object.values(catalogues.catalogues).find(entry => entry.grounds?.includes(groundId));
-  return named ?? catalogues.catalogues.realistic;
+  const catalogue = named ?? catalogues.catalogues.realistic;
+  if (!phone && new URLSearchParams(search).get('mapwoodland') !== '0') return catalogue;
+  const species = catalogue.species.slice();
+  for (const tree of catalogue.before ?? []) species[tree.species] = tree;
+  return { ...catalogue, species };
 };
 
 export function createTreeRules(course, placementRecord = course.treePlacementRecord) {

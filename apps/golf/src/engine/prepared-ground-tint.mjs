@@ -26,6 +26,7 @@ export function preparedTintAllowed(search) {
     'shadowtint', 'sunglow', 'hazewarm', 'crowndepth', 'backlight',
     // nor do the landscape batch's: tree colour from the planted positions, and ground shading
     'standtint', 'surfacegloss', 'surfaceedges', 'groundrelief',
+    'pineboughs', 'birchveil', 'birchsprigs', 'autumnstands',
     // nor do the air batch's: sway, sky drift, cloud shade and mist are drawn, not prepared
     'onewind', 'cloudshadows', 'valleymist', 'skyreturn', 'hollowair',
     // nor do the water batch's: the water's light and ripples are drawn; its prepared fields are untouched

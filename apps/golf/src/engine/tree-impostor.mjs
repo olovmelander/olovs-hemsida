@@ -408,6 +408,7 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
     targets: [albedoTarget, normalTarget],
     framesPerSide, frameSize, size, radius, centreY, height, trunkColor: trunkBase,
     foliage: foliage ? { key: foliage.key, realistic: foliage.realistic === true,
+      autumnStands: foliage.autumnStands === true,
       woodland: foliage.woodland === true, playingHeight: foliage.playingHeight === true, meshTier: foliage.meshTier,
       trunkVertexColour } : null,
   });
@@ -638,6 +639,7 @@ export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn 
        at the sun through the tree, at the edge weight's mean over a crown */
     const crownColour = paintedFoliageColour({key:atlas.foliage.key,normal:nWorld,sunDirection,
       tint:tint.xyz,seed:tint.w,autumn,realistic:atlas.foliage.realistic,
+      autumnStands:atlas.foliage.autumnStands,
       backLight:backLight ? foliageFacingSun(view.negate(), sunDirection).mul(IMPOSTOR_BACK_EDGE) : null, sunlit,
       /* the painted canopy's tones, per pixel from the baked normal; the crown's depth is already in the baked albedo */
       canopy,

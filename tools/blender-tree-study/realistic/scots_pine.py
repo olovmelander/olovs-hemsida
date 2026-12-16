@@ -28,6 +28,24 @@ UP = Vector((0, 1, 0))
 GOLDEN = math.pi * (3 - math.sqrt(5))
 PINE_BUDGETS = {'hero': 11400, 'full': 2880}
 
+# Each old branch has grown towards its own patch of open sky. Heading
+# around the bole in degrees, reach relative to the envelope, net rise as
+# a share of height, and lateral sweep as a share of reach. Each form
+# keeps one low, long arm and a window above it. The upper leaders keep
+# their original random stream, shared by both tiers.
+LOW_BOUGHS = (
+    # Tall umbrella. One short, steep arm nearly rejoins the first fork.
+    ((0, .79, .005, -.08), (143, .64, .074, .11), (261, .51, .117, -.13),
+     (74, .74, .025, .04), (199, .59, .079, -.08)),
+    # A forest edge. A long horizontal arm with a pair of shorter ones
+    # behind it. The next long arm comes out higher on the shaded side.
+    ((0, .79, -.002, .11), (152, .63, .084, -.12), (259, .62, .086, .08),
+     (52, .69, .043, -.10), (209, .77, .026, .13), (309, .55, .082, -.10)),
+    # Broad old pine. Two spreading boughs and one reaching back up.
+    ((0, .86, -.008, -.12), (109, .56, .059, .16), (219, .81, .018, -.09),
+     (292, .58, .108, .08), (154, .69, .046, -.12)),
+)
+
 
 def along(path, t):
     at = min(1, max(0, t)) * (len(path) - 1)
@@ -197,27 +215,27 @@ def inland_skeleton(skeleton, h, r, rng, variant):
         leaders.append((l_pts, l_rads, la))
 
     pads = []
-    # 1. Picturesque horizontal-swooping lower & mid character boughs with clear sunlit air space above them!
-    n_low = (5, 6, 5)[variant]
-    for i in range(n_low):
+    n_low = len(LOW_BOUGHS[variant])
+    for i, (heading, length, lift, bend) in enumerate(LOW_BOUGHS[variant]):
         frac = (i + rng.uniform(.14, .86)) / n_low
-        az = phase + i * GOLDEN * 1.35 + rng.uniform(-.30, .30)
+        az = phase + math.radians(heading) + rng.uniform(-.16, .16)
         d, side = radial(az), radial(az + math.pi / 2)
         u_b = .58 + .38 * frac
         origin = along(trunk_path, u_b)
         btan = (along(trunk_path, min(1.0, u_b + .03)) - along(trunk_path, max(0.0, u_b - .03))).normalized()
-        reach = r * (.82 - .18 * frac) * rng.uniform(.86, 1.14)
-        rise = h * rng.uniform(-.01, .07)
+        reach = r * length * rng.uniform(.95, 1.05)
+        rise = h * (lift + rng.uniform(-.012, .012))
         tip = origin + d * reach + UP * rise
-        # A Scots pine bough is one long sweep: out of the stem, a shallow sag under its own weight, level or up at
-        # the pad. (A deep knee with a sideways jog at each control point drew every bough as a zig-zag, 2 December.)
-        init_d = (btan * .26 + (d * .92 + UP * .18).normalized() * .74).normalized()
-        k1 = origin + init_d * (reach * .24)
-        sway = rng.uniform(-.06, .06)
-        k2 = origin + d * (reach * .56) - UP * (reach * rng.uniform(.03, .08)) + side * (reach * sway)
-        k3 = origin + d * (reach * .82) - UP * (reach * rng.uniform(.0, .03)) + side * (reach * sway * .5)
+        # A single shallow bow. Heavy arms settle under their own weight,
+        # short ones rise into the gap instead of repeating the same arch.
+        sway = bend + rng.uniform(-.025, .025)
+        weight = length * length * rng.uniform(.09, .16)
+        upturn = rng.uniform(.012, .045)
+        k1 = origin.lerp(tip, .22) + (btan * (.11 - .10 * length) + side * (sway * .35)) * reach
+        k2 = origin.lerp(tip, .56) + (side * sway - UP * weight) * reach
+        k3 = origin.lerp(tip, .82) + (side * (sway * .63) - UP * (.6 * weight + upturn)) * reach
         limb = smooth_curve([origin, k1, k2, k3, tip], 11)
-        br = trunk_radius * (.50 - .10 * frac) * rng.uniform(.88, 1.12)
+        br = trunk_radius * (.24 + .30 * length - .065 * frac) * rng.uniform(.88, 1.12)
         skeleton.tube(limb, collar_radii(br, max(.014, br * .12), 11, collar=.40), 6, 'limb')
 
         for j in range(3):

@@ -21,43 +21,43 @@ export default {
     "variants": [
       {
         "hero": {
-          "file": "realistic-v2/31a7bcfe9b69b0f9fc570f92a2ab43071c47f1502f614adfdfc0f374d827b2b5.glb",
-          "bytes": 331784,
-          "sha256": "31a7bcfe9b69b0f9fc570f92a2ab43071c47f1502f614adfdfc0f374d827b2b5",
+          "file": "realistic-v2/b36b21505c16004c0d4349dc64105786dc0ce1912a511e9e3a3dacbf40249fe6.glb",
+          "bytes": 331772,
+          "sha256": "b36b21505c16004c0d4349dc64105786dc0ce1912a511e9e3a3dacbf40249fe6",
           "tris": 11400
         },
         "full": {
-          "file": "realistic-v2/e8c8832efce7230464c696d8d2a797cced3c9a5b6bc3becec2ad5436fbdfa7fd.glb",
-          "bytes": 97972,
-          "sha256": "e8c8832efce7230464c696d8d2a797cced3c9a5b6bc3becec2ad5436fbdfa7fd",
+          "file": "realistic-v2/3d3a216fe121daf48b6db06e0bba9129554858b163f30f237e96b66ab8a81880.glb",
+          "bytes": 97992,
+          "sha256": "3d3a216fe121daf48b6db06e0bba9129554858b163f30f237e96b66ab8a81880",
           "tris": 2880
         }
       },
       {
         "hero": {
-          "file": "realistic-v2/1c8291009bf40078b0cf0ba61dcfc571a41278174241029685225aabdc951953.glb",
-          "bytes": 329908,
-          "sha256": "1c8291009bf40078b0cf0ba61dcfc571a41278174241029685225aabdc951953",
+          "file": "realistic-v2/d2c1e851efae58d7c4278a4309c0e0b5f5c4a3664d96fcd354b62f8c17d3cde6.glb",
+          "bytes": 329904,
+          "sha256": "d2c1e851efae58d7c4278a4309c0e0b5f5c4a3664d96fcd354b62f8c17d3cde6",
           "tris": 11400
         },
         "full": {
-          "file": "realistic-v2/f40b83d9576d410682cb49855bc8bdf491ccc38738a2978227a25feb1f7fb6a3.glb",
-          "bytes": 97768,
-          "sha256": "f40b83d9576d410682cb49855bc8bdf491ccc38738a2978227a25feb1f7fb6a3",
+          "file": "realistic-v2/6458f2f776621445a8817b0b9ac1d5529efddf31464476fb57f3f07509100426.glb",
+          "bytes": 97788,
+          "sha256": "6458f2f776621445a8817b0b9ac1d5529efddf31464476fb57f3f07509100426",
           "tris": 2880
         }
       },
       {
         "hero": {
-          "file": "realistic-v2/858f86c407ffa66a22818a54b4af64a06f3397f57b9330809bc6b43a301a5edd.glb",
-          "bytes": 323452,
-          "sha256": "858f86c407ffa66a22818a54b4af64a06f3397f57b9330809bc6b43a301a5edd",
+          "file": "realistic-v2/8ce8d4065ade47d9d1e8ff1bbaf6b272d3243bf69177abc9881c4434c85e3b52.glb",
+          "bytes": 323500,
+          "sha256": "8ce8d4065ade47d9d1e8ff1bbaf6b272d3243bf69177abc9881c4434c85e3b52",
           "tris": 11400
         },
         "full": {
-          "file": "realistic-v2/8a7f2350e07c6e589bfbea8a5c0dc162660807703a709fca60ba9c5960074c94.glb",
-          "bytes": 96432,
-          "sha256": "8a7f2350e07c6e589bfbea8a5c0dc162660807703a709fca60ba9c5960074c94",
+          "file": "realistic-v2/7ff3631748de8f9659e3a88ca2324540fecb88f6d5dea8cb83e16920c8238758.glb",
+          "bytes": 96452,
+          "sha256": "7ff3631748de8f9659e3a88ca2324540fecb88f6d5dea8cb83e16920c8238758",
           "tris": 2880
         }
       }

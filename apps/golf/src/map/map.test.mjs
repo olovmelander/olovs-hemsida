@@ -724,6 +724,24 @@ describe('planting trees', () => {
 });
 
 describe('the published tree pictures', () => {
+  it('keeps phone map downloads and comparison atlases on the previous trees', () => {
+    for (const [ground, indices] of [['puttom', [1, 2]], ['visby', [2]]]) {
+      const current = catalogueFor(ground, '', false);
+      const prior = catalogueFor(ground, '?mapwoodland=0', false);
+      expect(catalogueFor(ground, '?mapwoodland=1', true)).toEqual(prior);
+      expect(prior.species.filter((s, i) => s !== current.species[i]).map(s => s.species)).toEqual(indices);
+      for (const i of indices) {
+        const { colour, normal, ...bounds } = prior.species[i];
+        expect(current.species[i]).toMatchObject(bounds);
+        for (const record of [colour, normal]) {
+          const bytes = fs.readFileSync(path.join(PUBLIC, record.file));
+          expect(bytes.length).toBe(record.bytes);
+          expect(createHash('sha256').update(bytes).digest('hex')).toBe(record.sha256);
+        }
+      }
+    }
+  });
+
   it('are every file the catalogue names, unchanged', () => {
     for (const { species } of Object.values(treeCatalogues.catalogues)) {
       expect(species.length).toBeGreaterThanOrEqual(3);

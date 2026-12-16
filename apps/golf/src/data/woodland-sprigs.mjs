@@ -24,24 +24,24 @@ export default {
   },
   "björk": {
     "atlas": {
-      "file": "realistic-v2/ea6fbd9a8b163fed0ccb59fd40fec08a1ddba8d4ba602fe6b9333bef4f4f656c.png",
-      "bytes": 921433,
-      "sha256": "ea6fbd9a8b163fed0ccb59fd40fec08a1ddba8d4ba602fe6b9333bef4f4f656c"
+      "file": "realistic-v2/5b6b41cd76131de43461cb690a681a0fb8463d70f3812f7378dd23177ea1e8cd.png",
+      "bytes": 806162,
+      "sha256": "5b6b41cd76131de43461cb690a681a0fb8463d70f3812f7378dd23177ea1e8cd"
     },
     "normals": {
-      "file": "realistic-v2/66883c5685ed049eed70082717679415c6211ea250cc923381f9533f322afc2b.png",
-      "bytes": 215989,
-      "sha256": "66883c5685ed049eed70082717679415c6211ea250cc923381f9533f322afc2b"
+      "file": "realistic-v2/0adf182cbdef77e0b87e52e1f97d898702405c3f19987025df4b4cd24d3dd763.png",
+      "bytes": 188276,
+      "sha256": "0adf182cbdef77e0b87e52e1f97d898702405c3f19987025df4b4cd24d3dd763"
     },
     "mean": [
-      0.8166,
-      0.8372,
-      0.7994
+      0.8127,
+      0.8332,
+      0.7942
     ],
     "lowAtlas": {
-      "file": "realistic-v2/615cee14bc48da42b3cf7310cd768291b04aeb4d7dc52a1d1244906ab12c306b.png",
-      "bytes": 254754,
-      "sha256": "615cee14bc48da42b3cf7310cd768291b04aeb4d7dc52a1d1244906ab12c306b"
+      "file": "realistic-v2/6b79fc29ac2e013c7649da46f0b26aa7b4ba2319a3f616a8ad02fcaf451139e9.png",
+      "bytes": 224530,
+      "sha256": "6b79fc29ac2e013c7649da46f0b26aa7b4ba2319a3f616a8ad02fcaf451139e9"
     }
   },
   "al": {

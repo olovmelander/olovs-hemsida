@@ -2190,7 +2190,7 @@ const TREE_BANDS = !LOWQ && new URLSearchParams(location.search).get('treebands'
 const STAND_FILL_BANDS = TREE_BANDS && standFillBands(location.search);
 const startGhibliLoad = async () => {
   try {
-    const { loadGhibliTrees, playerTreeMeshTier, playerTreeSet } = await import('./engine/ghibli-trees.mjs');
+    const { loadGhibliTrees, playerTreeMeshTier, playerTreeSet, woodlandOptions } = await import('./engine/ghibli-trees.mjs');
     /* One mesh tier near the course, and it supplies the distant impostor
        too: Hero at high quality, the same catalogue's Full model at low
        quality -- every phone -- at about 40% of Hero's triangles, fitted to
@@ -2198,6 +2198,7 @@ const startGhibliLoad = async () => {
        comparison; old ?hero=0 links change nothing. No Lite downloads. */
     const loaded = await loadGhibliTrees({ baseUrl: import.meta.env.BASE_URL, courseSlug: CMETA.slug, playingHeight: PLAYER_ART_PILOT,
       treeArt: !['treeArt', 'playerArt'].some(key => new URLSearchParams(location.search).get(key) === '0'),
+      woodlandStyle: woodlandOptions(location.search, phoneDevice),
       /* Visby's martall grows each habit as three trees (owner request, 30 November); ?martallforms=3 is the before,
          the three originals alone */
       ...(new URLSearchParams(location.search).get('martallforms') === '3' ? { variants: 3 } : {}),
@@ -5916,6 +5917,7 @@ const TREE_LOD = {
     const tint = attribute('aTint', 'vec4');
     const mat = makeGhibliFoliageMaterial({ key: foliage.key, map: foliage.map,
       sunDirection: uSun, tint: tint.xyz, seed: tint.w, autumn: uAutumn,
+      autumnStands: foliage.autumnStands,
       /* ?foliagenoise=pixel is the before: the noise per pixel instead of per vertex */
       noisePerPixel: new URLSearchParams(location.search).get('foliagenoise') === 'pixel',
       /* ?foliageshadow=mip is the before: the cards' shadow cut on the mip the shadow map picks */

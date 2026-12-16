@@ -150,16 +150,18 @@ async function bake({ key, course }) {
 const RECORD = path.resolve('apps/golf/public/models/map-trees.json');
 const only = flag('only', null)?.split(',') ?? null;
 if (only?.some(key => !CATALOGUES.some(c => c.key === key))) throw new Error(`--only takes ${CATALOGUES.map(c => c.key).join(', ')}`);
-const catalogues = only ? JSON.parse(fs.readFileSync(RECORD, 'utf8')).catalogues : {};
-if (!only) fs.rmSync(OUT, { recursive: true, force: true });
+const previous = fs.existsSync(RECORD) ? JSON.parse(fs.readFileSync(RECORD, 'utf8')).catalogues : {};
+const catalogues = only ? { ...previous } : {};
 fs.mkdirSync(OUT, { recursive: true });
 for (const catalogue of CATALOGUES.filter(c => !only || only.includes(c.key))) {
   console.log(`baking ${catalogue.key} from ${catalogue.course}`);
   catalogues[catalogue.key] = { grounds: catalogue.grounds, species: (await bake(catalogue)).species };
+  // The comparison and phone paths still use these earlier published frames.
+  const before = previous[catalogue.key]?.before;
+  if (before) catalogues[catalogue.key].before = before;
 }
 fs.writeFileSync(RECORD, `${JSON.stringify({ schemaVersion: 1, catalogues }, null, 1)}\n`);
-if (only) {
-  const named = new Set(Object.values(catalogues).flatMap(c => c.species.flatMap(s => [s.colour.file, s.normal.file])).map(f => path.basename(f)));
-  for (const file of fs.readdirSync(OUT)) if (!named.has(file)) fs.rmSync(path.join(OUT, file));
-}
+const named = new Set(Object.values(catalogues)
+  .flatMap(c => [...c.species, ...(c.before ?? [])].flatMap(s => [s.colour.file, s.normal.file])).map(f => path.basename(f)));
+for (const file of fs.readdirSync(OUT)) if (/^[0-9a-f]{64}\.webp$/.test(file) && !named.has(file)) fs.rmSync(path.join(OUT, file));
 await browser.close();

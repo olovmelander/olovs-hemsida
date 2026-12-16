@@ -24,7 +24,19 @@ export function playerTreeSet(search = '') {
   return new URLSearchParams(search).get('treeset') === 'v1' ? 'v1' : 'v2';
 }
 
-/* Hero is 4,032-4,500 triangles a tree and Full 1,620-1,700 (v2: 4,480-6,428 and 1,542-2,512). */
+/** The shared lowland forms. Phones keep their established meshes, maps and shading. */
+export function woodlandOptions(search = '', phone = false) {
+  const q = new URLSearchParams(search);
+  const on = key => !phone && q.get(key) !== '0';
+  return {
+    pineBoughs: on('pineboughs'),
+    birchVeil: on('birchveil'),
+    birchSprigs: on('birchsprigs'),
+    autumnStands: on('autumnstands') && on('standtint'),
+  };
+}
+
+/* The shared woodland forms stay within 12,000 triangles for Hero and 3,000 for Full. */
 export const PLAYER_TREE_MESH_TIERS = Object.freeze(['hero', 'full']);
 
 /** The mesh tier a visit draws: low quality takes Full, high quality Hero.
@@ -42,12 +54,12 @@ export function playerTreeMeshTier(search = '', lowQuality = false) {
 /* relief loads the realistic catalogue's leaf normals and bark maps; false leaves them out and
    draws what ?leafnormals=0&bark=0 draws, the models and the leaves' own colours. */
 /* bandTier also loads that tier's meshes as `band`, for the trees further from the holes (main.js TREE_BANDS) */
-export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, crownSun = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false, lowQuality = false } = {}) {
+export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, crownSun = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false, lowQuality = false, woodlandStyle = woodlandOptions() } = {}) {
   if (!PLAYER_TREE_MESH_TIERS.includes(tier)) throw new Error(`Ghibli trees: the player draws no ${tier} tier`);
   const coastalPine = courseSlug === 'visby';
   const realistic = treeset === 'v2';
   const [woodland, pilot] = await Promise.all([
-    treeArt && realistic ? import('../data/woodland-trees.mjs').then(m => m.woodlandTrees(coastalPine), () => null) : null,
+    treeArt && realistic ? import('../data/woodland-trees.mjs').then(m => m.woodlandTrees(coastalPine, woodlandStyle), () => null) : null,
     playingHeight && realistic ? import('../data/playing-height-tree-tiers.mjs').then(m => m.default, () => null) : null,
   ]);
   const tierOverrides = woodland?.tiers ?? pilot;
@@ -75,6 +87,7 @@ export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl 
     /* `realistic`: the material reads the sprigs' own leaf colours (ghibli-foliage-material.mjs) */
     /* the modelled sprigs (sprig_atlas.py) add their normals and light through, and every realistic atlas its leaves' mean */
     const foliage = { key: entry.foliage.key, map: null, realistic, woodland: !!woodland, playingHeight: !!tierOverrides?.[key], meshTier: tier,
+      autumnStands: !!woodland && woodlandStyle.autumnStands,
       lowQuality: !!lowQuality, normals: null, mean: realistic ? entry.foliage.mean ?? null : null };
     const sprigs = woodland?.sprigs[key];
     jobs.push(async () => {

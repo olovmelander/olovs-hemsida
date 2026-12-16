@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-16",
+ "purpose": "Independent review of the shared tree artwork against the staged Tjusta views. Measurements only.",
+ "captureReportSha256": "bed4d67029a894aa17b962e8c0baab2100a5a81ab8ac5bc041da22f687fac1a0",
+ "heightCurves": {
+  "method": "Use the camera fit in tools/course-review-pictures.mjs with the paired detailed camera and the same corners. In portrait at 412 by 915 CSS pixels, DPR 2, and compare the on image to the native JPEG from the review. Capture 824 by 1830 PNGs with Höjdkurvor on, off, on using the existing checkbox. Keep pixels with exactly equal RGB in the two on frames. Count grey differences of 5 levels or more in the mean of the three 8-bit channels. Moving pixels are excluded. The effect comes from uContour in apps/golf/src/map/map-gl.mjs.",
+  "views": {
+   "tjusta-site-chipping-target-1-map": {
+    "sheetSha256": "1f30fcc1023cc8c17aa2aec76a6c878ca630cc5a1c6a8e011ce90e47b5f63bb2",
+    "controlSha256": [
+     "474599afcf440db42d52229c394267228b2f6e309d152beb741aa795d98fbd29",
+     "3f700e62471b9c4c5c6e21f64fcdf7896e1c9415d24138f3d742dceb152f6554",
+     "68826f19ceb7bd2e0b67e058468785d024ac79918f6cde2715b663bf528b24d3"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 1.8292389540874865e-05,
+    "stablePixels": 444061,
+    "darkerWithContours": 2249,
+    "lighterWithContours": 0,
+    "nativeJpegSha256": "1f30fcc1023cc8c17aa2aec76a6c878ca630cc5a1c6a8e011ce90e47b5f63bb2",
+    "nativeMeanAbsoluteRgbLevels": 5.133
+   },
+   "tjusta-site-chipping-target-3-map": {
+    "sheetSha256": "475dca5fd5c1be8b51efa51dc3f2df5be3a2c8bca0879bec5dce62ee877c6b20",
+    "controlSha256": [
+     "124a90b59388b454c7e5faca09bc80e5aa1450b7f2077735f66d514b7b9d4a57",
+     "89aacc10866f9d359930510f717286221fb5ffc2da0fff9350950c2f9ac188fb",
+     "f09394f8ff7778ba070bc38626ed39847333c44f1a11b6ab7cef08df0f21b0a8"
+    ],
+    "maximumAbsoluteEyeOrTargetErrorMetres": 3.0283502894690173e-05,
+    "stablePixels": 631094,
+    "darkerWithContours": 4307,
+    "lighterWithContours": 0,
+    "nativeJpegSha256": "475dca5fd5c1be8b51efa51dc3f2df5be3a2c8bca0879bec5dce62ee877c6b20",
+    "nativeMeanAbsoluteRgbLevels": 4.276
+   }
+  }
+ },
+ "rangePoleSouth": {
+  "source": "on-course-footage.json, rangePoleSurvey. Place the 5.5 m southern pole at local x and z using the live ground height. Compare blind-look-2026-12-15-graphics.json, rangePoles.",
+  "foot": {
+   "sheetSha256": "cdf93977aaf9c263f718ce2be12d4d72b281f3dc8ad88239d41b5534be73df75",
+   "xyzM": [
+    -41.5,
+    17.165,
+    -284.5
+   ],
+   "projectedPx": [
+    242.31,
+    412.82
+   ]
+  },
+  "top": {
+   "sheetSha256": "cdf93977aaf9c263f718ce2be12d4d72b281f3dc8ad88239d41b5534be73df75",
+   "xyzM": [
+    -41.5,
+    22.665,
+    -284.5
+   ],
+   "projectedPx": [
+    193.99,
+    227.16
+   ]
+  }
+ },
+ "winter": {
+  "method": "Mean RGB in inclusive top-left image coordinates. The first four boxes repeat blind-look-2026-12-16-turf.json on the current sheet. Reproject the measured bank in blind-look-2026-12-13.json at the same camera.",
+  "sheetSha256": "73f6b40ee1d8bb38378665da5599b203086b7700edbd356a42c4ba8949de8415",
+  "bank": {
+   "sheetSha256": "73f6b40ee1d8bb38378665da5599b203086b7700edbd356a42c4ba8949de8415",
+   "xyzM": [
+    111.62,
+    18.59,
+    -88.62
+   ],
+   "projectedPx": [
+    84.91,
+    244.63
+   ]
+  },
+  "boxes": {
+   "cap": [
+    514,
+    173,
+    540,
+    176
+   ],
+   "body": [
+    514,
+    179,
+    540,
+    199
+   ],
+   "snowGround": [
+    600,
+    290,
+    639,
+    309
+   ],
+   "roof": [
+    320,
+    225,
+    339,
+    234
+   ],
+   "bank": [
+    79,
+    240,
+    90,
+    250
+   ]
+  },
+  "meanRgb": {
+   "cap": [
+    166.0,
+    164.0,
+    177.9
+   ],
+   "body": [
+    127.2,
+    56.1,
+    58.0
+   ],
+   "snowGround": [
+    163.7,
+    177.0,
+    200.5
+   ],
+   "roof": [
+    125.7,
+    151.7,
+    188.7
+   ],
+   "bank": [
+    113.1,
+    142.7,
+    181.5
+   ]
+  },
+  "originalAsset": {
+   "url": "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+   "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6",
+   "bytes": 201844
+  },
+  "baseColorFactors": {
+   "facade_silo_cap": [
+    0.0578,
+    0.0578,
+    0.0561,
+    1
+   ],
+   "facade_silo_red": [
+    0.7157,
+    0.0865,
+    0.0704,
+    1
+   ],
+   "facade_red": [
+    0.3185,
+    0.0452,
+    0.0369,
+    1
+   ]
+  }
+ },
+ "guide": {
+  "sheetSha256": "ffc55a1238858af4f1bce4f40d1e1737b68e86eefe0affdea2d792e58cd6926e",
+  "method": "Same 1280 by 720 detailed tee. Switch the shot guide off, on, off with strategyBtn. In x 550 to 666 and y 416 to 583 keep pixels that agree to two levels in all channels in the two off exposures. Count pixels at least five mean channel levels brighter when the guide is on.",
+  "eye": [
+   -16.37368239970769,
+   19.01426828453553,
+   -208.68148883785344
+  ],
+  "hashes": [
+   "cb58cad0846454cae807214a1fd8fa20439110dd9dac3085946ebf1a0e577b50",
+   "befabf818a49e8fdaf458e22a9dba4b8e545aeed2a2a029fe2684a436232fe13",
+   "b98ad7e1df2fec6dd72e86398f47000d09c5d54e37e15b097d44d5c070b4aba7"
+  ],
+  "stablePixels": 19038,
+  "lighterWithGuide": 3755
+ },
+ "stone": {
+  "sheetSha256": "1c47d6faf2e48dbb917c0d9d3e5b45bb681ee803565443fe2e94f6bddeddc51c",
+  "record": "geo_data/course-v2/tjusta/rock/traced-rock.json, zero-based entries stones[4] and areas[3]. The local frame starts at easting 669130.5 and northing 6611250.5. Use V3D.probeH and V3D.project from the recorded approach on the shot plan at 1280 by 720. Arrays give local x, height and z in metres then pixel x and y.",
+  "laser": {
+   "e": 669634.92,
+   "n": 6611903.04,
+   "length": 3,
+   "width": 2.91,
+   "height": 0.66,
+   "heading": 0.837,
+   "source": "laser",
+   "laserKnob": 0.66
+  },
+  "ground": [
+   504.42,
+   22.391,
+   -652.54,
+   964.767,
+   326.444
+  ],
+  "top": [
+   504.42,
+   23.051,
+   -652.54,
+   965.336,
+   318.893
+  ],
+  "areaProjectionPx": [
+   [
+    932.24,
+    992.06
+   ],
+   [
+    317.54,
+    340.06
+   ]
+  ]
+ },
+ "bank": {
+  "method": "Project the same surveyed point from blind-look-2026-12-13.json in the summer clubhouse and winter campus cameras. At x 55 to 114 and y 215 to 274 take a repeat for noise then hide the visible meshes named trees- in the inspection page. Count changes of more than 5 mean channel levels among pixels that agree within 2 levels in all channels on the repeat.",
+  "tjusta-site-clubhouse-detailed": {
+   "sheetSha256": "de2c06ec525ac684ed309f0c699ca3ca1858c05a90065c0e08eca3f7f5def51b",
+   "xyzM": [
+    111.62,
+    18.59,
+    -88.62
+   ],
+   "projectedPx": [
+    84.91,
+    244.63
+   ],
+   "meshes": 75,
+   "hashes": [
+    "90a5ddc51ce2596dbac510b596ff31747dd9be4f47e55bd22a1fff9352a76eda",
+    "0198d008321aee0f413c8540fa5e9bb3f0c9ddfbebe2951ba6ab8039ab0c1906",
+    "59d3cf777ea4e6ee4c31377eae38c0349b0a3c025978fe339dbe6acae4b87881"
+   ],
+   "stablePixels": 3587,
+   "changed": 81,
+   "centre": {
+    "bounds": [
+     75,
+     235,
+     94,
+     254
+    ],
+    "validPixels": 400,
+    "changed": 0,
+    "meanRgb": [
+     57.5,
+     76.8,
+     43.1
+    ],
+    "hiddenMeanRgb": [
+     57.5,
+     76.8,
+     43.1
+    ]
+   }
+  },
+  "tjusta-winter-campus": {
+   "sheetSha256": "73f6b40ee1d8bb38378665da5599b203086b7700edbd356a42c4ba8949de8415",
+   "xyzM": [
+    111.62,
+    18.59,
+    -88.62
+   ],
+   "projectedPx": [
+    84.91,
+    244.63
+   ],
+   "meshes": 57,
+   "hashes": [
+    "14719c37e2e7b83de28b0684eb66693c3c41e7ee566097e54a3beb46e0ba6655",
+    "c2b10b59b3f419a02f29debb480310185b4e8ea8c83d63e8e481bcf50fbc07cb",
+    "07abdc3fd2f7080047bec71636fd840674d2444a148e960b947b323a38774e8c"
+   ],
+   "stablePixels": 3585,
+   "changed": 1,
+   "centre": {
+    "bounds": [
+     75,
+     235,
+     94,
+     254
+    ],
+    "validPixels": 389,
+    "changed": 0,
+    "meanRgb": [
+     108.6,
+     136.3,
+     173.0
+    ],
+    "hiddenMeanRgb": [
+     108.6,
+     136.3,
+     173.0
+    ]
+   }
+  }
+ }
+}
