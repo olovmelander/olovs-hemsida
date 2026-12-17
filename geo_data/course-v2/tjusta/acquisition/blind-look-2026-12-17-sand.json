@@ -1,0 +1,662 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-17",
+ "purpose": "The blind look at the sand, worn-way and stone-foot renderer. Measurements only: each doubted place on today's sheets against the capture admitted on 16 December, and the earlier record that identified what stands there.",
+ "captureReportSha256": "dbf894ca1877052211228b46dd3d4fe08fa1b5f36de13e5460439ac264a99cca",
+ "method": "Mean absolute difference of the three 8-bit channels between the admitted capture of 16 December (private directory 3bf5cdc1e747-PmWozF) and today's (7f370858353f-ddVsSH), over the whole panel or the inclusive window given; shareOver5Levels is the share of pixels whose mean channel difference exceeds five levels. The detailed panels share a camera, so they compare pixel by pixel; the phone map's site views were framed a few pixels apart on the two days and are compared by eye and by the place of the thing named.",
+ "sameGround": "The change is to the renderer only: no pack, terrain, tree or building byte of the ground changed (the candidate ground digest 693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7).",
+ "h03Stone": {
+  "sheet": "tjusta-h03-approach",
+  "file": "tjusta-h03-approach.jpg",
+  "admittedSheetSha256": "1c47d6faf2e48dbb917c0d9d3e5b45bb681ee803565443fe2e94f6bddeddc51c",
+  "admittedMeanRgb": [
+   43.4,
+   60.5,
+   39.9
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "5f577ebf2cb9ea9e702aac5d4054609b260e0187364eb8577ec55ce16190bd1b",
+  "meanRgb": [
+   43.4,
+   60.4,
+   39.9
+  ],
+  "window": [
+   900,
+   290,
+   1030,
+   365
+  ],
+  "pixels": 9956,
+  "meanAbsoluteLevels": 0.81,
+  "shareOver5Levels": 0.0102,
+  "areaWindow": {
+   "file": "tjusta-h03-approach.jpg",
+   "admittedSheetSha256": "1c47d6faf2e48dbb917c0d9d3e5b45bb681ee803565443fe2e94f6bddeddc51c",
+   "admittedMeanRgb": [
+    79.3,
+    90.4,
+    75.7
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "5f577ebf2cb9ea9e702aac5d4054609b260e0187364eb8577ec55ce16190bd1b",
+   "meanRgb": [
+    79.2,
+    90.3,
+    75.2
+   ],
+   "window": [
+    932,
+    318,
+    992,
+    340
+   ],
+   "pixels": 1403,
+   "meanAbsoluteLevels": 1.94,
+   "shareOver5Levels": 0.0577
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-woodland.json",
+   "sha256": "6b5ecae98cbe1dbe1ba173dfbf413b7e2a4a8034e4d3d68248d5a73174ebe035"
+  },
+  "earlierKey": "stone",
+  "reading": "The pale ring with a dark centre is traced rock area 3 with laser stone 4 on it (3.0 by 2.91 m, 0.66 m high, E669634.92 N6611903.04), which projects to x 965, y 326 from this recorded camera. It was drawn at the same place in the capture admitted on 16 December; the window differs from it by under one level on average. The stone now stands on the new mossy foot, which is the only change in the window."
+ },
+ "winterBank": {
+  "sheet": "tjusta-winter-campus",
+  "file": "tjusta-winter-campus.jpg",
+  "admittedSheetSha256": "73f6b40ee1d8bb38378665da5599b203086b7700edbd356a42c4ba8949de8415",
+  "admittedMeanRgb": [
+   149.2,
+   167.5,
+   195.4
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "c1f676d13eae92d18a0b30895e345ea2723f3692a74d2532258670c6e24db708",
+  "meanRgb": [
+   149.1,
+   167.5,
+   195.4
+  ],
+  "window": [
+   0,
+   150,
+   260,
+   340
+  ],
+  "pixels": 49851,
+  "meanAbsoluteLevels": 0.42,
+  "shareOver5Levels": 0.002,
+  "centre": {
+   "file": "tjusta-winter-campus.jpg",
+   "admittedSheetSha256": "73f6b40ee1d8bb38378665da5599b203086b7700edbd356a42c4ba8949de8415",
+   "admittedMeanRgb": [
+    128.6,
+    153.4,
+    187.5
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "c1f676d13eae92d18a0b30895e345ea2723f3692a74d2532258670c6e24db708",
+   "meanRgb": [
+    128.5,
+    153.4,
+    187.6
+   ],
+   "window": [
+    55,
+    215,
+    114,
+    274
+   ],
+   "pixels": 3600,
+   "meanAbsoluteLevels": 0.65,
+   "shareOver5Levels": 0.0006
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-woodland.json",
+   "sha256": "6b5ecae98cbe1dbe1ba173dfbf413b7e2a4a8034e4d3d68248d5a73174ebe035"
+  },
+  "earlierKey": "bank",
+  "surveyed": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "reading": "The dark streak is the shaded face of the surveyed steep bank (111.62, 18.59, -88.62 m, projecting to x 85, y 245). It is drawn as in the capture admitted on 16 December: the window differs by 0.4 levels on average. The worn-way bands do not reach it: with snow on the ground the sheet is unchanged there."
+ },
+ "teeGuide": {
+  "sheet": "tjusta-h01",
+  "panel": "tjusta-h01-tee.jpg",
+  "file": "tjusta-h01-tee.jpg",
+  "admittedSheetSha256": "ffc55a1238858af4f1bce4f40d1e1737b68e86eefe0affdea2d792e58cd6926e",
+  "admittedMeanRgb": [
+   81.9,
+   132.2,
+   56.9
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "bc0dcb46f447197e9499803e19d3fbe33fc01e1198f8c6ee679de9541ee40e11",
+  "meanRgb": [
+   81.9,
+   132.2,
+   56.9
+  ],
+  "window": [
+   550,
+   416,
+   666,
+   583
+  ],
+  "pixels": 19656,
+  "meanAbsoluteLevels": 1,
+  "shareOver5Levels": 0.0219,
+  "approachRecordsShotGuide": false,
+  "photographer": "tools/course-review-pictures.mjs switches the shot guide on for each hole's tee and overhead picture and off for its approach (setCaptureGuide(!approach), through strategyBtn); the approach's record in report.json says shotGuide false, and no strip is drawn there",
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-woodland.json",
+   "sha256": "6b5ecae98cbe1dbe1ba173dfbf413b7e2a4a8034e4d3d68248d5a73174ebe035"
+  },
+  "earlierKey": "guide",
+  "reading": "The pale strip is the shot guide's line, which the review photographer switches on for every tee picture. It is not on the ground: on 16 December it appeared only in the exposure with the guide on (3,755 of 19,038 stable pixels brightened). Today's window differs from that admitted capture by the level given."
+ },
+ "h08Ditch": {
+  "sheet": "tjusta-h08",
+  "map": {
+   "file": "tjusta-h08-map.jpg",
+   "admittedSheetSha256": "ea1ef8c9d8933f88b26cae7969c2e72a884a917c8290478470ca05e42348884f",
+   "admittedMeanRgb": [
+    59.5,
+    96.8,
+    47.8
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "24eee388bb0a3b43303069cbf0bfe0a3c2caff591ded8b3966910865ac0d7495",
+   "meanRgb": [
+    59.6,
+    96.8,
+    47.8
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 1.55,
+   "shareOver5Levels": 0.0251
+  },
+  "top": {
+   "file": "tjusta-h08-top.jpg",
+   "admittedSheetSha256": "4655c9713ab6054c4fc95d40ec680208dabbbe5ade6505e4607bf86435f0ef1a",
+   "admittedMeanRgb": [
+    58.9,
+    87.1,
+    46.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "127e8ca63d00215c5eb8ef26e727815c0496f28e25f68b81d1c0a0f0a7153a66",
+   "meanRgb": [
+    58.9,
+    87.1,
+    46.8
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.27,
+   "shareOver5Levels": 0.0286
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+   "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+  },
+  "earlierKey": "h08Ditch",
+  "reading": "Both modes draw the ditch only where it holds water. The reach from 78.5 to 126 m, where the line of play crosses, is worn turf and a diagonal path: 4 of 24 samples meet the wet criterion there against all 16 in the next reach, in the 2019, 2021, 2023 and 2025 photographs. The photograph's blue line is the whole mapped way w293867826, wet or dry. Both panels are as in the admitted capture."
+ },
+ "rangeShelterMap": {
+  "sheet": "tjusta-site-range-shelter-map",
+  "file": "tjusta-site-range-shelter-map.jpg",
+  "admittedSheetSha256": "7f323027cbfd1a65d46c2e19c2037d2e8e45056af389b746cc9e46ad0f45a98c",
+  "admittedMeanRgb": [
+   72.5,
+   98.8,
+   65.1
+  ],
+  "imageSize": [
+   824,
+   1830
+  ],
+  "sheetSha256": "0aa1bf1f985ca55cb728296083673ad5363aae441435c7458d2576e121446414",
+  "meanRgb": [
+   72.5,
+   98.8,
+   65.2
+  ],
+  "pixels": 1507920,
+  "meanAbsoluteLevels": 7.87,
+  "shareOver5Levels": 0.4344,
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/range-shelter-map-relief.json",
+   "sha256": "22066d3fbc4d594eb3c8565a0f3b9fde0818de91bd421ad35569e1316293b7f1"
+  },
+  "reading": "The shelter's floor is two level planes, at 18.23 and 17.79 m RH2000, with a 0.44 m step at the middle partition: the bend in the front edge is that step, and the grey wedge is the plinth, which runs below grade on the downhill side and shows more there. The phone map doubles the ground's relief, so the plinth shows more than in the detailed course. The same shape stands in the admitted capture; the two frames differ because the map framed the view a few pixels apart."
+ },
+ "yardHeap": {
+  "sheets": [
+   "tjusta-site-clubhouse-map",
+   "tjusta-site-clubhouse-terrace-map"
+  ],
+  "clubhouseMap": {
+   "file": "tjusta-site-clubhouse-map.jpg",
+   "admittedSheetSha256": "0b94113c82287ea48634cc440a0bb55e1e0cf8805a2ac8362403b0c461c1230b",
+   "admittedMeanRgb": [
+    67.9,
+    90.6,
+    60.1
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "442c69a911727f11fa36d2079f03fcbd349894bf39e84560be4dce7e0318d9a9",
+   "meanRgb": [
+    68,
+    90.6,
+    60.2
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 9.85,
+   "shareOver5Levels": 0.456
+  },
+  "terraceMap": {
+   "file": "tjusta-site-clubhouse-terrace-map.jpg",
+   "admittedSheetSha256": "4dc272f081e24f111fd5a378ef11e59ca3d64481306a71b4241b62e8b19c9966",
+   "admittedMeanRgb": [
+    58.9,
+    73.8,
+    54.2
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "eff0a3cab718990804eec60984a2ce1f06b583aadc322ef98458b135827decfb",
+   "meanRgb": [
+    59.2,
+    73.9,
+    54.4
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 6.9,
+   "shareOver5Levels": 0.3112
+  },
+  "moundPx": {
+   "panel": "tjusta-site-clubhouse-map.jpg",
+   "today": [
+    366,
+    735
+   ],
+   "admitted": [
+    367,
+    747
+   ]
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+   "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+  },
+  "earlierKey": "siloHeap",
+  "reading": "The mound is real ground: a pad of concrete and rubble about 10 by 5 m beside the silo, which the laser stands 1.46 m over the yard (highest rise at E669148.5 N6611307.3), seen on the 2023 and 2025 photographs. Both modes stand the same laser ground; the phone map draws relief twice over and paints the pad grey from its ground colour, while the detailed course paints it as the yard round it, so it reads there as flat. It stands at the same place in the admitted capture."
+ },
+ "h06Store": {
+  "sheet": "tjusta-h06",
+  "top": {
+   "file": "tjusta-h06-top.jpg",
+   "admittedSheetSha256": "849875fd61835aee15882f99484173046ba4b70219a97b211593b4146d394a53",
+   "admittedMeanRgb": [
+    73.2,
+    97,
+    47
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "0b344f128d8a0892dcf0ed88412abd2e9f0683f18982cf8105df10742d034484",
+   "meanRgb": [
+    73.1,
+    96.9,
+    46.9
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.45,
+   "shareOver5Levels": 0.0485
+  },
+  "map": {
+   "file": "tjusta-h06-map.jpg",
+   "admittedSheetSha256": "076ef4accd51b49f1ef027b9186c859b30d3ef72507896b9dd49b87b81a246b5",
+   "admittedMeanRgb": [
+    62.5,
+    93.5,
+    50.1
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "7b37e378d68040187f718ab82e94a2c279aa60b7ada0e8d6db03cafd736d1723",
+   "meanRgb": [
+    62.4,
+    93.5,
+    50.1
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 0.54,
+   "shareOver5Levels": 0.0087
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
+   "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+  },
+  "earlierKey": "hole06Store",
+  "reading": "No structure is missing. The grey rounded object about 40 m west-north-west of the 6th green is a heap of crushed stone on a bare material yard, whose heaps differ in each photo year (2019, 2021, 2023, 2025); no building stands there in any year and the model maps none within 90 m."
+ },
+ "h10PaleOval": {
+  "sheet": "tjusta-h10",
+  "top": {
+   "file": "tjusta-h10-top.jpg",
+   "admittedSheetSha256": "9d855914b1f4cb0e43781af86d885fe12b327f4a6bcde1658de800276447d34e",
+   "admittedMeanRgb": [
+    69.9,
+    94.1,
+    47.9
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "00585e2345c8461ba37af73a093d032bf4f76c8779f329e7a6c79c4dbb538df6",
+   "meanRgb": [
+    69.9,
+    94,
+    47.8
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 2.3,
+   "shareOver5Levels": 0.1084
+  },
+  "map": {
+   "file": "tjusta-h10-map.jpg",
+   "admittedSheetSha256": "62816599aaba230f9099dd1f3e7dd92462dd8d28d316bb1c812952c8503f619e",
+   "admittedMeanRgb": [
+    74.2,
+    101.3,
+    57.7
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "50471cf5fd9b36808d878a1dc85ff06821bef22fae35c524b7b5a6883cd7b805",
+   "meanRgb": [
+    74.2,
+    101.3,
+    57.7
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 0.54,
+   "shareOver5Levels": 0.0075
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/hole-10-and-12-pale-ground.json",
+   "sha256": "830555ed34a50da1f56c92571918efbb0ab7b6932a6903ba7751c848505021e7"
+  },
+  "reading": "The pale oval north of the pond is turf that dries out in summer, not sand: 53 of its 725 m² lie inside the fairway, in April 2021 it is as green as the grass beside it (vegetation index 0.24 against 0.25), and the laser shows no hollow. It is drawn as the fairway and rough it is."
+ },
+ "h17": {
+  "sheet": "tjusta-h17",
+  "top": {
+   "file": "tjusta-h17-top.jpg",
+   "admittedSheetSha256": "00c0ea38aae44ccbc78836e4f11d661cf436fd416d8148907c0b0e67a464cd58",
+   "admittedMeanRgb": [
+    69.3,
+    101.5,
+    48.5
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "950ec74dafa32036b51e56582ae27e68c1aab358e999dd92eb4bce12f0cd6b7b",
+   "meanRgb": [
+    69.3,
+    101.5,
+    48.5
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 0.96,
+   "shareOver5Levels": 0.009
+  },
+  "map": {
+   "file": "tjusta-h17-map.jpg",
+   "admittedSheetSha256": "c4ea0ebabdb5ebedf21423d3fefef8b9f3147670cd7b78008701951d2c706e3a",
+   "admittedMeanRgb": [
+    57,
+    91.8,
+    43.4
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "d121955aa7c843690fdcd3837570c9c82cc82b61feafd0b68b73f528c048d0d9",
+   "meanRgb": [
+    57,
+    92,
+    43.4
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 1.4,
+   "shareOver5Levels": 0.028
+  },
+  "approach": {
+   "file": "tjusta-h17-approach.jpg",
+   "admittedSheetSha256": "2b82754b63cc8b656f50df2b1bde03c1e1ca9bdeb6aaaab1616dc57ea6660257",
+   "admittedMeanRgb": [
+    85.4,
+    116.9,
+    76.6
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "dcfacd79bc9ecc7791433b8594adb57bea5e17ca2b1473640f760461196dd2f9",
+   "meanRgb": [
+    85.4,
+    116.8,
+    76.6
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.35,
+   "shareOver5Levels": 0.0456
+  },
+  "earlierGreen": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+   "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+  },
+  "earlierGreenKey": "h17Surround",
+  "earlierRing": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "earlierRingKey": "hole17Green",
+  "darkGround": {
+   "photoPanel": "tjusta-h17-photo.png",
+   "darkWindow": [
+    294,
+    497,
+    384,
+    678
+   ],
+   "darkMeanRgb": [
+    72.5,
+    80.9,
+    75.4
+   ],
+   "mownWindow": [
+    170,
+    486,
+    237,
+    542
+   ],
+   "mownMeanRgb": [
+    117.4,
+    114.5,
+    101.1
+   ],
+   "localSamplePointsXZ": [
+    [
+     242,
+     -41
+    ],
+    [
+     250,
+     -70
+    ],
+    [
+     235,
+     -10
+    ],
+    [
+     255,
+     -30
+    ],
+    [
+     225,
+     -55
+    ]
+   ],
+   "modelRings": 710,
+   "modelRingsHoldingASample": 0,
+   "model": {
+    "path": "tjustabuild/course-model.json",
+    "sha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211"
+   }
+  },
+  "reading": "The green is not raised: the ground 3 m outside its edge is on average 1 cm lower than the edge, and within 6-20 m of its centre it lies between -0.78 and +1.25 m, the high side only to the north; the rings on the photograph are changes of turf tone. The dark ground south-east of the tee is unmown rough: none of the model's outlines holds it (no ring of the model contains any of five sample points across it), so both modes draw the course's ordinary rough there, the class it plays as. Its darker, uncut look is not drawn."
+ },
+ "winterCrowns": {
+  "sheet": "tjusta-winter-crowns",
+  "file": "tjusta-winter-crowns.jpg",
+  "admittedSheetSha256": "f898c18044d8b10f113ceb120311bded133a2c3143f8d9eb9212ee43752ee5bc",
+  "admittedMeanRgb": [
+   145.6,
+   157.9,
+   167.2
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "4560fb48a78c46d61d622b9d217f15fffa342fe7275b08347c4ff36a1e23a625",
+  "meanRgb": [
+   145.6,
+   157.9,
+   167.2
+  ],
+  "pixels": 921600,
+  "meanAbsoluteLevels": 1.19,
+  "shareOver5Levels": 0.0643,
+  "rule": "snow: blue at least green, green no more than 6 under red, luma at least 120 (snow in sun or in shade); sunlitSnow: every channel at least 170 and a spread under 40; needles: green above red and more than 8 above blue; the boxes lie below the skyline and above the ground",
+  "boxes": {
+   "foregroundPines": {
+    "box": [
+     60,
+     150,
+     300,
+     280
+    ],
+    "today": {
+     "pixels": 31571,
+     "sunlitSnow": 2306,
+     "snow": 2676,
+     "needles": 25984,
+     "snowShareOfCrown": 0.093
+    },
+    "admitted": {
+     "pixels": 31571,
+     "sunlitSnow": 2300,
+     "snow": 2663,
+     "needles": 25991,
+     "snowShareOfCrown": 0.093
+    }
+   },
+   "spruces": {
+    "box": [
+     520,
+     180,
+     700,
+     300
+    ],
+    "today": {
+     "pixels": 21901,
+     "sunlitSnow": 155,
+     "snow": 847,
+     "needles": 13634,
+     "snowShareOfCrown": 0.058
+    },
+    "admitted": {
+     "pixels": 21901,
+     "sunlitSnow": 161,
+     "snow": 843,
+     "needles": 13677,
+     "snowShareOfCrown": 0.058
+    }
+   },
+   "sprucesRight": {
+    "box": [
+     880,
+     170,
+     1250,
+     300
+    ],
+    "today": {
+     "pixels": 48601,
+     "sunlitSnow": 218,
+     "snow": 2287,
+     "needles": 30447,
+     "snowShareOfCrown": 0.07
+    },
+    "admitted": {
+     "pixels": 48601,
+     "sunlitSnow": 219,
+     "snow": 2306,
+     "needles": 30424,
+     "snowShareOfCrown": 0.07
+    }
+   }
+  },
+  "snowRule": "engine/snow.mjs SNOW.crown, one rule for every conifer: full snow on crown faces that look up, a dusting on needles tilted upward.",
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13b.json",
+   "sha256": "bbb148bcf1f07a7e9e2b9b0bf8efec6160c26b4c6fe126ec3d3ac0b0f302ddf5"
+  },
+  "earlierKey": "winterCrowns",
+  "reading": "It is one snow rule on every conifer, and by count the pines carry no less of it: snow covers 9.3% of the foreground pines' crown pixels and 5.8% and 7.0% of the two spruce stands'. The pines read as bare because they stand in the sun with bright yellow-green needles, beside spruces that are dark and in shade, where white shows more. The sheet is as in the capture admitted on 16 December: the same counts within 0.1 point."
+ }
+}
