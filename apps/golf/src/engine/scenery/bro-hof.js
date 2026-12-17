@@ -17,8 +17,13 @@ export { roofColours };
    reads 220 +/- 4 of 255 on Stadium 1 and 6 and on Castle 1, 2 and 15 alike, so the Castle has no sand
    of its own. The waste areas are another material, tan and unraked, at about half the marble's
    reflectance. The marble stays under the glow's own threshold (glow.mjs): white paint does not bloom. */
+/* THE ASPHALT (owner, 17 December 2026: "is the cart paths too dark compared to real life?"). They were:
+   the shared pigment is 75, 80, 85, and on the same photo the grey pixels within 2.5 m of every mapped
+   cart path read 118, 124, 124 (median of 1,400 places; the fairways read 89, 110, 90 there and the
+   fairway pigment is as bright), Bro Hof's other asphalt paths 144, 146, 146 and its roads 135-148.
+   Old, pale asphalt, drawn here at the cart paths' own reading, as the sand is at its. */
 export const groundAppearance = Object.freeze({
-  palette: Object.freeze({ sand: 0xdedbd2, waste: 0xb8aa93 }),
+  palette: Object.freeze({ sand: 0xdedbd2, waste: 0xb8aa93, aspL: 0x767c7c }),
 });
 
 /* THE MOWN BANKS (the owner, 27 November 2026: Bro Hof's mown pond banks bear no reeds). Judged one water at a
