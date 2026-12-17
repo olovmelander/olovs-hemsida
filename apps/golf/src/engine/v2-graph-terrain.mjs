@@ -433,7 +433,7 @@ export class V2GraphTerrainAdapter {
    * rewritten in place now, and every tile the GPU decodes from here on is
    * carved by the same field, so the sampler and the picture agree.
    */
-  carveWaterBeds(options = {}, preparedField = null, { reaches = [] } = {}) {
+  carveWaterBeds(options = {}, preparedField = null, { reaches = [], overlap = true, coarseShores = [] } = {}) {
     if (!this.flatWater) throw new Error('flat water must be detected before the beds are carved');
     if (this.waterBed) return this.waterBedSummary;
     const started = this.clock();
@@ -447,8 +447,9 @@ export class V2GraphTerrainAdapter {
     /* the reviewed ponds' exact polygons, then the water each lake's own ground holds
        (water-reach.mjs): both own their ground, and the broad field answers elsewhere */
     const field = refineReachedWaterBeds(
-      refineMappedWaterBeds(coarseField, this.knownBodies, (x, z) => this.bridge.toGrid(x, z)),
-      reaches, (x, z) => this.bridge.toLegacy(x, z));
+      refineMappedWaterBeds(coarseField, this.knownBodies, (x, z) => this.bridge.toGrid(x, z),
+        { coarseShores, isOpenWater: (gx, gz) => this.flatWater.isWaterAt(gx, gz) }),
+      reaches, (x, z) => this.bridge.toLegacy(x, z), { overlap });
     const fieldMilliseconds = Math.round(this.clock() - started);
     /* THE BED BELOW THE TILE'S FLOOR (3 November). A tile is quantised from its own lowest
        height, and over a lake that is the laser's water surface: a carve clamped at q = 0

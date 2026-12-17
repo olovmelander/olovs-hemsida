@@ -176,3 +176,30 @@ describe('a level raster from ring tiles', () => {
     expect(out.heights[4]).toBeCloseTo(30 + 8 + 10, 6);
   });
 });
+
+describe('a seam between two laser strips is the lake', () => {
+  /* a 640 x 320 m lake at 8 m whose two halves read 0.96 and 0.88, with the step between them
+     two cells wide (the Bro Hof seam), and a causeway two cells wide standing 1.5 m above it */
+  const lake = (causeway = false) => raster(80, 40, 8, (column, row) => {
+    if (row < 2 || row > 37 || column < 2 || column > 77) return 5 + column * 0.3;
+    if (causeway && column >= 20 && column <= 21) return 2.5;
+    if (column === 40) return 0.93;
+    if (column === 41) return 0.9;
+    return column < 40 ? 0.96 : 0.88;
+  });
+  it('joins the strip to the nearer flat, between their levels', () => {
+    const flat = detectFlatWater({ raster: lake(), minimumAreaSquareMetres: 1000 });
+    const at = column => flat.isWaterAt(-320 + (column + 0.5) * 8, -160 + 20.5 * 8);
+    expect(at(39) && at(40) && at(41) && at(42)).toBe(true);
+    expect(flat.seamCells).toBeGreaterThanOrEqual(2 * 30);
+    /* the before: the strip is no one's water */
+    const before = detectFlatWater({ raster: lake(), minimumAreaSquareMetres: 1000, seamMetres: 0 });
+    expect(before.isWaterAt(-320 + 40.5 * 8, -160 + 20.5 * 8)).toBe(false);
+    expect(before.seamCells).toBe(0);
+  });
+  it('never takes ground standing above both levels', () => {
+    const flat = detectFlatWater({ raster: lake(true), minimumAreaSquareMetres: 1000 });
+    expect(flat.isWaterAt(-320 + 20.5 * 8, -160 + 20.5 * 8)).toBe(false);
+    expect(flat.isWaterAt(-320 + 21.5 * 8, -160 + 20.5 * 8)).toBe(false);
+  });
+});

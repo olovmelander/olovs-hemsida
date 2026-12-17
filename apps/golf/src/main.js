@@ -169,8 +169,8 @@ import { warmFramePipelines } from './engine/warm-pipelines.mjs';
 import { createFramePacer, shouldRenderFrame, resolveFrameCap, nextFrameCap, frameCapLabel, FRAME_CAP_KEY } from './engine/frame-pacer.mjs';
 import { createWaterReflectionLighting } from './engine/water-lighting.mjs';
 import { configureWaterRenderPasses, configureWaterDepth, waterSheetIsOpaque, measuredSheetLift, MEASURED_WATER_CLEARANCE_METRES } from './engine/water-render-policy.mjs';
-import { waterShoreDistance } from './engine/water-shore.mjs';
-import { waterReach, waterDryGround, refineNearShore, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './engine/water-reach.mjs';
+import { waterShoreDistance, clippedShoreline } from './engine/water-shore.mjs';
+import { waterReach, reachTooCoarse, waterDryGround, refineNearShore, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './engine/water-reach.mjs';
 import { mappedFields, mappedWetlands } from './engine/mapped-fields.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from './engine/water-plate-level.mjs';
 import { shoreLevel } from './engine/water-level.mjs';
@@ -891,6 +891,12 @@ for (const h of HOLES) {
    the strip its ring left dry is carved as water. The sea, a cut ring, a reviewed pond's
    exact polygon and the measured-only grounds keep theirs. ?waterreach=0 is the before. */
 const WATER_REACH_ON = new URLSearchParams(location.search).get('waterreach') !== '0';
+/* where two lakes' lattices overlap, one lake's dry bank never covers the other's water
+   (refineReachedWaterBeds, 17 December); ?reachoverlap=0 is the before, the first lattice decides */
+const REACH_OVERLAP = new URLSearchParams(location.search).get('reachoverlap') !== '0';
+/* a lake too large for a reach keeps its traced ring at its shore for its bed as for its sheet
+   (mapped-water-bed.mjs, 17 December); ?coarseshore=0 is the before, the 8 m cells' bed */
+const COARSE_SHORES = new URLSearchParams(location.search).get('coarseshore') !== '0';
 /* the bank damp above those lakes and their shallows' bed silt, in the near tint; ?shoredamp=0 */
 const SHORE_DAMP_ON = WATER_REACH_ON && new URLSearchParams(location.search).get('shoredamp') !== '0';
 /* a lake at the laser's own surface where the course asks for it (engine/water-plate-level.mjs);
@@ -905,6 +911,9 @@ const FIELD_FLATS = new URLSearchParams(location.search).get('fieldflats') !== '
 /* and one on land mapped as wetland is that wetland (v2-flat-water.mjs, 15 December);
    ?wetflats=0 is the before */
 const WETLAND_FLATS = new URLSearchParams(location.search).get('wetflats') !== '0';
+/* a strip between two laser flights' readings of one lake is that lake (v2-flat-water.mjs,
+   17 December); ?flatseams=0 is the before, the strip no one's water */
+const FLAT_SEAMS = new URLSearchParams(location.search).get('flatseams') !== '0';
 /* A mapped field is drawn as a field whatever the orthophoto's colour verdict, and
    gives way to the course's rough where a hole is played over it, as in Lätt 3D
    (engine/field-ground.mjs); ?fields=before is the ground as it was. */
@@ -935,6 +944,8 @@ function reachWaters(bodies, heightAt, near = null) {
     const surface = w.levelEvidence?.shoreMetres ?? w.levelEvidence?.surfaceMetres ?? laserPlateLevel(w.ring, height)?.surfaceMetres ?? NaN;
     w.reach = waterReach({ ring: w.ring, level: w.level, surface, heightAt: height, near: (x, z) => near([x, z]), otherWater,
       islands: w.innerRings ?? [], dry }) ?? null;
+    /* a lake too large for a reach keeps its ring at its shore, for its bed too (mapped-water-bed.mjs) */
+    if (!w.reach && COARSE_SHORES && reachTooCoarse({ ring: w.ring, near: (x, z) => near([x, z]) })) w.coarseShore = true;
     if (!w.reach) continue;
     reached++; samples += w.reach.stats.samples; outside += w.reach.stats.outsideWetSquareMetres;
   }
@@ -1086,6 +1097,7 @@ function reachWaters(bodies, heightAt, near = null) {
         terrainV2.knownBodies = knownBodies;
       } else flat = terrainV2.detectFlatWater(knownBodies, {
         quantizationAware: TERRAIN_PREVIEW_CONFIG.flatWaterQuantizationAware === true, fields, wetlands,
+        ...(FLAT_SEAMS ? {} : { seamMetres: 0 }),
       });
       if (CONTINUOUS_OCEAN && !restoreWater) {
         flat=excludeOceanFromFlatWater(flat,CONTINUOUS_OCEAN,(x,z)=>TERRAIN_PREVIEW.bridge.toLegacy(x,z));
@@ -1106,7 +1118,8 @@ function reachWaters(bodies, heightAt, near = null) {
       if (typeof terrainV2.carveWaterBeds === 'function') reachWaters(M.water, (x, z) => terrainV2.worldHeightAt(x, z), near);
       if (typeof terrainV2.carveWaterBeds === 'function') {
         const bed = terrainV2.carveWaterBeds({}, restoreWater ? preparedWater.waterBed : null,
-          { reaches: M.water.map(w => w.reach).filter(Boolean) });
+          { reaches: M.water.map(w => w.reach).filter(Boolean), overlap: REACH_OVERLAP,
+            coarseShores: M.water.filter(w => w.coarseShore).map(w => ({ ring: w.ring, level: w.level, holes: w.innerRings ?? [] })) });
         console.info(`v2 water beds: ${bed.hectares} ha carved to ${bed.maximumDepthMetres} m, ` +
           `${bed.carvedSamples} samples in ${bed.carvedTiles} ring tiles, ${bed.milliseconds} ms ` +
           `(field ${bed.fieldMilliseconds} ms: ${Object.entries(bed.fieldTimings || {}).map(([k, v]) => `${k} ${v}`).join(', ')})`);
@@ -4696,6 +4709,8 @@ const drawnWaterLevel = w => w.level + (w.sheetLift ?? 0);
 const MEASURED_SHEET_ON = new URLSearchParams(location.search).get('measuredsheet') !== '0';
 /* ?pondfetch=lake is the before: every body the pack flags a lake gets a lake's chop, wash and mesh */
 const POND_FETCH_LEGACY = new URLSearchParams(location.search).get('pondfetch') === 'lake';
+/* ?clippedshore=0 is the before: a lake's straight cut at the window read as its shore (17 December) */
+const CLIPPED_SHORES = new URLSearchParams(location.search).get('clippedshore') !== '0';
 /* a ground whose beds were not carved from the rings at boot (a fixed frontier) reads
    its lakes here, off the ground as drawn: the sheets still reach the bank */
 reachWaters(M.water, (x, z) => terrainH(x, z));
@@ -4735,12 +4750,15 @@ for (const w of M.water) {
   }
   const pos = [], sh = [], fm = [], dp = [], idx = [];
   const foamy = lakeFetch;
+  /* a lake clipped by the window is not shored by the clip (engine/water-shore.mjs clippedShoreline) */
+  const clipped = !reach && !w.shoreline && CLIPPED_SHORES ? clippedShoreline(w.ring, w.innerRings ?? []) : null;
+  const shoreWater = clipped ? { ...w, shoreline: clipped } : w;
   for (const [x, z] of V) {
     pos.push(x, w.level, z);
     /* metres to the bank the ground draws, where the lake was read; else to its ring. The
        waterline lies between the last wet node and the first dry one, so the distance is
        counted from the last wet node: the sheet has faded out before the bank cuts it */
-    sh.push(reach ? Math.max(0, reach.bankAt(x, z) - reach.cell) : waterShoreDistance(x, z, w));
+    sh.push(reach ? Math.max(0, reach.bankAt(x, z) - reach.cell) : waterShoreDistance(x, z, shoreWater));
     fm.push(foamy);
     /* how much water actually stands over the carved bed: the fjärd is a regulated
        lake and its wide pale margins are silt bottom UNDER water, so the shallows
