@@ -1,0 +1,880 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-17",
+ "purpose": "The blind look at the woodland-floor renderer (mossy trunk feet, a shade round the roots of the trees beside play, four shapes of shrub). Measurements only: each doubted place on today's sheets against the capture admitted earlier on 17 December (the sand look), and the earlier record that identified what stands there.",
+ "captureReportSha256": "1ad5ad33bdc7f08bb73b63444b318ba0b47cb92c3b29b075455154ab5f82bf42",
+ "method": "Mean absolute difference of the three 8-bit channels between the admitted capture (private directory 7f370858353f-ddVsSH) and today's (381d2760b9ac-Qu7p86), over the whole panel or the inclusive window given; shareOver5Levels is the share of pixels whose mean channel difference exceeds five levels. Detailed panels share a camera and compare pixel by pixel; the phone map's site views are framed a few pixels apart from run to run. needlePixels counts pixels whose green exceeds red by 12, blue by 30 and 95 in level, in both captures.",
+ "sameGround": "The change is to the renderer only: no pack, terrain, tree or building byte of the ground changed (the candidate ground digest 693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7).",
+ "winterDrawsNothingNew": "With snow on the ground the root shade is hidden with the other ground cover (main.js WINTER.cover), and every shrub form is hidden as the one shrub was (coverDrawn hides each mesh named bushes). The admitted capture was drawn on the build before this change.",
+ "h08Ditch": {
+  "sheet": "tjusta-h08",
+  "map": {
+   "file": "tjusta-h08-map.jpg",
+   "admittedSheetSha256": "24eee388bb0a3b43303069cbf0bfe0a3c2caff591ded8b3966910865ac0d7495",
+   "admittedMeanRgb": [
+    59.6,
+    96.8,
+    47.8
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "618e1f65a52691fabc40e95ceff297d4ca0abe02cee26696b24e57a995de1da3",
+   "meanRgb": [
+    59.6,
+    96.8,
+    47.8
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 0.02,
+   "shareOver5Levels": 0.0003
+  },
+  "top": {
+   "file": "tjusta-h08-top.jpg",
+   "admittedSheetSha256": "127e8ca63d00215c5eb8ef26e727815c0496f28e25f68b81d1c0a0f0a7153a66",
+   "admittedMeanRgb": [
+    58.9,
+    87.1,
+    46.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "1fbacd75a2f73f5de509e83415f8b2174f58fd27d506c2109dbd54571fb223a0",
+   "meanRgb": [
+    58.9,
+    87.1,
+    46.8
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.52,
+   "shareOver5Levels": 0.0456
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+   "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+  },
+  "earlierKey": "h08Ditch",
+  "reading": "Both modes draw the ditch only where it holds water. The reach from 78.5 to 126 m, where the line of play crosses, is worn turf and a diagonal path: 4 of 24 samples meet the wet criterion there against all 16 in the next reach, in the 2019, 2021, 2023 and 2025 photographs. The photograph's blue line is the whole mapped way, wet or dry. The phone map panel is the admitted capture's to the pixel (0.02 levels) and the overhead differs by 1.52 levels."
+ },
+ "h09Wood": {
+  "sheet": "tjusta-h09",
+  "map": {
+   "file": "tjusta-h09-map.jpg",
+   "admittedSheetSha256": "0cd2b88c7c70b2d5e6f9ed19f22cd1126547ea0d3f68d369df689bce767e9715",
+   "admittedMeanRgb": [
+    57.9,
+    91.8,
+    44.7
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "d268a62198bab9197f5208cea73f49408e2d53bf82a2a4fe152fcecbcbc1da77",
+   "meanRgb": [
+    57.9,
+    91.8,
+    44.7
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 0.02,
+   "shareOver5Levels": 0.0003
+  },
+  "top": {
+   "file": "tjusta-h09-top.jpg",
+   "admittedSheetSha256": "91cbe172032310ad035b06726321badd3ace1682acbee84da4b0c0b17065a8bf",
+   "admittedMeanRgb": [
+    72.2,
+    101.1,
+    51.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "e624ba6840be7d7d4128ef1a3492de4ce79faf1a38494f1acb7d1df78a2ecb0c",
+   "meanRgb": [
+    72.2,
+    101.1,
+    51.8
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 2.36,
+   "shareOver5Levels": 0.1134
+  },
+  "approach": {
+   "file": "tjusta-h09-approach.jpg",
+   "admittedSheetSha256": "812e41d26186ff032e08221d110ddda327ab120432a1393c01f0d677717e6343",
+   "admittedMeanRgb": [
+    80.2,
+    109.4,
+    74.4
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "cb8a3901e3c24431391b8a3d4720887da07ef100efb92dc2b6ef117476bc9b9a",
+   "meanRgb": [
+    80.2,
+    109.4,
+    74.4
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.64,
+   "shareOver5Levels": 0.0678
+  },
+  "model": {
+   "path": "tjustabuild/course-model.json",
+   "sha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211"
+  },
+  "greenCentreLocalXZ": [
+   15.2,
+   35.7
+  ],
+  "nearestMappedWoodOutlines": [
+   {
+    "kind": "forest",
+    "index": 5,
+    "metres": 79.7,
+    "bearingDeg": 254
+   },
+   {
+    "kind": "forest",
+    "index": 13,
+    "metres": 327.3,
+    "bearingDeg": 110
+   },
+   {
+    "kind": "forest",
+    "index": 11,
+    "metres": 469.8,
+    "bearingDeg": 341
+   },
+   {
+    "kind": "wood",
+    "index": 17,
+    "metres": 516.6,
+    "bearingDeg": 359
+   }
+  ],
+  "bearing": "degrees clockwise from north (north is -z), from the green's centre to the outline's nearest point; metres are from the green's edge",
+  "note": "The outlines listed are the model's mapped forest and wood outlines only. The trees inside the 9th's dogleg are measured trees and reviewed stands of the tree pipeline, which those outlines do not hold; the reading does not rest on them.",
+  "reading": "The phone map panel is the picture admitted earlier on 17 December to the pixel (mean difference 0.02 levels, 0.0% of pixels over five): this build changes nothing in it. Lätt 3D plants the published tree records Detaljerad 3D plants. Its hole picture looks up the hole on a slant from behind the tee, so the crowns of the trees inside the dogleg, which stand short of the green, are drawn up the picture over the open ground behind them and meet the green's ring. The overhead panel of the same build looks straight down on the same trees and shows that ground open, as the photograph does."
+ },
+ "yardHeap": {
+  "sheets": [
+   "tjusta-site-clubhouse-map",
+   "tjusta-site-clubhouse-terrace-map"
+  ],
+  "clubhouseMap": {
+   "file": "tjusta-site-clubhouse-map.jpg",
+   "admittedSheetSha256": "442c69a911727f11fa36d2079f03fcbd349894bf39e84560be4dce7e0318d9a9",
+   "admittedMeanRgb": [
+    68,
+    90.6,
+    60.2
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "ff518bac25796c35d89dc17c00010b5ca9bff95f4198bc74786a96f4ab8a56e0",
+   "meanRgb": [
+    67.9,
+    90.6,
+    60.1
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 6.46,
+   "shareOver5Levels": 0.3375
+  },
+  "terraceMap": {
+   "file": "tjusta-site-clubhouse-terrace-map.jpg",
+   "admittedSheetSha256": "eff0a3cab718990804eec60984a2ce1f06b583aadc322ef98458b135827decfb",
+   "admittedMeanRgb": [
+    59.2,
+    73.9,
+    54.4
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "df08a0696a9667ca3caa3c8739c20c0146f94bce51989dc6271aefe9ad108a68",
+   "meanRgb": [
+    59.1,
+    73.9,
+    54.3
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 0.56,
+   "shareOver5Levels": 0.0069
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+   "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+  },
+  "earlierKey": "siloHeap",
+  "reading": "The mound is real ground: a pad of concrete and rubble about 10 by 5 m beside the silo, which the laser stands 1.46 m over the yard, seen on the 2023 and 2025 photographs. Both modes stand the same laser ground; the phone map draws relief twice over and paints the pad grey from its ground colour, while the detailed course paints it as the yard round it, so it reads less there. It stands the same in the admitted capture, whose picture is framed a few pixels apart (6.46 levels). | tjusta-site-clubhouse-terrace-map: The same mound: a pad of concrete and rubble about 10 by 5 m beside the silo that the laser stands 1.46 m over the yard. The phone map draws relief twice over and paints it grey; the detailed course stands the same ground painted as the yard. The picture differs from the admitted capture by 0.56 levels."
+ },
+ "siloMast": {
+  "sheets": [
+   "tjusta-site-farm-silo-detailed",
+   "tjusta-site-farm-silo-mast-detailed"
+  ],
+  "siloDetailed": {
+   "file": "tjusta-site-farm-silo-detailed.jpg",
+   "admittedSheetSha256": "d96c43576214e62a88bdf3df93fa3719b75cee8b83ff1d3c3db859c5696db1ba",
+   "admittedMeanRgb": [
+    86.1,
+    95,
+    52.2
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "3eb651ac8b601f83d4a9f0bcc2a8c563f4beab93a9beb62c94239757285d9721",
+   "meanRgb": [
+    86.1,
+    95,
+    52.2
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.05,
+   "shareOver5Levels": 0.0144
+  },
+  "mastDetailed": {
+   "file": "tjusta-site-farm-silo-mast-detailed.jpg",
+   "admittedSheetSha256": "e6da3a93a85d67297823a9fcadf722cc0fabfd72b79d9c3a908118649c76172b",
+   "admittedMeanRgb": [
+    91.2,
+    102.9,
+    66.4
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "e60788cb6ea29bd77719bdba015c6b9e1f754d6a3d85b6ddf4284eb698e032bf",
+   "meanRgb": [
+    91.2,
+    102.8,
+    66.4
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.19,
+   "shareOver5Levels": 0.02
+  },
+  "mastMap": {
+   "file": "tjusta-site-farm-silo-mast-map.jpg",
+   "admittedSheetSha256": "b6e889c6c5f3250b4ab3681621a24f33d12f7ec7e6df7cd4cf9855166b8aa94a",
+   "admittedMeanRgb": [
+    71.1,
+    84.2,
+    56.7
+   ],
+   "imageSize": [
+    824,
+    1830
+   ],
+   "sheetSha256": "a0a593835d1d9600b5f1e90025a77f15345c2877640ecb657a21ee3e607b53a1",
+   "meanRgb": [
+    72,
+    84.5,
+    57.6
+   ],
+   "pixels": 1507920,
+   "meanAbsoluteLevels": 10.16,
+   "shareOver5Levels": 0.4864
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-14.json",
+   "sha256": "5ca2d2684a66ca4fa55d6fc2a1e52a5c08047276b69d8d0e386799613dfbf649"
+  },
+  "earlierKey": "siloMast",
+  "railsEnd": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-winter.json",
+   "sha256": "74d8b3791bdd7f2d54ca08085a5be1113d187a78dcaca76162eb2e761442e6e8"
+  },
+  "railsEndKey": "mast",
+  "survey": {
+   "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
+  },
+  "surveyKey": "farmMast",
+  "reading": "The ladder is on the mast because the records put it there: the mast is its own shaft 7.2 m from the silo's centre, about 4.7 m clear of its wall, apart from the silo in the four orthophotos, the April photograph and the laser, and the farm's own photograph shows the guard cage and the narrow rails on that shaft. The rails stop at 24.50 m RH2000, the lowest height the photographs establish, 3.6 m above the silo's foot; yard clutter hides what continues to the ground, which stays a recorded limit. The picture differs from the admitted capture by 1.05 levels. | tjusta-site-farm-silo-mast-detailed: The mast is free-standing by the dated sources: its shaft and its own shadow stand apart from the silo in the four orthophotos, the laser's highest return fixes its top at 36.51 m, and it lies 7.2 m from the silo's centre, about 4.7 m clear of the wall. The farm's photograph shows the cage and rails on that shaft. What holds the lower shaft is hidden by yard clutter and is a recorded limit. The picture differs from the admitted capture by 1.19 levels."
+ },
+ "rangeShelterMap": {
+  "sheet": "tjusta-site-range-shelter-map",
+  "file": "tjusta-site-range-shelter-map.jpg",
+  "admittedSheetSha256": "0aa1bf1f985ca55cb728296083673ad5363aae441435c7458d2576e121446414",
+  "admittedMeanRgb": [
+   72.5,
+   98.8,
+   65.2
+  ],
+  "imageSize": [
+   824,
+   1830
+  ],
+  "sheetSha256": "304daf305669c92d8a292d3bcfd66e1fe8c3647e1cb8b487994f3e78106fe482",
+  "meanRgb": [
+   72.4,
+   98.7,
+   65.1
+  ],
+  "pixels": 1507920,
+  "meanAbsoluteLevels": 0.58,
+  "shareOver5Levels": 0.0073,
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/range-shelter-map-relief.json",
+   "sha256": "22066d3fbc4d594eb3c8565a0f3b9fde0818de91bd421ad35569e1316293b7f1"
+  },
+  "floors": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-turf.json",
+   "sha256": "52a45c43f2f62efb64732a4366182c6df91e1de773b6585e60c58533221278d0"
+  },
+  "floorsKey": "shelter",
+  "reading": "The shelter's floor is two level planes, at 18.23 and 17.79 m RH2000, with a 0.44 m step at the middle partition: the bend in the front edge is that step, and the grey wedge is the plinth, which runs below grade on the downhill side and shows more there. The phone map doubles the ground's relief, so the plinth shows more than in the detailed course. The picture differs from the admitted capture by 0.58 levels."
+ },
+ "rangeShelterDetailed": {
+  "sheet": "tjusta-site-range-shelter-detailed",
+  "file": "tjusta-site-range-shelter-detailed.jpg",
+  "admittedSheetSha256": "efce78c68601d01fc3c4a6bd9d217cb5e9ca31d65ce354157adeb3657fb7eb50",
+  "admittedMeanRgb": [
+   75.7,
+   97.3,
+   54.4
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "a1fa94a6c5141b20b4e4a040a6735e8c4c492b4e91b4d394439d7a154c240ef9",
+  "meanRgb": [
+   75.7,
+   97.3,
+   54.3
+  ],
+  "pixels": 921600,
+  "meanAbsoluteLevels": 1.4,
+  "shareOver5Levels": 0.0342,
+  "poleWindow": {
+   "file": "tjusta-site-range-shelter-detailed.jpg",
+   "admittedSheetSha256": "efce78c68601d01fc3c4a6bd9d217cb5e9ca31d65ce354157adeb3657fb7eb50",
+   "admittedMeanRgb": [
+    73.1,
+    97.9,
+    42.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "a1fa94a6c5141b20b4e4a040a6735e8c4c492b4e91b4d394439d7a154c240ef9",
+   "meanRgb": [
+    73.1,
+    97.9,
+    42.9
+   ],
+   "window": [
+    150,
+    200,
+    290,
+    440
+   ],
+   "pixels": 33981,
+   "meanAbsoluteLevels": 1.45,
+   "shareOver5Levels": 0.0243
+  },
+  "stripWindow": {
+   "file": "tjusta-site-range-shelter-detailed.jpg",
+   "admittedSheetSha256": "efce78c68601d01fc3c4a6bd9d217cb5e9ca31d65ce354157adeb3657fb7eb50",
+   "admittedMeanRgb": [
+    73.9,
+    104.3,
+    48.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "a1fa94a6c5141b20b4e4a040a6735e8c4c492b4e91b4d394439d7a154c240ef9",
+   "meanRgb": [
+    73.9,
+    104.3,
+    48.8
+   ],
+   "window": [
+    0,
+    520,
+    400,
+    719
+   ],
+   "pixels": 80200,
+   "meanAbsoluteLevels": 1.56,
+   "shareOver5Levels": 0.045
+  },
+  "pole": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "poleKey": "rangeShelterPole",
+  "footage": {
+   "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+   "sha256": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80"
+  },
+  "footageMentionsOfMats": [
+   "observations.0.observed: A single row of uncovered green mats with recessed dark trays beside the gravel walk, a timber picnic table on the grass and at least two upright poles along the back of the walk.",
+   "observations.0.spatialLimit: Table lacks a unique match to the later orthophoto. Tray positions are constrained to the mats. Net attachment, field signage and net extent are unreadable.",
+   "observations.3.observed: Captioned H4 yellow 257 / red 201. From the upper striking mat, another mown rectangular area lies along the downhill path.",
+   "observations.7.observed: At the played station a yellow cup stands beside the golfer with a rectangular synthetic mat ahead, a smaller red object just beyond its right edge, mature pines left and the field and channel right.",
+   "observations.8.observed: A second view shows the station framed by the forest and arable field. The golfer hits off the mat on this April round.",
+   "observations.9.observed: Yellow and red cup markers touch on the left of the same starting mat. A red and yellow marker stands at the right. Water appears beyond to the right of the raised turf."
+  ],
+  "open": "Whether Lätt 3D draws the range's mat row was not established.",
+  "reading": "The pole is the range's surveyed southern pole (5.5 m, E 669089 N 6611535): an upright pole at that point projects to where the picture shows it, leaning because the camera looks down from the side. The striped strip is the range's row of hitting mats, green mats on a pale strip beside the gravel walk, as the club's footage shows them. Both stand in the admitted capture (their windows differ by 1.45 and 1.56 levels). The phone map's shelter picture is framed on the shelter and reaches neither place. The map carries the range's poles, as the range map's own picture measured. Whether it draws the mat row was not established in this look and is written down as an open look in the handover."
+ },
+ "winterCampus": {
+  "sheet": "tjusta-winter-campus",
+  "file": "tjusta-winter-campus.jpg",
+  "admittedSheetSha256": "c1f676d13eae92d18a0b30895e345ea2723f3692a74d2532258670c6e24db708",
+  "admittedMeanRgb": [
+   140.8,
+   154.7,
+   173.3
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "4b5bb1ac1c6dd6bc78104181f3d4b3a39ee23df089f2cd495bb777b0c44dcd11",
+  "meanRgb": [
+   140.8,
+   154.7,
+   173.3
+  ],
+  "pixels": 921600,
+  "meanAbsoluteLevels": 1.36,
+  "shareOver5Levels": 0.0661,
+  "siloCap": {
+   "boxes": {
+    "cap": [
+     514,
+     173,
+     540,
+     176
+    ],
+    "body": [
+     514,
+     179,
+     540,
+     199
+    ],
+    "snowGround": [
+     600,
+     290,
+     639,
+     309
+    ],
+    "roof": [
+     320,
+     225,
+     339,
+     234
+    ]
+   },
+   "meanGreyToday": {
+    "cap": 168.6,
+    "body": 80.4,
+    "snowGround": 180.3,
+    "roof": 155.4
+   },
+   "earlier": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-ditches.json",
+    "sha256": "f56ef9e9101dae38215153c2d165f3d3d17c4fc7f69b6dd00e6d22a017eb7270"
+   },
+   "earlierKey": "siloCapSnow"
+  },
+  "smallConifer": {
+   "window": [
+    950,
+    360,
+    1069,
+    459
+   ],
+   "file": "tjusta-winter-campus.jpg",
+   "admittedSheetSha256": "c1f676d13eae92d18a0b30895e345ea2723f3692a74d2532258670c6e24db708",
+   "admittedMeanRgb": [
+    180,
+    187.7,
+    203.2
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "4b5bb1ac1c6dd6bc78104181f3d4b3a39ee23df089f2cd495bb777b0c44dcd11",
+   "meanRgb": [
+    180,
+    187.7,
+    203.2
+   ],
+   "pixels": 12000,
+   "meanAbsoluteLevels": 0.83,
+   "shareOver5Levels": 0.0357,
+   "needlePixels": {
+    "admitted": 0,
+    "today": 0
+   }
+  },
+  "needlePixelsWholeSheet": {
+   "admitted": 6843,
+   "today": 6829
+  },
+  "reading": "The silo's top is snowed: its cap reads 168.6 grey, near the snow round it (180.3) and brighter than a snowed roof (155.4), where the red wall under it reads 80.4; from this camera the 4.6 m cap is a sliver a few pixels tall. The small upright tree east of the clubhouse is a young conifer with a trunk at its foot and a pale sunward flank. In winter no shrub and no broadleaf crown is drawn, and it takes the one snow rule every conifer takes, snow on crown faces that look up, of which a narrow young crown has almost none. Its window differs from the admitted capture by 0.83 levels. Nothing in it comes from this build, which changes trunk feet, the shade round roots and shrub shapes only."
+ },
+ "winterPlay": {
+  "sheet": "tjusta-winter-play",
+  "file": "tjusta-winter-play.jpg",
+  "admittedSheetSha256": "b65126bfcd4a132aac073b53a33d85ceabbdb4bf309a1e21588998cafbefa7b2",
+  "admittedMeanRgb": [
+   150.1,
+   164.4,
+   182.8
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "cdb7c482fd34e73618ac5e5d4a057ae0ac6940e90b9525dedd530aef8fc248d0",
+  "meanRgb": [
+   150.1,
+   164.4,
+   182.9
+  ],
+  "pixels": 921600,
+  "meanAbsoluteLevels": 0.86,
+  "shareOver5Levels": 0.0392,
+  "smallConifers": {
+   "window": [
+    1190,
+    265,
+    1279,
+    344
+   ],
+   "file": "tjusta-winter-play.jpg",
+   "admittedSheetSha256": "b65126bfcd4a132aac073b53a33d85ceabbdb4bf309a1e21588998cafbefa7b2",
+   "admittedMeanRgb": [
+    123.8,
+    143.5,
+    167.5
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "cdb7c482fd34e73618ac5e5d4a057ae0ac6940e90b9525dedd530aef8fc248d0",
+   "meanRgb": [
+    123.9,
+    143.5,
+    167.4
+   ],
+   "pixels": 7200,
+   "meanAbsoluteLevels": 1.36,
+   "shareOver5Levels": 0.04,
+   "needlePixels": {
+    "admitted": 56,
+    "today": 47
+   }
+  },
+  "leftEdge": {
+   "window": [
+    50,
+    310,
+    189,
+    389
+   ],
+   "file": "tjusta-winter-play.jpg",
+   "admittedSheetSha256": "b65126bfcd4a132aac073b53a33d85ceabbdb4bf309a1e21588998cafbefa7b2",
+   "admittedMeanRgb": [
+    145.1,
+    154.7,
+    155.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "cdb7c482fd34e73618ac5e5d4a057ae0ac6940e90b9525dedd530aef8fc248d0",
+   "meanRgb": [
+    145,
+    154.6,
+    155.7
+   ],
+   "pixels": 11200,
+   "meanAbsoluteLevels": 2.14,
+   "shareOver5Levels": 0.1037,
+   "needlePixels": {
+    "admitted": 463,
+    "today": 463
+   },
+   "open": "The green patch at the wood's edge was not identified."
+  },
+  "needlePixelsWholeSheet": {
+   "admitted": 10793,
+   "today": 10785
+  },
+  "reading": "Enlarged four times, the two small trees on the right-hand slope are young conifers: each has a trunk at its foot and a white cap of snow on its top over green flanks. They take the one snow rule every conifer takes, snow on faces that look up, and a narrow crown shows little of that from the side. The green patch at the left edge lies at the wood's edge and was not identified in this look. It has the same 463 green pixels in the capture admitted on the build before this change (463), so this build does not draw it: the root shade and every shrub are hidden under snow. It is written down as an open look in the handover."
+ },
+ "winterCrowns": {
+  "sheet": "tjusta-winter-crowns",
+  "file": "tjusta-winter-crowns.jpg",
+  "admittedSheetSha256": "4560fb48a78c46d61d622b9d217f15fffa342fe7275b08347c4ff36a1e23a625",
+  "admittedMeanRgb": [
+   145.6,
+   157.9,
+   167.2
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "37faed110c510036eecc8c1ca6056d05efa7108b6865567d46e064e6deb5fcff",
+  "meanRgb": [
+   145.6,
+   157.9,
+   167.2
+  ],
+  "pixels": 921600,
+  "meanAbsoluteLevels": 1.6,
+  "shareOver5Levels": 0.0971,
+  "rightOfTheGreen": {
+   "window": [
+    680,
+    290,
+    800,
+    380
+   ],
+   "file": "tjusta-winter-crowns.jpg",
+   "admittedSheetSha256": "4560fb48a78c46d61d622b9d217f15fffa342fe7275b08347c4ff36a1e23a625",
+   "admittedMeanRgb": [
+    127.4,
+    146.4,
+    167.2
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "37faed110c510036eecc8c1ca6056d05efa7108b6865567d46e064e6deb5fcff",
+   "meanRgb": [
+    127.3,
+    146.3,
+    167.1
+   ],
+   "pixels": 11011,
+   "meanAbsoluteLevels": 1.92,
+   "shareOver5Levels": 0.0856,
+   "needlePixels": {
+    "admitted": 49,
+    "today": 51
+   }
+  },
+  "needlePixelsWholeSheet": {
+   "admitted": 30437,
+   "today": 30565
+  },
+  "snowRule": "engine/snow.mjs SNOW.crown, one rule for every conifer: full snow on crown faces that look up, a dusting on needles tilted upward. Broadleaves' crowns are not drawn in winter, and shrubs and tussocks are hidden, so a tree in leaf on a winter sheet is a conifer.",
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-sand.json",
+   "sha256": "2724afe89d6c122cf9b40785339d431eed09106512e4c24e819c32ad5ae6b68f"
+  },
+  "earlierKey": "winterCrowns",
+  "reading": "The small green tree right of the green is a conifer: in winter no broadleaf crown and no shrub is drawn. It takes the one snow rule every conifer takes. By count the foreground pines carry no less snow than the spruces (9.3% of crown pixels against 5.8% and 7.0%, measured on the admitted look) and read as bare because they stand sunlit with bright needles. Its window holds 51 green pixels against 49 in the admitted capture, and the whole sheet 30565 against 30437."
+ },
+ "chippingFlags": {
+  "sheets": [
+   "tjusta-site-chipping-target-1-detailed",
+   "tjusta-site-chipping-target-2-detailed",
+   "tjusta-site-chipping-target-3-detailed"
+  ],
+  "target1": {
+   "file": "tjusta-site-chipping-target-1-detailed.jpg",
+   "admittedSheetSha256": "de8de3af39b6af4c2e86448b6febdd18f9eb07e29320ed0d2ed195094c502b41",
+   "admittedMeanRgb": [
+    79.3,
+    130.4,
+    51.9
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "09169c88827042d50d95cda523c81cb95e3cf04e6f8784b472b4679acf5bb1e8",
+   "meanRgb": [
+    79.3,
+    130.4,
+    51.9
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 0.78,
+   "shareOver5Levels": 0.0041
+  },
+  "target2": {
+   "file": "tjusta-site-chipping-target-2-detailed.jpg",
+   "admittedSheetSha256": "7f383dd2f900642a36ceefbabf9f4a2139ac9e9be05c0b57b57f1556c4e9b50e",
+   "admittedMeanRgb": [
+    78.7,
+    128.7,
+    52.1
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "6d2aa3768d61e932796ea04ba3bf662f3dbdef5276219a39cf71307572338ba5",
+   "meanRgb": [
+    78.7,
+    128.7,
+    52.1
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 0.91,
+   "shareOver5Levels": 0.0108
+  },
+  "target3": {
+   "file": "tjusta-site-chipping-target-3-detailed.jpg",
+   "admittedSheetSha256": "f6887dc994693e8f068a1e3bcac005bfd4f7216617cb756dabf55dc731cb7aed",
+   "admittedMeanRgb": [
+    82.7,
+    130.1,
+    52.8
+   ],
+   "imageSize": [
+    1280,
+    720
+   ],
+   "sheetSha256": "c0a1647e03a7293998d623cfda8f55830e09b8d69edae489f1ef7e58c3dfbb23",
+   "meanRgb": [
+    82.7,
+    130.1,
+    52.8
+   ],
+   "pixels": 921600,
+   "meanAbsoluteLevels": 1.02,
+   "shareOver5Levels": 0.0144
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+   "sha256": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c"
+  },
+  "earlierKey": "modelAppearance",
+  "reading": "The flag is drawn as its record has it: a 1.25 m stick with a neutral off-white pennant, the club's training flag, whose cloth colour, pole height and cup position are unmeasured. No cup is drawn because none is located, which is a recorded limit of the practice ground. The pennant is small at this camera's distance and reads grey out of the sun. Both modes stand it at the same located target. The picture differs from the admitted capture by 0.78 levels. | tjusta-site-chipping-target-2-detailed: The flag is drawn as its record has it: a 1.25 m stick with a neutral off-white pennant, the club's training flag, whose cloth colour and pole height are unmeasured. It is small at this camera's distance and reads grey out of the sun. The picture differs from the admitted capture by 0.91 levels. | tjusta-site-chipping-target-3-detailed: The flag is drawn as its record has it: a 1.25 m stick with a neutral off-white pennant, the club's training flag, whose cloth colour and pole height are unmeasured. It is small at this camera's distance and reads grey out of the sun. The picture differs from the admitted capture by 1.02 levels."
+ },
+ "teeGuide": {
+  "sheet": "tjusta-h01",
+  "panel": "tjusta-h01-tee.jpg",
+  "file": "tjusta-h01-tee.jpg",
+  "admittedSheetSha256": "bc0dcb46f447197e9499803e19d3fbe33fc01e1198f8c6ee679de9541ee40e11",
+  "admittedMeanRgb": [
+   81.9,
+   132.2,
+   56.9
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "25959db88962d6781167b42e52c28d0c93dd43e8456e0f84b252591da823fd8c",
+  "meanRgb": [
+   81.9,
+   132.2,
+   56.9
+  ],
+  "window": [
+   550,
+   416,
+   666,
+   583
+  ],
+  "pixels": 19656,
+  "meanAbsoluteLevels": 0.77,
+  "shareOver5Levels": 0.0127,
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-woodland.json",
+   "sha256": "6b5ecae98cbe1dbe1ba173dfbf413b7e2a4a8034e4d3d68248d5a73174ebe035"
+  },
+  "earlierKey": "guide",
+  "reading": "The pale strip is the shot guide's line, which the review photographer switches on for every tee picture. It is not on the ground: on 16 December it appeared only in the exposure with the guide on (3,755 of 19,038 stable pixels brightened). Today's window differs from the admitted capture by 0.77 levels."
+ },
+ "h03Tee": {
+  "sheet": "tjusta-h03",
+  "panel": "tjusta-h03-tee.jpg",
+  "file": "tjusta-h03-tee.jpg",
+  "admittedSheetSha256": "b42ad6ca40f87e1d5930ba905fcb9a25b01e73a881be6475f5d9cd1caa89cd6d",
+  "admittedMeanRgb": [
+   94.9,
+   130.5,
+   109.3
+  ],
+  "imageSize": [
+   1280,
+   720
+  ],
+  "sheetSha256": "ed772d1ff0445117994884d075b38439bd070d653477d1c056cf4f1b5e097e13",
+  "meanRgb": [
+   94.9,
+   130.5,
+   109.3
+  ],
+  "pixels": 921600,
+  "meanAbsoluteLevels": 0.25,
+  "shareOver5Levels": 0.0015,
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "earlierKey": "hole03Green",
+  "reading": "The rise is real: the eye on the tee is at 17.98 m and the green's edge lies between 21.04 and 21.94 m, at the top of a slope that rises 5.5 m over the last 105 m of the April 2021 laser's ground. The green is seen edge-on from below, 4 pixels tall across 92, with 86 of its 95 edge points in clear sight. The tee panel differs from the admitted capture by 0.25 levels."
+ },
+ "heightCurves": {
+  "sheet": "tjusta-site-chipping-target-1-map",
+  "file": "tjusta-site-chipping-target-1-map.jpg",
+  "admittedSheetSha256": "b6c7ac26cdf914ba6e645f8aef580ab5766371730687143d4a6a77f7a6117a50",
+  "admittedMeanRgb": [
+   96.6,
+   145.2,
+   71.1
+  ],
+  "imageSize": [
+   824,
+   1830
+  ],
+  "sheetSha256": "c429b347b79b672cd0e48d809f10ed545e3fcb41bb99e6a127ea92094b9e1cab",
+  "meanRgb": [
+   96.5,
+   145.1,
+   71
+  ],
+  "pixels": 1507920,
+  "meanAbsoluteLevels": 2.77,
+  "shareOver5Levels": 0.0871,
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-16-turf.json",
+   "sha256": "52a45c43f2f62efb64732a4366182c6df91e1de773b6585e60c58533221278d0"
+  },
+  "earlierKey": "heightCurves",
+  "first": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "reading": "The thin dark wavy lines are the phone map's height curves. With the Höjdkurvor switch off they are gone and with it on they return at the same places, while the flags and the mowing stay (measured on 13 and 16 December); on nearly level ground a curve wanders, which is why they look dotted and wavy. The detailed course draws no height curves. The picture differs from the admitted capture by 2.77 levels, its light and wind differing."
+ }
+}

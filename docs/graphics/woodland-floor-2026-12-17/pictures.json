@@ -1,0 +1,61 @@
+{
+ "change": {
+  "jb1-tree": 1.42,
+  "nf1-tree": 0.81,
+  "pt1-tree": 0.86,
+  "tj13-tree": 0.92,
+  "vb1-tree": 0.43,
+  "jb1-rough": 1.3,
+  "pt5-rough": 1.19,
+  "tj13-tree@vinter": 0.5
+ },
+ "repeat": {
+  "jb1-tree": 1.04,
+  "tj13-tree": 0.93,
+  "jb1-rough": 1.7
+ },
+ "webgl2": {
+  "jb1-tree": 1.41,
+  "jb1-rough": 1.51
+ },
+ "low": {
+  "jb1-tree": 0.37,
+  "jb1-rough": 0.06
+ },
+ "lowWebgl2": {
+  "jb1-tree": 0.37
+ },
+ "footLuma": {
+  "window": [
+   800,
+   930,
+   1120,
+   1010
+  ],
+  "before": 50.2,
+  "after": 42.5
+ },
+ "openLuma": {
+  "window": [
+   1400,
+   620,
+   1720,
+   700
+  ],
+  "before": 75,
+  "after": 75.1
+ },
+ "shrubWindow": {
+  "window": [
+   900,
+   180,
+   1600,
+   330
+  ],
+  "change": 3.28
+ },
+ "offAgainstAnEarlierOffCapture": {
+  "jb1-tree": 1.28,
+  "jb1-rough": 1.65
+ }
+}
