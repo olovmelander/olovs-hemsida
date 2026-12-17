@@ -1,0 +1,386 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-17",
+ "purpose": "Answers to Tjusta's blind look of 17 December 2026 at the build with the shared water rules of 17 December (where lakes meet: reachoverlap, flatseams, coarseshore, clippedshore; docs/visual-water-meeting-2026-12-17.md). Tjusta is the reference ground for that shared change. Every doubted panel is measured against the last admitted capture (381d2760b9ac-Qu7p86) and read against the dated records that identified the same thing before.",
+ "captureReportSha256": "77df9c847ba3931c146c1070ea7af03fb528b1b9572eeca444d033072556614a",
+ "admittedCapture": "381d2760b9ac-Qu7p86",
+ "method": "Mean absolute difference of 8-bit RGB over the whole picture, and the share of pixels more than 5 levels apart, against the same picture of the admitted capture. The phone map's site views differ by 8-10 levels from run to run with identical scenes: their grass blades sway with the wind and the HUD reads that run's wind and plays-as distance (the woodland-floor record of the same day measured the mast's map view 10.16 levels from its admitted one). The best whole-pixel shift between the two is 0,0 for all three, and their mean colours agree within a level, so nothing moved.",
+ "sameGround": "The water rules change only where two lakes meet, a lake's straight cut at its window, and a large lake's ring at its shore. Tjusta's doubted panels are its farmyard, range, practice ground, campus in winter and two holes, none of which shows a lake meeting another.",
+ "siloLadder": {
+  "sheets": [
+   "tjusta-site-farm-silo-map",
+   "tjusta-site-farm-silo-mast-map",
+   "tjusta-site-farm-silo-detailed",
+   "tjusta-site-farm-silo-mast-detailed"
+  ],
+  "panels": [
+   {
+    "file": "tjusta-site-farm-silo-map.jpg",
+    "admittedSheetSha256": "fb900b56ec6469cc009088d9bc4c07c4086652caf4d11df60d5fe58db79726f4",
+    "sheetSha256": "7402c78326e0e803a5e1068d43b618632e7c17bc6b548eccac9a49050467d955",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 8.06,
+    "shareOver5Levels": 0.4263
+   },
+   {
+    "file": "tjusta-site-farm-silo-mast-map.jpg",
+    "admittedSheetSha256": "a0a593835d1d9600b5f1e90025a77f15345c2877640ecb657a21ee3e607b53a1",
+    "sheetSha256": "4a5b4e359e15b942e222a21cec00a3df2527abaafac6b3ec320c5bb6909e1a98",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 9.63,
+    "shareOver5Levels": 0.4799
+   },
+   {
+    "file": "tjusta-site-farm-silo-detailed.jpg",
+    "admittedSheetSha256": "3eb651ac8b601f83d4a9f0bcc2a8c563f4beab93a9beb62c94239757285d9721",
+    "sheetSha256": "c527990b9afaf0caf65ec6fb51a1a43e59d62e65d8bfeea564359e9d1449f308",
+    "imageSize": [
+     1280,
+     720
+    ],
+    "meanAbsoluteLevels": 1.18,
+    "shareOver5Levels": 0.0206
+   },
+   {
+    "file": "tjusta-site-farm-silo-mast-detailed.jpg",
+    "admittedSheetSha256": "e60788cb6ea29bd77719bdba015c6b9e1f754d6a3d85b6ddf4284eb698e032bf",
+    "sheetSha256": "4153824d8fb62474567017cdce05402774bd6b4c36c518094c418d60d27e1ccd",
+    "imageSize": [
+     1280,
+     720
+    ],
+    "meanAbsoluteLevels": 1.12,
+    "shareOver5Levels": 0.0171
+   }
+  ],
+  "mapShift": {
+   "silo": {
+    "admittedMeanRgb": [
+     65.1,
+     77.5,
+     48.2
+    ],
+    "meanRgb": [
+     65.1,
+     77.2,
+     48.2
+    ],
+    "bestShiftPixels": [
+     0,
+     0
+    ],
+    "meanAbsoluteLevelsAtShift": 7.97,
+    "shareOver5LevelsAtShift": 0.4178
+   },
+   "mast": {
+    "admittedMeanRgb": [
+     72,
+     84.5,
+     57.6
+    ],
+    "meanRgb": [
+     71,
+     84.1,
+     56.7
+    ],
+    "bestShiftPixels": [
+     0,
+     0
+    ],
+    "meanAbsoluteLevelsAtShift": 9.5,
+    "shareOver5LevelsAtShift": 0.4714
+   }
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-woodland-floor.json",
+   "sha256": "3833fa9461038413460aeaac914a2f69ee9109f581228a07114e472799eaa970",
+   "key": "siloMast"
+  },
+  "reading": "The ladder stands on the mast because the records put it there, and it ends where the photographs stop establishing it: the rails stop at 24.50 m RH2000, the lowest height the photographs show, 3.6 m above the silo's foot; yard clutter hides what continues to the ground, a recorded limit of the sources. The same ladder is in the admitted capture: the detailed pictures differ from it by 1.18 and 1.12 levels, and the map pictures by their run-to-run sway (best shift 0,0)."
+ },
+ "rangeShelterMap": {
+  "sheet": "tjusta-site-range-shelter-map",
+  "panel": {
+   "file": "tjusta-site-range-shelter-map.jpg",
+   "admittedSheetSha256": "304daf305669c92d8a292d3bcfd66e1fe8c3647e1cb8b487994f3e78106fe482",
+   "sheetSha256": "31306512819071e393f53ef2abca0f30cb1f077304b3aa616d16545ec053dc83",
+   "imageSize": [
+    824,
+    1830
+   ],
+   "meanAbsoluteLevels": 9,
+   "shareOver5Levels": 0.4621
+  },
+  "shift": {
+   "admittedMeanRgb": [
+    72.5,
+    98.6,
+    65.1
+   ],
+   "meanRgb": [
+    72.6,
+    98.8,
+    65
+   ],
+   "bestShiftPixels": [
+    0,
+    0
+   ],
+   "meanAbsoluteLevelsAtShift": 9.02,
+   "shareOver5LevelsAtShift": 0.4586
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-woodland-floor.json",
+   "sha256": "3833fa9461038413460aeaac914a2f69ee9109f581228a07114e472799eaa970",
+   "key": "rangeShelterMap"
+  },
+  "reading": "The shelter's floor is two level planes, at 18.23 and 17.79 m RH2000, with a 0.44 m step at the middle partition: the bend in the front edge is that step, and the grey wedge is the plinth running below grade on the downhill side. The phone map doubles the ground's relief, so the plinth shows more than in the detailed course. Unchanged since the admitted capture (best shift 0,0, mean colour within a level)."
+ },
+ "rangeShelterDetailed": {
+  "sheet": "tjusta-site-range-shelter-detailed",
+  "panel": {
+   "file": "tjusta-site-range-shelter-detailed.jpg",
+   "admittedSheetSha256": "a1fa94a6c5141b20b4e4a040a6735e8c4c492b4e91b4d394439d7a154c240ef9",
+   "sheetSha256": "0dbd3d3ab6eddc517e1290480a242efed2503bfc72f94ab57c5241ed8e2c15a7",
+   "imageSize": [
+    1280,
+    720
+   ],
+   "meanAbsoluteLevels": 1.34,
+   "shareOver5Levels": 0.031
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-woodland-floor.json",
+   "sha256": "3833fa9461038413460aeaac914a2f69ee9109f581228a07114e472799eaa970",
+   "key": "rangeShelterDetailed"
+  },
+  "reading": "The shelter's open, glazed side faces the car park and the striped strip on the other side is the range's row of hitting mats, green mats on a pale strip beside the gravel walk, as the club's footage shows them: golfers stand on the mats and hit away from the shelter. The picture is the admitted one within 1.34 levels."
+ },
+ "heightCurves": {
+  "sheets": [
+   "tjusta-site-practice-green-chipping-map",
+   "tjusta-site-chipping-target-1-map",
+   "tjusta-site-chipping-target-2-map",
+   "tjusta-site-chipping-target-3-map"
+  ],
+  "panels": [
+   {
+    "file": "tjusta-site-practice-green-chipping-map.jpg",
+    "admittedSheetSha256": "215dff3919a2ed8741db8ea04a29c34a5655aebb7ece63f0ff7b48c638150c23",
+    "sheetSha256": "b30da014bbfcddaa18f19013ea2725ec9e80ebc3d882a6e7a8ad324f9dd6de9f",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 0.03,
+    "shareOver5Levels": 0.0004
+   },
+   {
+    "file": "tjusta-site-chipping-target-1-map.jpg",
+    "admittedSheetSha256": "c429b347b79b672cd0e48d809f10ed545e3fcb41bb99e6a127ea92094b9e1cab",
+    "sheetSha256": "fdaaf91ee093e67a5769248e627a7e79ed936e1271c83771e32fe6480a3adaf9",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 0.02,
+    "shareOver5Levels": 0.0004
+   },
+   {
+    "file": "tjusta-site-chipping-target-2-map.jpg",
+    "admittedSheetSha256": "a186d07131ad6e7be8790cc8a0f31928b6310939e81b969c3699d954677dbdad",
+    "sheetSha256": "07906b413a52698c77f5b80dc9885b81b48cdb4acc8f8c2de74e80df64e47ffa",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 0.02,
+    "shareOver5Levels": 0.0004
+   },
+   {
+    "file": "tjusta-site-chipping-target-3-map.jpg",
+    "admittedSheetSha256": "f919495036a1e85f97bcb223ce1bda4c07d8efede1a1ac4fed3b54af4628b234",
+    "sheetSha256": "fec10de95594bec6ce1b33a9c1fcbafab9d588f7c7a802c1f4ee3e83f44a8a06",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 0.02,
+    "shareOver5Levels": 0.0004
+   }
+  ],
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-woodland-floor.json",
+   "sha256": "3833fa9461038413460aeaac914a2f69ee9109f581228a07114e472799eaa970",
+   "key": "heightCurves"
+  },
+  "reading": "The thin dark dotted lines are the phone map's height curves (Höjdkurvor): with the switch off they are gone and with it on they return at the same places (measured on 13 and 16 December); on nearly level ground a curve wanders, which is why they look dotted. The detailed course draws none. These four pictures are the admitted ones to 0.02-0.03 levels."
+ },
+ "winterCampus": {
+  "sheet": "tjusta-winter-campus",
+  "panel": {
+   "file": "tjusta-winter-campus.jpg",
+   "admittedSheetSha256": "4b5bb1ac1c6dd6bc78104181f3d4b3a39ee23df089f2cd495bb777b0c44dcd11",
+   "sheetSha256": "2bbe6781e11e0952164dc5791ca51c1d67ae0bab4edbaf3cac4b59326e72be20",
+   "imageSize": [
+    1280,
+    720
+   ],
+   "meanAbsoluteLevels": 1.39,
+   "shareOver5Levels": 0.0673
+  },
+  "siloCap": {
+   "earlier": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-woodland-floor.json",
+    "sha256": "3833fa9461038413460aeaac914a2f69ee9109f581228a07114e472799eaa970",
+    "key": "winterCampus"
+   },
+   "reading": "The silo's top is snowed: its cap read 168.6 grey, near the snow round it (180.3) and brighter than a snowed roof (155.4), where the red wall under it reads 80.4; from this camera the cap is a sliver a few pixels tall."
+  },
+  "terraceDeck": {
+   "file": "tjusta-winter-campus.jpg",
+   "sheetSha256": "2bbe6781e11e0952164dc5791ca51c1d67ae0bab4edbaf3cac4b59326e72be20",
+   "boxes": {
+    "deck": [
+     622,
+     628,
+     636,
+     640
+    ],
+    "deckWest": [
+     600,
+     605,
+     610,
+     612
+    ],
+    "snowGround": [
+     545,
+     690,
+     560,
+     705
+    ],
+    "snowedRoof": [
+     640,
+     580,
+     660,
+     595
+    ],
+    "redWall": [
+     705,
+     665,
+     715,
+     675
+    ]
+   },
+   "meanRgb": {
+    "deck": [
+     130.3,
+     156.7,
+     194.2
+    ],
+    "deckWest": [
+     125.2,
+     147.1,
+     182.2
+    ],
+    "snowGround": [
+     130,
+     158,
+     195
+    ],
+    "snowedRoof": [
+     122,
+     150,
+     187
+    ],
+    "redWall": [
+     66.5,
+     33.2,
+     35.1
+    ]
+   },
+   "meanGrey": {
+    "deck": 160.4,
+    "deckWest": 151.5,
+    "snowGround": 161,
+    "snowedRoof": 153,
+    "redWall": 45
+   },
+   "reading": "The clubhouse terrace deck is snowed: its boards read 160.4 grey, the snow on the open ground beside it 161.0 and the snowed roof above it 153.0, all the same blue-white, where the red wall reads 45.0. Seen close (three times enlarged) the deck is one even snow surface inside its railing."
+  },
+  "leftEdge": {
+   "earlier": {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-sand.json",
+    "sha256": "2724afe89d6c122cf9b40785339d431eed09106512e4c24e819c32ad5ae6b68f",
+    "key": "winterBank"
+   },
+   "reading": "The dark blue-grey smear at the left edge is the shaded face of the surveyed steep bank, the same dark diagonal streak the summer view shows on the lawn there: snow lies on faces that look up, and the steep face takes less of it. It was read so on the same day's earlier look, and the picture is the admitted one within 1.39 levels."
+  }
+ },
+ "rangeTriangle": {
+  "sheet": "tjusta-site-range-detailed",
+  "panel": {
+   "file": "tjusta-site-range-detailed.jpg",
+   "admittedSheetSha256": "3992500eaa01cfa8b4a59cf9c8f4d1e680b1dde61931f3019906cf54ad95239a",
+   "sheetSha256": "237839be4ff817aa0b3693df7bed8902add52bc6adb86c2b98ef6224afa2769d",
+   "imageSize": [
+    1280,
+    720
+   ],
+   "meanAbsoluteLevels": 1.75,
+   "shareOver5Levels": 0.0611
+  },
+  "pack": {
+   "slug": "tjusta",
+   "sha256": "1c5b26183e25f36e2a6afcfe41fbc41ea95c9d2c0960fab74d3cbd7315d8ad37",
+   "feature": "infra.landuse farmland, 8 corners, centred at pack (-385, -413), 250 m from the range's centre (-133, -397) on the camera's side"
+  },
+  "reading": "The straight-edged darker triangle below the range is a mapped field: a farmland ring of eight straight sides beside the range, which Detaljerad 3D draws as a field in its own crop since 13 December (engine/field-ground.mjs), a darker green than the meadow round it; the straight ridge is the ring's edge, along which the crop meets the meadow. The picture is the admitted one within 1.75 levels."
+ },
+ "h03Ring": {
+  "sheet": "tjusta-h03-approach",
+  "panel": {
+   "file": "tjusta-h03-approach.jpg",
+   "admittedSheetSha256": "7f909c8dc362704f5d2464282b74d8a965b278707a4b48f01e1f056f5c9fca3d",
+   "sheetSha256": "74b1b749b38d5ba8233d49d0a801a7f3107e3915d4b38fa6081c0e3484591995",
+   "imageSize": [
+    1280,
+    720
+   ],
+   "meanAbsoluteLevels": 1.63,
+   "shareOver5Levels": 0.065
+  },
+  "earlier": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-15-stones.json",
+   "sha256": "1546dbd75e1443c31354c165baf10a8b562153f3a8fddc7a59737cc0ca49ee1e",
+   "key": "h03Rock"
+  },
+  "reading": "The small pale ring right of the 3rd green is a traced rock outcrop: the pale ring is the bare slab (22.3 m², traced-rock.json areas[3]) and the dark centre the 3.0 by 2.9 m boulder the April 2021 laser measured on it, 0.66 m high. Unchanged since the admitted capture (1.63 levels)."
+ },
+ "h16Par": {
+  "sheet": "tjusta-h16",
+  "panel": {
+   "file": "tjusta-h16-map.jpg",
+   "admittedSheetSha256": "4d14e1ecfdd412003aad1b2f8694699cab53f88cc9d3bd34ccf911cb18052141",
+   "sheetSha256": "31e1dbdfd2347dddd5af7320cedb4928c8c47134ae9c7b7e1854408e26c2d999",
+   "imageSize": [
+    824,
+    1830
+   ],
+   "meanAbsoluteLevels": 0.01,
+   "shareOver5Levels": 0.0003
+  },
+  "source": {
+   "path": "tjustabuild/reference/club-archive-2026-12-06.json",
+   "sha256": "3e9ef75c2fdc0593b783cfa555b4dc3f707e6106b65684f6b07b74d298ff1c85"
+  },
+  "reading": "Hole 16 is a par 5 of 395 m from the back tee on the club's current competition card: the adopted card of the 27 August 2026 round (datedRound, par[15] = 5) with the yellow guide at 395 m. The older official card made it a par 4 of 350 m; the club has lengthened it and changed its par. The map panel is the admitted one within 0.01 levels."
+ }
+}

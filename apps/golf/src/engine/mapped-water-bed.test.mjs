@@ -86,3 +86,32 @@ describe('reviewed mapped pond beds', () => {
     expect(refineMappedWaterBeds(coarse, [other], toGrid)).toBe(coarse);
   });
 });
+
+describe('a lake too large for its reach keeps its ring at its shore', () => {
+  /* the broad field: 20 x 20 cells of 8 m, its 8 m mask water west of x = 80; the ring's shore at x = 76 */
+  const mask = new Uint8Array(400);
+  for (let row = 0; row < 20; row++) for (let column = 0; column < 10; column++) mask[row * 20 + column] = 1;
+  const cell = (x, z) => Math.floor(z / 8) * 20 + Math.floor(x / 8);
+  const broad = { x0: 0, z0: 0, width: 20, height: 20, spacing: 8, mask,
+    shoreDepthMetres: 0.15, depthPerMetre: 0.12, maximumDepthMetres: 3.5,
+    inWater: (x, z) => mask[cell(x, z)] === 1, nearWater: (x, z) => mask[cell(x, z)] === 1,
+    depthAt: (x, z) => (mask[cell(x, z)] ? 2 : 0), levelAt: () => 1.06 };
+  const lake = { ring: [[-400, -400], [76, -400], [76, 600], [-400, 600]], level: 1.06 };
+  const field = refineMappedWaterBeds(broad, [], (x, z) => [x, z], { coarseShores: [lake] });
+  it('carves nothing past the ring in a cell the broad field calls water', () => {
+    expect(broad.depthAt(78, 40)).toBe(2);
+    expect(field.inWater(78, 40)).toBe(false);
+    expect(field.depthAt(78, 40)).toBe(0);
+  });
+  it('keeps the broad depth inside, and the broad field away from the shore', () => {
+    expect(field.inWater(70, 40)).toBe(true);
+    expect(field.depthAt(70, 40)).toBe(2);
+    expect(field.levelAt(70, 40)).toBe(1.06);
+    /* five cells from any land: the broad field's own answer */
+    expect(field.depthAt(20, 40)).toBe(2);
+  });
+  it('leaves open water past the ring to the broad field', () => {
+    const open = refineMappedWaterBeds(broad, [], (x, z) => [x, z], { coarseShores: [lake], isOpenWater: x => x >= 76 && x < 80 });
+    expect(open.depthAt(78, 40)).toBe(2);
+  });
+});

@@ -1150,6 +1150,32 @@
   },
   {
    "type": "Feature",
+   "id": "bridge-stadium-13-east-path",
+   "properties": {
+    "kind": "bridge",
+    "style": "timber_footbridge",
+    "width": 2.3,
+    "sourceId": "orto-o2-2025",
+    "provenance": "orthophoto-2025",
+    "observedYear": 2025,
+    "meanSnapMetres": 0.0
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      649801.9,
+      6598134.9
+     ],
+     [
+      649811.5,
+      6598136.4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "cart-row-forecourt-east",
    "properties": {
     "kind": "cart_park",

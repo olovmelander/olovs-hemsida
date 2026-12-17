@@ -46,6 +46,8 @@ export function preparedTintAllowed(search) {
     // nor does the shores' fade: the sheet's opacity is drawn (waterreach, waterlevel and
     // shoredamp move the beds and the bank's colour, so they are not on this list)
     'shorefade',
+    // nor does a clipped lake's shore: the shallows band's distance on the sheet is drawn
+    'clippedshore',
     // nor does a measured ground's sheet: how high its lakes' sheets stand over their levels is drawn
     'measuredsheet',
     // nor does the lights audit's: the lights' colours, the glaze on the land and the storm's wind are drawn

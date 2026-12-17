@@ -39,6 +39,7 @@ import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
 import { draftAcceptance, openItems } from '../packages/course-workflow/acceptance.mjs';
+import { admitAdvisory } from '../packages/course-workflow/visual-review.mjs';
 import { reviewErrors as releaseReviewErrors } from '../packages/course-workflow/release.mjs';
 import { reviewTemplate } from '../packages/course-workflow/standard.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
@@ -717,9 +718,12 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const broHof = await examine('bro-hof');
   const workflow = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows/bro-hof/workflow.json'), 'utf8'));
   const stale = openItems(ROOT, workflow, { publicRoot: 'apps/golf/public' }).items.includes('source-snapshot');
-  const reasons = ['historical visual review lacks candidate-bound native panels: capture and look again'];
+  /* Since the overhaul of 17 December Bro Hof's review is a current blind look: admitted, it leaves no broken release
+     line, and its faults, each with the step that settles it, are known rather than broken. */
+  const verdict = admitAdvisory(ROOT, workflow, { publicRoot: 'apps/golf/public' });
+  const reasons = verdict.errors.slice(0, 3);
   if (stale) reasons.push('open release item source-snapshot needs its reason');
-  const release = ["release: the reviewer's verdict does not admit it: " + reasons.join('; ')];
+  const release = verdict.ready ? [] : ["release: the reviewer's verdict does not admit it: " + reasons.join('; ') + (verdict.errors.length > 3 ? ` (+${verdict.errors.length - 3})` : '')];
   // every published ground is to have its rock traced (tools/rock-trace.mjs); until it has, the doctor says so
   const rock = fs.existsSync(path.join(ROOT, 'geo_data/course-v2/bro-hof/rock/traced-rock.json')) ? []
     : ["traced rock: its rock is its builders' rings, and no stone stands: trace the rock beside play from the photos and the laser"];
@@ -752,7 +756,7 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
     [...missingReceipts, ...expectedEdges, ...expectedPreparation, ...expectedIslands.map(item => 'land-use islands: ' + item), ...release, ...rock, ...hard].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
-  assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
+  assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /^castle-tee-\d\d-\d: /.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
   assert.ok(broHof.every(finding => !finding.run || !/BANVY_GPU|gpu-pass|make-posters/.test(finding.run) || finding.level === 'owner' || (finding.about === 'prepared data' && expectedPreparation.includes('prepared data: ' + finding.text))), 'GPU actions are confined to owner work and verified stale prepared records');
   const older = await examine('ribbingsfors'); // built before the shared tracer
   assert.ok(older.some(finding => finding.about === 'outlines' && finding.level === 'known' && /own older builder/.test(finding.text)));
@@ -808,10 +812,24 @@ test('Doctor sends missing and stale baked products to the producing stage and k
   put(copy, 'courses/index.json', JSON.stringify(player));
   const altered = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs);
   assert.equal(altered.stale[0].slug, stadium.slug);
-  assert.equal(altered.unvalidated[0].releasedInputs, true);
-  const [restore] = preparationFindings('bro-hof', altered);
+  /* Whether the Castle's pack is the one main released decides where its missing bake is sent: a released pack is
+     baked again, and a pack this branch republished (Bro Hof's overhaul of 17 December) goes back to the stage that
+     validates it. Read main's registration as check-course-quality does, so the test holds on main and on such a branch. */
+  const git = (...args) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+  const base = git('merge-base', 'HEAD', 'origin/main');
+  const mainIndex = base.status === 0 ? git('show', base.stdout.trim() + ':apps/golf/public/courses/index.json') : null;
+  const republished = mainIndex?.status === 0
+    && JSON.parse(mainIndex.stdout).courses.find(c => c.slug === castle.slug)?.sha256 !== castle.sha256;
+  assert.equal(altered.unvalidated[0].releasedInputs, !republished);
+  const findings = preparationFindings('bro-hof', altered);
+  if (republished) {
+    const back = findings.find(f => f.about === 'draw inputs');
+    assert.equal(back.stage, 5);
+    assert.match(back.run, /--from configure --to promote/);
+  }
+  const restore = findings.find(f => f.about === 'prepared data');
   assert.equal(restore.stage, 8);
-  assert.match(restore.run, /gpu-pass.*--only bro-hof-stadium,bro-hof-castle/);
+  assert.match(restore.run, republished ? /gpu-pass.*--only bro-hof-stadium$/ : /gpu-pass.*--only bro-hof-stadium,bro-hof-castle/);
   assert.deepEqual(restore.after, ['node tools/check-course-quality.mjs --ground bro-hof --phase after-bake']);
 
   const current = { ...healthy, pending: [{ slug: 'tjusta', packSha256: 'fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371' }] };
@@ -1338,10 +1356,10 @@ test('reference readiness includes outstanding sources, facilities, crossings an
       const beforeTjustaWaterBake = id === 'tjusta' && about === 'draw inputs' && !packs.find(p=>p.slug==='tjusta').preparedWater;
       if (beforeTjustaWaterBake) assert.deepEqual(finding.filter(f=>f.blocking).map(f=>f.text),
         ['tjusta: published detailed water preparation missing']);
-      assert.equal(result.ready, id === 'tjusta' && !beforeTjustaWaterBake);
-      if (id === 'bro-hof') assert.ok(finding.some(f => f.blocking && f.run && f.text.includes('bridge-stadium-13-east-path')));
+      /* Bro Hof's two open crossings (the Stadium 13 footbridge and the culvert at 649315.2,6599396) were decided on
+         17 December: since then both grounds are ready here once their water is baked */
+      assert.equal(result.ready, !beforeTjustaWaterBake);
     }
-    if (id === 'bro-hof') assert.ok(crossing.findings.some(f => f.text.includes('649315.2,6599396')));
   }
 });
 
@@ -1662,4 +1680,16 @@ test('the doctor names the missing pieces and the flight/next observation for do
   assert.equal(limit.next, 'Inspect a clear flight');
   assert.deepEqual(limit.sources, ['orto-o2-2025']);
   assert.ok(!strict.find(row => row.level === 'todo').features.includes(piece.id));
+});
+
+test('a site prop spread over the ground is baked for the map piece by piece, each on its own ground', async () => {
+  const { pieceGroups } = await import('./bake-map-buildings.mjs');
+  const quad = (x, y0, z, w, h, colour = [1, 1, 0]) => [
+    { a: [x, y0, z], b: [x + w, y0, z], c: [x + w, y0 + h, z], colour }, { a: [x, y0, z], b: [x + w, y0 + h, z], c: [x, y0 + h, z], colour }];
+  /* two flags 40 m apart on ground 3 m apart: each a pole and a cloth that touch it, not welded to it */
+  const flag = (x, g) => [...quad(x, g - 0.05, 0, 0.02, 0.81), ...quad(x + 0.02, g + 0.55, 0, 0.3, 0.2)];
+  const groups = pieceGroups([...flag(40, 9), ...flag(0, 12)], 1);
+  assert.equal(groups.length, 2, 'one record a flag, its cloth with its pole');
+  assert.deepEqual(groups.map(g => Math.min(...g.flatMap(t => [t.a[1], t.b[1], t.c[1]]))), [11.95, 8.95], 'west first, each on its own foot');
+  assert.equal(pieceGroups([...flag(0, 12), ...flag(0.5, 12)], 1).length, 1, 'pieces within the distance stay together');
 });

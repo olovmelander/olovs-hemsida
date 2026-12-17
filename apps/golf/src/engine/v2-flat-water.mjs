@@ -41,6 +41,8 @@ function finite(value, label) {
 export { FIELD_KINDS, mappedFields, mappedWetlands } from './mapped-fields.mjs';
 export const FIELD_SHARE_MAXIMUM = 0.5;
 export const WETLAND_SHARE_MAXIMUM = 0.5;
+/* two cells of the 8 m raster: Bro Hof's seam between two laser strips is two cells wide */
+export const FLAT_SEAM_METRES = 16;
 
 function bbox(ring) {
   let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
@@ -90,6 +92,8 @@ export function detectFlatWater({
   /* wetland rings and polygons (`mappedWetlands`), in the same frame */
   wetlands = [],
   wetlandShareMaximum = WETLAND_SHARE_MAXIMUM,
+  /* the widest strip between two flats that is still their water (see below) */
+  seamMetres = FLAT_SEAM_METRES,
 } = {}) {
   const { width, height, spacing, x0, z0, heights } = raster;
   finite(spacing, 'raster.spacing'); finite(x0, 'raster.x0'); finite(z0, 'raster.z0');
@@ -156,6 +160,56 @@ export function detectFlatWater({
     .map(component => [component.id, component]));
   const refusedNotLevel = components.filter(component =>
     component.cells >= minimumCells && component.levelFraction < levelFractionMinimum);
+  /* A SEAM BETWEEN TWO FLIGHTS IS STILL THE LAKE (17 December, owner report: a straight line
+     down Malaren from Bro Hof's 15th). The laser was flown in strips, and two strips can read
+     one lake's surface a few centimetres apart: at Bro Hof 0.96 m and 0.88 m either side of a
+     dead-straight line 6.5 km long. Every cell on the step fails the 3 cm neighbour test, so
+     the lake was two flats with a strip between them that was no one's water: its ground was
+     left uncarved and no sheet covered it, a pale straight band across the lake. A cell that
+     is not flat, with a kept flat on both sides of it in a row or a column within
+     `seamMetres`, whose height lies between those flats' levels (within the level tolerance),
+     is that water: it takes the nearer flat. Land is never between two levels of one water
+     for long: a causeway or a spit stands above both. `seamMetres: 0` (?flatseams=0) is the
+     before. */
+  const seamCells = Math.floor(seamMetres / spacing);
+  let seamed = 0;
+  if (seamCells > 0 && kept.size) {
+    const join = new Int32Array(width * height);
+    const keptAt = j => kept.get(label[j]);
+    for (let row = 0; row < height; row++) {
+      for (let column = 0; column < width; column++) {
+        const i = row * width + column;
+        if (keptAt(i)) continue;
+        const h = heights[i];
+        if (!Number.isFinite(h)) continue;
+        /* the nearest kept flat each way along the row and the column */
+        let best = null;
+        for (const [dc, dr] of [[1, 0], [0, 1]]) {
+          let a = null, b = null;
+          for (let s = 1; s <= seamCells && !a; s++) {
+            const c = column - dc * s, r = row - dr * s;
+            if (c < 0 || r < 0) break;
+            const component = keptAt(r * width + c);
+            if (component) a = { component, s };
+          }
+          for (let s = 1; s <= seamCells && !b; s++) {
+            const c = column + dc * s, r = row + dr * s;
+            if (c >= width || r >= height) break;
+            const component = keptAt(r * width + c);
+            if (component) b = { component, s };
+          }
+          if (!a || !b) continue;
+          const low = Math.min(a.component.medianHeight, b.component.medianHeight) - levelToleranceMetres;
+          const high = Math.max(a.component.medianHeight, b.component.medianHeight) + levelToleranceMetres;
+          if (h < low || h > high) continue;
+          const near = b.s < a.s ? b : a;
+          if (!best || near.s < best.s) best = near;
+        }
+        if (best) join[i] = best.component.id;
+      }
+    }
+    for (let i = 0; i < join.length; i++) if (join[i]) { label[i] = join[i]; kept.get(join[i]).cells++; seamed++; }
+  }
   /* cells inside a body the model already draws are left to that body; the
      component takes the body's level so the two sheets meet without a step */
   const known = knownBodies.filter(body => body.ring?.length >= 3).map(body => ({ ...body, bb: bbox(body.ring) }));
@@ -250,6 +304,8 @@ export function detectFlatWater({
     refusedOnField: Object.freeze(refusedOnField),
     /* and on land mapped as wetland (`wetlands`) */
     refusedOnWetland: Object.freeze(refusedOnWetland),
+    /* cells on a seam between two flats, joined to the nearer one */
+    seamCells: seamed,
   });
 }
 

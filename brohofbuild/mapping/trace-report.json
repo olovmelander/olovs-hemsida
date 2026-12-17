@@ -1710,32 +1710,50 @@
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 2021,
+   "area": 2265,
    "dPrime": 3.56,
    "meanShift": 0.54,
    "rmsShift": 0.95,
    "weakShare": 0.25,
-   "meanEdge": 0.52
+   "meanEdge": 0.52,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "181b8af417fdfe145aa7f86e24bc5a2181b5c9b69f20d7b68edfa5234afeeb2f",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 2,
    "kind": "fairway",
-   "area": 8428,
+   "area": 8948,
    "dPrime": 5.4,
    "meanShift": 0.1,
    "rmsShift": 0.65,
    "weakShare": 0.26,
-   "meanEdge": 0.36
+   "meanEdge": 0.36,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "78f934a6da960ebcc136aaeaa0f2bc6caad20798499be2d5a3366a0e0552cad9",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 3,
    "kind": "fairway",
-   "area": 7349,
+   "area": 7367,
    "dPrime": 5.23,
    "meanShift": 0.3,
    "rmsShift": 0.87,
    "weakShare": 0.1,
-   "meanEdge": 0.5
+   "meanEdge": 0.5,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "02c2788f7fac9da3eb068179ce8c2b748cdb8c4dc0a63d21f0ce26e26176ba26",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 6,
@@ -1745,127 +1763,204 @@
    "meanShift": -0.29,
    "rmsShift": 0.74,
    "weakShare": 0.35,
-   "meanEdge": 0.33
+   "meanEdge": 0.33,
+   "continuousEdge": {
+    "kept": "no supported alternative",
+    "reviewedArcs": 0,
+    "seedSha256": "0ca219da0c3060119acdb41a187de5964c579124bf353e6c6e514dc59e283679",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 8908,
+   "area": 9434,
    "dPrime": 4.92,
    "meanShift": 0.1,
    "rmsShift": 0.74,
    "weakShare": 0.28,
-   "meanEdge": 0.32
+   "meanEdge": 0.32,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "d19c0e7b646bec588c543ff82f6947544107ba3bafe41bbd06c9c251cc9515fd",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 1,
    "kind": "fairway",
-   "area": 16719,
+   "area": 17931,
    "dPrime": 4.44,
    "meanShift": 0.14,
    "rmsShift": 0.79,
    "weakShare": 0.31,
-   "meanEdge": 0.36
+   "meanEdge": 0.36,
+   "continuousEdge": {
+    "acceptedArcs": 5,
+    "reviewedArcs": 0,
+    "seedSha256": "08126a02a03d98679da6c6f08a7dab60cf4336c3518bb3771df4ce6037c00dbc",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 5,
    "kind": "fairway",
-   "area": 6297,
+   "area": 6500,
    "dPrime": 6.78,
    "meanShift": -0.5,
    "rmsShift": 1.14,
    "weakShare": 0.34,
-   "meanEdge": 0.32
+   "meanEdge": 0.32,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "97bcf1972b0f40240eaab994366f2239e9b40e1c03abfd20495acacafbe0be34",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 12,
    "kind": "fairway",
-   "area": 7863,
+   "area": 7864,
    "dPrime": 4.21,
    "meanShift": 0.29,
    "rmsShift": 0.85,
    "weakShare": 0.15,
-   "meanEdge": 0.44
+   "meanEdge": 0.44,
+   "continuousEdge": {
+    "kept": "proposed ring changes protected geometry",
+    "seedSha256": "6ed9a9daaeaf3305af77f57ab148b10d69639f958e4a5d7ef307c144af73c206",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 4,
    "kind": "fairway",
-   "area": 2837,
+   "area": 2947,
    "dPrime": 4.11,
    "meanShift": 0.08,
    "rmsShift": 0.57,
    "weakShare": 0.23,
-   "meanEdge": 0.41
+   "meanEdge": 0.41,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "9b0c4990001dee97dbc5c293fbeaaaa14520af4bdaa119324d45f30d00900f55",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 12,
    "kind": "fairway",
-   "area": 5747,
+   "area": 5964,
    "dPrime": 4.45,
    "meanShift": 0.02,
    "rmsShift": 0.68,
    "weakShare": 0.33,
-   "meanEdge": 0.37
+   "meanEdge": 0.37,
+   "continuousEdge": {
+    "acceptedArcs": 4,
+    "reviewedArcs": 0,
+    "seedSha256": "59d2ce2bb508f79e03b082e0800932d8743bfdcf37bf226aaeb5054e666cc665",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 9500,
+   "area": 9633,
    "dPrime": 3.91,
    "meanShift": 0.29,
    "rmsShift": 0.85,
    "weakShare": 0.27,
-   "meanEdge": 0.44
+   "meanEdge": 0.44,
+   "continuousEdge": {
+    "acceptedArcs": 2,
+    "reviewedArcs": 0,
+    "seedSha256": "61e25b03d8356dea398c93dd551d3b45e5cfe089c83f656446ad134670f13721",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 13,
    "kind": "fairway",
-   "area": 14177,
+   "area": 14892,
    "dPrime": 3.94,
    "meanShift": 0.12,
    "rmsShift": 0.82,
    "weakShare": 0.3,
-   "meanEdge": 0.35
+   "meanEdge": 0.35,
+   "continuousEdge": {
+    "acceptedArcs": 4,
+    "reviewedArcs": 0,
+    "seedSha256": "af697bc42b6e1df4294e3b9bf9cce937dc437dfaacc802252d84ff7eddc97685",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 9,
    "kind": "fairway",
-   "area": 14166,
+   "area": 15275,
    "dPrime": 4.44,
    "meanShift": 0.19,
    "rmsShift": 0.97,
    "weakShare": 0.3,
-   "meanEdge": 0.35
+   "meanEdge": 0.35,
+   "continuousEdge": {
+    "acceptedArcs": 3,
+    "reviewedArcs": 0,
+    "seedSha256": "508b9e66bac7d1775bb7eaf9ed23b2840b92085d21ff8fa8634ff484a87e1cd2",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 11,
    "kind": "fairway",
-   "area": 1909,
+   "area": 1916,
    "dPrime": 4.05,
    "meanShift": 0.11,
    "rmsShift": 0.56,
    "weakShare": 0.25,
-   "meanEdge": 0.36
+   "meanEdge": 0.36,
+   "continuousEdge": {
+    "acceptedArcs": 1,
+    "reviewedArcs": 0,
+    "seedSha256": "04161d5b13597f7fce64a7540cd72c7b0ad04cbf32eddf5ac77b24234d789da6",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 10,
    "kind": "fairway",
-   "area": 10136,
+   "area": 10161,
    "dPrime": 4.26,
    "meanShift": 0.42,
    "rmsShift": 0.83,
    "weakShare": 0.3,
-   "meanEdge": 0.37
+   "meanEdge": 0.37,
+   "continuousEdge": {
+    "acceptedArcs": 2,
+    "reviewedArcs": 0,
+    "seedSha256": "3a5036ecd68bddc90dc27474eee1851e8f656944e7ee58400fd8100191738ee5",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 15,
    "kind": "fairway",
-   "area": 11906,
+   "area": 11978,
    "dPrime": 4.36,
    "meanShift": 0.51,
    "rmsShift": 1.08,
    "weakShare": 0.28,
-   "meanEdge": 0.36
+   "meanEdge": 0.36,
+   "continuousEdge": {
+    "acceptedArcs": 3,
+    "reviewedArcs": 0,
+    "seedSha256": "7bc90a15dea54aff32b5033c6bf58107f437e233faea37d51ef9440478b6ade4",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 18,
@@ -1875,7 +1970,13 @@
    "meanShift": -0.01,
    "rmsShift": 0.75,
    "weakShare": 0.24,
-   "meanEdge": 0.38
+   "meanEdge": 0.38,
+   "continuousEdge": {
+    "kept": "no supported alternative",
+    "reviewedArcs": 0,
+    "seedSha256": "545512dbb0013ec4f37ae8f5cd4ac3067cf69c701cbd25d83710a7bf82bdd02a",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 16,
@@ -1885,7 +1986,13 @@
    "meanShift": 0.34,
    "rmsShift": 1.09,
    "weakShare": 0.24,
-   "meanEdge": 0.38
+   "meanEdge": 0.38,
+   "continuousEdge": {
+    "kept": "no supported alternative",
+    "reviewedArcs": 0,
+    "seedSha256": "ec005cd0010f025b1d94cf1b40061833208318f51da6c33ca4c8392d5a24cb41",
+    "flight": "orto-o2-2025"
+   }
   }
  ]
 }

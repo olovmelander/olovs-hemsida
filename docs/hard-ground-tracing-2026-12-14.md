@@ -61,7 +61,18 @@ The photo tool's docstring has each rule and its parameters. In short:
   its wall.
 - **Only round the club.** The zone is the club's buildings grown by 60 m, the practice ground by 30 m and the mapped
   car parks by 20 m. From there each mapped way is followed out along its own band for 150 m, so a path does not stop
-  at the zone's edge; a farmyard beyond it is not traced.
+  at the zone's edge; a farmyard beyond it is not traced. A mapped car park is the club's only within 300 m of its
+  buildings, practice ground or a decided zone (`CLUB_PARKING_REACH`, 17 December): a pack maps every car park in its
+  window, and Bro Hof's holds Bro's village, whose 54 car parks 367 m to 1.9 km from the club made the zone the
+  village's streets and yards. Every traced ground's club car parks lie within 17 m of its buildings or practice
+  ground. A ground with no club buildings, practice ground or decided zone keeps every car park, as before. Ängsö's
+  record of 15 December still holds three small gravel areas round a car park 640 m north of its clubhouse; they
+  leave at its next trace.
+- **The club's buildings are its facility record's, in either frame.** A record in the ground's grid
+  (`epsg3006-local-rh2000`: Bro Hof's and Tjusta's) is turned into the pack's frame as the map's bake turns it; read
+  only in the model's own frame, Bro Hof's castle, pavilion and halfway houses were no club at all (17 December). A
+  record without kinds tells a building from a site piece (a courtyard, a terrace, the range's mats) by its id, as the
+  map's bake does (`facilityIsBuilding` in `bake-map-buildings.mjs`).
 - **A mapped way runs where the photo shows it.** Each path, track and road in the traced ground is moved, point by
   point, to the middle of the band it lies in, and eased back to its old line where it leaves.
 - **Asphalt or gravel, one to a piece.** The traced ground is cut into pieces (each way's corridor, each yard between
@@ -85,6 +96,12 @@ What was tried and dropped:
 - **Measuring each roof's lean against the laser,** so that the roof a photo shows beside its footprint is left out.
   The photo's strongest edges by a house are its shadow's, so the lean found was the shadow's. A leaning roof that is
   traced is found by the looks and kept out by a `notHard` decision.
+- **Letting the club's mapped ways choose the one material** (17 December). Bro Hof's first trace read its club as
+  one material (tones 123 and 145, 22 apart) and so drew its asphalt car park and cart paths as gravel; a vote by the
+  ways' mapped surfaces made them asphalt. The cause was the zone: the greenkeepers' pale gravel yard, whose buildings
+  the campus record does not hold, lay outside it. Decided into the zone, the yard gives the photo its second tone
+  (125 and 156): the castle's forecourt, the estate road and the yards read gravel, the car park and the cart paths
+  asphalt. The vote then changed no ground and was taken out. A club read as one material is first a zone to check.
 
 ## The record and the models
 

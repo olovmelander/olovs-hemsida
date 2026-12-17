@@ -156,18 +156,18 @@
         "status": "projected-source-frame-pending-independent-control",
         "source": "legacyFrame.projectedOriginEpsg3006"
       },
-      "coordinatePairCount": 85818,
+      "coordinatePairCount": 113638,
       "outsideCourseVicinity5km": 0,
       "scopes": {
         "playingGeometry": {
-          "coordinatePairCount": 16630,
+          "coordinatePairCount": 22792,
           "directFrameDelta": {
-            "count": 16630,
+            "count": 22792,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000027,
+            "rmseMetres": 0.000023,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -175,18 +175,18 @@
           },
           "bestFitSimilarity": {
             "scale": 1,
-            "rotationDegrees": -4.2e-8,
+            "rotationDegrees": -3.6e-8,
             "translationMetres": {
               "x": 0,
               "z": 0
             },
             "residuals": {
-              "count": 16630,
+              "count": 22792,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.000027,
+              "rmseMetres": 0.000023,
               "p50Metres": 0,
               "p95Metres": 0.000001,
               "p99Metres": 0.000001,
@@ -195,14 +195,14 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 85818,
+          "coordinatePairCount": 113638,
           "directFrameDelta": {
-            "count": 85818,
+            "count": 113638,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000012,
+            "rmseMetres": 0.00001,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -216,12 +216,12 @@
               "z": 0
             },
             "residuals": {
-              "count": 85818,
+              "count": 113638,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.000012,
+              "rmseMetres": 0.00001,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
@@ -230,14 +230,14 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 85818,
+          "coordinatePairCount": 113638,
           "directFrameDelta": {
-            "count": 85818,
+            "count": 113638,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000012,
+            "rmseMetres": 0.00001,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -251,12 +251,12 @@
               "z": 0
             },
             "residuals": {
-              "count": 85818,
+              "count": 113638,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.000012,
+              "rmseMetres": 0.00001,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
@@ -267,16 +267,16 @@
       },
       "report": {
         "path": "geo_data/course-v2/bro-hof/migration/residual-report.json",
-        "sha256": "6e1522c0370413d57edbb6f6edfcf7d692bad1b8486e26b6b25e7981435fed44"
+        "sha256": "a1dda709b2ff62de4e62f4118bf7b7f2d892b56cfe0bd4d5531f2d304f638809"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/bro-hof/migration/course-model.epsg3006.json",
-          "sha256": "0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9"
+          "sha256": "87e362fdf22a79263c292f7b53768703301fd710c93452be5c583c5165b1d69a"
         },
         {
           "path": "geo_data/course-v2/bro-hof/migration/castle-model.epsg3006.json",
-          "sha256": "d03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042"
+          "sha256": "bfccc5d77faa54296f7aac89e6b0f1944de436b87f041a238c72067bba179ee4"
         }
       ]
     },

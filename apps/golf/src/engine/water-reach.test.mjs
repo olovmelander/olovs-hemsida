@@ -306,7 +306,8 @@ describe('the bed under the water the ground holds', () => {
   const reach = waterReach({ ring: octagon, level: 10.06, heightAt: bowl });
   const broad = { shoreDepthMetres: 0.15, depthPerMetre: 0.12, maximumDepthMetres: 3.5,
     x0: -200, z0: -200, width: 50, height: 50, spacing: 8,
-    inWater: () => true, nearWater: () => true, depthAt: () => 2, levelAt: () => 99 };
+    /* the broad field's water here is the same lake's, at its level (its depth tells the two apart) */
+    inWater: () => true, nearWater: () => true, depthAt: () => 2, levelAt: () => 10.06 };
   const field = refineReachedWaterBeds(broad, [reach], (x, z) => [x, z]);
 
   it('deepens from the bank by the broad profile, and owns the bank', () => {
@@ -314,13 +315,13 @@ describe('the bed under the water the ground holds', () => {
     expect(field.levelAt(55, 0)).toBe(10.06);
     expect(field.depthAt(55, 0)).toBeCloseTo(Math.min(3.5, 0.15 + 0.12 * reach.bankAt(55, 0)), 6);
     /* open water far from any bank is the broad field's */
-    expect(field.levelAt(0, 0)).toBe(99);
+    expect(field.levelAt(0, 0)).toBe(10.06);
     expect(field.depthAt(0, 0)).toBe(2);
     /* on the bank, inside the lattice: no depth, not near water, whatever the broad field said */
     expect(field.nearWater(66, 0)).toBe(false);
     expect(field.depthAt(66, 0)).toBe(0);
     /* outside every lattice: the broad field answers */
-    expect(field.levelAt(500, 500)).toBe(99);
+    expect(field.depthAt(500, 500)).toBe(2);
     expect(field.toleranceAt(55, 0)).toBeCloseTo(reach.ceiling - reach.level, 9);
   });
 
@@ -368,5 +369,33 @@ describe('the far lakes grown under their banks', () => {
     expect(bytes[2 * width + 5]).toBe(0);   /* beside the mapped lake's continuation */
     expect(bytes[2 * width + 7]).toBe(0);
     expect(grown).toBe(4 * 4 - 4 - 1);
+  });
+});
+
+describe('a lake\'s bank is not another lake\'s water', () => {
+  /* two lattices over the same 10 x 10 m, 1 m cells: lake A holds it as its dry bank, lake B as
+     its water, or as its open water (kind 4) */
+  const lattice = (kind, wet, level) => ({ x0: 0, z0: 0, cell: 1, cols: 11, rows: 11, level, ceiling: level + 0.08,
+    kind: new Uint8Array(121).fill(kind), wet: new Uint8Array(121).fill(wet), bank: new Float32Array(121).fill(5) });
+  const broad = (inWater = false, level = NaN) => ({ shoreDepthMetres: 0.15, depthPerMetre: 0.12, maximumDepthMetres: 3.5,
+    x0: -50, z0: -50, width: 20, height: 20, spacing: 8,
+    inWater: () => inWater, nearWater: () => inWater, depthAt: () => (inWater ? 2 : 0), levelAt: () => level });
+  const A = lattice(1, 0, 1.0);
+  it('lets a lake that wets the ground decide over a dry one', () => {
+    const field = refineReachedWaterBeds(broad(), [A, lattice(2, 1, 1.22)], (x, z) => [x, z]);
+    expect(field.inWater(4.5, 4.5)).toBe(true);
+    expect(field.levelAt(4.5, 4.5)).toBe(1.22);
+    expect(field.depthAt(4.5, 4.5)).toBeCloseTo(0.15 + 0.12 * 5, 6);
+    /* the before: the first lattice decides */
+    const before = refineReachedWaterBeds(broad(), [A, lattice(2, 1, 1.22)], (x, z) => [x, z], { overlap: false });
+    expect(before.depthAt(4.5, 4.5)).toBe(0);
+  });
+  it('leaves another lake\'s open water, and a mapped body at another level, to the broad field', () => {
+    expect(refineReachedWaterBeds(broad(true, 1.22), [A, lattice(4, 1, 1.22)], (x, z) => [x, z]).depthAt(4.5, 4.5)).toBe(2);
+    expect(refineReachedWaterBeds(broad(true, 1.06), [A], (x, z) => [x, z]).depthAt(4.5, 4.5)).toBe(2);
+    /* its own ring's broad cells are still its bank */
+    const own = refineReachedWaterBeds(broad(true, 1.0), [A], (x, z) => [x, z]);
+    expect(own.depthAt(4.5, 4.5)).toBe(0);
+    expect(own.toleranceAt(4.5, 4.5)).toBeCloseTo(0.08, 9);
   });
 });

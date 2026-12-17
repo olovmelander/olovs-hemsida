@@ -18,18 +18,18 @@
     "placement": "mat-centres",
     "dividers": false,
     "centreEvidence": "Thirty ball piles counted in the 2021 orthophoto, strip endpoints visible 2021 and 2025. Individual centres estimated along this measured line at 3 m.",
+    "authoredPart": "range-mat-line",
     "sourceId": "orto-o2-2021",
     "edge": {
      "start": "as given"
-    },
-    "authoredPart": "range-mat-line"
+    }
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
       648381.9,
-      6598117.0
+      6598117
      ],
      [
       648384.15,
@@ -124,7 +124,7 @@
       6598162.53
      ],
      [
-      648436.0,
+      648436,
       6598164.5
      ],
      [

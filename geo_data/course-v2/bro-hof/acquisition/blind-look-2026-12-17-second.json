@@ -1,0 +1,147 @@
+{
+ "schemaVersion": 1,
+ "groundId": "bro-hof",
+ "recordedOn": "2026-12-17",
+ "purpose": "Answers to Bro Hof's second blind look of 17 December 2026 (capture 891730b9eff9-mTTSS5), at the overhaul's build after its first look (capture e42a362afc5d-yRz2O6) was answered: the Stadium halfway house's courtyard sheet taken out and painted as gravel, the phone map drawing the club's own buildings from their model faces, and the castle's map detail kept to 2.5 m. Each doubted panel is measured against the first look's capture, and what it shows is identified from the dated records.",
+ "captureReportSha256": "42fab3b078637addd6fb65e976aac26b4ba9f4d68e56f617c36ff16ed6de0c3c",
+ "firstLookCapture": "e42a362afc5d-yRz2O6",
+ "method": "Mean absolute difference of 8-bit RGB over the whole picture against the same picture of the first look, and the share of pixels more than 5 levels apart. The phone map's site views differ by 8-10 levels from run to run with identical scenes (grass sway, the HUD's wind), so only a site view well past that, or the hole views, read as changed.",
+ "changedOnPurpose": {
+  "halfwayCourtyard": [
+   {
+    "file": "bro-hof-site-halfway-stadium-detailed.jpg",
+    "admittedSheetSha256": "5539a2aafab34ddbc55e37741dc3af230a848cbe0fee77347cedfa2ea39d0267",
+    "sheetSha256": "354d8e17cd5089a4db81a62c24fe3545a3aabdb696224c9973b15281d08e4dcf",
+    "imageSize": [
+     1280,
+     720
+    ],
+    "meanAbsoluteLevels": 28.08,
+    "shareOver5Levels": 0.7414
+   },
+   {
+    "file": "bro-hof-site-halfway-stadium-walls-detailed.jpg",
+    "admittedSheetSha256": "8a39d38de8bf97e005a006a3d4f26987d40f0dd6fddb3c4eaf9fe6c3c8071ed1",
+    "sheetSha256": "5c3315699bb3ba4b48e49ad5974131a78cedb9bc71a2117dc06e40990dbdc453",
+    "imageSize": [
+     1280,
+     720
+    ],
+    "meanAbsoluteLevels": 1.51,
+    "shareOver5Levels": 0.0194
+   }
+  ],
+  "mapClubBuildings": [
+   {
+    "file": "bro-hof-site-halfway-stadium-map.jpg",
+    "admittedSheetSha256": "4a6d4210954895ffc792850ef868207367f8526a9198344b4da94f953be9665b",
+    "sheetSha256": "2fb48fca3f5d2389dcc385244ad91811ff9a49aa27650d6f8f210d38e704efb7",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 27.02,
+    "shareOver5Levels": 0.6803
+   },
+   {
+    "file": "bro-hof-site-castle-map.jpg",
+    "admittedSheetSha256": "b763a44df505455570303c7272cb4bcbafbd54f13c655c819d88812c9d419fc4",
+    "sheetSha256": "b8e981f91743a60b74571c9ab19cf534cc2cea7cad0a2658b994c89b56bdf164",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 22.7,
+    "shareOver5Levels": 0.6752
+   },
+   {
+    "file": "bro-hof-site-halfway-castle-map.jpg",
+    "admittedSheetSha256": "d404604fb2d072338f64ce4664c70fc1b226741290cdb035339527b5f2329b54",
+    "sheetSha256": "601ecae278e6e89e3142cbf8bd656b63e9821acd583c67a478f310484a2d4cfc",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 8.73,
+    "shareOver5Levels": 0.4472
+   },
+   {
+    "file": "bro-hof-site-pavilion-map.jpg",
+    "admittedSheetSha256": "6772fbbf2943f709e62bc91b685c548788b3eeb0a243cb77675b052d437dabbb",
+    "sheetSha256": "d9f43fbc68f7e394dd4ed72b86d7e183de441498c21046dbc23f4e1f93550cd9",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 8.01,
+    "shareOver5Levels": 0.3545
+   },
+   {
+    "file": "bro-hof-site-halfway-stadium-walls-map.jpg",
+    "admittedSheetSha256": "376fe96f9b26a5907fe45aed3b85a53f089dc24ac20e7f6292a36f6e9fd025cf",
+    "sheetSha256": "9cba99dfcdaada23f2b7536eab8d2576db2f2313bbd3fa5b39cec599db0627fb",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 7.08,
+    "shareOver5Levels": 0.2913
+   },
+   {
+    "file": "bro-hof-site-avenue-gate-map.jpg",
+    "admittedSheetSha256": "92e7536b1303b3617ba8fc10658dc19234f608d5034ed902d678e22dfef4ab29",
+    "sheetSha256": "05fe456de85d35ce2c8499cd27e4dc283709e604dd9d3fe58db258efb99cf56c",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 5.03,
+    "shareOver5Levels": 0.2688
+   },
+   {
+    "file": "bro-hof-site-castle-terrace-map.jpg",
+    "admittedSheetSha256": "7a25387482852fd694ccfcd62b67f2a673b09ea79a78bc58e4e7b27f90977dc5",
+    "sheetSha256": "cabdd4df5e170c6044548ad6c7b731c6866a5a1b7468bb8eb8aa6dc799b208b7",
+    "imageSize": [
+     824,
+     1830
+    ],
+    "meanAbsoluteLevels": 9.71,
+    "shareOver5Levels": 0.3799
+   }
+  ],
+  "note": "The halfway courtyard is drawn as the gravel hard standing halfway-stadium-terrace (brohofbuild/mapping/layer-decisions.json) since its stone sheet is hidden (tools/ground-plates.json). The map draws the castle, terrace, pavilion, both halfway houses, the garden walls and the gate from their own faces (models/bro-hof/facilities-v1.json mapSourceMesh), so no crystal spike, drum or floating fragments remain."
+ },
+ "unchangedHoleViews": {
+  "panels": 180,
+  "note": "Every detailed hole view (tee, approach, overhead and the drawings, 144 panels) moved under 4 levels from the first look (largest 3.7, Stadium 14 from above), and every phone-map hole view under 4 but Castle 1's (10.1, the castle standing in it now drawn from its own faces): what the second look doubts there was drawn the same at the first look."
+ },
+ "nextBuild": {
+  "note": "Put right after this look, for the next capture: the castle forecourt's brown border strip decided not hard (geo_data/course-v2/bro-hof/hard-ground/hard-ground-decisions.json castle-forecourt-border-west and -east; the trace had read it as asphalt slivers); the castle terrace and both halfway houses drawn on the map with every piece (their lanterns and the balustrade); and the forecourt's fountain and hedges, the halfway garden's hedge, the eight estate flagpoles, the terrace parasols and the practice and range flags drawn on the map from their own faces (build_campus.py MAP_OPTIONS).",
+  "mapBuildings": "bro-hof: 20 buildings, 637.2 KiB (tools/bake-map-buildings.mjs)"
+ },
+ "identified": {
+  "estateFlagpoles": "The tall white flags on long poles round the sunken putting green below the castle's terrace are the estate's eight flagpoles (facilities flagpole-a to -h, build_campus.py FLAGPOLES): the laser of 2020 measured all eight (8.7-9.4 m; the tree pipeline had taken them for conifers, and round r1b decided them not trees) and the June 2025 photo shows each one's thin shadow with a flag at its end, on open lawn; one flies the Swedish flag. The putting greens' own flags are short yellow ones, three a green (practice-green-flags).",
+  "puttingCourse": "The putting course north of the castle is the 7,400 m2 putting-turf lawn traced from the photo (layer-decisions.json putting-course), drawn in its own class; its trees were felled (round r1c, recorded absent). Its 18 flags are short: 0.76 m poles 1.8 cm across with 30 by 20 cm yellow cloths (build_campus.py practice_flags; the club gives 18, no photo resolves a cup), a few pixels each at the release pictures' distance.",
+  "causeway": "The long grey deck across the water right of Stadium 2's green and left of Stadium 7's approach is the stone causeway between the two ponds, bridge-stadium-07-causeway (pack infra.bridges, stone_bridge, 3.8 m wide, traced along its bend from the June 2025 photo; crossing-review.json: Wide curved causeway over the pond), 39 m from Stadium 2's pin and 26 m from Stadium 7's; it carries the path the photo shows.",
+  "stadium13": "Stadium 13 bends twice: its line runs 250 m north, 226 m north-west and 86 m west to the green (563 m from the back tee; card 565, 531, 475, 475, 421). 475 m is the card's length for the tee the map draws, along the line of play; that tee's pad (stadium-tee-13-3) lies 374 m from the green's middle in a straight line, which is what the rangefinder reads from its marker (380 middle, 389 back, 371 front).",
+  "pavilionTrees": "tree-bro-hof-016741 (4.7 m) and tree-bro-hof-012188 (13.5 m) are crowns the laser of 2020 measured where the pavilion and its path were built; the June 2025 photo shows path and open grass there. Removing them changes the accepted tree generation, so the next tree round decides them absent.",
+  "shortGreens": "The four short-game target greens are outlines of 7-9 corners clicked by hand on 24 November; their poles are modelled at 2.4 cm, under a pixel 30 m away.",
+  "rangeFairways": "The range's two winding target fairways are traced from the 2025 photo; the phone map paints them darker than the photo, the detailed course not at all.",
+  "creeks": "The creeks crossing Stadium 5, 6, 12, 13 and 14 and Castle 4 are traced bodies (ortho-creek-stadium-05, -12-a, -12-b, ...) each standing at one level (2.51-2.57 m), the same rings and levels as on main: on a creek whose bed falls along its length, only its low reaches lie under that level, so the detailed course draws pools with dry ground between them, while the phone map paints the whole outline.",
+  "stadium17Path": "The path through Stadium 17's long tee box is OpenStreetMap's way w1225887814 (cartpath, asphalt, 2.6 m), drawn the same on main; the photo's lower path south of the tees to the junction is not mapped.",
+  "avenueFence": "The long dark line across the road and grass in the avenue gate's map view is the mapped fence w781944129 (OpenStreetMap barrier=fence), which passes 2.7 m from the gate.",
+  "rock": "Bro Hof's rock beside play is not published: on 17 December its trace was put off (one dry leaf-on summer and a spring photo taken mid-construction; the blind look doubted 69 of its 106 sheets), so the outcrops the photo shows are drawn as the ground round them (CLAUDE.md, the rock tracing).",
+  "shrubs": "No layer of Bro Hof's model maps its planted shrub beds; the tree pipeline places crowns the laser measures, and the ground cover's bushes are scattered by rule.",
+  "houseWalls": "The phone map paints a house's walls from its own five-colour list by the house's place in the pack (map-houses.mjs WALLS), and stated walls (houseKitBuildings: the castle's courtyard wings w370846847 and w370846866, stated pale) reach only the detailed course; every ground has it.",
+  "mapRoofSeams": "The striped band on the halfway houses' map roofs is the map shader's roof seams (map-gl.mjs, standing-seam ribs every 0.65 m), laid along the world's axes rather than each roof's fall line, so on a turned roof they run across it; every ground's map has it.",
+  "porchColumns": "The castle's porch stands on four dark columns under a balustraded balcony (build_campus.py: lathed in its iron material, after the facade photograph), as the reference photo shows them.",
+  "dormers": "The castle's roof carries bull's-eye dormers, a round window in a dark slate-clad dormer (build_campus.py: bull's-eye dormers), as modelled.",
+  "butterflies": "The flat peach-orange shapes above Stadium 1's tee are the player's butterflies, which fly round the eye in low views in daylight (CLAUDE.md: ?butterflies=0 is the before).",
+  "heightCurves": "The thin dark jagged lines across the phone map's greens, fairways and bunkers are its height curves (Höjdkurvor), on by default; on nearly level ground a curve wanders, which is why they look broken (identified on Tjusta, geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-water-meeting.json heightCurves). The detailed course draws none.",
+  "rangeMats": "The teal-green dashes along the range's edge on the phone map are its hitting mats (pack surface range_mat, which the map paints in its mat colour, map-paint.mjs MAP_COLOURS.mat).",
+  "distantTrunks": "The white cones and orange pillars under small crowns at 150-400 m are the shared catalogue's trunks (the trees of 2 December): the birches' white trunks widen at their root flare and the Scots pines' upper boles are orange, as the species are; drawn as impostors at that distance under crowns that read small, they stand out. Every ground's trees take it.",
+  "fieldDitches": "The short straight blue strokes in the field west of Castle 6 are its mapped field ditches, whose water the ditches' rule draws only where the laser shows a cut channel (stream-water.mjs), so a ditch is drawn in pieces.",
+  "woods": "Bro Hof's trees are tree round r1 (precision 0.784, recall 0.807 on 166 unseen crowns, below the 90% gate; this tree generation has the owner's archived publication decision): groves and shrubby wood along creeks and on rock are drawn thinner than the photo shows."
+ }
+}

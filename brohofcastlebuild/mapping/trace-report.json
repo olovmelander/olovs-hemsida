@@ -859,16 +859,14 @@
    "hole": 11,
    "kind": "tee",
    "id": "castle-tee-11-1",
-   "start": "osm:w377718032",
+   "start": "reviewed-ring",
    "tees": [
     "vit"
    ],
-   "area": 85.6,
-   "dPrime": 1.22,
-   "meanShift": 0.14,
-   "rmsShift": 0.35,
-   "weakShare": 0.11,
-   "meanEdge": 0.57
+   "area": 85.1,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 11,

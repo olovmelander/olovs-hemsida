@@ -115,7 +115,9 @@
    "evidence": {
     "levels": "Laserdata Skog 2020-11-06: courtyard 13.7, eaves 24.3, mansard break 27.9, ridge 29, wings 19.5, dome top 38.9",
     "facade": "Wikimedia Commons Bro Hof Slott Entre.jpg (CC BY-SA 4.0, reference only), north side; the south side repeats it"
-   }
+   },
+   "mapSourceMesh": true,
+   "mapDetailLeast": 2.5
   },
   {
    "id": "castle-terrace",
@@ -211,7 +213,8 @@
     "levels": "Laserdata Skog: floor 15.1, lawn 11.3, side rooms 14.6",
     "plan": "orthophoto 2025-06-14",
     "balustrade": "estimated"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "pavilion",
@@ -338,7 +341,8 @@
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "height": "its shadow; built after the laser"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "halfway-stadium",
@@ -408,7 +412,8 @@
     "levels": "Laserdata Skog: ground 6.3, roof 11.7",
     "plan": "OSM octagon and orthophoto 2025-06-14",
     "walls": "estimated"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "halfway-stadium-walls",
@@ -455,7 +460,8 @@
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "height": "their shadows"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "halfway-castle",
@@ -504,7 +510,8 @@
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "walls": "estimated"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "halfway-castle-garden",
@@ -551,7 +558,8 @@
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "height": "estimated"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "courtyard",
@@ -598,7 +606,8 @@
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "height": "estimated from the entrance photo"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "avenue-gate",
@@ -645,7 +654,8 @@
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "order": "Wikimedia Commons Bro Hof Slott Entre.jpg (CC BY-SA 4.0, reference only)"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-a",
@@ -727,7 +737,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014041: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-b",
@@ -809,7 +820,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014308: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-c",
@@ -891,7 +903,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014011: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-d",
@@ -973,7 +986,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014115: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-e",
@@ -1055,7 +1069,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014034: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-f",
@@ -1137,7 +1152,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014528: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-g",
@@ -1219,7 +1235,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014012: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "flagpole-h",
@@ -1301,7 +1318,8 @@
     "photo": "orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn",
     "flag": "the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn",
     "clears": "tree-bro-hof-014116: no tree is drawn within 1.2 m of the pole"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "terrace-parasols",
@@ -1350,7 +1368,8 @@
     "size": "orthophoto",
     "height": "estimated",
     "tables": "estimated"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "practice-green-flags",
@@ -1397,7 +1416,9 @@
    "evidence": {
     "greens": "the course model: five putting greens, the putting course and the four short-game greens",
     "cups": "placed on the traced greens: no photo resolves a cup; the putting course has 18 numbered flags (club page), their numbers not drawn"
-   }
+   },
+   "mapSourceMesh": true,
+   "mapPieces": 1
   },
   {
    "id": "range-mat-line",
@@ -1541,7 +1562,9 @@
     "greens": "the five traced target greens (course model)",
     "flags": "estimated",
     "distances": "metres from the middle of the mat line, rounded to 5 m; the club boards are in no source"
-   }
+   },
+   "mapSourceMesh": true,
+   "mapPieces": 1
   }
  ]
 }

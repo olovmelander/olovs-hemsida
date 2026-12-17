@@ -11,13 +11,13 @@
     "identities": [
       [
         "bro-hof-castle",
-        "51bde553a24d904273155f7630bc6c471ea3084d20454ddd878355a5d965ae84",
-        "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4"
+        "eba836cc2f1478ce1162f9f0a7dd3118559bd1834ba53061ad09ce41750160e6",
+        "6779f0be5208b35972f708f2250bcbce4ac5d991c9592142d1072311c09e5505"
       ],
       [
         "bro-hof-stadium",
         "2dcf767ba5bf2bad0155a646b7e49b2c83d8d003b54557ad2ced57c2d596e8ca",
-        "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4"
+        "6779f0be5208b35972f708f2250bcbce4ac5d991c9592142d1072311c09e5505"
       ]
     ],
     "grid": {
@@ -70,8 +70,8 @@
     ]
   },
   "coverage": {
-    "occupiedCells": 1422,
-    "comparedCells": 1401
+    "occupiedCells": 1421,
+    "comparedCells": 1400
   },
   "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
   "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",

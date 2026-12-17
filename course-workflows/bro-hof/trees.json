@@ -205,9 +205,26 @@
   },
   "historicalTreeAcceptance": {
     "path": "course-workflows/bro-hof/owner-acceptance.json",
-    "sha256": "ee5f8b8e4d6f0987ae8030843378e6eed096767cfe332a92506d48f129b11660"
+    "sha256": "21659f67bb25aa1ef2607374cc4ca1b95b8c3eadfeb756bd60716e0ba61abc6a"
   },
-  "ownerExceptions": [],
+  "ownerExceptions": [
+    {
+      "gate": "held-out-precision-recall",
+      "round": "r1",
+      "decidedOn": "2026-12-17",
+      "decidedBy": "owner",
+      "benchmark": {
+        "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/benchmark.json",
+        "sha256": "5cab47f23bc1fe4eab76f8bd306e0ff63ec94bb1654274451a31fc9d0bfeb17f"
+      },
+      "measured": {
+        "precision": 0.784,
+        "recall": 0.807
+      },
+      "decision": "Asked on 17 December 2026 whether to re-record the owner's acceptance for the overhauled Bro Hof (the same 15,187 trees in the same places; 8 trees moved between the near and far detail bands as tees were re-traced; the woods gave up 225 cells of 4 m to the newly traced car parks, yards, water and greens; the tree check cannot read this ground, whose crowns predate the saved laser segments), the owner answered \"Yes, re-record it (Recommended)\". The held-out gate of round r1 fails as on 24 November (P 0.784 / R 0.807 / F1 0.795 against machine-v1's 0.589), when the owner chose to publish these trees as better than the first generation.",
+      "record": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/owner-exception-2026-12-17.json"
+    }
+  ],
   "pendingOwnerApprovals": [],
   "ownerDecisions": [
     {

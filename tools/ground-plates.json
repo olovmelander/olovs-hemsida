@@ -12,8 +12,9 @@
    ]
   },
   "bro-hof": {
+   "hide": { "module": "apps/golf/src/engine/scenery/bro-hof-ground-plates.mjs", "export": "hideBroHofGroundPlates" },
    "pieces": [
-    { "group": "halfway-stadium", "material": "stone", "verdict": "kept", "reason": "the halfway house's stone base: it fills the building's own octagonal footprint (190 m²), under its walls" },
+    { "group": "halfway-stadium", "material": "stone", "verdict": "hidden", "reason": "the Stadium halfway house's courtyard paving: one flat sheet at 6.56 m over all 190 m² inside its garden walls, the house standing in it, and the ground showed through it in patches (blind look of 17 December; kept as the house's base until then). Painted as gravel hard standing (brohofbuild/mapping/layer-decisions.json halfway-stadium-terrace)" },
     { "group": "range-mat-line", "material": "turf_mat", "verdict": "kept", "reason": "the range's hitting mats" },
     { "group": "range-mat-line", "material": "turf_strip", "verdict": "kept", "reason": "the range tee's artificial turf strip the mats stand on: a green hitting surface, not a grey plate" }
    ]

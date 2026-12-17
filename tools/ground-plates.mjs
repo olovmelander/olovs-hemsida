@@ -129,6 +129,16 @@ export const declarations = (file = path.join(ROOT, 'tools/ground-plates.json'))
 
 const matches = (rule, piece) => (rule.group === piece.group || rule.group === piece.facilityId) && rule.material === piece.material;
 
+/** The pieces of a ground's club model its declarations hide, as { facilityId, node, material }: what neither mode
+ * draws. The map's buildings leave them out (bake-map-buildings.mjs), and the release camera measures a building
+ * without them (visual-candidate.mjs), as the detailed course draws it. */
+export function hiddenPieces(groundId, glbFile, rules = declarations()) {
+  const hidden = (rules.grounds[groundId]?.pieces ?? []).filter(rule => rule.verdict === 'hidden');
+  if (!hidden.length) return [];
+  return groundPieces(glbFile).filter(piece => hidden.some(rule => matches(rule, piece)))
+    .map(({ facilityId, node, material }) => ({ facilityId, node, material }));
+}
+
 /** Each published club model's pieces, with the rule each falls under (null: undeclared). */
 export function survey({ publicRoot = PUBLIC, rules = declarations() } = {}) {
   const out = [];

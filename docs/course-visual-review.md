@@ -6,6 +6,8 @@ A paired site view uses the Detailed camera's actual eye and target to fit the p
 
 The 412 x 915 low-quality phone capture keeps the original player view with its shot guide enabled. Its paired approach uses a measured shot-plan position within 80 m, disables the guide and checks projected flag-cloth vertices inside the frame. Detailed approach captures also disable the shot guide.
 
+Every club building the map stands, terrace and practice area has a site view in each mode; a small prop the map stands (flagpoles, parasols, flags, targets: `SITE_PROP` in `visual-candidate.mjs`) is seen in the views of what it stands by and has none of its own.
+
 The landscape site view starts at its original eye and aim. When a subject would clip, the photographer backs along the same sightline until every corner has a 5% frame margin. After settling, the player projects the eight corners of the loaded facility mesh, or the four ground corners of a practice area. The report checks positive camera depth, position and margins before the photograph enters review.
 ## Capture and review
 
@@ -39,7 +41,7 @@ Owner's decision of 13 December 2026: a course that changed itself needs its own
 `visualChanges` in `packages/course-workflow/visual-impact.mjs` reads the change since the base and sorts each ground's reasons in two:
 
 - **The ground itself changed** (`own`): its course model (a pack or manifest checksum), its dated review photo, its facility record or the map's copy of its buildings, its map pictures (a water, forest or shore picture whose bytes moved), or a module only it runs. That ground needs a current verdict.
-- **Only what every course shares changed** (`shared`): code every course runs, the map's code and styles, the tree catalogue, and what follows from them on an unchanged course. That is its prepared scatter, water, vista and tint baked again, and the `rules` stamp on its map-land record. The reference grounds need a current verdict: `VISUAL_REFERENCE_GROUNDS` in `check-new.mjs`, today Tjusta alone.
+- **Only what every course shares changed** (`shared`): code every course runs, the map's code and styles, the tree catalogue, and what follows from them on an unchanged course. That is its prepared scatter, water, vista and tint baked again, and the `rules` stamp on its map-land record. The `sources` stamp on its map-buildings record is in this group too, when the record's file, bytes and buildings are unchanged: on 17 December the bake began to check `tools/ground-plates.json`, which stamped Ängsö's and Veckefjärden's records without changing a building. The reference grounds need a current verdict: `VISUAL_REFERENCE_GROUNDS` in `check-new.mjs`, today Tjusta alone.
 
 The list starts with Tjusta alone and grows (the owner, the same day, to the recommendation put to them: "Continue with your recommendations!"). Three reference courses were the first proposal, but the dated photos a review compares against were no longer on the machine for Johannesberg and Puttom, so each of those reviews begins with a download and is a sitting of its own, and the live site would have stayed frozen for them. A ground joins the list the day it passes its first blind review: Johannesberg and Puttom next, then Visby, the only coast and the only ground with the coastal pine, once it has a production profile. A test holds every ground on the list to a production profile and a recorded review.
 

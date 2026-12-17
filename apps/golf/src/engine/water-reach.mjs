@@ -329,18 +329,10 @@ function simplifyRing(ring, tolerance) {
  * mapped dry (waterDryGround), which the drawn water never takes past the ring.
  * Returns null when the ring is degenerate or nothing could be sampled.
  */
-export function waterReach({ ring, level, heightAt, near = () => true, surface = NaN, otherWater = null, fit = false, islands = [], dry = null, options = {} } = {}) {
-  const o = { ...WATER_REACH, ...options };
-  if (!Array.isArray(ring) || ring.length < 3 || (!fit && !Number.isFinite(level)) || typeof heightAt !== 'function') return null;
-  /* the highest ground that is still the lake's: its level, and never above the laser's
-     own surface inside it (water-plate-level.mjs) by more than the tolerance -- a level
-     lifted clear of that surface would otherwise flood a gentle bank, or a fairway */
-  let ceiling = NaN;   /* set once the ring's inside has been read, below */
+/* the lattice a lake's reach is read on: finest near the course, coarser for the far lakes,
+   and coarser still where the caps say so */
+function reachLattice(ring, nearRing, o) {
   const box = bbox(ring);
-  const centre = [(box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2];
-  const nearRing = ring.some(p => near(p[0], p[1])) || near(centre[0], centre[1]);
-  /* the ring's inside (its islands and banks too) and the band round it are what get
-     sampled: choose the cell they fit in */
   let ringArea = 0;
   for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; ringArea += p[0] * q[1] - q[0] * p[1]; }
   const extent = Math.abs(ringArea) / 2 + perimeter(ring) * o.reachMetres;
@@ -354,6 +346,36 @@ export function waterReach({ ring, level, heightAt, near = () => true, surface =
     cols = Math.ceil((box.x1 - box.x0 + 2 * margin) / cell) + 1;
     rows = Math.ceil((box.z1 - box.z0 + 2 * margin) / cell) + 1;
   }
+  return { cell, cols, rows, margin };
+}
+const tooCoarse = (ring, cell, o) => cell > o.farCellMetres * o.coarseCellFactor && medianChord(ring) < cell;
+
+/**
+ * Whether a lake keeps its traced ring as its sheet because its reach's lattice would be too
+ * coarse to draw its shore (see `waterReach`): such a lake's bed follows the same ring near its
+ * shore (mapped-water-bed.mjs `coarseShores`). The same test waterReach refuses it by.
+ */
+export function reachTooCoarse({ ring, near = () => true, options = {} } = {}) {
+  const o = { ...WATER_REACH, ...options };
+  if (!Array.isArray(ring) || ring.length < 3) return false;
+  const box = bbox(ring);
+  const nearRing = ring.some(p => near(p[0], p[1])) || near((box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2);
+  return tooCoarse(ring, reachLattice(ring, nearRing, o).cell, o);
+}
+
+export function waterReach({ ring, level, heightAt, near = () => true, surface = NaN, otherWater = null, fit = false, islands = [], dry = null, options = {} } = {}) {
+  const o = { ...WATER_REACH, ...options };
+  if (!Array.isArray(ring) || ring.length < 3 || (!fit && !Number.isFinite(level)) || typeof heightAt !== 'function') return null;
+  /* the highest ground that is still the lake's: its level, and never above the laser's
+     own surface inside it (water-plate-level.mjs) by more than the tolerance -- a level
+     lifted clear of that surface would otherwise flood a gentle bank, or a fairway */
+  let ceiling = NaN;   /* set once the ring's inside has been read, below */
+  const box = bbox(ring);
+  const centre = [(box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2];
+  const nearRing = ring.some(p => near(p[0], p[1])) || near(centre[0], centre[1]);
+  /* the ring's inside (its islands and banks too) and the band round it are what get
+     sampled: choose the cell they fit in */
+  let { cell, cols, rows, margin } = reachLattice(ring, nearRing, o);
   /* A LATTICE TOO COARSE TO DRAW A SHORE (27 November, owner report: "some parts close to
      the water look a bit squared", Bro Hof). The caps above coarsen a very large lake's
      lattice past the far cell: Malaren's ring at Bro Hof, 5 km2, came out at 7.6 m. The
@@ -370,7 +392,7 @@ export function waterReach({ ring, level, heightAt, near = () => true, surface =
      short one, and the two layouts of one ground keep the same water. The level's fit
      (water-level.mjs, `fit`) still reads the same lattice: it measures an overlap, which the
      cell size does not bias, and draws nothing. */
-  if (!fit && cell > o.farCellMetres * o.coarseCellFactor && medianChord(ring) < cell) return null;
+  if (!fit && tooCoarse(ring, cell, o)) return null;
   const x0 = box.x0 - margin, z0 = box.z0 - margin;
   const n = cols * rows;
   const inside = fillRing(ring, x0, z0, cell, cols, rows);
@@ -823,7 +845,7 @@ export function refineNearShore(verts, faces, bankAt, { maxEdge = 2, within = 8,
  * it inside half an 8 m cell). Elsewhere the field answers as before.
  * `toLegacy` takes the field's grid space to the lattices' legacy space.
  */
-export function refineReachedWaterBeds(field, reaches, toLegacy) {
+export function refineReachedWaterBeds(field, reaches, toLegacy, { overlap = true } = {}) {
   const list = (reaches ?? []).filter(Boolean);
   if (!list.length) return field;
   const { shoreDepthMetres, depthPerMetre, maximumDepthMetres } = field;
@@ -879,6 +901,7 @@ export function refineReachedWaterBeds(field, reaches, toLegacy) {
     if (runs.length) rowRuns[q] = Float64Array.from(runs);
   }
   let lastX = NaN, lastZ = NaN, hit = false, sWet = 0, sDepth = 0, sLevel = NaN, sTolerance = 0;
+  const own = k => k === 1 || k === 2, held = k => k === 1 || k === 2 || k === 4;
   /* sets the s* answers and says whether a lake decides at (gx, gz) */
   const sample = (gx, gz) => {
     if (gx === lastX && gz === lastZ) return hit;
@@ -888,6 +911,19 @@ export function refineReachedWaterBeds(field, reaches, toLegacy) {
     const mark = occupied[cz * ow + cx];
     if (!mark) return false;
     const x = ox + gx * xx + gz * zx, z = oz + gx * xz + gz * zz;
+    /* A LAKE'S BANK IS NOT ANOTHER LAKE'S WATER (17 December, owner report: flat brown slabs
+       with straight edges in Bro Hof's ponds by the 15th tees). Each lattice reads 32 m past
+       its ring, so where ponds lie close together one pond's lattice holds the next pond's
+       water as its own dry bank (that water stands above its level), and the first lattice
+       that owned a sample decided it: the next pond's water was left uncarved, the laser's
+       surface a few centimetres under its sheet, drawn as a flat slab ending on the lattice's
+       straight edge. A lattice that says dry now gives way to one that holds the sample as
+       water: a lake that wets it decides, and a lake whose open water it is (kind 4, far from
+       any bank) leaves it to the broad field, as does a body the broad field carves at another
+       level than the dry lake's (a lake with no reach of its own). Where nothing holds it as
+       water, the first dry answer stands, as before. `overlap: false` (?reachoverlap=0) is the
+       before. */
+    let dry = null, open = false;
     for (let l = mark === 255 ? 0 : mark - 1, end = mark === 255 ? list.length : mark; l < end; l++) {
       const r = list[l];
       const fx = (x - r.x0) / r.cell, fz = (z - r.z0) / r.cell;
@@ -896,9 +932,19 @@ export function refineReachedWaterBeds(field, reaches, toLegacy) {
       const k = r.kind, cols = r.cols, i = q * cols + c;
       const k0 = k[i], k1 = k[i + 1], k2 = k[i + cols], k3 = k[i + cols + 1];
       /* owned: sampled ground, dry or the lake's (not beyond, another sheet's, or open water) */
-      if (!((k0 === 1 || k0 === 2) && (k1 === 1 || k1 === 2) && (k2 === 1 || k2 === 2) && (k3 === 1 || k3 === 2))) continue;
+      if (!(own(k0) && own(k1) && own(k2) && own(k3))) {
+        if (overlap && held(k0) && held(k1) && held(k2) && held(k3)) open = true;
+        continue;
+      }
       const tx = fx - c, tz = fz - q, w = r.wet, b = r.bank;
       const wet = (w[i] * (1 - tx) + w[i + 1] * tx) * (1 - tz) + (w[i + cols] * (1 - tx) + w[i + cols + 1] * tx) * tz;
+      if (!(wet > 0) && overlap) {
+        /* nor does it hold a mapped body's water at another level, which the broad field carves:
+           Malaren's bay beside the 15th tees, which the pond behind them read as its bank */
+        if (field.inWater(gx, gz) && Math.abs(field.levelAt(gx, gz) - r.level) > 1e-3) open = true;
+        else dry ??= r;
+        continue;
+      }
       /* the bed falls from the bank by the broad field's profile; between a wet node and
          a dry one it rises to the bank over one node */
       const bank = (b[i] * (1 - tx) + b[i + 1] * tx) * (1 - tz) + (b[i + cols] * (1 - tx) + b[i + cols + 1] * tx) * tz;
@@ -910,7 +956,10 @@ export function refineReachedWaterBeds(field, reaches, toLegacy) {
       hit = true;
       return true;
     }
-    return false;
+    if (open || !dry) return false;
+    sWet = 0; sDepth = 0; sLevel = NaN; sTolerance = dry.ceiling - dry.level;
+    hit = true;
+    return true;
   };
   const refined = Object.freeze({ ...field,
     reachedBodies: list.length,

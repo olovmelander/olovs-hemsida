@@ -65,6 +65,14 @@ const landPictures = (land) => {
   const { rules, ...shores } = land.shores;
   return { ...land, shores };
 };
+/* A map-buildings record without the list of sources its bake checked, which no player reads: a bake that
+   comes to check one more record (tools/ground-plates.json, 17 December) stamps every ground's record anew and
+   leaves its file, bytes and buildings as they were. */
+const buildingPictures = (record) => {
+  if (!record) return record ?? null;
+  const { sources, ...pictures } = record;
+  return pictures;
+};
 /* What a map-land record was baked from on its own ground: the ground's tiles, its packs, its frame and dry
    ground. Everything but the pictures and the rule stamp. */
 const landSources = (land) => {
@@ -185,10 +193,13 @@ export function visualChanges(root, base, current, player, oldPlayer) {
       const select = (c, g) => (file === 'map-trees.json' ? groundTreeSet(c, g) : (c?.grounds?.[g] ?? null));
       for (const g of new Set(grounds.values())) {
         if (identity(select(before, g)) === identity(select(after, g))) continue;
-        /* the tree catalogue is every ground's; a land record restamped by a rule edit holds the same pictures */
+        /* the tree catalogue is every ground's; a land or buildings record restamped by a bake's edit holds the
+           same pictures */
         const derived = file === 'map-trees.json'
           || (file === 'map-land.json' && (landByRule(g)
-            || identity(landPictures(select(before, g))) === identity(landPictures(select(after, g)))));
+            || identity(landPictures(select(before, g))) === identity(landPictures(select(after, g)))))
+          || (file === 'map-buildings.json'
+            && identity(buildingPictures(select(before, g))) === identity(buildingPictures(select(after, g))));
         (derived ? shared : own).add(g);
       }
     }

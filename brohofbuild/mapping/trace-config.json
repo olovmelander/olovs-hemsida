@@ -1,6 +1,20 @@
 {
  "schemaVersion": 1,
  "groundId": "bro-hof",
+ "reviewComparisons": {
+  "sand": {
+   "captured": "2021-04-16",
+   "rasters": [
+    "brohofbuild/cache/ortho/2021/overview-2021.tif"
+   ]
+  },
+  "sheets": {
+   "captured": "2021-04-16",
+   "rasters": [
+    "brohofbuild/cache/ortho/2021/overview-2021.tif"
+   ]
+  }
+ },
  "box": [
   648160,
   6597480,
