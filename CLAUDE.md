@@ -574,6 +574,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
   ground under the sheet (it drew 32 m squares), and the sheet fades in over 3 m from the mapped shore
   over a damp bank instead of cutting the laser's 1 m step as a sawtooth. `?seashore=0` is the before;
   see [the sea's own shore](docs/visual-sea-shore-2026-11-27.md).
+- Where lakes meet (17 December, owner report from Bro Hof's 15th): a lake's dry bank never covers another lake's
+  water (`?reachoverlap=0`), a strip of up to 16 m between two flats at a height between their levels is that lake
+  (laser strips read one lake a few centimetres apart; `?flatseams=0`), a lake too large for its reach keeps its ring
+  at its shore for its bed as for its sheet (`?coarseshore=0`), and a lake's straight cut at the window is not its
+  shore (`?clippedshore=0`). See [where lakes meet](docs/visual-water-meeting-2026-12-17.md).
 - The glow's threshold is per preset (`glow.mjs`). A low sun's sits just above
   its broad sky, cloud and haze paint (`skyPaintCeiling`), so none of that
   glows. Toward the sun the clouds' thick centres shine past it in the sun
