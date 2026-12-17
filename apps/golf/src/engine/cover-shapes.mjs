@@ -11,6 +11,7 @@
 import * as THREE from 'three/webgpu';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import shrub from '../data/woodland-shrub.json' with { type: 'json' };
+import { shrubFormGeometries } from './woodland-floor.mjs';
 
 const field = (x, y, z, seed) =>
   Math.sin(x * 4.1 + seed) * Math.sin(y * 3.7 + seed * 1.7) * Math.sin(z * 4.3 + seed * 0.6)
@@ -53,6 +54,9 @@ export function woodlandShrubGeometry() {
   g.setIndex(shrub.index);
   return g;
 }
+
+/** The shrub's forms: the same sprigs grouped four ways, the modelled one first (woodland-floor.mjs). */
+export const woodlandShrubFormGeometries = () => shrubFormGeometries(shrub);
 
 /** A rounded boulder, about 1 x 0.55 x 0.85 m, its base a little into the ground (the old one's extent). */
 export function roundedStoneGeometry() {

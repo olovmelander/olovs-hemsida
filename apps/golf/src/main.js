@@ -115,6 +115,7 @@ import {
 import { createV2GroundMaterialDecorator, makeGround, paintedGround, setWindSheen, setTourTurf } from './engine/material.js';
 import { turfLightOptions } from './engine/turf-light.mjs';
 import { wornGroundOptions } from './engine/worn-ground.mjs';
+import { woodlandFloorOptions, trunkFoot, trunkFootRadius, rootPatchInstances, rootPatchMesh, shrubFormAt } from './engine/woodland-floor.mjs';
 import { createLieContact } from './engine/lie-contact.mjs';
 import { createTurfDetailTexture } from './engine/turf-detail.mjs';
 import { tussockBlades, tourTussockBlades, reedBlades, clumpBlades, seenBladeNormal, bladeNormalsFront, COVER_TUNED_SHARE, grassCover,
@@ -160,7 +161,7 @@ import { createBirds } from './engine/birds.mjs';
 import { createButterflies } from './engine/butterflies.mjs';
 import { createFallingLeaves } from './engine/falling-leaves.mjs';
 import { createRain } from './engine/rain.mjs';
-import { puffyBushGeometry, roundedStoneGeometry, woodlandShrubGeometry } from './engine/cover-shapes.mjs';
+import { puffyBushGeometry, roundedStoneGeometry, woodlandShrubGeometry, woodlandShrubFormGeometries } from './engine/cover-shapes.mjs';
 import { createNordicGraniteMaterial, rockStoneMeshes } from './engine/rock-stones-mesh.mjs';
 import { cirrusFor } from './engine/painted-sky.mjs';
 import { guardParallelCompile } from './engine/webgl-compile-guard.mjs';
@@ -2284,6 +2285,9 @@ const TURF_LIGHT = turfLightOptions(location.search, { low: LOWQ, phone: phoneDe
 /* SAND AND WORN EDGES (worn-ground.mjs): the rake's runs in a bunker, the wear bands on paths, gravel and tarmac,
    and a traced stone's foot. ?rakerun=0, ?wearband=0 and ?stonefoot=0 are the befores; a phone keeps them. */
 const WORN_GROUND = wornGroundOptions(location.search, { phone: phoneDevice });
+/* the wood's floor (engine/woodland-floor.mjs): a trunk's foot and the patch round its roots (?rootlight=0), the shrub's forms (?coverleaf=0) */
+const WOODLAND_FLOOR = woodlandFloorOptions(location.search, { phone: phoneDevice });
+const ROOT_TREES = [];
 const LIE_CONTACT = TURF_LIGHT?.contact ? createLieContact() : null;
 /* The ground cover (ground-cover.mjs): the blades of tussocks, clumps and reeds
    lit from the side that is seen; every piece of it in the trees' shadows; its
@@ -5954,6 +5958,12 @@ const TREE_LOD = {
       mat.normalNode = transformNormalByViewMatrix(surface.normal, cameraViewMatrix);
       mat.roughnessNode = surface.roughness;
     }
+    /* the trunk's foot: moss and earth raggedly up its lowest half metre, shaded toward the ground (engine/woodland-floor.mjs) */
+    if (WOODLAND_FLOOR?.root && !birch) {
+      const grain = texture(DETAIL, positionWorld.xz.mul(0.37).add(positionWorld.y.mul(0.21)));
+      const foot = trunkFoot({ metres: LOCAL_HEIGHT, blotch: grain.g, fine: grain.r });
+      mat.colorNode = mix(mat.colorNode, foot.colour, foot.share).mul(foot.shade);
+    }
     if (sway) { mat.positionNode = windSway(false); mat.castShadowPositionNode = positionLocal; }
     return attachTreeFade(mat);
   };
@@ -6196,6 +6206,13 @@ const TREE_LOD = {
                slots: new Int32Array(meshes.length ? initialCapacity : 0), count: 0, dirtyM: [], dirtyF: [], idx: 0 };
     };
     const hr = tpl.hr, crownMat = crownMaterial(s, true), trunkMat = trunkMaterial(spec.tc, true, s);
+    /* the trees a golfer walks among (band A, and not a wood's fill), for the shade round their roots: where each
+       stands and how wide its foot is. Band B is past the shade's own reach from the corridor */
+    if (WOODLAND_FLOOR?.root) {
+      const footRadius = trunkFootRadius(hr.trunk.getAttribute('position'));
+      for (let j = 0; j < n; j++) if (zone[j] === 1)
+        ROOT_TREES.push(mats[j * 16 + 12], mats[j * 16 + 13], mats[j * 16 + 14], footRadius * Math.hypot(mats[j * 16], mats[j * 16 + 1], mats[j * 16 + 2]));
+    }
     const rec = {
       n, treeH, treeCY, zone, species: s, variant: tpl.v,
       where: new Int32Array(n).fill(-1),
@@ -6230,6 +6247,19 @@ const TREE_LOD = {
       const hero = rec?.t[1], atlases = rec && TREE_LOD.atlases[rec.species];
       const atlas = atlases && (atlases[rec.variant] ?? atlases[0]);
       if (hero?.parts.length === 2 && atlas) treeGpuCull.register(hero, { centreY: atlas.centreY, halfHeight: atlas.height / 2, radius: atlas.radius });
+    }
+  }
+  /* the patch round the roots: one draw, under the snow with the rest of the cover */
+  if (ROOT_TREES.length) {
+    const mown = (x, z) => { const c = classify(x, z); return c.fair > 0.03 || c.green > 0.02 || c.tee > 0.02 || c.sand > 0.05 || c.path > 0.1; };
+    const placed = rootPatchInstances(ROOT_TREES, { heightAt: terrainH, blocked: mown });
+    stats.rootPatches = { trees: ROOT_TREES.length / 4, count: placed.count, shrunk: placed.shrunk, left: placed.left };
+    if (placed.count) {
+      const patches = rootPatchMesh(DETAIL, placed);
+      patches.renderOrder = 1;
+      WINTER.cover.push(patches); patches.visible = !WINTER.snow;
+      scene.add(patches);
+      stats.draws++;
     }
   }
   TREE_LOD.ready = true;
@@ -7279,7 +7309,16 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
     if (COVER_LIGHT_ON) clumpMat.normalNode = seenBladeNormal();
     if (!TOUR_TURF_ON) place('edgeTufts', clumpGeo, clumpMat, ET, false);
   }
-  stats.bushes = place('bushes', bush, bushMat, B, true, SEAT_RIM.bush);
+  /* the shrub's forms (engine/woodland-floor.mjs): the same sites, each drawn as the form its place chooses */
+  const shrubForms = WOODLAND_FLOOR?.leaf && shrubSprigs ? woodlandShrubFormGeometries() : null;
+  if (shrubForms) {
+    const byForm = shrubForms.map(() => []);
+    for (let k = 0; k < B.length; k += 5) byForm[shrubFormAt(B[k], B[k + 2])].push(B[k], B[k + 1], B[k + 2], B[k + 3], B[k + 4]);
+    stats.bushes = byForm.reduce((sum, sites, f) => sum + place('bushes', shrubForms[f], bushMat, sites, true, SEAT_RIM.bush), 0);
+    if (stats.cover.populations.bushes) stats.cover.populations.bushes.count = stats.bushes;
+    stats.shrubForms = byForm.map(sites => sites.length / 5);
+  }
+  else stats.bushes = place('bushes', bush, bushMat, B, true, SEAT_RIM.bush);
   stats.stones = place('stones', stone, stoneMat, S, true, SEAT_RIM.stone);
   stats.cover.stoneColour = stoneMat.color.getHex();
   const stump = new THREE.CylinderGeometry(0.16, 0.2, 0.38, 6);
@@ -13145,6 +13184,7 @@ window.V3D = {
            vistaSpecies: stats.vistaSpecies ?? null,
            environmentWater: stats.environmentWater ?? null,
            tufts: stats.tufts | 0, edgeTufts: stats.edgeTufts | 0, bushes: stats.bushes | 0, stones: stats.stones | 0,
+           rootPatches: stats.rootPatches ?? null, shrubForms: stats.shrubForms ?? null,
            reeds: stats.reeds | 0, cars: stats.cars | 0, authoredParkingCars: stats.authoredParkingCars | 0,
            pylons: stats.pylons | 0, power: stats.power ?? null, wireSegments: stats.wireSegments | 0, stumps: stats.stumps | 0,
            inferredRangeTargets: stats.inferredRangeTargets | 0,
