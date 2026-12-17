@@ -1,0 +1,67 @@
+{
+ "schemaVersion": 1,
+ "groundId": "bro-hof",
+ "about": "The ground's judgement on its traced rock (tools/rock-trace.mjs): notRock rings in EPSG:3006 that the trace may not take, each with the look that asked for it. Man-made clutter, paving and worn verges can pass every rock test; no map marks these.",
+ "notRock": [
+  {
+   "id": "bro-hof-village",
+   "ring": [[647940, 6599560], [648218, 6599560], [648218, 6599352], [648165, 6599300], [648195, 6599220], [648217, 6599130], [648229, 6599025], [648247, 6598935], [648285, 6598860], [648300, 6598760], [648305, 6598690], [648348, 6598650], [648350, 6598560], [648300, 6598500], [648250, 6598440], [648170, 6598395], [648095, 6598335], [647940, 6598300]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheets t648064_* and t648192_6598400 to t648192_6599296): Bro's new housing west of the Castle course, its gardens, front yards, paving, road verges, a playground and a building site, traced as rock where they lie grey and bare. Most of it is not mapped as residential land. The ring follows the main road about 20 m on its course side and the town centre's east edge, and leaves the wood between the road and the course to the rule."
+  },
+  {
+   "id": "bro-hof-solar-park",
+   "ring": [[648596, 6598443], [648680, 6598443], [648680, 6598530], [648596, 6598530]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648576_6598400): the solar park north of the maintenance yard, its panel rows and the gravel between them traced as rock."
+  },
+  {
+   "id": "bro-hof-maintenance-yard",
+   "ring": [[648576, 6598528], [648706, 6598528], [648706, 6598662], [648630, 6598662], [648576, 6598610]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648576_6598528): the greenkeepers' yard, its stacked materials, bins, tarpaulins, sand and gravel heaps traced as rock where they stand grey and mottled."
+  },
+  {
+   "id": "bro-hof-yard-dump",
+   "ring": [[648576, 6598660], [648668, 6598660], [648668, 6598784], [648576, 6598784]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648576_6598656): the yard and garden north of the maintenance yard, a dumped pile of blasted stone and a rubble heap by its shed traced as rock. A dump is a built thing, not an outcrop."
+  },
+  {
+   "id": "bro-hof-traffic-island",
+   "ring": [[648618, 6598803], [648646, 6598803], [648646, 6598846], [648618, 6598846]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648576_6598784): the planted island between the road and the cart path at the crossing, its gravel bed traced as rock."
+  },
+  {
+   "id": "bro-hof-halfway-castle",
+   "ring": [[649236, 6599228], [649266, 6599228], [649266, 6599272], [649236, 6599272]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t649216_6599168): the Castle course's halfway house, its paving and parking traced as rock. The club's modelled building is not among the map's buildings, so the trace's margin round buildings does not reach it."
+  },
+  {
+   "id": "bro-hof-jetty",
+   "ring": [[648683, 6597478], [648700, 6597478], [648700, 6597492], [648683, 6597492]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648576_6597376): the white jetty on Mälaren's shore traced as rock."
+  },
+  {
+   "id": "bro-hof-castle-track",
+   "ring": [[649381, 6599130], [649398, 6599130], [649398, 6599168], [649381, 6599168]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t649344_6599040): an unmapped sandy track down to the cart path traced as a strip of rock."
+  },
+  {
+   "id": "bro-hof-castle-path-verge",
+   "ring": [[648362, 6599296], [648392, 6599296], [648404, 6599222], [648390, 6599218], [648362, 6599255]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648320_6599168): the worn verges of the cart path and a patch of drought-tan rough beside it, ground golfers and carts cross, traced as rock. The grey outcrops east of the path stay rock."
+  },
+  {
+   "id": "bro-hof-castle-bunker-lip",
+   "ring": [[648319, 6599206], [648334, 6599206], [648334, 6599220], [648319, 6599220]],
+   "decidedOn": "2026-12-17",
+   "why": "The first look of 17 December (sheet t648320_6599168): the bare sand face on the big bunker's west lip, outside its mapped ring, traced as rock."
+  }
+ ]
+}

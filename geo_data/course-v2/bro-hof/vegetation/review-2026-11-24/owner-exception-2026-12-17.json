@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "groundId": "bro-hof",
+  "decidedOn": "2026-12-17",
+  "decidedBy": "owner",
+  "gate": "held-out-precision-recall",
+  "round": "r1",
+  "benchmark": {
+    "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/benchmark.json",
+    "sha256": "5cab47f23bc1fe4eab76f8bd306e0ff63ec94bb1654274451a31fc9d0bfeb17f"
+  },
+  "measured": { "precision": 0.784, "recall": 0.807, "f1": 0.795 },
+  "asked": "Bro Hof can only be republished under your owner acceptance, and that acceptance is pinned to one exact version of the ground (from 27 Nov). The overhaul makes a new version. The trees are the same 15,187 trees in the same places; the only tree-side changes are that 8 trees move between the near and far detail bands (because tees were re-traced) and the woods give up 225 small cells (about 3,600 m²) to the newly traced car parks, yards, water and greens. The standard tree check can't be used on Bro Hof (its crowns predate the saved laser data). May I re-record your acceptance for the overhauled Bro Hof (same open items as before), so it can be published once its blind course review admits it?",
+  "answered": "Yes, re-record it (Recommended)",
+  "why": "Until 17 December the trees were released on the owner's acceptance of generation a78474a4 (historicalTreeAcceptance in trees.json), which holds only while the placed trees and the stand rasters are byte for byte the ones accepted. The overhaul re-traced the rings, the water and the hard ground round the club; the stand rasters differ only in their excluded cells (net +225 of 4 m, in 35 tiles; no canopy cell, closed-canopy count or height changed) and 8 tree records only in their truthZone band (A and B). The held-out gate of round r1 still fails as it did on 24 November, when the owner chose to publish these trees as better than machine-v1 (F1 0.795 against 0.589). The tree check (TREE_CHECK_GATE) cannot read this ground: its 8,159 crowns have no saved laser segment.",
+  "measuredChange": {
+    "standTilesChanged": 35,
+    "netExcludedCells": 225,
+    "canopyFieldsChanged": 0,
+    "treeRecordsChanged": 8,
+    "treeFieldChanged": "truthZone",
+    "treesAddedOrRemoved": 0
+  }
+}

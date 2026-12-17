@@ -6,6 +6,8 @@ A paired site view uses the Detailed camera's actual eye and target to fit the p
 
 The 412 x 915 low-quality phone capture keeps the original player view with its shot guide enabled. Its paired approach uses a measured shot-plan position within 80 m, disables the guide and checks projected flag-cloth vertices inside the frame. Detailed approach captures also disable the shot guide.
 
+Every club building the map stands, terrace and practice area has a site view in each mode; a small prop the map stands (flagpoles, parasols, flags, targets: `SITE_PROP` in `visual-candidate.mjs`) is seen in the views of what it stands by and has none of its own.
+
 The landscape site view starts at its original eye and aim. When a subject would clip, the photographer backs along the same sightline until every corner has a 5% frame margin. After settling, the player projects the eight corners of the loaded facility mesh, or the four ground corners of a practice area. The report checks positive camera depth, position and margins before the photograph enters review.
 ## Capture and review
 

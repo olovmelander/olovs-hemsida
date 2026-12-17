@@ -335,6 +335,21 @@ looks would have to take them again.
   doubted ten of the lake's tiles for it (lines through open water, rings round nothing). The flag
   `photo-water-above-bank` cannot catch it on a lake, since it needs a tenth of the body's area. Drawing that water
   means lowering the ground under it, which is the terrain's change, not the trace's.
+
+  Measured on 17 December, when the blind look doubted it again (Bro Hof's tiles ~14, ~23, ~08, ~20, ~19). It is a
+  reed belt in the laser. In a 22 by 18 m pocket off the east shore (tile ~14), the November 2020 flight has 314
+  ground and 249 unclassed returns at 1.3 to 2.4 m, over water at 0.99. The open lake just beyond it has five
+  returns in 400 m², as water does. Both photos show open water there: near infrared 19 in June 2025 against 18 on
+  the open lake, and 10 in April 2021 against 9. A rule was tried and taken out again. It let water stand on the
+  laser's bank where the newest photo shows open water, every older one is as dark as the body's own water, and the
+  ground is at most 1.5 m over the water. On Mälaren it took 14,300 m² of shore, with 215 m² within 50 m of a hole
+  and 1,645 m² within 200 m. But 8,900 m² of that ground stands more than 0.5 m over the level, and the bed carve
+  (`carveTerrainTile`, `surfaceToleranceMetres`) lowers nothing higher than that, inside a coarse shore's ring
+  (`mapped-water-bed.mjs`) only within two 8 m cells of the broad mask's shore. The game would have drawn ragged
+  islets where it now draws a dry beach. Both changes would have to ship together: the rule, and a carve that lowers
+  a traced ring's ground to its bed up to 1.5 m over the level, over the ring's whole inside. The carve is engine
+  code every course runs, so every course is baked again and Tjusta reviewed. It would also take back what the trace
+  takes on other grounds, once each is traced again. Left for that change; the doubts are answered as this fault.
 - **Loose patches joined to the bank by a neck.** The fill takes a loose patch only where the water encloses it.
   Mälaren's floating blobs in tile ~09 (near infrared 84 to 109 in 2025, open water in 2021) touch the bank at a
   neck 1 to 2 m wide, and stay land. A `notWater` ring cannot add water.

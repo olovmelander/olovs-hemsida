@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "groundId": "bro-hof",
+  "recordedOn": "2026-12-17",
+  "capture": "80485ce11189-ecCLDY",
+  "captureReportSha256": "1522e83fef2e3d74c8476bee4725a7690b33565438aa55f9a7af6982d1bf7db2",
+  "method": "The third blind look of Bro Hof's overhaul (86 doubts, 6 cannot-tells), answered by measurement against the published packs, the club model and the course models; what is put right is put right in the build after this capture.",
+  "putRight": {
+    "practiceFlagsOnTheMap": {
+      "what": "The phone map lifts an open model as one rigid floor to the highest ground under its buried feet (map-club-buildings.mjs openBuildingFaces). The practice flags are one model over ten greens and the range targets one over the range, so on the map's exaggerated relief each flag's foot stayed on its own ground and its top rose with the highest green: poles several metres tall.",
+      "fix": "tools/bake-map-buildings.mjs pieceGroups and facilities-v1.json mapPieces: 1 m bake each scattered prop piece by piece, each on its own lowest point; the practice flags are 39 map records and the range targets 10 (models/map-buildings/bro-hof-450734ac91efbc46.json, sha256 450734ac91efbc4661961a3ab17abd2318688e857f3b347acf1fc36ff11a71c7). No other ground's map records changed."
+    }
+  },
+  "identified": {
+    "practiceCups": "All 15 putting-green cups and 8 short-game pins lie inside their greens, at least 2.1 m from the edge (the campus's cups() and spread_cups() over the course model's practice_green rings, which are the same as on main): the green south of the castle holds its three cups 2.6, 3.5 and 3.7 m inside. Their poles are 1.8 cm (putting) and 2.4 cm (short game) across, under a pixel at the site pictures' distance.",
+    "firstTeeLines": "The straight dark lines by the practice green at the first tee are mapped barriers the phone map draws as lines: OpenStreetMap walls w377215763 (13 m long, 25 m from the green's middle) and w377215775 (24 m, 19 m away), and the fence w781944129 along the avenue.",
+    "avenueFence": "The dark straight line through the avenue gate on the phone map is OpenStreetMap's fence w781944129, which passes 2.7 m from the gate (the second look's evidence, blind-look-2026-12-17-second.json).",
+    "roofRipple": "The dark rippled band on the halfway houses' roofs on the phone map is the map shader's standing-seam ribs (map-gl.mjs, every 0.65 m along the world's axes), which shimmer into a moire across an octagonal roof.",
+    "stadium7Islet": "Stadium 7's lake (lm-water-659_64-28, 8,898 m2) has the same outline as on main and no traced island; the brown ring and the spot in its south lobe are the laser's ground standing above the lake's level there, not carved.",
+    "clubModelAsOnMain": "The club model (facilities-785a26ed….glb) and the practice greens' rings are byte for byte main's: the castle's dormers, the practice flags' poles and the cups' places are as published."
+  }
+}

@@ -46,7 +46,8 @@ test('a tree sitting describes the trees the published ground holds, never a can
   assert.doesNotMatch(blocks(tjusta).get('summary'), /published trees are automatic/);
   assert.equal(bro.trees.placed, 15199);
   assert.equal(bro.trees.population.individualRecords, 17697);
-  assert.equal(bro.trees.population.potentialStandTrees, 41730);
+  // 41,730 until 17 December, when the re-traced car parks, yards, water and greens took 225 cells of stand
+  assert.equal(bro.trees.population.potentialStandTrees, 41729);
   assert.equal(tjusta.trees.population.scoredBaseline, 'grounds/tjusta/ground-v2-203d3faaff2fa0bca4d1e26393775e1f8042b1ddc1f6fce3a8c87438ebfb8629.json');
   assert.notEqual(tjusta.trees.population.manifest, tjusta.trees.population.scoredBaseline, 'the released ground was reviewed after its round was scored');
   assert.match(tjusta.trees.population.manifest, new RegExp(tjusta.trees.population.sha256));

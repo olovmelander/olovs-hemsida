@@ -321,7 +321,8 @@ land cover's WATER class is a colour verdict: never paint from it. See
     placed by rule (`source: 'rule'`).
 
   The record (`geo_data/course-v2/<ground>/rock/traced-rock.json`) is looked at and blind-reviewed as rings are
-  (the `ring-reviewer` agent; its doubts bind). Every pack takes it in `compile-pack.mjs` (`traced-rock.mjs`): its
+  (the `ring-reviewer` agent; its doubts bind). Bro Hof's is not published (17 December): with one dry leaf-on summer
+  and a spring photo taken mid-construction, the blind look doubted 69 of its 106 sheets. Every pack takes it in `compile-pack.mjs` (`traced-rock.mjs`): its
   areas as the vegetation's rock and its stones as `rock.stones`, appended last, so a pack it does not name is
   compiled byte for byte as before. Both modes stand the stones from `engine/rock-stones.mjs` (Detaljerad 3D's
   instances in `rock-stones-mesh.mjs`, Lätt 3D's faces in its houses' batch; `rock-stones.test.mjs` holds them
@@ -348,7 +349,10 @@ land cover's WATER class is a colour verdict: never paint from it. See
   (plinths, decks, mats, courts) stay. `tools/ground-plates.mjs` finds every flat piece lying on the ground in a
   published club model, and `ground-plates.node-test.mjs` holds each to `tools/ground-plates.json`: hidden (the
   loader's hide takes it, and every layout's pack paints at least 90% of it), kept with a reason, or owed with the step
-  that takes it out. A new campus fails there until its pieces are declared.
+  that takes it out. A new campus fails there until its pieces are declared. The phone map leaves a hidden piece out of
+  the club's building too (`bake-map-buildings.mjs` `hiddenPlates`), and the release pictures measure a building
+  without it (`visual-candidate.mjs`). A "plinth" wider than its house is a terrace's
+  sheet: Bro Hof's halfway courtyard was kept as a base until its blind look saw the ground through it (17 December).
 - `tools/gpu-pass.mjs` bakes
   prepared data and runs the GPU checks in one sitting (`--only <slugs>` for some courses);
   take pictures before it. Since 27 November each course's prepared data answers to its own

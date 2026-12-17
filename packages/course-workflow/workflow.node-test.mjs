@@ -947,3 +947,12 @@ test('native images must actually be visible inside a nonblank composite sheet',
   for(let y=25;y<185;y++)for(let x=35;x<255;x++)sheet.data.set([74,104,60,255],4*(y*330+x));
   assert.throws(()=>displayedPanelProof(sheet,native,rectangle),/native pixels differ/);
 });
+
+test('a small prop the map stands is seen in the pictures of what it stands by and takes no site view of its own', async () => {
+  const { cameraPlan } = await import('./visual-candidate.mjs');
+  const box = { boundsLocalRh2000: { min: [0, 0, 0], max: [10, 8, 10] }, groundAnchorRh2000M: 0 };
+  const facilities = ['castle', 'courtyard', 'flagpole-a', 'terrace-parasols', 'practice-green-flags', 'range-targets'].map(id => ({ id, ...box }));
+  const views = cameraPlan('g', [{ slug: 'g-main', holes: 1 }], facilities, facilities.map(f => ({ id: f.id })), {});
+  const sites = views.filter(v => v.id.includes('-site-')).map(v => v.id);
+  assert.deepEqual(sites, ['g-site-castle-detailed', 'g-site-castle-map', 'g-site-courtyard-detailed', 'g-site-courtyard-map']);
+});

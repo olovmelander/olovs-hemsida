@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "slug": "bro-hof-castle",
- "surfacesSha256": "61f44582a2f3192ee029aafe913a687d60d9d61fd23382af8384acfc0287904a",
+ "surfacesSha256": "26e0379c8e288876fa8f99b82faa12698b08a775a475ee5f5695f8d4a6fff63e",
  "terrainSha256": "f5a0fbd4dfa80f0227031e446a482557815c3e71c35c9511431d26f016c1de59",
  "line": {
   "slopePercent": 3,
@@ -118,10 +118,10 @@
    "tees": [
     "vit"
    ],
-   "cells": 54,
-   "slope": 9.1,
-   "offPlane": 0.15,
-   "aboveRim": 0.69
+   "cells": 60,
+   "slope": 3.6,
+   "offPlane": 0.12,
+   "aboveRim": 0.38
   },
   {
    "id": "castle-tee-18-1",

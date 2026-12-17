@@ -7,6 +7,7 @@ import { safePath, importClosure, digest as sha, hashObject as identity } from '
 export { sha, identity };
 import { loadGround } from './audit.mjs';
 import { courseSourceRevisions } from '../../tools/course-source-revision.mjs';
+import { hiddenPieces, materialName } from '../../tools/ground-plates.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 export function mapRendererRevision(root) {
@@ -63,7 +64,10 @@ export function readVectors(bytes) {
    from its own node in the model: those exporters wrote the course's frame and absolute RH2000 heights into the
    vertices, with no node transforms (the map's building bake holds the same), so the POSITION accessors' min and max
    under the node are its extent. A node that carries a transform is refused rather than measured wrongly. */
-export function measuredFacilityBounds(glb, nodeName) {
+/* A node's extent from its positions' declared min and max. `hidden` ("<node>|<material>", tools/ground-plates.mjs
+   hiddenPieces) leaves out the flat ground pieces its loader takes out, so the extent is the one the detailed course
+   draws: Bro Hof's halfway house stood in its courtyard's stone sheet, which reached 0.3 m lower than its walls. */
+export function measuredFacilityBounds(glb, nodeName, hidden = new Set()) {
   if (!glb || glb.readUInt32LE(0) !== 0x46546c67) throw Error('facility model is not a GLB');
   const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
   const start = (gltf.nodes ?? []).findIndex((n) => n.name === nodeName);
@@ -74,6 +78,7 @@ export function measuredFacilityBounds(glb, nodeName) {
     if (node.matrix || node.translation || node.rotation || node.scale)
       throw Error('facility node ' + node.name + ' carries a transform; its extent must be declared');
     for (const primitive of node.mesh === undefined ? [] : gltf.meshes[node.mesh].primitives) {
+      if (hidden.has(node.name + '|' + materialName(gltf.materials?.[primitive.material]?.name))) continue;
       const accessor = gltf.accessors[primitive.attributes.POSITION];
       if (!accessor?.min || !accessor?.max) throw Error('facility node ' + node.name + ' has positions without min and max');
       for (let k = 0; k < 3; k++) {
@@ -88,6 +93,9 @@ export function measuredFacilityBounds(glb, nodeName) {
 }
 
 export const siteViewName = name => String(name).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+/* A small prop a ground stands on its map (Bro Hof's flagpoles, parasols, practice flags, range targets) is seen in
+   the pictures of the building or green it stands by, and takes no site picture of its own. */
+export const SITE_PROP = /(^|-)(flagpoles?|parasols?|flags|targets)(-|$)/;
 
 export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) {
   const views = [];
@@ -112,7 +120,7 @@ export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) 
   const slug = routings[0].slug;
   const subjects = [];
   for (const f of facilities) {
-    if (!(
+    if (SITE_PROP.test(f.id) || !(
       mapBuildings.some((b) => b.id === f.id) ||
       f.sourceBuildingIds?.length ||
       f.id === 'clubhouse-terrace' ||
@@ -244,11 +252,17 @@ export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
   const facilityModel = facility ? bytes(facility.asset.url, facility.asset.sha256) : null;
   for (const ref of map?.sources ?? [])
     if (ref.path.startsWith('apps/golf/public/')) bytes(ref.path.slice(17), ref.sha256);
+  /* A facility with a piece its loader hides is framed and measured as drawn, without that piece. */
+  const hidden = facility ? hiddenPieces(ground, path.join(pub, facility.asset.url)) : [];
+  const hiddenKeys = new Set(hidden.map((piece) => piece.node + '|' + piece.material));
+  const hiddenIn = new Set(hidden.map((piece) => piece.facilityId));
   const views = cameraPlan(
     ground,
     routes,
     (facility?.facilities ?? []).map((f) =>
-      f.boundsLocalRh2000 || !f.nodeName ? f : { ...f, boundsLocalRh2000: measuredFacilityBounds(facilityModel, f.nodeName) ?? undefined }),
+      !f.nodeName ? f
+        : hiddenIn.has(f.id) ? { ...f, boundsLocalRh2000: measuredFacilityBounds(facilityModel, f.nodeName, hiddenKeys) ?? undefined }
+          : f.boundsLocalRh2000 ? f : { ...f, boundsLocalRh2000: measuredFacilityBounds(facilityModel, f.nodeName) ?? undefined }),
     mapPayload?.buildings ?? [],
     readVectors(packs[routes[0].slug]).scenery ?? {}
   );

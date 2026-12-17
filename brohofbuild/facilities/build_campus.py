@@ -1049,6 +1049,26 @@ TERRACE_UV = [(-14.6, -8.8), (-14.6, -12.4), (-19.9, -12.4), (-19.9, -19.2), (-1
 HALF_AXIS = math.atan2(2.0, 10.4)
 _circle = lambda c, r, n=24: [(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
 
+# The phone map draws these from their own faces (tools/bake-map-buildings.mjs), as Johannesberg's and Tjusta's are:
+# its roof-height grid turned the castle's cupola into a crystal spike, the pavilion into a solid drum and the
+# halfway house's walls into floating stair-stepped fragments (Bro Hof's blind look of 17 December 2026). Pieces
+# under mapDetailLeast metres (windows, frames) are left out, as the map's other houses draw none; a roof on posts
+# (the pavilion), the garden walls and the gate keep every piece, or they would float or vanish. Only the castle
+# leaves pieces out, under 2.5 m: its cupola's lantern posts are 2.5-3 m, and at 3 m the cap stood in the air over the
+# dome; at 3 m the terrace's balustrade was a sawtooth and both halfway houses lost their lanterns (the second look).
+# The site's other pieces stand on the map too, as nothing on the ground is left off it: the forecourt's fountain and
+# hedges, the halfway garden's hedge, the eight flagpoles, the parasols and the practice and range flags. The range's
+# mats and turf strip lie on the ground, which the pack already paints. The practice flags and the range targets are
+# each one model spread over the ground: the map bakes them piece by piece (mapPieces, metres between pieces of one
+# group), or its relief lifted every flag's top with the highest green and stretched the poles (the third look).
+MAP_OPTIONS = {
+    'castle': dict(mapSourceMesh=True, mapDetailLeast=2.5),
+    **{site: dict(mapSourceMesh=True) for site in (
+        'castle-terrace', 'pavilion', 'halfway-stadium', 'halfway-stadium-walls', 'halfway-castle', 'halfway-castle-garden',
+        'courtyard', 'avenue-gate', *[f'flagpole-{letter}' for letter in 'abcdefgh'], 'terrace-parasols')},
+    **{site: dict(mapSourceMesh=True, mapPieces=1) for site in ('practice-green-flags', 'range-targets')},
+}
+
 FACILITIES = [
     dict(id='castle', node='BroHof-Castle', build=castle, sources=['w319035128'], anchor=(648640.5, 6598178.5), footprint=_world(CASTLE, AXIS, CASTLE_UV),
          evidence=dict(levels='Laserdata Skog 2020-11-06: courtyard 13.7, eaves 24.3, mansard break 27.9, ridge 29, wings 19.5, dome top 38.9', facade='Wikimedia Commons Bro Hof Slott Entre.jpg (CC BY-SA 4.0, reference only), north side; the south side repeats it')),
@@ -1126,7 +1146,8 @@ def main():
                             groundAnchorLocal=[round(spec['anchor'][0] - ORIGIN[0], 2), round(ORIGIN[1] - spec['anchor'][1], 2)],
                             groundAnchorRh2000M=round(ground(*spec['anchor']), 2), placement='absolute-rh2000',
                             boundsLocalRh2000=dict(min=[round(lo[0], 3), round(lo[2], 3), round(-hi[1], 3)], max=[round(hi[0], 3), round(hi[2], 3), round(-lo[1], 3)]),
-                            excludeVegetation=not spec.get('plants', False), triangles=tris, evidence=spec['evidence']))
+                            excludeVegetation=not spec.get('plants', False), triangles=tris, evidence=spec['evidence'],
+                            **MAP_OPTIONS.get(spec['id'], {})))
         print(spec['id'], 'triangles', tris)
     glb = args.out / 'facilities.glb'
     win = bpy.context.window_manager.windows[0] if bpy.context.window_manager.windows else None

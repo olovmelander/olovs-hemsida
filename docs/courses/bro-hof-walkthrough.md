@@ -19,27 +19,31 @@ build's own records, and a test fails when they fall behind. Everything else is 
 | Greens, tee decks, fairways, bunkers | 18, 84, 18, 62 | 18, 71, 20, 48 |
 | Waste areas | none | 10, with 40 grass islands |
 | Tee marks against the card | 90 marks, median 0.0 m, 89 within 5 m, worst 8.8 m (hole 9, rod) | 72 marks, median 0.1 m, 63 within 5 m, worst 14.3 m (hole 18, gul) |
-| Outlines looked at ring by ring | 2026-11-25: 182 rings, 7 redrawn | 2026-11-25: 167 rings, 8 redrawn |
-| A second, blind look at them | 2026-11-25: 0 doubts, 0 stand, 0 kept as faults; 1 it could not judge | 2026-11-25: 9 doubts, 6 stand, 3 kept as faults; 11 it could not judge |
+| Outlines looked at ring by ring | 2026-12-17: 182 rings, 7 redrawn | 2026-12-17: 167 rings, 1 redrawn |
+| A second, blind look at them | 2026-12-17: 0 doubts, 0 stand, 0 kept as faults; 6 it could not judge | 2026-12-17: 11 doubts, 4 stand, 7 kept as faults; 8 it could not judge |
 | Tee decks on level ground in the terrain | 78 of 84 measured | 58 of 70 measured |
 | Posters, prepared data, scorecard | 5, 4 of 4, yes | 5, 4 of 4, yes |
 
-- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2010-11-06 to 2025-06-14, photo 2025-06-14, laser 2021-03-23), 44 lakes and ponds, 48 creeks and ditches, 8 bridges, water edges: 2 stone and 4 boulders. Generation `a78474a435dd`.
+- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2010-11-06 to 2025-06-14, photo 2025-06-14, laser 2021-03-23), 44 lakes and ponds, 48 creeks and ditches, 9 bridges, water edges: 2 stone and 4 boulders. Generation `6779f0be5208`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Stadium 2 (1 bunker without a bowl in the terrain); Castle 7 (4 bunkers built or reshaped since the 2021-04-16 photo, 1 bunker without a bowl in the terrain, 4 decks not on level ground); Castle 16 (2 bunkers built or reshaped since the 2021-04-16 photo); Castle 17 (1 bunker built or reshaped since the 2021-04-16 photo). Tee decks only: Stadium 5 (1), Stadium 9 (1), Stadium 10 (2), Stadium 17 (1), Stadium 18 (1), Castle 1 (1), Castle 2 (1), Castle 5 (1), Castle 6 (1), Castle 10 (1), Castle 11 (1), Castle 18 (2). A deck that is not level is newer than the terrain or off its deck; both photo years say which. The older photo cannot say for 4 bunkers in shade.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 120 bunkers and waste areas: 3 of them hold little sand or have sand outside their line, and 20 areas of bright sand are not in the model, 9 of those on nothing the map holds. Each has a verdict; 1 is kept as a fault.
-- **Trees:** individual placement review (review-2026-11-24). Ground a78474a435dd has 17,697 tree records (15,199 placed one by one) and 41,730 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground 7f773bf1ddb4. r1, 166 unseen crowns, precision 0.784, recall 0.807. The 90% gate is **missed**; 2,076 doubtful trees held back. [Review](../../geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/README.md).
+- **Trees:** individual placement review (review-2026-11-24). Ground 6779f0be5208 has 17,697 tree records (15,199 placed one by one) and 41,729 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground 7f773bf1ddb4. r1, 166 unseen crowns, precision 0.784, recall 0.807. The 90% gate is **missed**. Owner exception dated 2026-12-17; 2,076 doubtful trees held back. [Review](../../geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/README.md).
 - **Buildings:** 467 mapped, 459 with a roof colour measured on the photo; an authored campus of 22 parts (castle, castle-terrace, pavilion, halfway-stadium, halfway-stadium-walls, halfway-castle, halfway-castle-garden, courtyard, avenue-gate, flagpole-a, flagpole-b, flagpole-c, flagpole-d, flagpole-e, flagpole-f, flagpole-g, flagpole-h, terrace-parasols, practice-green-flags, range-mat-line, range-grass-tee, range-targets), 27,087 triangles; 26 golf carts in 3 rows.
-- **Quality gate:** 18 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: w1110441172 × w1110441161 at 649315.2,6599396: unresolved: OSM tags the path bridge=yes. The 2025 canopy hides part of the span and the 2021 opening is in deep shadow. Obtain a ground photo or closer source before accepting a deck or an open bank. (error); bridge-stadium-13-east-path: observed deck missing from layer decisions (error); bro-hof-castle: r5620921: compiled wood lost or moved one of its 1 source islands (error); bro-hof-castle: r9343942: compiled farmland lost or moved one of its 2 source islands (error); bro-hof-castle: r9343943: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-castle: r10844537: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-castle: r13625797: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-castle: r21271402: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-castle: r21468342: compiled wood lost or moved one of its 1 source islands (error); bro-hof-castle: bridge-stadium-13-east-path: observed deck missing or misplaced in detailed draw input (error); bro-hof-stadium: r5620921: compiled wood lost or moved one of its 1 source islands (error); bro-hof-stadium: r9343942: compiled farmland lost or moved one of its 2 source islands (error); bro-hof-stadium: r9343943: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-stadium: r10844537: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-stadium: r13625797: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-stadium: r21271402: compiled farmland lost or moved one of its 1 source islands (error); bro-hof-stadium: r21468342: compiled wood lost or moved one of its 1 source islands (error); bro-hof-stadium: bridge-stadium-13-east-path: observed deck missing or misplaced in detailed draw input (error).
-- **Release:** blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again).
-- **Historical owner acceptance:** on the owner's acceptance of 2026-11-27, with 4 items open:
+- **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
+- **Release:** admitted on the blind review of 2026-12-17.
+- **Historical owner acceptance:** on the owner's acceptance of 2026-12-17, with 4 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Bro Hof. The frame is the 1 m national terrain and the 0.16 m orthophoto, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
   - `release-review`: The 14-gate release review does not exist: no phone timings, no per-hole review by a person, no offline or rollback rehearsal on this candidate.
-  - `surface-intake-pending`: All 36 holes were traced on the 2025 orthophoto and looked through hole by hole by the agent on 24 November (paired overlays); the owner has not reviewed the outlines.
+  - `surface-intake-pending`: All 36 holes were traced on the 2025 orthophoto on 24 November and traced again with the current tracer on 17 December; every moved ring was looked at by the agent and blind by the ring reviewer, whose doubts were answered. The owner has not reviewed the outlines.
 - **Faults the second look and the sand audit found, kept until they can be put right:**
-  - `castle-tee-11-1`: The terrain has a flat deck 5 by 13 m at 23.5 m under the western two thirds of the ring (E 648716-648721, N 6598936-6598948). The OSM ring is 8 m wide and hangs 2-3 m over the east bank (9% slope inside it). To redraw as a laser platform at the next trace.
   - `castle-tee-18-3`: Right: the blue deck mown in June 2025 lies 8 m to the east, on ground that is water in the terrain (the pond corner was filled after it was flown). The ring was drawn on the level strip beside it (1.0% slope). Right again when the terrain is renewed.
   - `castle-tee-18-2`: Right: the yellow deck mown in June 2025 lies about 12 m to the north-east. The pond corner was filled after the terrain was flown, so that ground is water in the model, and the ring was drawn on the level ground beside it (1.1% slope). Right again when the terrain is renewed.
+  - `castle-tee-11-2`: A spare deck no card colour uses, so no tee mark stands on it: OpenStreetMap's sketch at the edge of crown shade, too small for the laser to measure (deck-ground.json tooSmall), and the photos show no edge. It changes no shot; a ground photo or someone who has stood there would settle whether it is there at all.
+  - `castle-waste-sand-06-1`: Two small loops take in grey-white stone and scrub beside the sand: one round a stone heap at the north-east (E 649851-649858, N 6599064-6599073) and one on the west at mid-length (E 649822-649828, N 6598965-6598985), some 120 m2 together, drawn as waste sand. The sand decisions can only keep or add a piece; a cut, or the rock trace drawing the stones once it passes at Bro Hof, puts it right.
+  - `castle-waste-sand-09-1`: At the south-east end small loops of the line take in part of a bank of white broken stone (E 649550-649558, N 6598913-6598936), a few tens of m2 drawn as waste sand. The sand decisions can only keep or add a piece; a cut, or the rock trace drawing the stones once it passes at Bro Hof, puts it right.
+  - `castle-waste-sand-15-1`: The June 2025 photo shows dark brown bare ground here, not tan sand (0% by the tracer's measure); it lies in shade on the 2021 photo. Drawn by hand on 24 November as a waste area, and the club's drawing does not settle it. Needs someone who has seen the hole to say what it is.
+  - `castle-waste-sand-16-1`: On the west side a third of the way down, a loop takes in grey-white stone and scrub beside the sand (E 648440-648447, N 6598345-6598375), some 80 m2 drawn as waste sand. The sand decisions can only keep or add a piece; a cut, or the rock trace drawing the stones once it passes at Bro Hof, puts it right.
   - `castle-waste-sand-15-1`: The June 2025 photo shows dark brown bare ground here, not tan sand (0% by the tracer's measure); it lies in shade on the 2021 photo. Drawn by hand on 24 November as a waste area, and the club's drawing does not settle it. Needs someone who has seen the hole to say what it is.
 <!-- /generated:summary -->
 
@@ -66,9 +70,11 @@ build's own records, and a test fails when they fall behind. Everything else is 
     the unused deck). Castle 7 was rebuilt between the two photos, its four bunkers with it: the red deck now
     reaches 4 m further south than the terrain's platform, and the upper decks follow the 2025 mowing. They are
     drawn on the older ground.
-  - **One is off its deck:** Castle 11 white. Hole 11 was not rebuilt; the terrain has a level platform of 6 by
-    10 m under the ring's west side, and the OpenStreetMap outline is 8 m wide and hangs 2-3 m over the east
-    bank. It wants one decision changed to the laser platform, and a trace.
+  - **One was off its deck:** Castle 11 white. Hole 11 was not rebuilt; the terrain has a level platform under
+    the ring's west side, and the OpenStreetMap outline hung 2-3 m over the east bank (9.1% slope). On
+    17 December it was redrawn on that platform (`deck-ground.mjs --platform`: 7.5 by 12 m at 23.5 m) and kept as
+    drawn, since crowns hide it on both photos: it moved 3.4 m west at the same size and slopes 3.6%. The
+    tracer's own platform reading there was a 38 m² boot shape, half the deck.
   - **Two are not settled:** Castle 7 white is a 5 m circle drawn by eye on bare ground 122 m from the green,
     where the card says 128 m and neither photo shows a deck; Castle 18 white is on a slope with level ground
     5 m south of it, and the 2021 photo is in shade. Both want someone who has stood on the tee.
@@ -85,9 +91,38 @@ build's own records, and a test fails when they fall behind. Everything else is 
 - **Two red tees are far from their card length** (Castle 6, +13.8 m, and Castle 10, +11.6 m). The photo shows no
   deck where the card puts them; the marks stay on the decks that exist.
 - **Bare rock and bare ground are not drawn.** The sand audit named them: about 900 m2 of bedrock and shore
-  stones beside Stadium 8's back tee, 1,200 m2 of bare works ground in the wood by Castle 13's tee, the gravel yard
-  of the maintenance buildings (not mapped as hard ground), and a shed north-west of Castle 14 that is not in the
-  building map. The model draws rough or forest floor there.
+  stones beside Stadium 8's back tee, 1,200 m2 of bare works ground in the wood by Castle 13's tee, and a shed
+  north-west of Castle 14 that is not in the building map. The model draws rough or forest floor there. The rock
+  trace was run on 17 December and not published: its blind look doubted 69 of 106 sheets, and the boulder edgings
+  round the ponds were missed. The reasons are in
+  [the rock tracing](../rock-tracing-2026-12-14.md#bro-hof-17-december-put-off).
+- **The hard ground round the club is traced (17 December)** from the June 2025 photo and the laser: the club's car
+  park west of the castle and its rows, the staff yard by the red building, the castle forecourt, the greenkeepers'
+  yard, the two halfway houses' yards and the ways from them, 29,600 m² in 66 pieces, 17,700 m² asphalt and
+  12,000 m² gravel by their own tone. The greenkeepers' yard, between the long red-tiled workshop and the grey
+  machine shed, is the club's but not in its campus record, so it is a decided zone; its sand and topdressing heaps
+  stay out by their warmth. Eight spots the trace took for paving are decided not hard: a brush heap west of the
+  range, the pond's boulder edging by Stadium 11's green, the creek's banks at the cart bridge on Castle 5, a stone
+  store beside the path north of it, a shelter roof built since 2021 south of the car park and a strip of tan rough
+  at the wood's edge south-east of the castle. The bays at both halfway houses are decided car parks. Bro church's
+  car park north of the estate and the private houses on the public road are not the club's and are left out. Left
+  as faults after both looks: about 15 m of the gravel path from the paths' crossing to the yard north of the red
+  building, and a few metres of paving east of the north halfway house, lie under crowns the laser counts as cover
+  and show as grass; two tree-lined walks (south-east of the castle, and the pale gravel avenue north of the creek)
+  and the Stadium halfway yard read in short pieces of both materials, or only as their way's line, where crowns or
+  the paths' own corridors cut them; a 7 m gap in the greenkeepers' yard where the 2020-21 laser saw something
+  standing; a works yard of the building site, south of the gravel road below the range's mats, dug ground drawn
+  as asphalt; a red-brown band, mulch or red chippings, along about 40 m of the forecourt's rim, taken in with the
+  asphalt; and two mapped ways outside the club that the map has 10-15 m off the tracks the photo shows (north-west
+  of the estate, and by the stone heap south-west of the Castle's halfway house).
+- **Thirty-five fairway pieces have no measured reference edge.** The fairway-edge check wants dated stations on
+  each piece's mown edge, or a recorded reason why the photo cannot show one; Bro Hof has them for three pieces.
+  Every fairway passed both looks on 17 December, so this check is left failing, as it was since it came in on
+  6 December, and the rebuild runs on from the step after it.
+- **Two creek crossings were answered on 17 December.** The footbridge on the path 97 m east of Stadium 13's line,
+  seen on both photos, is now drawn (9.6 by 2.3 m, timber). The path crossing in the wood north of Castle 5, which
+  OpenStreetMap calls a bridge, is an embankment over a pipe: the laser's ground runs unbroken across it, 3 m above
+  the creek's bed on both sides.
 - **Castle 15's "waste area" may not be sand.** It was drawn by hand on 24 November; the June 2025 photo shows
   dark brown bare ground beside the green, and the audit measures no sand in it. Someone who has seen the hole
   has to say.
@@ -115,17 +150,23 @@ build's own records, and a test fails when they fall behind. Everything else is 
 - **The rest of the grounds' furniture (27 November) is placed from the photos, not surveyed:** the range's distance
   boards give metres from the middle of the mat line, not the club's own figures, and its flags' colours, the practice
   greens' and the putting course's cups and the bags in the bays are invented.
-- **Two flat slabs stand in the pond between Stadium 14's green and 15's tees** (about E 649160-649235,
-  N 6598335-6598380), with straight edges. Mälaren's stair-stepped shore beside it was the reach's coarse lattice and
-  is fixed (27 November); these are not. The laser has the pond as one plate at 0.83 m and its water stands at 0.91 m,
-  but the carved bed rises to a dead-flat 0.00 m inside it. `?waterreach=0` removes them, so the pond's own reach carve
-  makes them. The pond also lies inside Mälaren's 8 m flat-water component (level 1.06 m), so two carves may overlap
-  there. Next step: read the bed field at a slab (the carve's refined and broad depths), with the prepared water off.
-  A third stands in the north-west corner of the pond on Stadium 7 (`lm-water-659_64-28`) beside the footbridge, seen
-  from above on Stadium 7 and Castle 4 by the blind look of 27 November; `?waterreach=0` removes it too.
+- **The flat slabs in the ponds are gone (17 December).** Two stood in the pond between Stadium 14's green and 15's
+  tees and a third in the north-west corner of the pond on Stadium 7, beside the footbridge, each with straight edges.
+  Each was one pond's reach lattice holding the next pond's water as its own dry bank, so that water was never
+  carved and the laser's surface showed a few centimetres under the sheet. A lattice that says dry now gives way to
+  one that holds the sample as water (`?reachoverlap=0` is the before), with three more rules for where lakes meet:
+  [where lakes meet](../visual-water-meeting-2026-12-17.md). The release pictures of 17 December show all three ponds
+  clean from above.
 - **What grows on the islands is not mapped.** They are drawn as rough with the laser's trees. Three small ones in
   Mälaren (156, 36 and 2 m2; the largest at E 650263 N 6597235) lie at or below the water's level in the laser and are
   drawn as land at the waterline; they may be reed beds.
+- **Mälaren's far shores keep a dry beach where the photos show open water.** About 14,300 m² along the lake's
+  shores, all but 1,645 m² more than 200 m from a hole: the laser flew over standing reed in November 2020 and the
+  terrain was built on its returns, 0.3-1.4 m over the water, while April 2021 and June 2025 both show open water.
+  The water's outline follows the laser's bank there. The blind look of 17 December doubted it on five shore tiles
+  and could not tell on two more; it is recorded as this fault.
+  Drawing that water needs the outline and a deeper bed carve together; measured and left for that change
+  ([the water tracing](../water-tracing-2026-12-05.md#what-the-looks-found-that-no-rule-yet-does)).
 - **The mown banks are judged by eye, one water at a time,** on the 2025-06-14 photo
   ([the record](../../brohofbuild/mapping/reed-bank-decisions.json)). Four ponds are mown only in part (by Stadium
   13-14; by Stadium 2, 3 and 7; on Stadium 15; north of Stadium 6), and the line between their mown stretch and their
@@ -135,9 +176,10 @@ build's own records, and a test fails when they fall behind. Everything else is 
   ground's height (land more than 0.3 m above the water is not water). No island is near play.
 - **From the blind looks of 27 November after the mown banks** (kept as faults in `visual-review.json`): the sun's
   glitter on the water reads as static in Lätt 3D at the hole view's zoom (Castle 17, Stadium 9 and 15;
-  `map-gl.mjs`); and the reach's slab in the pond on Stadium 7 (above). The first of the two looks also saw, from
-  above on Stadium 4 and 14, a broad pale blotch on the lakes on the sun's side: the sun's glint drawn as one lit
-  sheet, since the dabs' window is wider than the ripples' tilt. Since 30 November it is a field of sparkles
+  `map-gl.mjs`); and the reach's slab in the pond on Stadium 7 (gone since 17 December, above). The first of the two
+  looks also saw, from above on Stadium 4 and 14, a broad pale blotch on the lakes on the sun's side: the sun's glint
+  drawn as one lit sheet, since the dabs' window is wider than the ripples' tilt. Since 30 November it is a field of
+  sparkles
   (`water-road.mjs` `glintAbove`, `?glintabove=0`), and no reed stands in sand (`?reedsand=0`; none did on any course
   that day). The blind look of 30 November after that doubted neither, and kept one new fault: on Castle 1 Lätt 3D's
   hole view frames the line, not the fairway's width at the dogleg, so from about 200 to 300 m the fairway's left
@@ -145,6 +187,77 @@ build's own records, and a test fails when they fall behind. Everything else is 
   every hazard pill whose middle is on the screen is shown whole, and a bunker's takes the side of its sand that fits
   (`map-overlay.mjs`); and the map draws the islands a lake holds as land (`map-course.mjs` `islands`, holes in the
   lake's path in `map-paint.mjs`; `?waterislands=0` draws them under the water, as in the detailed course).
+- **From the blind look of 17 December** (the first with the club's own close views). Put right the same day: the
+  phone map now draws the castle, its terrace, the pavilion, both halfway houses, the garden walls and the avenue's
+  gate from their own model faces, as Johannesberg's and Tjusta's are (`MAP_OPTIONS` in
+  `brohofbuild/facilities/build_campus.py`; its stepped stand-ins made a crystal spike of the cupola, a drum of the
+  pavilion and floating fragments of the walls), and the Stadium halfway house's courtyard is the course's gravel in
+  both modes: the model laid it as one flat stone sheet at 6.56 m over ground the laser measures about 6.3 m and
+  uneven, so the ground showed through in white patches (`bro-hof-ground-plates.mjs`; `tools/ground-plates.json` had
+  called it the house's base). After the second look the same day: the map stands the rest of the site too (the
+  forecourt's fountain in its clipped ring, the Castle halfway house's garden hedge, the eight flagpoles, the
+  terrace's parasols, the practice flags and the range's targets); only the castle leaves out pieces under 2.5 m,
+  since at 3 m the terrace's balusters went, leaving its rail a sawtooth, and the halfway houses lost their roof
+  lanterns; and the castle forecourt's brown border strip at its hedge's foot is not hard ground
+  (`hard-ground-decisions.json`), where the trace had laid slivers of asphalt round the gravel. Those small props
+  are seen in the pictures of what they stand by and take no release picture of their own (`SITE_PROP` in
+  `visual-candidate.mjs`). After the third look: the phone map lifts an open model as one rigid floor to the highest
+  ground under it, so the practice flags (one model over ten greens) and the range targets stood on poles several
+  metres tall; they are baked piece by piece now, each on its own ground (`mapPieces` in `build_campus.py`,
+  `pieceGroups` in `tools/bake-map-buildings.mjs`). Kept as faults, each of which changes the accepted course or what
+  every course shares, and so waits for its own round (each with the step that settles it in
+  `course-workflows/bro-hof/visual-dispositions.json`):
+  - **Two trees stand where the pavilion was built.** The laser of 2020 measured a 4.7 m and a 13.5 m crown at the
+    pavilion's path and beside it (tree-bro-hof-016741 and -012188); the June 2025 photo shows the path and open grass
+    there. The next tree round decides them absent, as round r1c did the putting course's.
+  - **The four short-game target greens are hand-clicked outlines** of 7-9 corners (24 November), drawn with straight
+    edges in both modes. Retrace them from the photo. Their pins' poles, modelled at 2.4 cm, are under a pixel 30 m
+    away, so the flags seem to float.
+  - **The range's two winding target fairways** (traced from the 2025 photo, mown lighter than its field) are drawn on
+    the phone map, darker than the photo has them, and not at all in the detailed course.
+  - **In winter the frozen lakes are grey and flat**, not snowed as the land is, and the causeway to Stadium 17's
+    island breaks into white shards where the ice covers it.
+  - **Castle 6's green bunker** (3.8 m off the green's front-left edge) is drawn in both modes, but the crowns of the
+    measured wood beside the green stand over it, where the 2025 photo has it in the open; the next tree round
+    checks those crowns.
+  - **On the phone map:** the castle park's tallest trees stretch when seen steeply from above; the roofs' seams run
+    along the world's axes, so they cross a turned roof as stripes (`map-gl.mjs`, shared); Castle 5 and 10 show a
+    field's straight tan edge against the meadow, Castle 15's two fairway bunkers are dark grey, Castle 18's back
+    tee marker stands on rough without its deck, Stadium 15 shows small pieces of water on land, and Stadium 11's
+    stone edging is not drawn (none measured yet).
+  - **Creeks are traced as outlines at one level each** (the ortho-creek rings, the same as on main), so where a
+    creek's bed rises the detailed course draws grass and only its low reaches show as pools (Stadium 5, 12 and 13,
+    the Castle halfway house), while the map paints the whole outline. A creek needs a surface that falls along it,
+    as the ditches' rule gives (`stream-water.mjs`): a change every course shares.
+  - **Not drawn:** the rock beside play (its trace was put off: one dry leaf-on summer and a spring photo taken
+    mid-construction), the planted shrub beds (no layer maps them), the paved path along Castle 14's left bunker and
+    the lower path south of Stadium 17's tees (neither is in OpenStreetMap, whose own way w1225887814 crosses
+    Stadium 17's long tee box, as on main). The woods are round r1's (precision 0.784, recall 0.807), so groves and
+    the scrub along the creeks are thinner than the photo.
+  - **In the detailed course:** the green's collar runs under the water's edge at Stadium 10 and Castle 17; the
+    waterline beside Stadium 7's fairway and Castle 4's waste bunker's edge are saw-toothed; the wood's floor ends in
+    the land cover's straight forest outline past the trees on Stadium 6 and 14; Castle 13's bunker reads flat. Far
+    off (150-400 m) the birches' white trunks and the pines' orange boles stand out as cones and pillars under small
+    impostor crowns: the shared catalogue's, reviewed on Tjusta.
+  - **The two modes paint the houses' walls differently.** The phone map takes a wall colour from its own five-colour
+    list by the house's place in the pack (`map-houses.mjs` `WALLS`), the detailed course from the house kit's palette
+    by type and seed, and the walls a ground states (`houseKitBuildings`) reach only the detailed course. So the
+    farmhouse east of Castle 1's green is pale on the map and yellow in the detailed course, and the castle's two
+    courtyard wings, stated pale, are red on the map. Every ground has it; the fix is the map's, shared, and is
+    reviewed on Tjusta.
+  - **The ditch north of the Castle halfway house** (OSM stream w1110441161, drawn in its cut channel) is a flat blue
+    beside the traced creek's rippled water.
+  - **The release camera for the practice green by the first tee stands inside a pine**, so that picture shows
+    needles only, and the Castle halfway house's garden is framed past the house's roof.
+  - **In the club model:** the castle's bull's-eye dormers read as dark open wedges from below and under snow (not yet
+    measured whether their fronts are open), and the practice flags' poles (1.8 and 2.4 cm) are under a pixel in the
+    site pictures, so the flags seem to float. The forecourt's paths end square on the gravel in asphalt.
+  - **Not yet measured:** the brown ring and the spot in Stadium 7's south lobe (the laser's ground above the lake's
+    level), the black post in the water left of Stadium 17's island green, Stadium 18's stone wall standing back from
+    the water with a hook and a stub at its ends, the saw-toothed edges of Castle 4, 13, 14, 15 and 16's waste areas,
+    the phone map's saw-toothed shore at Stadium 16 and Castle 17, the mown slivers by Castle 13's green, the panel
+    array east of Castle 1 (a roof or the ground), Castle 9's creek under the trees and Castle 11's two rear tees under
+    the canopy.
 - **Never looked at:** a real phone; the game (Spela) on either course; storm, mist, the blue hour and autumn by eye;
   low quality beyond a clean start.
 
@@ -198,7 +311,7 @@ an empty cell is no promise that the hole is right.
 | 8 | Sandstranden | 4 | 15 | 351 m | 4 | 2 | waste | 1.0 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=8&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=8&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=8&karta=1) |
 | 9 | Bäcken före green | 5 | 3 | 496 m | 4 | 4 | water, waste | 1.9 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=9&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=9&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=9&karta=1) |
 | 10 | Stora sanden | 5 | 4 | 545 m | 5 | 2 | waste | 11.6 m | rod tee +11.6 m against the card; rod deck not on level ground in the terrain (7.5% slope) | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=10&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=10&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=10&karta=1) |
-| 11 | Långsmala greenen | 3 | 16 | 166 m | 5 | 0 |  | 0.1 m | vit deck not on level ground in the terrain (9.1% slope, 0.15 m off a plane); second look: `castle-tee-11-1` is a fault | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=11&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=11&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=11&karta=1) |
+| 11 | Långsmala greenen | 3 | 16 | 166 m | 5 | 0 |  | 0.1 m | vit deck not on level ground in the terrain (3.6% slope, 0.12 m off a plane); second look: `castle-tee-11-2` is a fault | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=11&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=11&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=11&karta=1) |
 | 12 | Västerut i skogen | 3 | 18 | 144 m | 3 | 2 |  | 0.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=12&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=12&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=12&karta=1) |
 | 13 | Upp till hörnet | 5 | 6 | 471 m | 4 | 0 |  | 0.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=13&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=13&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=13&karta=1) |
 | 14 | Två sandmarker | 4 | 14 | 297 m | 4 | 2 | waste | 2.1 m |  | [tee](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=14&vy=tee) · [green](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=14&vy=green) · [map](https://banvy.olovmelander.workers.dev/?bana=bro-hof-castle&hal=14&karta=1) |

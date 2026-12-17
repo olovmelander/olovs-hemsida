@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "groundId": "bro-hof",
+  "frame": "EPSG:3006",
+  "note": "Bro Hof's judgement on its hard ground round the club, read off the 2025-06-14 photo (tools/hard-ground-trace.mjs). Coordinates are EPSG:3006.",
+  "zone": [
+    {
+      "id": "greenkeepers-yard",
+      "ring": [
+        [
+          648592,
+          6598535
+        ],
+        [
+          648592,
+          6598615
+        ],
+        [
+          648625,
+          6598620
+        ],
+        [
+          648636,
+          6598660
+        ],
+        [
+          648660,
+          6598660
+        ],
+        [
+          648675,
+          6598630
+        ],
+        [
+          648700,
+          6598600
+        ],
+        [
+          648712,
+          6598580
+        ],
+        [
+          648700,
+          6598560
+        ],
+        [
+          648660,
+          6598530
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The course's greenkeeping yard west of the estate road, between the long red-tiled workshop and the big grey machine shed: a paved and gravel yard with the course's machines, sand and topdressing heaps, a white store tent and the staff's cars, on both the 2025 and the 2021 photo. It is the club's ground, but its buildings are not in the campus record, so the trace never looked there; the blind look of 17 December doubted the empty yard."
+    }
+  ],
+  "notHard": [
+    {
+      "id": "brush-heap-castle-2",
+      "ring": [
+        [
+          648393,
+          6598428
+        ],
+        [
+          648393,
+          6598445.5
+        ],
+        [
+          648404,
+          6598446.5
+        ],
+        [
+          648409.5,
+          6598440.5
+        ],
+        [
+          648412.5,
+          6598433
+        ],
+        [
+          648407,
+          6598427.5
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "A heap of bleached brush and spoil in the rough west of the range, pale in the 2025 photo, with weeds through it; in April 2021 the same spot was bare construction ground. It is no yard and no way: the trace read its pale top as asphalt."
+    },
+    {
+      "id": "stadium-11-pond-edging",
+      "ring": [
+        [
+          649206,
+          6598467
+        ],
+        [
+          649210,
+          6598470.8
+        ],
+        [
+          649216,
+          6598470.3
+        ],
+        [
+          649221,
+          6598466.2
+        ],
+        [
+          649223.8,
+          6598460
+        ],
+        [
+          649223.8,
+          6598454
+        ],
+        [
+          649219.4,
+          6598454
+        ],
+        [
+          649218,
+          6598460
+        ],
+        [
+          649212,
+          6598465
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The white boulder edging on the pond bank by Stadium 11's green, beside its greenside bunker: stones set along the water in both the 2025 and the 2021 photo. It is the pond's rim, not paving; the trace read the pale stones as asphalt."
+    },
+    {
+      "id": "creek-banks-north-of-bridge",
+      "ring": [
+        [
+          649296,
+          6599224.6
+        ],
+        [
+          649300,
+          6599222.6
+        ],
+        [
+          649309,
+          6599223
+        ],
+        [
+          649312,
+          6599236
+        ],
+        [
+          649319,
+          6599241
+        ],
+        [
+          649320,
+          6599259
+        ],
+        [
+          649312,
+          6599260
+        ],
+        [
+          649306,
+          6599250
+        ],
+        [
+          649303,
+          6599238
+        ],
+        [
+          649296,
+          6599234
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The stony banks of the creek north-east of the cart-path bridge, up to the footbridge, bare where the water is low: dark stones and silt in both photos, never paving. The trace read the banks as asphalt beside the path."
+    },
+    {
+      "id": "creek-bank-west-of-bridge",
+      "ring": [
+        [
+          649286.5,
+          6599231.3
+        ],
+        [
+          649289,
+          6599230.3
+        ],
+        [
+          649292,
+          6599227.5
+        ],
+        [
+          649294.6,
+          6599226.1
+        ],
+        [
+          649295,
+          6599231
+        ],
+        [
+          649291,
+          6599234
+        ],
+        [
+          649287,
+          6599234
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The creek bank on the north side of the cart-path bridge, at its west end: the bank of the creek, not the path, which the trace widened over the bank there. The ring keeps clear of the path itself."
+    },
+    {
+      "id": "creek-bank-south-of-bridge",
+      "ring": [
+        [
+          649290,
+          6599222.4
+        ],
+        [
+          649292,
+          6599222.7
+        ],
+        [
+          649294,
+          6599221.2
+        ],
+        [
+          649296,
+          6599219.8
+        ],
+        [
+          649298.5,
+          6599218.1
+        ],
+        [
+          649297,
+          6599215.3
+        ],
+        [
+          649292,
+          6599216.8
+        ],
+        [
+          649289,
+          6599219.4
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The creek bank on the south side of the cart-path bridge, at its east end: the bank of the creek, not the path, which the trace widened over the bank there. The ring keeps clear of the path itself."
+    },
+    {
+      "id": "stone-laydown-by-path",
+      "ring": [
+        [
+          649236.5,
+          6599150
+        ],
+        [
+          649239,
+          6599154.5
+        ],
+        [
+          649240,
+          6599156
+        ],
+        [
+          649242,
+          6599157.2
+        ],
+        [
+          649245,
+          6599157.8
+        ],
+        [
+          649248,
+          6599157
+        ],
+        [
+          649248,
+          6599149
+        ],
+        [
+          649240,
+          6599148
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "A laydown of stone blocks and rubble beside the cart path north of the creek, stacked in both photos: the trace took a small spur of it into the path's corridor. It is a store of stones in the rough, not a way."
+    },
+    {
+      "id": "shelter-roof-by-putting-green",
+      "ring": [
+        [
+          648469.3,
+          6598185.3
+        ],
+        [
+          648469.3,
+          6598190.4
+        ],
+        [
+          648478.2,
+          6598190.4
+        ],
+        [
+          648478.2,
+          6598185.3
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The east half of the small two-part shelter west of the paths' junction south of the car park: a pale flat roof built since April 2021, in neither the footprint map nor the laser, so the trace read it as paving. The blind look of 17 December doubted it."
+    },
+    {
+      "id": "tan-strip-at-wood-edge",
+      "ring": [
+        [
+          648660,
+          6598003
+        ],
+        [
+          648672,
+          6598003
+        ],
+        [
+          648680,
+          6597990
+        ],
+        [
+          648680,
+          6597958
+        ],
+        [
+          648672,
+          6597958
+        ],
+        [
+          648662,
+          6597980
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "A jagged strip of tan rough and dry grass in the tree shadow along the wood's edge south-east of the castle, about 3 by 20 m: no gravel or paving on either photo. The blind look of 17 December doubted it."
+    },
+    {
+      "id": "castle-forecourt-border-west",
+      "ring": [
+        [
+          648600,
+          6598146.9
+        ],
+        [
+          648600.2,
+          6598142
+        ],
+        [
+          648600.5,
+          6598136.8
+        ],
+        [
+          648602.4,
+          6598132.2
+        ],
+        [
+          648605.2,
+          6598128.4
+        ],
+        [
+          648608.8,
+          6598125.5
+        ],
+        [
+          648612.3,
+          6598123.8
+        ],
+        [
+          648615.1,
+          6598122.4
+        ],
+        [
+          648615.8,
+          6598123.8
+        ],
+        [
+          648613.7,
+          6598125.9
+        ],
+        [
+          648610.5,
+          6598128.4
+        ],
+        [
+          648607.7,
+          6598131.2
+        ],
+        [
+          648605.6,
+          6598135
+        ],
+        [
+          648604.5,
+          6598139.2
+        ],
+        [
+          648604.2,
+          6598142
+        ],
+        [
+          648604,
+          6598146.9
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The brown border strip round the castle's southern gravel forecourt, west of the path to the practice greens, between the gravel and its clipped hedge: bark or red gravel at the hedge's foot on the 2025 photo (brown, 2-3 m wide, the hedge a dark line outside it), and bare red-brown under the leafless hedge in April 2021. The trace read its dark tone as asphalt, so Detaljerad 3D drew broken asphalt slivers along the forecourt with grass between them and the phone map ragged patches (the second blind look of 17 December: castle terrace, west and south views). It is no way and no yard; the forecourt's gravel stays the model's."
+    },
+    {
+      "id": "castle-forecourt-border-east",
+      "ring": [
+        [
+          648620.3,
+          6598119.9
+        ],
+        [
+          648620.3,
+          6598118.4
+        ],
+        [
+          648625.6,
+          6598117.5
+        ],
+        [
+          648630.2,
+          6598117.3
+        ],
+        [
+          648634.4,
+          6598118.1
+        ],
+        [
+          648640.3,
+          6598120.3
+        ],
+        [
+          648644.9,
+          6598122.6
+        ],
+        [
+          648648.6,
+          6598126.2
+        ],
+        [
+          648651.2,
+          6598129.4
+        ],
+        [
+          648651.7,
+          6598131.4
+        ],
+        [
+          648649.8,
+          6598132.9
+        ],
+        [
+          648647.4,
+          6598130.5
+        ],
+        [
+          648643.8,
+          6598127.3
+        ],
+        [
+          648639.6,
+          6598124.5
+        ],
+        [
+          648634.4,
+          6598122.4
+        ],
+        [
+          648630.2,
+          6598121.3
+        ],
+        [
+          648625.6,
+          6598121.2
+        ],
+        [
+          648621,
+          6598121.3
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The brown border strip round the castle's southern gravel forecourt, east of that path to the path east, between the gravel and its clipped hedge: bark or red gravel at the hedge's foot on the 2025 photo (brown, 2-3 m wide, the hedge a dark line outside it), and bare red-brown under the leafless hedge in April 2021. The trace read its dark tone as asphalt, so Detaljerad 3D drew broken asphalt slivers along the forecourt with grass between them and the phone map ragged patches (the second blind look of 17 December: castle terrace, west and south views). It is no way and no yard; the forecourt's gravel stays the model's."
+    }
+  ],
+  "warmHard": [],
+  "parking": [
+    {
+      "id": "club-car-park",
+      "at": [
+        648530,
+        6598230
+      ],
+      "ring": [
+        [
+          648545.4,
+          6598299.1
+        ],
+        [
+          648558.3,
+          6598304.3
+        ],
+        [
+          648575.4,
+          6598295.7
+        ],
+        [
+          648590.9,
+          6598288
+        ],
+        [
+          648592.6,
+          6598264
+        ],
+        [
+          648587.4,
+          6598240
+        ],
+        [
+          648585.7,
+          6598229.7
+        ],
+        [
+          648587.4,
+          6598195.4
+        ],
+        [
+          648560,
+          6598190.3
+        ],
+        [
+          648539.4,
+          6598178.3
+        ],
+        [
+          648532.6,
+          6598172.3
+        ],
+        [
+          648512,
+          6598171.4
+        ],
+        [
+          648503.4,
+          6598175.7
+        ],
+        [
+          648505.1,
+          6598188.6
+        ],
+        [
+          648517.1,
+          6598222.9
+        ],
+        [
+          648530.9,
+          6598253.7
+        ],
+        [
+          648539.4,
+          6598282.9
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The 2025 photo shows the club's paved car park west of the castle full of cars: four long rows between tree-lined islands from the clubhouse road south to the loop by the putting green, and a smaller lot round the hedge island in its north-east corner. Its ring keeps out the access road on its east side and the paths beyond its loop."
+    },
+    {
+      "id": "staff-yard",
+      "at": [
+        648618,
+        6598320
+      ],
+      "ring": [
+        [
+          648611.4,
+          6598337.7
+        ],
+        [
+          648627.7,
+          6598336
+        ],
+        [
+          648626.9,
+          6598306.9
+        ],
+        [
+          648611.4,
+          6598308.6
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "The 2025 photo shows six or seven cars parked along the east wall of the red-roofed building north of the car park, on the paved yard between it and the trees; the road north runs on past it, so a ring holds the yard."
+    },
+    {
+      "id": "stadium-halfway-bays",
+      "at": [
+        649272,
+        6598503.5
+      ],
+      "ring": [
+        [
+          649265.5,
+          6598497.8
+        ],
+        [
+          649281,
+          6598505.5
+        ],
+        [
+          649279,
+          6598509.5
+        ],
+        [
+          649263.5,
+          6598501.8
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "Seven painted diagonal bays along the south-east edge of the paved yard south of the Stadium halfway house (the octagonal pavilion), with a white car in the last one on the 2025 photo. The blind look of 17 December doubted the yard's bays without an outline."
+    },
+    {
+      "id": "castle-halfway-bays",
+      "at": [
+        649256.5,
+        6599242
+      ],
+      "ring": [
+        [
+          649252,
+          6599239.2
+        ],
+        [
+          649253.5,
+          6599242.8
+        ],
+        [
+          649256.5,
+          6599244.2
+        ],
+        [
+          649260.7,
+          6599244.2
+        ],
+        [
+          649260.7,
+          6599241.6
+        ],
+        [
+          649257,
+          6599241.6
+        ],
+        [
+          649254.6,
+          6599240.4
+        ],
+        [
+          649254,
+          6599239
+        ]
+      ],
+      "decidedOn": "2026-12-17",
+      "why": "Four white-lined bays in an arc on the south-east side of the turning circle in front of the north halfway house, with a car and a van parked beside them on the 2025 photo. The blind look of 17 December doubted the bays without an outline."
+    }
+  ]
+}

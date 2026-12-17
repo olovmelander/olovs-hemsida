@@ -102,9 +102,14 @@ export const BRO_HOF_CAMPUS = Object.freeze({
   groundId: 'bro-hof', name: 'Bro Hof authored facilities', courseSlugs: ['bro-hof-stadium', 'bro-hof-castle'],
   originEasting: 649094.5, originNorthing: 6598568.5, requiredSources: ['w319035128', 'w1235353673'],
 });
+/* The halfway house's courtyard sheet is the course's own ground (bro-hof-ground-plates.mjs): it is taken out once the
+   whole asset has passed its checks (its declared bounds include the sheet). */
 const campus = campusSlot(async context => {
-  const { loadCampusFacilities } = await import('./campus-facilities.mjs');
-  return loadCampusFacilities(BRO_HOF_CAMPUS, context);
+  const [{ loadCampusFacilities }, { hideBroHofGroundPlates }] = await Promise.all([
+    import('./campus-facilities.mjs'), import('./bro-hof-ground-plates.mjs')]);
+  const loaded = await loadCampusFacilities(BRO_HOF_CAMPUS, context);
+  if (loaded.root) loaded.report.groundPlatesRemoved = hideBroHofGroundPlates(loaded.root);
+  return loaded;
 });
 export const loadFacilitiesBeforeSurfaces = true;
 export const loadFacilities = context => campus.load(context);

@@ -5,15 +5,15 @@
     "bro-hof-castle",
     "bro-hof-stadium"
   ],
-  "groundManifestSha256": "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4",
+  "groundManifestSha256": "6779f0be5208b35972f708f2250bcbce4ac5d991c9592142d1072311c09e5505",
   "decision": "admit-as-advisory",
   "acceptedBy": "owner",
-  "acceptedOn": "2026-11-27",
-  "basis": "Asked by the agent on 24 November 2026 how Bro Hof should reach main, the owner chose \"Owner acceptance\": a dated record that admits Bro Hof as advisory like the other ten grounds, names what is not proven, keeps the structure and file checks, and leaves the full review required for any other new ground. On 27 November 2026 the owner asked for tree round r1b (\"Do the next tree round now\"), which produced generation a78474a4 (it differs from 30268b63 only in its tree records: the eight flagpoles, a lamp post and a pole decided not-tree, one car-park tree placed). Asked whether to re-record this acceptance for the new generation, he answered \"Re-record it and merge (Recommended)\". The open items are unchanged.",
+  "acceptedOn": "2026-12-17",
+  "basis": "Asked by the agent on 17 December 2026 during the overhaul of Bro Hof (rings, water and the hard ground round the club traced again with the current tools, every change looked at and blind-reviewed): \"May I re-record your acceptance for the overhauled Bro Hof (same open items as before), so it can be published once its blind course review admits it?\", told that the trees are the same 15,187 in the same places, that 8 of them move between the near and far detail bands and that the woods give up about 3,600 m² to the newly traced car parks, yards, water and greens, the owner answered \"Yes, re-record it (Recommended)\". The tree release for this generation is the owner exception of the same day in trees.json. Recorded again on the same day for the generation that follows the overhaul's second blind look (the castle forecourt's brown border strip decided not hard ground, hard-ground-decisions.json); its trees and stand rasters are those the question described: the same 15,187 trees, 8 records changed only in their detail band, and 225 more excluded cells in 35 stand tiles, against generation a78474a4.",
   "open": {
     "canonical-control-pending": "No independent horizontal or RH 2000 ground control has been measured at Bro Hof. The frame is the 1 m national terrain and the 0.16 m orthophoto, which agree with each other.",
     "canonical-frame": "The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.",
     "release-review": "The 14-gate release review does not exist: no phone timings, no per-hole review by a person, no offline or rollback rehearsal on this candidate.",
-    "surface-intake-pending": "All 36 holes were traced on the 2025 orthophoto and looked through hole by hole by the agent on 24 November (paired overlays); the owner has not reviewed the outlines."
+    "surface-intake-pending": "All 36 holes were traced on the 2025 orthophoto on 24 November and traced again with the current tracer on 17 December; every moved ring was looked at by the agent and blind by the ring reviewer, whose doubts were answered. The owner has not reviewed the outlines."
   }
 }

@@ -28,8 +28,8 @@ export const COURSE_MODEL_PATHS = Object.freeze({
 // reconstruct a model from an already committed legacy course model.
 export const COURSE_MODEL_SHA256 = Object.freeze({
   tjusta: 'd166b0dab644c069fcc5506208243d5cfedb410e997a07befe53c65351a83941',
-  'bro-hof-stadium': '0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9',
-  'bro-hof-castle': 'd03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042',
+  'bro-hof-stadium': '87e362fdf22a79263c292f7b53768703301fd710c93452be5c583c5165b1d69a',
+  'bro-hof-castle': 'bfccc5d77faa54296f7aac89e6b0f1944de436b87f041a238c72067bba179ee4',
   tortuna: 'de4db215cfb5a918566eb5cd7042b2b5376a3dd2061105d3a5b193585376cd2a',
   /* 2026-09-08: re-migrated through PROJ 9.5.1 (pyproj 3.7.2) four times. Hole
      16's fairway ring was re-synced from mapping/geometry.json, which the model

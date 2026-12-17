@@ -232,3 +232,22 @@ Worth a look later, not in this release:
   heather-covered knoll or a clearance cairn rather than bare rock.
 - **The colour.** The granite reads 81, 80, 82 on the 2019 photo, a neutral grey, and takes Johannesberg's grey in
   `scenery/angso.js`, as Tjusta's does.
+
+## Bro Hof, 17 December: put off
+
+Bro Hof's traced rock is not published. The tracer ran on its newest summer (14 June 2025) and its leaf-off spring
+(April 2021), and found 420 areas (26,641 m²) and 1,730 stones on 106 sheets. The blind look doubted 69 of the 106 sheets
+and could not tell on 34. It took meadows, gardens, sheds, bales, soil heaps, scrub, a yard and the edges of water for
+rock, and it missed the white boulder edgings round the ponds and along the creek, the rock a golfer sees most there.
+
+- **Why it fails here.** Bro Hof has one leaf-on summer, and its spring photo was taken while the Castle course was
+  still being built. The 2025 photo is a dry June: turf and bare ground lie close together in it (the green index of
+  turf 0.17 against bare ground's -0.08), so a meadow in drought reads as bare. The April 2021 photo, which should
+  say grey, shows bare earthworks all over the Castle side. And the earthworks left knolls everywhere, so the laser's
+  "stands up out of the ground round it" holds nearly everywhere. The 2023 photo is a leaf-out May, which the tracer
+  rightly does not read as a summer, and the 2019 summer is older than most of the course.
+- **What is kept.** The first look's `notRock` decisions are in `geo_data/course-v2/bro-hof/rock/rock-decisions.json`;
+  the trace and the three blind verdicts are in `output/bro-hof-overhaul/rock-deferred/` (ignored, local).
+- **What would fix it.** The lichen test should agree across every leaf-on summer a ground has, not only the newest
+  one, and a boulder edging should be read as a row of stones along a shore. Both are rule changes, so Johannesberg,
+  Tjusta and Ängsö would be traced and looked at again. Until then Bro Hof draws only the rock its builders mapped.

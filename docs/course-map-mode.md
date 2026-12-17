@@ -232,6 +232,13 @@ side the eye sees, so the map's house shader does the same (14 December: the bli
 read the manor's roof, dark with pale up-wound triangles, as broken facets). A closed house
 wound outward changes only on faces hidden behind it.
 
+A model drawn from its own faces is raised as one rigid floor to the highest ground under its buried feet, which suits
+one building on a slope. A site prop spread over the ground is one model of many pieces: Bro Hof's practice flags stand
+on ten greens, and on the map's exaggerated relief each flag's foot kept its own ground while its top rose with the
+highest green (the third blind look of 17 December read the poles as several metres tall). A receipt's `mapPieces`
+(metres) bakes such a model as one record per group of pieces lying within that distance of each other, each standing
+on its own lowest point (`pieceGroups`); Bro Hof's practice flags and range targets take it.
+
 A range's tee line traced as a line, not as measured mats (Johannesberg's two points and a
 bay every 5 m, Puttom's seven and 3 m), is laid out as the detailed course lays it out
 (`map-range-bays.mjs`): a mat every bay pitch on the pale strip toward the field. The map

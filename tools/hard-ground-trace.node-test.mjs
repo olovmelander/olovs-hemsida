@@ -97,3 +97,30 @@ test("a facility site (a car park's hardstanding, a terrace) is the club's groun
   assert.ok(standsFor.length > 0);
   assert.deepEqual(angso.flatMap(f => f.parking).sort(), [...standsFor].sort());
 });
+
+test("a facility record in the ground's grid is the club's too: Bro Hof's castle stands where its footprint says", () => {
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/models/bro-hof/facilities-v1.json'), 'utf8'));
+  assert.equal(record.coordinateFrame.kind, 'epsg3006-local-rh2000');
+  /* the pack's frame as Bro Hof's is: metres east and south of the ground's own origin */
+  const [E0, N0] = [649094.5, 6598568.5];
+  const frames = { fromEN: (e, n) => [e - E0, N0 - n] };
+  const footprints = facilityFootprints('bro-hof', { origin: { lat: 0, lon: 0 } }, frames);
+  assert.equal(footprints.length, record.facilities.filter(f => f.footprintLocal?.length >= 3).length, 'every facility reaches the zone');
+  const castle = record.facilities.findIndex(f => f.id === 'castle');
+  const [x, z] = record.facilities[castle].footprintLocal[0];
+  assert.deepEqual(footprints[castle].ring[0], [record.coordinateFrame.originEasting + x - E0, N0 - (record.coordinateFrame.originNorthing - z)]);
+  assert.ok(footprints[castle].building, 'the castle is a building');
+  const courtyard = record.facilities.findIndex(f => f.id === 'courtyard');
+  assert.ok(!footprints[courtyard].building, 'its courtyard is ground, as the map reads it');
+  assert.deepEqual(facilityFootprints('bro-hof', { origin: { lat: 0, lon: 0 } }), [], 'without the frames the grid record is not read');
+});
+
+test("a mapped car park is the club's only near the club: a village's in the window is not", async () => {
+  const { clubZone, CLUB_PARKING_REACH } = await import('./hard-ground-trace.mjs');
+  const square = (x, y, s = 10) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s]];
+  const club = { ring: square(0, 0), grow: 'club' };
+  const near = { ring: square(30, 0), grow: 'parking' }, far = { ring: square(CLUB_PARKING_REACH + 50, 0), grow: 'parking' };
+  assert.deepEqual(clubZone([club, near, far]), [club, near]);
+  assert.deepEqual(clubZone([near, far]), [near, far], 'a ground with no club of its own keeps every car park, as before');
+  assert.deepEqual(clubZone([{ ring: square(400, 0), grow: 'decided' }, far]), [{ ring: square(400, 0), grow: 'decided' }, far], 'a decided zone is the club too');
+});

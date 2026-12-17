@@ -52,6 +52,7 @@ import { compilePack } from '../packages/course-pack/compile-pack.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { carrySecondLook, keepUnnamedSheets, secondLook, secondLookErrors } from '../packages/course-geo/mapping/ring-review.mjs';
 import { tracedRockPath } from '../packages/course-pack/traced-rock.mjs';
+import { facilityIsBuilding } from './bake-map-buildings.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'apps/golf/public');
@@ -74,6 +75,29 @@ const ringOf = item => (Array.isArray(item) ? item : item?.ring);
 const wayKey = (list, item, index) => `${list}:${item?.id ?? `#${index}`}`;
 /* what a way is drawn as now, by the rule both modes draw it by */
 const drawnSurface = item => ({ [SURFACE.ASPHALT]: 'asphalt', [SURFACE.GRAVEL]: 'gravel' })[roadSurface(item)] ?? 'other';
+
+/** How far from the club's buildings, practice ground or decided zone a mapped car park may lie and still be the club's
+ * (17 December). A pack maps every car park in its window, and Bro Hof's window holds Bro's village: its 54 car parks
+ * 367 m to 1.9 km from the club made the zone the village's streets and yards. Every ground's club car parks lie within
+ * 17 m of its buildings or practice ground (Bro Hof 4 m, Johannesberg 17, Ängsö 1, Tjusta 6). */
+export const CLUB_PARKING_REACH = 300;
+const segmentDistance = (p, a, b) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+};
+const ringsApart = (a, b) => {
+  let d = Infinity;
+  for (const [r, s] of [[a, b], [b, a]]) for (const p of r) for (let i = 0; i < s.length; i++) d = Math.min(d, segmentDistance(p, s[i], s[(i + 1) % s.length]));
+  return d;
+};
+/** The zone's rings: a mapped car park only within CLUB_PARKING_REACH of the club's own (all of them on a ground with no
+ * club buildings, practice ground or decided zone, as before). */
+export function clubZone(rings, reach = CLUB_PARKING_REACH) {
+  const core = rings.filter(z => z.grow !== 'parking');
+  if (!core.length) return rings;
+  return rings.filter(z => z.grow !== 'parking' || core.some(c => ringsApart(z.ring, c.ring) <= reach));
+}
 
 /** A model as its builder left it: a trace applied before is taken out again (its stamp holds what it replaced). */
 export function unapplied(model) {
@@ -141,16 +165,31 @@ export function hardGroundDecisionsOf(groundId) {
  * paves 3,632 m²), so only its `groundSurfaceRingsLocal` are hard ground mapped already, which the trace leaves alone;
  * the rest of the frame is traced as any ground by the club (15 December: taken whole, the frame hid the roads and paths
  * round the clubhouse lawn; traced as open ground, the trace replaced the two car parks the campus stands in for, and
- * the campus, which checks them, fell back whole). */
-export function facilityFootprints(groundId, model) {
+ * the campus, which checks them, fell back whole).
+ *
+ * A record in the ground's grid (`epsg3006-local-rh2000`: metres east and south of a grid origin, as Bro Hof's and
+ * Tjusta's are) is turned into the pack's frame through the ground's frames. Read only in the model's own frame, Bro
+ * Hof's castle, pavilion and halfway houses were no club at all (17 December), and the zone was the car parks of the
+ * whole window, Bro's village among them. A record without kinds tells a building from a site piece (a courtyard, a
+ * terrace, the range's mats) by its id, as the map's bake does (`facilityIsBuilding`). */
+export function facilityFootprints(groundId, model, frames = null) {
   const file = path.join(PUBLIC, 'models', groundId, 'facilities-v1.json');
   if (!fs.existsSync(file)) return [];
   const record = json(file);
-  const o = record.coordinateFrame?.originWgs84;
-  if (!o || o.lat !== model.origin?.lat || o.lon !== model.origin?.lon) return [];
+  const cf = record.coordinateFrame ?? {};
+  let local;
+  if (cf.kind === 'epsg3006-local-rh2000' && frames) {
+    const easting = cf.originEasting ?? cf.originEpsg3006?.easting, northing = cf.originNorthing ?? cf.originEpsg3006?.northing;
+    if (!Number.isFinite(easting) || !Number.isFinite(northing)) return [];
+    local = ring => ring.map(([x, z]) => frames.fromEN(easting + x, northing - z));
+  } else {
+    const o = cf.originWgs84;
+    if (!o || o.lat !== model.origin?.lat || o.lon !== model.origin?.lon) return [];
+    local = ring => ring;
+  }
   return (record.facilities ?? []).filter(f => Array.isArray(f.footprintLocal) && f.footprintLocal.length >= 3)
-    .map(f => ({ ring: f.footprintLocal, building: f.kind !== 'site', parking: f.sourceParkingIndices ?? [],
-      paved: f.kind === 'site' ? (f.groundSurfaceRingsLocal ?? []).filter(r => Array.isArray(r) && r.length >= 3) : [] }));
+    .map(f => ({ ring: local(f.footprintLocal), building: f.kind ? f.kind !== 'site' : facilityIsBuilding(f), parking: f.sourceParkingIndices ?? [],
+      paved: f.kind === 'site' ? (f.groundSurfaceRingsLocal ?? []).filter(r => Array.isArray(r) && r.length >= 3).map(local) : [] }));
 }
 
 export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
@@ -168,7 +207,7 @@ export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
   let campusParks = false;
   for (const { model, vectors } of layouts) {
     const sc = vectors.scenery ?? {}, infra = vectors.infra ?? {};
-    const facilities = facilityFootprints(groundId, model), standsFor = new Set(facilities.flatMap(f => f.parking));
+    const facilities = facilityFootprints(groundId, model, frames), standsFor = new Set(facilities.flatMap(f => f.parking));
     campusParks ||= standsFor.size > 0;
     for (const { ring, building, paved } of facilities) {
       once('zone-f', zone, { ring: en(ring), grow: 'club' });
@@ -205,7 +244,7 @@ export function hardGroundJob(groundId, { photosRoot, laserRoot, out }) {
   const rockFile = path.join(ROOT, tracedRockPath(groundId));
   if (fs.existsSync(rockFile)) for (const a of json(rockFile).areas ?? []) rock.push({ ring: a.ring, innerRings: a.innerRings ?? [] });
   /* each grown by its own reach in the photo tool (clubMetres, practiceMetres, parkingMetres); a decided ring as it is */
-  const zoneRings = [...zone, ...(decisions.zone ?? []).map(d => ({ ring: d.ring, grow: 'decided' }))];
+  const zoneRings = clubZone([...zone, ...(decisions.zone ?? []).map(d => ({ ring: d.ring, grow: 'decided' }))]);
   const photos = groundPhotos(groundId, [photosRoot, ROOT].filter(Boolean));
   if (!photos.length) throw new Error(`${groundId}: no 4-band photo found under ${photosRoot ?? ROOT} (the water tracer's photos, orthophoto-*.json)`);
   if (!zoneRings.length) throw new Error(`${groundId}: no club zone: the ground has no facility record, practice ground or car park, and its hard-ground decisions name no zone`);

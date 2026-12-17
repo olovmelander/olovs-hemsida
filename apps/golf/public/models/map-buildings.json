@@ -14,22 +14,30 @@
     {
      "path": "apps/golf/public/models/angso/facilities-0c2c63b3e157e674749aa65062cd4070ff807b2fdab98b68f8cc3b9cea7ae26e.glb",
      "sha256": "0c2c63b3e157e674749aa65062cd4070ff807b2fdab98b68f8cc3b9cea7ae26e"
+    },
+    {
+     "path": "tools/ground-plates.json",
+     "sha256": "62cd1d74ef9ec8685eb033fa3d167e6172589ee9e6fdc50317b25f09874610a6"
     }
    ]
   },
   "bro-hof": {
-   "file": "models/map-buildings/bro-hof-698e0eca7b1cc8bc.json",
-   "sha256": "698e0eca7b1cc8bceea8c447079580d4d0caac7843f28455f28b70e705b4a13b",
-   "bytes": 24483,
-   "buildings": 6,
+   "file": "models/map-buildings/bro-hof-450734ac91efbc46.json",
+   "sha256": "450734ac91efbc4661961a3ab17abd2318688e857f3b347acf1fc36ff11a71c7",
+   "bytes": 657407,
+   "buildings": 67,
    "sources": [
     {
      "path": "apps/golf/public/models/bro-hof/facilities-v1.json",
-     "sha256": "d2269a209f811e1f8087128abc7e5b939a7ea897077425ab2a2b672b94f1b350"
+     "sha256": "e683eaf045628f9e176cfa21714027fe29a9a5439f10a9f6565b77ec05029571"
     },
     {
      "path": "apps/golf/public/models/bro-hof/facilities-785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177.glb",
      "sha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177"
+    },
+    {
+     "path": "tools/ground-plates.json",
+     "sha256": "62cd1d74ef9ec8685eb033fa3d167e6172589ee9e6fdc50317b25f09874610a6"
     }
    ]
   },
@@ -206,6 +214,10 @@
     {
      "path": "apps/golf/public/models/veckefjarden/facilities-v1.glb",
      "sha256": "b912895fd3b9f99d2f98797a4b50f21c5550ff4caf4a5fcfd3aff5e3d194b54f"
+    },
+    {
+     "path": "tools/ground-plates.json",
+     "sha256": "62cd1d74ef9ec8685eb033fa3d167e6172589ee9e6fdc50317b25f09874610a6"
     }
    ]
   },

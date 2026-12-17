@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
+import { hiddenPieces, materialName } from './ground-plates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'apps/golf/public');
@@ -38,6 +39,8 @@ export const BAKE = Object.freeze({ minRise: 1.0, minArea: 4, minHeight: 2.0, ce
    not name a site piece. */
 const BUILDING_KINDS = new Set(['building', 'building-part', 'canopy', 'roof', 'shelter', 'range-building']);
 const SITE_PIECE = /flag|parasol|(^|-)nets?(-|$)|safety-net|net-base|(^|-)mats?(-|$)|mat-line|divider|kerb|rope|marking|target|grass-tee|courtyard|garden|(^|-)terrace(-|$)|picnic|fence|apron|dispenser/;
+/** A facility that stands as a building, by its kind, or for a record without kinds (Bro Hof's) by its id. */
+export const facilityIsBuilding = facility => (facility.kind ? BUILDING_KINDS.has(facility.kind) : !SITE_PIECE.test(facility.id));
 
 const toSrgb = c => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 const linearToSrgb = rgb => rgb.slice(0, 3).map(c => Math.min(1, Math.max(0, toSrgb(c))));
@@ -68,7 +71,7 @@ export function readGlb(file) {
 }
 
 /* Every triangle under a node, in the GLB's own coordinates, with its material's colour. */
-function nodeTriangles({ gltf, accessor }, nodeIndex, place, mapFacades = false) {
+function nodeTriangles({ gltf, accessor }, nodeIndex, place, mapFacades = false, hidden = new Set()) {
   const triangles = [];
   const visit = index => {
     const node = gltf.nodes[index];
@@ -76,6 +79,7 @@ function nodeTriangles({ gltf, accessor }, nodeIndex, place, mapFacades = false)
     if (node.mesh !== undefined) {
       for (const primitive of gltf.meshes[node.mesh].primitives) {
         if ((primitive.mode ?? 4) !== 4) continue;
+        if (hidden.has(`${node.name}|${materialName(gltf.materials?.[primitive.material]?.name)}`)) continue;
         const positions = accessor(primitive.attributes.POSITION);
         const indices = primitive.indices !== undefined ? accessor(primitive.indices) : Uint32Array.from({ length: positions.length / 3 }, (_, i) => i);
         const factor = gltf.materials?.[primitive.material]?.pbrMetallicRoughness?.baseColorFactor ?? [0.6, 0.6, 0.6, 1];
@@ -186,6 +190,35 @@ export function withoutDetail(triangles, least) {
     if (far >= least) keep.add(root);
   }
   return triangles.filter(t => keep.has(find(key(t.a))));
+}
+
+/* A site prop spread over the ground (Bro Hof's practice flags on ten greens, its range targets) is one model of many
+   separate pieces. The map lifts an open mesh as one rigid floor to the highest ground under its buried feet
+   (`map-club-buildings.mjs`), so on the map's exaggerated relief a flag on a low green kept its foot on its own ground
+   and its top rose with the highest green: a pole several metres tall (the third blind look of 17 December). With
+   `mapPieces` (metres) such a model is baked as one record per group of pieces (faces welded to the millimetre)
+   whose plans lie within that distance of each other, each standing on its own lowest point. */
+export function pieceGroups(triangles, within) {
+  const key = p => p.map(v => Math.round(v * 1000)).join(','), parent = new Map();
+  const find = k => { while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); } return k; };
+  const join = (a, b) => parent.set(find(b), find(a));
+  for (const t of triangles) for (const p of [t.a, t.b, t.c]) { const k = key(p); if (!parent.has(k)) parent.set(k, k); }
+  for (const t of triangles) { const [a, b, c] = [t.a, t.b, t.c].map(key); join(a, b); join(a, c); }
+  const boxes = new Map();
+  for (const t of triangles) for (const p of [t.a, t.b, t.c]) {
+    const root = find(key(t.a)), box = boxes.get(root) ?? [Infinity, Infinity, -Infinity, -Infinity];
+    boxes.set(root, [Math.min(box[0], p[0]), Math.min(box[1], p[2]), Math.max(box[2], p[0]), Math.max(box[3], p[2])]);
+  }
+  const roots = [...boxes.keys()];
+  for (let i = 0; i < roots.length; i++) for (let j = i + 1; j < roots.length; j++) {
+    const [a, b] = [boxes.get(roots[i]), boxes.get(roots[j])];
+    if (Math.max(a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3]) < within) join(roots[i], roots[j]);
+  }
+  const groups = new Map();
+  for (const t of triangles) { const root = find(key(t.a)); if (!groups.has(root)) groups.set(root, []); groups.get(root).push(t); }
+  const west = group => Math.min(...group.flatMap(t => [t.a[0], t.b[0], t.c[0]]));
+  const north = group => Math.min(...group.flatMap(t => [t.a[2], t.b[2], t.c[2]]));
+  return [...groups.values()].sort((g, h) => west(g) - west(h) || north(g) - north(h));
 }
 
 export function recordBuilding(id, triangles) {
@@ -355,6 +388,13 @@ function groundFrames() {
   return byGround;
 }
 
+/* A flat piece its ground hides (tools/ground-plates.json, `hidden`) is the course's own ground in both modes: the
+   detailed loader takes it out and the ground paints it as hard ground, so the map leaves it out of the building too.
+   Bro Hof's halfway house stood on its courtyard's flat stone sheet, which the map drew as a white slab running past
+   the house (the blind look of 17 December 2026). As "<node>|<material>", the pieces ground-plates.mjs finds. */
+export const hiddenPlates = (groundId, glbFile) =>
+  new Set(hiddenPieces(groundId, glbFile).map(piece => `${piece.node}|${piece.material}`));
+
 const sourceRecord = file => ({ path: path.relative(ROOT, file).split(path.sep).join('/'), sha256: sha256(fs.readFileSync(file)) });
 
 /* A facility receipt and its GLB: the detailed course's own list of what it draws. */
@@ -363,7 +403,7 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
   if (!fs.existsSync(receiptFile)) return null;
   const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
   const glbFile = path.join(publicRoot, receipt.asset.url);
-  const glb = readGlb(glbFile);
+  const glb = readGlb(glbFile), hidden = hiddenPlates(groundId, glbFile);
   const { easting: groundEasting, northing: groundNorthing } = ground.frame.origin;
   const cf = typeof receipt.coordinateFrame === 'string' ? { kind: receipt.coordinateFrame } : receipt.coordinateFrame;
   let place;
@@ -381,19 +421,25 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
     /* Veckefjärden names its footprints by place in the pack, which differs between
        its layouts: the map finds them by where they stand instead. */
     for (const { ring } of facility.sourceBuildingRingsLocal ?? []) replaces.rings.push(centroid(ring.map(([x, z]) => place(x, 0, z)).map(p => [p[0], p[2]])));
-    const building = facility.kind ? BUILDING_KINDS.has(facility.kind) : !SITE_PIECE.test(facility.id);
+    const building = facilityIsBuilding(facility);
     const useSourceMesh = facility.mapSourceMesh || facility.mapOpenStructure;
     if (!building && !useSourceMesh) continue;
     const index = nodes.get(facility.nodeName);
     if (index === undefined) throw new Error(`${groundId}: the GLB has no node ${facility.nodeName}`);
-    const triangles = nodeTriangles(glb, index, place, facility.mapFacades);
+    const triangles = nodeTriangles(glb, index, place, facility.mapFacades, hidden);
+    if (useSourceMesh && facility.mapPieces) {
+      pieceGroups(triangles, facility.mapPieces).forEach((group, i) => buildings.push(recordSourceMesh(`${facility.id}-${i + 1}`,
+        group, Math.min(...group.flatMap(t => [t.a[1], t.b[1], t.c[1]])), facility.mapDetailLeast)));
+      continue;
+    }
     const record = useSourceMesh
       ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M, facility.mapDetailLeast)
       : recordBuilding(facility.id, triangles);
     if (record) buildings.push(record);
   }
   replaces.ids.push(...(receipt.suppressedSourceBuildingIds ?? []));
-  return { buildings, replaces, sources: [sourceRecord(receiptFile), sourceRecord(glbFile)] };
+  const plates = hidden.size ? [sourceRecord(path.join(ROOT, 'tools/ground-plates.json'))] : [];
+  return { buildings, replaces, sources: [sourceRecord(receiptFile), sourceRecord(glbFile), ...plates] };
 }
 
 function centroid(ring) {

@@ -76,8 +76,8 @@
     649315.2,
     6599396
    ],
-   "disposition": "unresolved",
-   "reason": "OSM tags the path bridge=yes. The 2025 canopy hides part of the span and the 2021 opening is in deep shadow. Obtain a ground photo or closer source before accepting a deck or an open bank."
+   "disposition": "culvert",
+   "reason": "Answered by the laser (17 December 2026): its ground runs unbroken at 8.1-8.2 m along the path across the channel, which lies at 5.2 m on both sides, so the path crosses on an embankment and the creek passes under it. A deck would leave the ground model a gap or a dip over the span. OSM tags the path bridge=yes; the 2025 canopy hides the crossing and the 2021 opening is in deep shadow, so the photos cannot say what headwall or rail stands there."
   },
   {
    "way": "w1110441164",
@@ -157,7 +157,7 @@
    "id": "bridge-stadium-12",
    "at": [
     649741.6,
-    6598563.0
+    6598563
    ],
    "style": "timber_footbridge",
    "width": 2.2,
@@ -167,7 +167,7 @@
    "id": "bridge-castle-09",
    "at": [
     649321.1,
-    6599128.0
+    6599128
    ],
    "style": "timber_footbridge",
    "width": 2,
@@ -196,7 +196,7 @@
   {
    "id": "bridge-castle-05-north",
    "at": [
-    649336.0,
+    649336,
     6599284.8
    ],
    "style": "cart_bridge",
@@ -209,8 +209,9 @@
     649808.3,
     6598135.3
    ],
-   "style": "unknown",
-   "reason": "Two flights show a deck. Width, material and endpoints await measurement."
+   "style": "timber_footbridge",
+   "reason": "Measured on 17 December 2026 off both flights: a pale weathered deck 9.6 m long and about 2.3 m wide with a rail along each side, square across the channel, as the course's other timber footbridges; the material is read from the photos, not seen on the ground.",
+   "width": 2.3
   }
  ]
 }
