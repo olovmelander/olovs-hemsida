@@ -96,6 +96,7 @@ describe("the wood's floor", () => {
     expect(main).toContain('const WOODLAND_FLOOR = woodlandFloorOptions(location.search, { phone: phoneDevice });');
     expect(main).toContain("trunkFoot({ metres: LOCAL_HEIGHT, blotch: grain.g, fine: grain.r })");
     expect(main).toMatch(/if \(WOODLAND_FLOOR\?\.root\) \{\s*const footRadius = trunkFootRadius\(hr\.trunk\.getAttribute\('position'\)\)/);
+    expect(main).toContain('for (let j = 0; j < n; j++) if (zone[j] === 1)\n        ROOT_TREES.push(');
     expect(main).toContain('rootPatchInstances(ROOT_TREES, { heightAt: terrainH, blocked: mown })');
     expect(main).toContain('WINTER.cover.push(patches); patches.visible = !WINTER.snow;');
     expect(main).toContain("const shrubForms = WOODLAND_FLOOR?.leaf && shrubSprigs ? woodlandShrubFormGeometries() : null;");

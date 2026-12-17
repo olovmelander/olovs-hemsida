@@ -6206,10 +6206,11 @@ const TREE_LOD = {
                slots: new Int32Array(meshes.length ? initialCapacity : 0), count: 0, dirtyM: [], dirtyF: [], idx: 0 };
     };
     const hr = tpl.hr, crownMat = crownMaterial(s, true), trunkMat = trunkMaterial(spec.tc, true, s);
-    /* the corridor's trees, for the patch round their roots: where each stands and how wide its foot is */
+    /* the trees a golfer walks among (band A, and not a wood's fill), for the shade round their roots: where each
+       stands and how wide its foot is. Band B is past the shade's own reach from the corridor */
     if (WOODLAND_FLOOR?.root) {
       const footRadius = trunkFootRadius(hr.trunk.getAttribute('position'));
-      for (let j = 0; j < n; j++) if (zone[j] === 1 || zone[j] === 2)
+      for (let j = 0; j < n; j++) if (zone[j] === 1)
         ROOT_TREES.push(mats[j * 16 + 12], mats[j * 16 + 13], mats[j * 16 + 14], footRadius * Math.hypot(mats[j * 16], mats[j * 16 + 1], mats[j * 16 + 2]));
     }
     const rec = {
@@ -13183,6 +13184,7 @@ window.V3D = {
            vistaSpecies: stats.vistaSpecies ?? null,
            environmentWater: stats.environmentWater ?? null,
            tufts: stats.tufts | 0, edgeTufts: stats.edgeTufts | 0, bushes: stats.bushes | 0, stones: stats.stones | 0,
+           rootPatches: stats.rootPatches ?? null, shrubForms: stats.shrubForms ?? null,
            reeds: stats.reeds | 0, cars: stats.cars | 0, authoredParkingCars: stats.authoredParkingCars | 0,
            pylons: stats.pylons | 0, power: stats.power ?? null, wireSegments: stats.wireSegments | 0, stumps: stats.stumps | 0,
            inferredRangeTargets: stats.inferredRangeTargets | 0,

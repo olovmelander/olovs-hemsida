@@ -4,11 +4,11 @@
    "the rosette shape repeats at ground level". Two things, each on what is already planted:
    - `root` (?rootlight=0): where a trunk meets the ground. The bark ran at one tone into a lawn of one tone. A
      trunk's lowest half metre is mossy and earthy, raggedly, and shaded toward the ground; and the ground round a
-     tree in the corridor's two bands is a soft shade of dark earth and needle litter, deepest at the roots, as the
-     ground under a tree is where the mower does not reach and the crown takes the rain. The patch is one
-     instanced draw of small discs laid on the terrain's own slope, a hand over it, so the grass stands through; it
-     fades before it is a few pixels wide, lies
-     under the snow, and keeps off every mown or made surface.
+     tree a golfer walks among (band A, not a wood's fill) takes a soft shade of dark earth and needle litter,
+     deepest at the roots, as the ground under a tree is where the mower does not reach and the crown takes the
+     rain. The shade is one instanced draw of small discs laid on the terrain's own slope, a hand over it, so the
+     grass stands through; it fades before it is a few pixels wide, lies under the snow, and keeps off every mown
+     or made surface.
    - `leaf` (?coverleaf=0): the undergrowth's shrub was one arrangement of thirty sprigs at every site. It is four:
      the same sprigs, the same sites and the same footprint, grouped as the modelled one, a lopsided one, a low
      wide one and a tall thin one, chosen by where the shrub stands.
