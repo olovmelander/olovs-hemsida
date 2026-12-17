@@ -882,6 +882,22 @@ test('CI rechecks an existing advisory routing when its rendered metadata change
   after.grounds[bro].shores.packs={'bro-hof-stadium':'1'.repeat(64)};
   writeJson(root,'apps/golf/public/models/map-land.json',after);
   assert.deepEqual(sinceBake(),{own:[bro],shared:[]},'the ground\'s own pack moved it too');
+  /* A buildings record stamped with one more source its bake checked holds the same pictures: what every course
+     shares. A record whose file or buildings moved is the ground's own. */
+  const buildings=sources=>({grounds:{[bro]:{file:'models/map-buildings/bro-hof-1.json',sha256:hash64,bytes:10,buildings:2,sources}}});
+  writeJson(root,'apps/golf/public/models/map-land.json',land('before'));
+  writeJson(root,'apps/golf/public/models/map-buildings.json',buildings([{path:'facilities-v1.json',sha256:hash64}]));
+  git('add','apps/golf/public/models');git('-c','commit.gpgsign=false','commit','-qm','buildings');
+  const built=git('rev-parse','HEAD');
+  const sinceBuilt=()=>{const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+    const {own,shared}=visualChanges(root,built,read('apps/golf/public/courses/v2-index.json'),read('apps/golf/public/courses/index.json'),read('apps/golf/public/courses/index.json'));
+    return {own:[...own],shared:[...shared]};};
+  const restamped=buildings([{path:'facilities-v1.json',sha256:hash64},{path:'tools/ground-plates.json',sha256:hash64}]);
+  writeJson(root,'apps/golf/public/models/map-buildings.json',restamped);
+  assert.deepEqual(sinceBuilt(),{own:[],shared:[bro]},'a buildings record restamped with the same pictures');
+  restamped.grounds[bro].sha256='b'.repeat(64);
+  writeJson(root,'apps/golf/public/models/map-buildings.json',restamped);
+  assert.deepEqual(sinceBuilt(),{own:[bro],shared:[]},'the ground\'s own buildings moved');
 });
 
 test('every reference ground is published, has a production profile and has been through a blind review', () => {
