@@ -267,6 +267,55 @@
    "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
    "next": "Obtain a dated, unobstructed side view of the Tjusta farm mast from the low roof line to its foot, showing the bottom of the narrow ladder and any access to grade.",
    "observation": "The mast stands apart from the silo, and the ladder cage, mounted on the mast, ends about one-fifth of the mast height above the ground. The images cannot confirm whether this matches the real structure."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Measure the farm mast's and its ladder's top on the club's photographs and the laser, and draw it the same in both modes (bake-map-buildings.mjs).",
+   "observation": "In the detailed close-up of the silo, the ladder cage continues above the flat silo roof, and the free-standing mast beside it rises well past the roof line. In the native phone map of the silo (tjusta-site-farm-silo-map), the cage stops at roof level and the mast top is level with the roof. The two renderers disagree on the silo ladder and mast geometry."
+  },
+  {
+   "sheet": "tjusta-site-farm-silo-mast-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+   "next": "Measure the farm mast's and its ladder's top on the club's photographs and the laser, and draw it the same in both modes (bake-map-buildings.mjs).",
+   "observation": "In the detailed mast view, the ladder cage sticks out above the silo roof, with no platform or other structure for it to reach, and the mast stands clear of the silo wall in front of it. In the native mast map (tjusta-site-farm-silo-mast-map), the cage and mast end at roof height. The silo/mast geometry differs between the detailed and phone renderers."
+  },
+  {
+   "sheet": "tjusta-winter-campus",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Identify the small columnar conifers Tjusta's winter views leave green and snow their crowns as the other conifers'; a shared winter change reviewed on Tjusta.",
+   "observation": "In the winter campus view, the small columnar conifer on the open snow right of the clubhouse wing has a fully green crown with no snow. Every other conifer nearby carries snow."
+  },
+  {
+   "sheet": "tjusta-winter-play",
+   "kind": "needs-data",
+   "source": "apps/golf/src/engine/snow.mjs",
+   "next": "Identify the small columnar conifers Tjusta's winter views leave green and snow their crowns as the other conifers'; a shared winter change reviewed on Tjusta.",
+   "observation": "In the winter play view, the small columnar conifers on the snow slope at the right edge have green crowns with no snow, unlike the snow-laden spruces next to them. A dark-green blurred patch also sits on the snow near the left edge at horizon height and does not read as any recognisable object."
+  },
+  {
+   "sheet": "tjusta-h06",
+   "kind": "needs-data",
+   "source": "tjustabuild/course-model.json",
+   "next": "Identify the round grey structure west-north-west of Tjusta's 6th green on the dated photographs and the laser, and model it or record it as a heap.",
+   "observation": "In the dated photograph, a grey roughly round structure stands on the gravel area west-north-west of the green, beside the path. The detailed approach panel shows only grey rock or gravel patches there and no matching building. The images cannot show whether the structure is a building that should be modelled."
+  },
+  {
+   "sheet": "tjusta-h10",
+   "kind": "needs-data",
+   "source": "course-workflows/tjusta/trees.json",
+   "next": "Read the stand south of Tjusta's 10th against the 2025 photo and the free Sentinel-2 change check, and fix the woods' rule there on its known state.",
+   "observation": "In the detailed overhead panel (native top), the forest block south of the hole has a large dark open interior with sparse scattered crowns, ringed by dense canopy. The dated photograph shows dense forest with some lighter felled patches there, and I cannot tell whether the dark interior is an intended clearing or missing tree cover."
+  },
+  {
+   "sheet": "tjusta-site-range-detailed",
+   "kind": "needs-data",
+   "source": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "next": "Obtain a dated ground-level photograph across the range, or the grid owner's record of the line, to confirm that the minor power line still stands and to place its poles.",
+   "observation": "In the range view, a line of poles crosses the striped range surface, and the phone map shows a matching thin line across the range. No dated photograph covers the range, so I cannot confirm that a power line really crosses it."
   }
  ]
 }

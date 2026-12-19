@@ -86,7 +86,8 @@ export const clubhouse = {
 /* Single buildings the sources say more about than OSM's `building=yes`. The long building north of
    the car park (way 370846851) has a red tile roof and white gables on the photo; the two courtyard
    wings by the castle (370846847, 370846866) and the house to the north-east (370846850) are dark
-   slate, hipped. */
+   slate, hipped. Since 19 December the campus models those three and the house north of the forecourt
+   (377215765); the kit draws them only when the campus does not stand. */
 export const houseKitBuildings = {
   w370846847: { type: 'villa', wall: 0xe2d9c6 },
   w370846866: { type: 'villa', wall: 0xe2d9c6 },
@@ -95,12 +96,13 @@ export const houseKitBuildings = {
 };
 
 /* The authored campus (brohofbuild/facilities/build_campus.py, Blender): the castle, its terrace and
-   forecourt, the avenue's gate, the pavilion and both halfway houses. It stands in for the mapped
+   forecourt, the forecourt's four timber houses, the avenue's gate, the pavilion and both halfway houses. It stands in for the mapped
    footprints it names, and only once the whole asset has been checked; until then, and with
    buildingGeometry=source, the house kit draws them. */
 export const BRO_HOF_CAMPUS = Object.freeze({
   groundId: 'bro-hof', name: 'Bro Hof authored facilities', courseSlugs: ['bro-hof-stadium', 'bro-hof-castle'],
-  originEasting: 649094.5, originNorthing: 6598568.5, requiredSources: ['w319035128', 'w1235353673'],
+  originEasting: 649094.5, originNorthing: 6598568.5,
+  requiredSources: ['w319035128', 'w1235353673', 'w370846847', 'w370846866', 'w377215765', 'w370846850'],
 });
 /* The halfway house's courtyard sheet is the course's own ground (bro-hof-ground-plates.mjs): it is taken out once the
    whole asset has passed its checks (its declared bounds include the sheet). */

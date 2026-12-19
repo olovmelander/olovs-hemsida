@@ -34,6 +34,38 @@
       "captured": "2007-09-18",
       "dateBasis": "EXIF DateTimeOriginal. Distant castle on skyline; wall openings unresolved.",
       "source": "https://www.brohofslott.se/media/0u4n4b5k/2007-09-18-20-23-03.jpg"
+    },
+    {
+      "id": "club-forecourt-drone-2020",
+      "file": "brohofbuild/cache/club-sources/web-2026-12-19/4dxfbgum_0b7fb100e18fe03620ffc5bb0c44af2a.jpg",
+      "sha256": "4aca4f1409d7c676db986caf81a3cd156a9d7492d16012300e27aaeff7b5c6a6",
+      "captured": "2020-07-21",
+      "dateBasis": "EXIF DateTimeOriginal 06:27:20, DJI FC3170 drone. The club's own page; reference only, never a texture.",
+      "source": "https://www.brohofslott.se/media/4dxfbgum/0b7fb100e18fe03620ffc5bb0c44af2a.jpg"
+    },
+    {
+      "id": "club-forecourt-2010",
+      "file": "brohofbuild/cache/club-sources/web-2026-12-19/5vmby1ne_2010-09-09-04-54-42.jpg",
+      "sha256": "a8b2d41cea575d82c87b2e94e078789e17d12d517045a0515ed68e18a33197fa",
+      "captured": "2010-09-09",
+      "dateBasis": "EXIF DateTimeOriginal 04:54:42, Nikon D700 (edited 2017-01-19). The club's own page; reference only.",
+      "source": "https://www.brohofslott.se/media/5vmby1ne/2010-09-09-04-54-42.jpg"
+    },
+    {
+      "id": "owner-forecourt-autumn",
+      "file": "brohofbuild/cache/club-sources/owner-2026-12-19/forecourt-autumn-drone.png",
+      "sha256": "401e1228a33daba5554f4a75637fcb3d7fe8eaa0db7256274c4a4f9e40154592",
+      "captured": null,
+      "dateBasis": "Supplied by the owner on 2026-12-19 without a date; autumn foliage, after the 2020 drone (same roofs). Reference only.",
+      "source": "Owner-supplied aerial photograph, 2026-12-19 session"
+    },
+    {
+      "id": "club-halfway-drone-2020",
+      "file": "brohofbuild/cache/club-sources/web-2026-12-19/tsudhajq_24ae9f0db2a6674ace678bba7b7b12ab.jpg",
+      "sha256": "a8b54a6ccc6786c2b28223ff71a7765bf2d4dab42856eedaefbf194852b84a51",
+      "captured": "2020-07-21",
+      "dateBasis": "EXIF DateTimeOriginal 06:52:05, DJI FC3170 drone. The club's own page; the owner sent the same picture on 2026-12-19. Reference only.",
+      "source": "https://www.brohofslott.se/media/tsudhajq/24ae9f0db2a6674ace678bba7b7b12ab.jpg"
     }
   ],
   "buildings": [
@@ -121,23 +153,23 @@
       "replaces": [
         "w1235353673"
       ],
-      "levels": "Laser 2020-11-06: ground 6.3 and roof 11.7.",
+      "levels": "Laser 2020-11-06: floor 6.55 through the glass, roof plane 10.67 - 0.20 d (5 cm rms), eaves 9.74, lantern top 11.66 RH2000.",
       "facades": {
         "north": {
           "status": "estimated",
-          "detail": "Openings, walls and doors estimated."
+          "detail": "Not in the photograph; the eight sides are alike in it and in the orthophotos, so these repeat the photographed sides."
         },
         "east": {
           "status": "estimated",
-          "detail": "Openings, walls and doors estimated."
+          "detail": "Not in the photograph; the eight sides are alike in it and in the orthophotos, so these repeat the photographed sides."
         },
         "south": {
-          "status": "estimated",
-          "detail": "Openings, walls and doors estimated."
+          "status": "from-photo",
+          "view": "halfway-stadium-drone"
         },
         "west": {
-          "status": "estimated",
-          "detail": "Openings, walls and doors estimated."
+          "status": "from-photo",
+          "view": "halfway-stadium-drone"
         }
       }
     },
@@ -192,6 +224,117 @@
           "detail": "Unseen faces and heights estimated; club crest omitted."
         }
       }
+    },
+    {
+      "id": "forecourt-west-wing",
+      "ownership": "unresolved",
+      "use": "Single-storey timber wing on the forecourt's west side; use by the golf operation not established.",
+      "replaces": [
+        "w370846847"
+      ],
+      "levels": "Laser 2020-11-06: floor 13.95, eaves 16.5, ridge 19.5, pediment apex 18.5, chimney tops 20.4 RH2000.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "east": {
+          "status": "from-photo",
+          "view": "west-wing-court-drone"
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "west": {
+          "status": "from-photo",
+          "view": "west-wing-back-owner"
+        }
+      }
+    },
+    {
+      "id": "forecourt-east-wing",
+      "ownership": "unresolved",
+      "use": "Single-storey timber wing on the forecourt's east side; use by the golf operation not established.",
+      "replaces": [
+        "w370846866"
+      ],
+      "levels": "Laser 2020-11-06: floor 13.8, eaves 16.55, ridge 19.6, box dormer roof 19.0, chimney tops 21.0 RH2000.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "east": {
+          "status": "from-photo",
+          "view": "east-wing-back-drone"
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "west": {
+          "status": "from-photo",
+          "view": "east-wing-court-2010",
+          "additionalViews": [
+            "east-wing-court-owner"
+          ]
+        }
+      }
+    },
+    {
+      "id": "forecourt-north-house",
+      "ownership": "unresolved",
+      "use": "Timber house north-west of the forecourt; use by the golf operation not established.",
+      "replaces": [
+        "w377215765"
+      ],
+      "levels": "Laser 2020-11-06: floor 12.95, eaves 15.45, ridge 19.2, chimney top 20.3 RH2000.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Behind trees in both photos; windows follow the east house's court side."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "west": {
+          "status": "from-photo",
+          "view": "north-house-west-owner"
+        }
+      }
+    },
+    {
+      "id": "forecourt-east-house",
+      "ownership": "unresolved",
+      "use": "Timber house north-east of the forecourt; use by the golf operation not established.",
+      "replaces": [
+        "w370846850"
+      ],
+      "levels": "Laser 2020-11-06: floor 12.9, eaves 15.45, ridge 19.2, chimney top 20.5 RH2000.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "east": {
+          "status": "from-photo",
+          "view": "east-house-east-drone"
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Hip end: dormer seen obliquely in the photos; end windows and plinth estimated."
+        },
+        "west": {
+          "status": "from-photo",
+          "view": "east-house-west-owner"
+        }
+      }
     }
   ],
   "views": [
@@ -208,24 +351,81 @@
       "bearing": 25,
       "photo": "castle-entrance",
       "detail": "Four piers, low curved walls and ironwork. Crest omitted."
+    },
+    {
+      "id": "west-wing-court-drone",
+      "facility": "forecourt-west-wing",
+      "bearing": 110,
+      "elevation": 0.9,
+      "photo": "club-forecourt-drone-2020",
+      "detail": "Court side across the forecourt: pediment with a round window, double door, four windows, two chimneys, dormers on the hip ends."
+    },
+    {
+      "id": "west-wing-back-owner",
+      "facility": "forecourt-west-wing",
+      "bearing": 295,
+      "elevation": 0.9,
+      "photo": "owner-forecourt-autumn",
+      "detail": "Back side nearest the camera: plain board-and-batten wall with windows, black seamed roof, chimneys."
+    },
+    {
+      "id": "east-wing-court-2010",
+      "facility": "forecourt-east-wing",
+      "bearing": 300,
+      "elevation": 0.3,
+      "photo": "club-forecourt-2010",
+      "detail": "Court side almost straight on: five bays, pediment with a round four-pane window, grey panel double door, two lamps, two chimneys, dormers on both hip ends."
+    },
+    {
+      "id": "east-wing-court-owner",
+      "facility": "forecourt-east-wing",
+      "bearing": 290,
+      "elevation": 0.9,
+      "photo": "owner-forecourt-autumn",
+      "detail": "Court side beyond the forecourt: pediment, chimneys and the NNE hip dormer."
+    },
+    {
+      "id": "east-wing-back-drone",
+      "facility": "forecourt-east-wing",
+      "bearing": 100,
+      "elevation": 0.9,
+      "photo": "club-forecourt-drone-2020",
+      "detail": "Back side nearest the camera: box dormer, gable dormer, white door with its stair, two chimneys."
+    },
+    {
+      "id": "north-house-west-owner",
+      "facility": "forecourt-north-house",
+      "bearing": 290,
+      "elevation": 0.9,
+      "photo": "owner-forecourt-autumn",
+      "detail": "West side: door near the south-west end with steps, tall dark plinth, chimney, hip dormer."
+    },
+    {
+      "id": "east-house-east-drone",
+      "facility": "forecourt-east-house",
+      "bearing": 125,
+      "elevation": 0.9,
+      "photo": "club-forecourt-drone-2020",
+      "detail": "East side nearest the camera: board-and-batten wall, glazed door with stone steps, windows, chimney with a flue."
+    },
+    {
+      "id": "east-house-west-owner",
+      "facility": "forecourt-east-house",
+      "bearing": 290,
+      "elevation": 0.9,
+      "photo": "owner-forecourt-autumn",
+      "detail": "West side beyond the trees: a window and a glazed door with steps; hip dormer."
+    },
+    {
+      "id": "halfway-stadium-drone",
+      "facility": "halfway-stadium",
+      "bearing": 215,
+      "elevation": 0.9,
+      "photo": "club-halfway-drone-2020",
+      "detail": "South and west sides: four glazed doors of two by five lights a side, two fanlights of radiating bars, white posts and frieze, black seamed roof with a downpipe and flue, glazed lantern with a globe and weathervane; flowering hedges round the lawns."
     }
   ],
   "unresolvedFootprints": [
-    {
-      "id": "w370846847",
-      "ownership": "unresolved",
-      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
-    },
-    {
-      "id": "w370846866",
-      "ownership": "unresolved",
-      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
-    },
-    {
-      "id": "w370846850",
-      "ownership": "unresolved",
-      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
-    },
     {
       "id": "w370846851",
       "ownership": "unresolved",
@@ -233,11 +433,6 @@
     },
     {
       "id": "w370846846",
-      "ownership": "unresolved",
-      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
-    },
-    {
-      "id": "w377215765",
       "ownership": "unresolved",
       "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
     },
@@ -257,6 +452,10 @@
     "halfway-castle-garden",
     "courtyard",
     "avenue-gate",
+    "forecourt-west-wing",
+    "forecourt-east-wing",
+    "forecourt-north-house",
+    "forecourt-east-house",
     "flagpole-a",
     "flagpole-b",
     "flagpole-c",
@@ -497,7 +696,7 @@
     },
     {
       "id": "estate-use",
-      "finding": "Generic courtyard and range buildings remain mapped; all uses and legal ownership are not established.",
+      "finding": "The four forecourt houses are modelled from the club's and the owner's photographs since 2026-12-19, their use unresolved; the other courtyard and range buildings remain mapped; all uses and legal ownership are not established.",
       "source": "https://www.brohofslott.se/",
       "needs": "Dated site plan and identified side views of the estate, pavilion and halfway buildings."
     }

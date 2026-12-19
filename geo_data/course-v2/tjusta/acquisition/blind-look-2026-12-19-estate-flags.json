@@ -1,0 +1,546 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-19",
+ "purpose": "Answers to Tjusta's blind look of 19 December 2026 at the build that flies Bro Hof's estate flags as cloth (engine/standing-flags.mjs, main.js poseFlagCloth). Tjusta is the reference ground for that shared change; it has no estate flags, so nothing the change draws stands here. Every doubted panel is measured against the last admitted capture.",
+ "capture": "1dbcc001e556-iQ9hyj",
+ "captureReportSha256": "97f1498068fddbc4606164c0c19708f49f9c78ebfbb2294dade63bed90c48490",
+ "admittedCapture": "99e385173ca0-bpSGgO",
+ "method": "Mean absolute difference of 8-bit RGB over each panel, and the share of pixels more than 5 levels apart, against the same panel of the admitted capture. Every doubted panel is within 0.47-4.37 levels of it: nothing it shows moved.",
+ "panels": {
+  "tjusta-site-range-detailed": {
+   "sheetSha256": "07e6c7ba6981800031efa56601d718427df7522cdca651b110d9e3e9c1c3d039",
+   "admittedSheetSha256": "237839be4ff817aa0b3693df7bed8902add52bc6adb86c2b98ef6224afa2769d",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "tjusta-site-range-detailed.jpg",
+     "meanAbsoluteLevels": 1.79,
+     "shareOver5Levels": 0.0654,
+     "meanRgb": [
+      90.5,
+      115,
+      60
+     ],
+     "admittedMeanRgb": [
+      90.5,
+      115,
+      60
+     ]
+    }
+   ]
+  },
+  "tjusta-site-farm-silo-detailed": {
+   "sheetSha256": "6c67011333537f2e484e4d84e9e2250b885ca968c0733e3ba673a9a11947da5e",
+   "admittedSheetSha256": "c527990b9afaf0caf65ec6fb51a1a43e59d62e65d8bfeea564359e9d1449f308",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "tjusta-site-farm-silo-detailed.jpg",
+     "meanAbsoluteLevels": 1.25,
+     "shareOver5Levels": 0.0239,
+     "meanRgb": [
+      86.1,
+      95,
+      52.2
+     ],
+     "admittedMeanRgb": [
+      86.1,
+      95.1,
+      52.2
+     ]
+    }
+   ]
+  },
+  "tjusta-site-farm-silo-mast-detailed": {
+   "sheetSha256": "c29ee064bc9af13c41a8471d3704160319d4b819ee0b2b20e32d9cd434b41f8b",
+   "admittedSheetSha256": "4153824d8fb62474567017cdce05402774bd6b4c36c518094c418d60d27e1ccd",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "tjusta-site-farm-silo-mast-detailed.jpg",
+     "meanAbsoluteLevels": 1.14,
+     "shareOver5Levels": 0.019,
+     "meanRgb": [
+      91.2,
+      102.9,
+      66.4
+     ],
+     "admittedMeanRgb": [
+      91.2,
+      102.8,
+      66.4
+     ]
+    }
+   ]
+  },
+  "tjusta-site-practice-green-chipping-map": {
+   "sheetSha256": "2e1049f17cfefa4d28a581a194f7a9a2320e67ecccd399a70c9e78ca04f9f1cc",
+   "admittedSheetSha256": "b30da014bbfcddaa18f19013ea2725ec9e80ebc3d882a6e7a8ad324f9dd6de9f",
+   "panels": [
+    {
+     "role": "map",
+     "file": "tjusta-site-practice-green-chipping-map.jpg",
+     "meanAbsoluteLevels": 1.38,
+     "shareOver5Levels": 0.0203,
+     "meanRgb": [
+      76.6,
+      117.5,
+      61
+     ],
+     "admittedMeanRgb": [
+      76.7,
+      117.4,
+      60.9
+     ]
+    }
+   ]
+  },
+  "tjusta-site-chipping-target-1-map": {
+   "sheetSha256": "8df4e7a980932fa0b44790bc51917f7c00d1869a78c5a1a948e96e49a409b0d6",
+   "admittedSheetSha256": "fdaaf91ee093e67a5769248e627a7e79ed936e1271c83771e32fe6480a3adaf9",
+   "panels": [
+    {
+     "role": "map",
+     "file": "tjusta-site-chipping-target-1-map.jpg",
+     "meanAbsoluteLevels": 0.56,
+     "shareOver5Levels": 0.0071,
+     "meanRgb": [
+      96.6,
+      145.2,
+      71.1
+     ],
+     "admittedMeanRgb": [
+      96.5,
+      145.1,
+      71
+     ]
+    }
+   ]
+  },
+  "tjusta-site-chipping-target-2-map": {
+   "sheetSha256": "c800f17a8c34a6c73a4388c3df26d040e343a2bb61578b6c82b0a5af26d3959f",
+   "admittedSheetSha256": "07906b413a52698c77f5b80dc9885b81b48cdb4acc8f8c2de74e80df64e47ffa",
+   "panels": [
+    {
+     "role": "map",
+     "file": "tjusta-site-chipping-target-2-map.jpg",
+     "meanAbsoluteLevels": 0.56,
+     "shareOver5Levels": 0.0071,
+     "meanRgb": [
+      99.8,
+      149,
+      73
+     ],
+     "admittedMeanRgb": [
+      99.8,
+      148.9,
+      73
+     ]
+    }
+   ]
+  },
+  "tjusta-site-chipping-target-3-map": {
+   "sheetSha256": "70b34a3d87bc5a3d8bcb2ce99c662b59d9a8deb6da0d047a59a1195d2bcef6e3",
+   "admittedSheetSha256": "fec10de95594bec6ce1b33a9c1fcbafab9d588f7c7a802c1f4ee3e83f44a8a06",
+   "panels": [
+    {
+     "role": "map",
+     "file": "tjusta-site-chipping-target-3-map.jpg",
+     "meanAbsoluteLevels": 0.56,
+     "shareOver5Levels": 0.0071,
+     "meanRgb": [
+      96.5,
+      144.6,
+      72.1
+     ],
+     "admittedMeanRgb": [
+      96.5,
+      144.5,
+      72
+     ]
+    }
+   ]
+  },
+  "tjusta-site-practice-green-range-map": {
+   "sheetSha256": "f0b41ea488bec81faf6a097d3638a8a2037e39f84e2b44020fe4091b9942d143",
+   "admittedSheetSha256": "7e47b6dc24804beb1a5f5c7ddf1ea3ce27f4d5497725a9ae7489904848e5fc32",
+   "panels": [
+    {
+     "role": "map",
+     "file": "tjusta-site-practice-green-range-map.jpg",
+     "meanAbsoluteLevels": 4.37,
+     "shareOver5Levels": 0.2203,
+     "meanRgb": [
+      81.9,
+      123.2,
+      63.5
+     ],
+     "admittedMeanRgb": [
+      81.8,
+      123.2,
+      63.4
+     ]
+    }
+   ]
+  },
+  "tjusta-winter-campus": {
+   "sheetSha256": "99711c452e148f75eed1817e536a57a16aa2fb8f18450b3d66c744b002374bf8",
+   "admittedSheetSha256": "2bbe6781e11e0952164dc5791ca51c1d67ae0bab4edbaf3cac4b59326e72be20",
+   "panels": [
+    {
+     "role": "winter-campus",
+     "file": "tjusta-winter-campus.jpg",
+     "meanAbsoluteLevels": 1.35,
+     "shareOver5Levels": 0.0636,
+     "meanRgb": [
+      140.8,
+      154.7,
+      173.3
+     ],
+     "admittedMeanRgb": [
+      140.8,
+      154.7,
+      173.3
+     ]
+    }
+   ]
+  },
+  "tjusta-winter-play": {
+   "sheetSha256": "7a8c1c265fb4cea55c0690cf98f52d5f3cb2e4bd569cb10dbfcd74355a6f0f57",
+   "admittedSheetSha256": "2aa012eb3702768e59f0fb6bd14f54da03ac837e8713ae8195fed47241f8cec3",
+   "panels": [
+    {
+     "role": "winter-play",
+     "file": "tjusta-winter-play.jpg",
+     "meanAbsoluteLevels": 1,
+     "shareOver5Levels": 0.0474,
+     "meanRgb": [
+      150.1,
+      164.4,
+      182.8
+     ],
+     "admittedMeanRgb": [
+      150.1,
+      164.4,
+      182.9
+     ]
+    }
+   ]
+  },
+  "tjusta-h01": {
+   "sheetSha256": "0abafb4aa7377dcfa37f3fb4367a7379b062b6497ef2e1960bc7bd49fa66aa6c",
+   "admittedSheetSha256": "b7cf87ec3c89c9f8d34a766b4cdc95ff3ffc9a863b5c9ded8ef24ffdb867b87a",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "tjusta-h01-tee.jpg",
+     "meanAbsoluteLevels": 1.01,
+     "shareOver5Levels": 0.0334,
+     "meanRgb": [
+      100,
+      139.5,
+      114.5
+     ],
+     "admittedMeanRgb": [
+      100,
+      139.5,
+      114.5
+     ]
+    },
+    {
+     "role": "top",
+     "file": "tjusta-h01-top.jpg",
+     "meanAbsoluteLevels": 1.39,
+     "shareOver5Levels": 0.0349,
+     "meanRgb": [
+      73.9,
+      105.6,
+      51.5
+     ],
+     "admittedMeanRgb": [
+      73.9,
+      105.6,
+      51.5
+     ]
+    },
+    {
+     "role": "map",
+     "file": "tjusta-h01-map.jpg",
+     "meanAbsoluteLevels": 4.06,
+     "shareOver5Levels": 0.0995,
+     "meanRgb": [
+      64.6,
+      100.1,
+      49.5
+     ],
+     "admittedMeanRgb": [
+      64.6,
+      99.9,
+      49.4
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "tjusta-h01-approach.jpg",
+     "meanAbsoluteLevels": 1.34,
+     "shareOver5Levels": 0.0495,
+     "meanRgb": [
+      90.9,
+      123.6,
+      85.1
+     ],
+     "admittedMeanRgb": [
+      90.9,
+      123.6,
+      85.1
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "tjusta-h01-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      88.6,
+      92.4,
+      84.4
+     ],
+     "admittedMeanRgb": [
+      88.6,
+      92.4,
+      84.4
+     ]
+    }
+   ]
+  },
+  "tjusta-h03-approach": {
+   "sheetSha256": "2aba17fcb865b5b0d41d60eed69c711b83419db5ebadaf6742da2d708b37b482",
+   "admittedSheetSha256": "74b1b749b38d5ba8233d49d0a801a7f3107e3915d4b38fa6081c0e3484591995",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "tjusta-h03-approach.jpg",
+     "meanAbsoluteLevels": 1.31,
+     "shareOver5Levels": 0.0401,
+     "meanRgb": [
+      69,
+      98.6,
+      64.9
+     ],
+     "admittedMeanRgb": [
+      69,
+      98.6,
+      64.9
+     ]
+    }
+   ]
+  },
+  "tjusta-h06": {
+   "sheetSha256": "5e40264dcfeb6b499b5ea4848893ab53d4c4e0ec83f3ee7044d8e9783a197589",
+   "admittedSheetSha256": "da3f8a6fd41fbc5a4a2e5dfd4189a7de7117e7e2b775bfa13df0f4187acc296b",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "tjusta-h06-tee.jpg",
+     "meanAbsoluteLevels": 1.51,
+     "shareOver5Levels": 0.0699,
+     "meanRgb": [
+      97.2,
+      131.7,
+      110.8
+     ],
+     "admittedMeanRgb": [
+      97.2,
+      131.7,
+      110.8
+     ]
+    },
+    {
+     "role": "top",
+     "file": "tjusta-h06-top.jpg",
+     "meanAbsoluteLevels": 1.43,
+     "shareOver5Levels": 0.0379,
+     "meanRgb": [
+      73.1,
+      96.9,
+      46.9
+     ],
+     "admittedMeanRgb": [
+      73.1,
+      96.9,
+      46.9
+     ]
+    },
+    {
+     "role": "map",
+     "file": "tjusta-h06-map.jpg",
+     "meanAbsoluteLevels": 0.47,
+     "shareOver5Levels": 0.0085,
+     "meanRgb": [
+      62.4,
+      93.5,
+      50.1
+     ],
+     "admittedMeanRgb": [
+      62.4,
+      93.5,
+      50.1
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "tjusta-h06-approach.jpg",
+     "meanAbsoluteLevels": 1.19,
+     "shareOver5Levels": 0.0337,
+     "meanRgb": [
+      93.4,
+      119.9,
+      83.9
+     ],
+     "admittedMeanRgb": [
+      93.4,
+      119.9,
+      83.9
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "tjusta-h06-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      85.2,
+      92.2,
+      84.6
+     ],
+     "admittedMeanRgb": [
+      85.2,
+      92.2,
+      84.6
+     ]
+    }
+   ]
+  },
+  "tjusta-h10": {
+   "sheetSha256": "92fdb252606e9055b6f7a880f880a0ec54403d0b8819cb66dfeb9286b8fa9ab3",
+   "admittedSheetSha256": "06320582310d6aa4ab72fa8e1093db4bb53bddb0189e1ad6e4fdd1949fb520e6",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "tjusta-h10-tee.jpg",
+     "meanAbsoluteLevels": 1.55,
+     "shareOver5Levels": 0.0643,
+     "meanRgb": [
+      78.2,
+      112.6,
+      81.4
+     ],
+     "admittedMeanRgb": [
+      78.2,
+      112.6,
+      81.4
+     ]
+    },
+    {
+     "role": "top",
+     "file": "tjusta-h10-top.jpg",
+     "meanAbsoluteLevels": 1.95,
+     "shareOver5Levels": 0.0774,
+     "meanRgb": [
+      69.9,
+      94,
+      47.9
+     ],
+     "admittedMeanRgb": [
+      69.8,
+      94,
+      47.9
+     ]
+    },
+    {
+     "role": "map",
+     "file": "tjusta-h10-map.jpg",
+     "meanAbsoluteLevels": 0.47,
+     "shareOver5Levels": 0.007,
+     "meanRgb": [
+      74.2,
+      101.3,
+      57.7
+     ],
+     "admittedMeanRgb": [
+      74.3,
+      101.3,
+      57.6
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "tjusta-h10-approach.jpg",
+     "meanAbsoluteLevels": 1.18,
+     "shareOver5Levels": 0.033,
+     "meanRgb": [
+      85.8,
+      119.4,
+      107.4
+     ],
+     "admittedMeanRgb": [
+      85.9,
+      119.5,
+      107.4
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "tjusta-h10-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      66.1,
+      74.1,
+      72.2
+     ],
+     "admittedMeanRgb": [
+      66.1,
+      74.1,
+      72.2
+     ]
+    }
+   ]
+  }
+ },
+ "earlier": {
+  "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-17-water-meeting.json",
+  "sha256": "ca75557f87bbea2e412eeaeb800279092ef3d032bdab36527e8e5cf1cd20b030"
+ },
+ "rangeField": {
+  "sheet": "tjusta-site-range-detailed",
+  "reading": "The straight-edged darker quadrilateral below the range is a mapped field, the farmland ring of eight straight sides beside the range (the pack's infra.landuse), which Detaljerad 3D draws in its own crop since 13 December (engine/field-ground.mjs); the 17 December look read the same patch (rangeTriangle in the earlier record), and the panel is within 1.79 levels of the admitted one."
+ },
+ "heightCurves": {
+  "sheets": [
+   "tjusta-site-practice-green-chipping-map",
+   "tjusta-site-chipping-target-1-map",
+   "tjusta-site-chipping-target-2-map",
+   "tjusta-site-chipping-target-3-map",
+   "tjusta-site-practice-green-range-map"
+  ],
+  "reading": "The thin dark dotted lines are the phone map's height curves (Höjdkurvor), a setting a golfer can switch off; on nearly level ground a curve wanders, so it looks dotted, and the detailed course draws none (measured on 13 and 16 December)."
+ },
+ "aimLine": {
+  "sheet": "tjusta-h01",
+  "reading": "The pale strip from the tee is the shot guide's aim line toward its first aim point ('Sikta här'), a ribbon draped on the ground (main.js strategyRibbon), drawn on every tee view while the guide is on; the photograph has no marking because it is a drawn guide.",
+  "main": {
+   "path": "apps/golf/src/main.js",
+   "sha256": "94858ac15589f3fecb27b2aaabf133f103ee08f68f2d46d0f14ecb12b879d5d0"
+  }
+ },
+ "h03Ring": {
+  "sheet": "tjusta-h03-approach",
+  "reading": "The grey-white ring with a dark centre right of the 3rd green is the traced rock outcrop: the pale ring is the bare slab (22.3 m², traced-rock.json areas[3]) and the dark centre the 3.0 by 2.9 m boulder, 0.66 m high, that the April 2021 laser measured on it (h03Ring in the earlier record).",
+  "rock": {
+   "path": "geo_data/course-v2/tjusta/rock/traced-rock.json",
+   "sha256": "beebcff3d50d7ad053133cb975501f08f81abfa59b7797ec01f951492b7ef7a1"
+  }
+ }
+}
