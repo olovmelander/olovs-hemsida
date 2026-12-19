@@ -1,25 +1,105 @@
 {
   "schemaVersion": 1,
-  "reviewer": "Codex facility reviewer, individual CPU source/model comparisons",
-  "reviewedOn": "2026-12-07",
+  "reviewer": "Claude (Opus 5.5) facility reviewer, individual CPU source/model comparisons",
+  "reviewedOn": "2026-12-19",
   "views": [
     {
       "id": "castle-entrance",
       "photoSha256": "634815fe7ff3c6f34780545a34bd7dfb6e0361e19a136fe71e68ab1811ca8e2e",
-      "modelSha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177",
-      "sheetSha256": "b095d53b3a171ba8c301fd8dc091cf11fcbc5a20e340766f7a729dab57b783b6",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "976a2d56ac433c07a904c60cab9c544020a07ada65028dac316e94fe22e270a2",
       "outcome": "qualified",
-      "observation": "The low wings, central porch, row of arched upper openings, clock and tower agree with the north-end photograph.",
+      "observation": "The low wings, central porch, row of arched upper openings, clock and tower agree with the north-end photograph; the castle is unchanged since the review of 7 December.",
       "limitation": "Avenue trees obscure the extremes of the wings. The spire above the measured 38.9 m datum and the south facade remain estimates."
     },
     {
       "id": "gate-entrance",
       "photoSha256": "634815fe7ff3c6f34780545a34bd7dfb6e0361e19a136fe71e68ab1811ca8e2e",
-      "modelSha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177",
-      "sheetSha256": "979938e564708f31e839248cb88d3b06278f0d219d50a87224037335618dce30",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "5bd1fbb315943f60a4f8ff5d44550363d4124289c26edd956ca91054d672b747",
       "outcome": "qualified",
-      "observation": "The central pair of ball-topped piers, smaller side piers, tapering walls and iron gates line up along the northern avenue in both panels.",
+      "observation": "The central pair of ball-topped piers, smaller side piers, tapering walls and iron gates line up along the northern avenue in both panels; unchanged since 7 December.",
       "limitation": "The royal crest and fine iron ornament are simplified. The plain preview omits the avenue grade, trees and path."
+    },
+    {
+      "id": "west-wing-court-drone",
+      "photoSha256": "4aca4f1409d7c676db986caf81a3cd156a9d7492d16012300e27aaeff7b5c6a6",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "0e57021c3f75c442ece88405942b38d073f5b20cc1e401d75736545ebe2d0ea4",
+      "outcome": "qualified",
+      "observation": "Across the forecourt the west wing shows its pediment with a round window over a double door between two windows a side, two chimneys and dormers on both hip ends, as in the model.",
+      "limitation": "At this distance the window bars and the lamps are not legible; the preview's flat ground hides the court's fall."
+    },
+    {
+      "id": "west-wing-back-owner",
+      "photoSha256": "401e1228a33daba5554f4a75637fcb3d7fe8eaa0db7256274c4a4f9e40154592",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "63e90d4478637c7ce91badb1b2427bf4bd86c3af370e9d47bdf40798ad2f03c1",
+      "outcome": "qualified",
+      "observation": "The back is a plain boarded wall with a row of windows under a black seamed hipped roof with two chimneys, as modelled.",
+      "limitation": "Autumn trees cover part of the wall; the end windows are estimated."
+    },
+    {
+      "id": "east-wing-court-2010",
+      "photoSha256": "a8b2d41cea575d82c87b2e94e078789e17d12d517045a0515ed68e18a33197fa",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "731fa3d030ddd79fc3ed70a56decbf36dab7d98cf983f181f5a09956274ee786",
+      "outcome": "accepted",
+      "observation": "Straight on: five bays, the pediment's round four-pane window, the grey panel double door, two lamps, four windows, two chimneys and the hip-end dormers agree bay for bay."
+    },
+    {
+      "id": "east-wing-court-owner",
+      "photoSha256": "401e1228a33daba5554f4a75637fcb3d7fe8eaa0db7256274c4a4f9e40154592",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "4b7db4ec67c05e739d60532d3d077208d2100453a3faedeb6207f0c41acc652a",
+      "outcome": "qualified",
+      "observation": "From the north-west the court side's pediment, chimneys and the north hip dormer agree.",
+      "limitation": "Far side of the forecourt; the door and windows are too small to read here, and are read from the 2010 photograph."
+    },
+    {
+      "id": "east-wing-back-drone",
+      "photoSha256": "4aca4f1409d7c676db986caf81a3cd156a9d7492d16012300e27aaeff7b5c6a6",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "4889a47827853902927a88d5fef9625070d5d52a23a1ec81faa68150a9350359",
+      "outcome": "qualified",
+      "observation": "The back's box dormer with two windows, the small gable dormer to its right, the hip-end dormer, the door with its white stair and the two chimneys agree in place.",
+      "limitation": "The photograph's grey plinth is taller where the ground falls; the preview stands the house on flat ground. The stair's exact run is estimated."
+    },
+    {
+      "id": "north-house-west-owner",
+      "photoSha256": "401e1228a33daba5554f4a75637fcb3d7fe8eaa0db7256274c4a4f9e40154592",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "13dc4139f297ce7c905734950eec2e7a3a4905b9dcae6523712285e04c769168",
+      "outcome": "qualified",
+      "observation": "The west side's door near its south-west end with steps, the windows, the chimney and the hip dormer agree.",
+      "limitation": "Trees cover most of this side in the photograph; the window count is partly estimated."
+    },
+    {
+      "id": "east-house-east-drone",
+      "photoSha256": "4aca4f1409d7c676db986caf81a3cd156a9d7492d16012300e27aaeff7b5c6a6",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "f0ae969bbe1718b75b845ac21145b8c5ac2342314d6a112d2d4a68600b38a16c",
+      "outcome": "qualified",
+      "observation": "The east side's glazed door with stone steps, the windows to its right, the chimney with its flue and the hip roof agree.",
+      "limitation": "The photograph's plinth is lower where the ground rises; the rear of the hip dormer is estimated."
+    },
+    {
+      "id": "east-house-west-owner",
+      "photoSha256": "401e1228a33daba5554f4a75637fcb3d7fe8eaa0db7256274c4a4f9e40154592",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "3c0f44704ac0e7bbfc3e01f47f427b3639685050b7b9524853f5570638b82ca2",
+      "outcome": "qualified",
+      "observation": "The west side's window and glazed door with steps and the hip dormer agree.",
+      "limitation": "Seen beyond trees at a distance; the detail is estimated from the east side."
+    },
+    {
+      "id": "halfway-stadium-drone",
+      "photoSha256": "a8b54a6ccc6786c2b28223ff71a7765bf2d4dab42856eedaefbf194852b84a51",
+      "modelSha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+      "sheetSha256": "0cd5da5641299a9f1d5c8ab51ae5c46427ca37c4ceddce97031dea0594290be4",
+      "outcome": "qualified",
+      "observation": "The glass octagon agrees: four glazed doors of two by five lights a side between white posts, two fanlights of radiating bars over them, a white frieze, the black seamed roof with its downpipe and flue, the white glazed lantern on a black drum with its globe and weathervane, and the hedged lawns round the terrace.",
+      "limitation": "The photograph is from July 2020; the garden's plan is from the June 2025 orthophoto. The hedges' flowering is a colour, not modelled leaf by leaf; furniture on the terrace is not modelled."
     }
   ]
 }

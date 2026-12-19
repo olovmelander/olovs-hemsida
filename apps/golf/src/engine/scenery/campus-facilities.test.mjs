@@ -144,7 +144,9 @@ describe.skipIf(!existsSync(published))('the published campus at Bro Hof', () =>
       verticalDatumOffsetMetres: 0, baseUrl: 'https://example.test/golf/',
       fetchImpl: async url => (url.endsWith('.json') ? { ok: true, json: async () => manifest } : { ok: true, arrayBuffer: async () => arrayBuffer(data) }) });
     expect(result.report.status, result.report.reason).toBe('loaded');
-    expect([...result.replacedBuildingIds].sort()).toEqual(['ortho-halfway-house-castle', 'w1235353673', 'w319035128']);
+    /* the castle, the Stadium's halfway house, the Castle's, and since 19 December the forecourt's four houses */
+    expect([...result.replacedBuildingIds].sort()).toEqual(['ortho-halfway-house-castle', 'w1235353673', 'w319035128',
+      'w370846847', 'w370846850', 'w370846866', 'w377215765']);
     expect(result.report.triangles).toBeLessThan(80_000);
     const box = new THREE.Box3().setFromObject(result.root.children.find(c => c.userData.facilityId === 'castle'));
     expect(box.max.y).toBeCloseTo(41.75, 1);                              // the spire, in RH 2000

@@ -87,6 +87,8 @@ export function preparedTintAllowed(search) {
     'ditchdrape',
     // nor the traced boulders, which stand on the ground and change none of it
     'rockstones',
+    // nor an estate's flags flown as cloth: the pins' cloth drawn on its poles, from nothing prepared
+    'estateflags',
     // and the surface relief pilot, which the painted finish never read
     'surfaceRelief']);
   return [...params.keys()].every(key => displayOnly.has(key));

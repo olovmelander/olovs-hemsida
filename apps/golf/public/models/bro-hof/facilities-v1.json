@@ -13,9 +13,9 @@
   "heightDatum": "RH2000"
  },
  "asset": {
-  "url": "models/bro-hof/facilities-785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177.glb",
-  "sha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177",
-  "bytes": 1540064
+  "url": "models/bro-hof/facilities-881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327.glb",
+  "sha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327",
+  "bytes": 2353880
  },
  "replacesRangeFacilities": false,
  "replacesCourtyard": false,
@@ -402,18 +402,19 @@
     ],
     "max": [
      176.4,
-     12.25,
+     12.78,
      53.2
     ]
    },
    "excludeVegetation": true,
-   "triangles": 790,
+   "triangles": 3752,
    "evidence": {
-    "levels": "Laserdata Skog: ground 6.3, roof 11.7",
-    "plan": "OSM octagon and orthophoto 2025-06-14",
-    "walls": "estimated"
+    "levels": "Laserdata Skog 2020-11-06: floor 6.55 (through the glass), roof plane 10.67 - 0.20 d (5 cm rms), lantern 11.66",
+    "plan": "OSM octagon (roof corners 5.04 m) and orthophoto 2025-06-14",
+    "facades": "club drone photograph 2020-07-21 (reference only): glazed doors, fanlights, lantern; the sides it does not show repeat them"
    },
-   "mapSourceMesh": true
+   "mapSourceMesh": true,
+   "mapDetailLeast": 2.2
   },
   {
    "id": "halfway-stadium-walls",
@@ -421,20 +422,20 @@
    "sourceBuildingIds": [],
    "footprintLocal": [
     [
-     152.98,
-     59.78
+     152.96,
+     59.95
     ],
     [
-     184.44,
-     59.78
+     184.46,
+     59.95
     ],
     [
-     184.44,
-     36.54
+     184.46,
+     36.38
     ],
     [
-     152.98,
-     36.54
+     152.96,
+     36.38
     ]
    ],
    "groundAnchorLocal": [
@@ -445,18 +446,18 @@
    "placement": "absolute-rh2000",
    "boundsLocalRh2000": {
     "min": [
-     152.976,
-     4.687,
-     36.538
+     152.961,
+     4.887,
+     36.38
     ],
     "max": [
-     184.436,
+     184.458,
      7.576,
-     59.783
+     59.953
     ]
    },
    "excludeVegetation": false,
-   "triangles": 1030,
+   "triangles": 588,
    "evidence": {
     "plan": "orthophoto 2025-06-14",
     "height": "their shadows"
@@ -1320,6 +1321,214 @@
     "clears": "tree-bro-hof-014116: no tree is drawn within 1.2 m of the pole"
    },
    "mapSourceMesh": true
+  },
+  {
+   "id": "forecourt-west-wing",
+   "nodeName": "BroHof-ForecourtWestWing",
+   "sourceBuildingIds": [
+    "w370846847"
+   ],
+   "footprintLocal": [
+    [
+     -473.85,
+     371.99
+    ],
+    [
+     -466.88,
+     357.17
+    ],
+    [
+     -474.61,
+     353.53
+    ],
+    [
+     -481.58,
+     368.35
+    ]
+   ],
+   "groundAnchorLocal": [
+    -474.23,
+    362.76
+   ],
+   "groundAnchorRh2000M": 13.79,
+   "placement": "absolute-rh2000",
+   "boundsLocalRh2000": {
+    "min": [
+     -482.355,
+     13.181,
+     352.762
+    ],
+    "max": [
+     -466.105,
+     20.45,
+     372.758
+    ]
+   },
+   "excludeVegetation": true,
+   "triangles": 3097,
+   "evidence": {
+    "plan": "OpenStreetMap way 370846847",
+    "levels": "Laserdata Skog 2020-11-06: eaves 16.5 at the overhang, ridge 19.5, pediment 18.5, chimneys 20.45, 20.45",
+    "facades": "the club's photographs and the owner's autumn photograph (reference only); sides no photograph shows repeat the order seen (README.md)"
+   },
+   "mapSourceMesh": true,
+   "mapDetailLeast": 3.4
+  },
+  {
+   "id": "forecourt-east-wing",
+   "nodeName": "BroHof-ForecourtEastWing",
+   "sourceBuildingIds": [
+    "w370846866"
+   ],
+   "footprintLocal": [
+    [
+     -417.51,
+     379.26
+    ],
+    [
+     -424.33,
+     394.04
+    ],
+    [
+     -416.67,
+     397.58
+    ],
+    [
+     -409.85,
+     382.8
+    ]
+   ],
+   "groundAnchorLocal": [
+    -417.09,
+    388.42
+   ],
+   "groundAnchorRh2000M": 13.21,
+   "placement": "absolute-rh2000",
+   "boundsLocalRh2000": {
+    "min": [
+     -425.103,
+     12.292,
+     378.491
+    ],
+    "max": [
+     -409.077,
+     21,
+     398.349
+    ]
+   },
+   "excludeVegetation": true,
+   "triangles": 3436,
+   "evidence": {
+    "plan": "OpenStreetMap way 370846866",
+    "levels": "Laserdata Skog 2020-11-06: eaves 16.55 at the overhang, ridge 19.6, pediment 18.5, chimneys 21.0, 21.0",
+    "facades": "the club's photographs and the owner's autumn photograph (reference only); sides no photograph shows repeat the order seen (README.md)"
+   },
+   "mapSourceMesh": true,
+   "mapDetailLeast": 3.4
+  },
+  {
+   "id": "forecourt-north-house",
+   "nodeName": "BroHof-ForecourtNorthHouse",
+   "sourceBuildingIds": [
+    "w377215765"
+   ],
+   "footprintLocal": [
+    [
+     -454.96,
+     307.63
+    ],
+    [
+     -460.93,
+     320.45
+    ],
+    [
+     -452.62,
+     324.31
+    ],
+    [
+     -446.65,
+     311.49
+    ]
+   ],
+   "groundAnchorLocal": [
+    -453.79,
+    315.97
+   ],
+   "groundAnchorRh2000M": 12.2,
+   "placement": "absolute-rh2000",
+   "boundsLocalRh2000": {
+    "min": [
+     -462.632,
+     10.499,
+     306.857
+    ],
+    "max": [
+     -445.883,
+     20.9,
+     325.083
+    ]
+   },
+   "excludeVegetation": true,
+   "triangles": 2779,
+   "evidence": {
+    "plan": "OpenStreetMap way 377215765",
+    "levels": "Laserdata Skog 2020-11-06: eaves 15.45 at the overhang, ridge 19.2, chimneys 20.3",
+    "facades": "the club's photographs and the owner's autumn photograph (reference only); sides no photograph shows repeat the order seen (README.md)"
+   },
+   "mapSourceMesh": true,
+   "mapDetailLeast": 3.4
+  },
+  {
+   "id": "forecourt-east-house",
+   "nodeName": "BroHof-ForecourtEastHouse",
+   "sourceBuildingIds": [
+    "w370846850"
+   ],
+   "footprintLocal": [
+    [
+     -393.73,
+     350.58
+    ],
+    [
+     -387.66,
+     337.99
+    ],
+    [
+     -396.07,
+     333.94
+    ],
+    [
+     -402.14,
+     346.53
+    ]
+   ],
+   "groundAnchorLocal": [
+    -394.9,
+    342.26
+   ],
+   "groundAnchorRh2000M": 12.48,
+   "placement": "absolute-rh2000",
+   "boundsLocalRh2000": {
+    "min": [
+     -402.91,
+     10.758,
+     333.168
+    ],
+    "max": [
+     -386.89,
+     21.1,
+     351.352
+    ]
+   },
+   "excludeVegetation": true,
+   "triangles": 2853,
+   "evidence": {
+    "plan": "OpenStreetMap way 370846850",
+    "levels": "Laserdata Skog 2020-11-06: eaves 15.45 at the overhang, ridge 19.2, chimneys 20.5",
+    "facades": "the club's photographs and the owner's autumn photograph (reference only); sides no photograph shows repeat the order seen (README.md)"
+   },
+   "mapSourceMesh": true,
+   "mapDetailLeast": 3.4
   },
   {
    "id": "terrace-parasols",

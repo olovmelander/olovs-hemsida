@@ -761,7 +761,9 @@ land cover's WATER class is a colour verdict: never paint from it. See
   - **More befores:** `?sandbowl=0`, `?windsheen=0`, `?waterbank=0`,
     `?cirrus=0`, `?birds=0`, `?butterflies=0`, `?leafflutter=0`,
     `?covershapes=0`, `?teemarkers=before`, `?labelcap=0`, `?camarc=0`,
-    `?leaves=0`, `?rain=0`, `?swans=0`, `?herons=0`, `?lilies=0` and
+    `?leaves=0`, `?rain=0`, `?swans=0`, `?herons=0`, `?lilies=0`,
+    `?estateflags=0` (a campus's flagpole flags as the still rectangles, not
+    the pins' cloth; `standing-flags.mjs`, 19 December) and
     `?lakemist=0` (the lakes' own sheets, merged, as three mist layers at
     order 7). The meadow flowers are off since 3 November (owner: they do not
     fit the environments); `?flowers=1` draws them.

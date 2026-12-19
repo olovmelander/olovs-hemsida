@@ -1,0 +1,1631 @@
+{
+ "schemaVersion": 1,
+ "groundId": "bro-hof",
+ "recordedOn": "2026-12-19",
+ "purpose": "Answers to Bro Hof's blind look of 19 December 2026 at the build with the forecourt's four timber houses and the Stadium's glass halfway house modelled from photographs (brohofbuild/facilities/build_campus.py, facilities-881b70cd…glb) and the castle's eight estate flags flown as cloth (engine/standing-flags.mjs). The four houses' own site pictures are new. Every other doubted panel is measured against the last admitted capture.",
+ "capture": "7d0b95e7bf52-UVUlNN",
+ "captureReportSha256": "8e3c0088a1e603b6375ee6861b3bdf2b00dea17092a494475f5c1fa0fab19d87",
+ "admittedCapture": "27d8dd3f8c57-ZvKmYH",
+ "method": "Mean absolute difference of 8-bit RGB over each panel, and the share of pixels more than 5 levels apart, against the same panel of the admitted capture. The detailed panels and hole sheets differ by 0.03-2.7 levels: nothing they show moved. The phone map site views differ by up to 10 levels from run to run with identical scenes (their grass sways and the HUD reads that run's wind), as measured on 17 December.",
+ "panels": {
+  "bro-hof-site-pavilion-detailed": {
+   "sheetSha256": "3ef6a7a9528844607f605847e93763fb999f2c8c59ef0c7e4b6be29c59c1e62b",
+   "admittedSheetSha256": "eed37cc57923c4ab0f00d95d90933049371d38073960ca8851b08f6d42de8b71",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "bro-hof-site-pavilion-detailed.jpg",
+     "meanAbsoluteLevels": 1.88,
+     "shareOver5Levels": 0.0604,
+     "meanRgb": [
+      34.9,
+      59.4,
+      27.6
+     ],
+     "admittedMeanRgb": [
+      34.9,
+      59.4,
+      27.6
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-pavilion-map": {
+   "sheetSha256": "ccbc0836fa1c9d8f7e68d9a2ef2c5f9b72021f40e879db8a9df9a89f011deede",
+   "admittedSheetSha256": "1b9129c2a9787b0c56abd31c9ed148901c10d8e3cb52c24bdbc412a002ec5659",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-pavilion-map.jpg",
+     "meanAbsoluteLevels": 8.36,
+     "shareOver5Levels": 0.3571,
+     "meanRgb": [
+      52.4,
+      78.6,
+      48.7
+     ],
+     "admittedMeanRgb": [
+      52.2,
+      78.4,
+      48.4
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-halfway-castle-garden-detailed": {
+   "sheetSha256": "a65049ee7bd2cd8785e67985d2ad5a5ccd944334183798252eda4c65bdab4f49",
+   "admittedSheetSha256": "96ba60393d02f24c79861df7226684f856081def2c6b6503050249505741e58e",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "bro-hof-site-halfway-castle-garden-detailed.jpg",
+     "meanAbsoluteLevels": 0.65,
+     "shareOver5Levels": 0.0094,
+     "meanRgb": [
+      65.4,
+      85.1,
+      60.4
+     ],
+     "admittedMeanRgb": [
+      65.4,
+      85.1,
+      60.4
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-forecourt-east-house-detailed": {
+   "missing": "admitted"
+  },
+  "bro-hof-site-practice-green-first-tee-detailed": {
+   "sheetSha256": "fc3c1218ba6f677c0ed236a6af4f5bf810a2d8ce99964f46a7361ceb15a50bf1",
+   "admittedSheetSha256": "2463e971210621aca9ba074755e849429f40809a65183148a06927957afc5197",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "bro-hof-site-practice-green-first-tee-detailed.jpg",
+     "meanAbsoluteLevels": 1.98,
+     "shareOver5Levels": 0.0728,
+     "meanRgb": [
+      58.2,
+      78.3,
+      39
+     ],
+     "admittedMeanRgb": [
+      58.2,
+      78.3,
+      39
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-first-tee-map": {
+   "sheetSha256": "6578bd12351cbc9b37e8cd760e0ba9f347a6acc47b51021abffa12d3d260c2c5",
+   "admittedSheetSha256": "69f3694fab8f096b0fe5bfcb1dcd94555654e84ed4f33ca5fad479221629f28d",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-practice-green-first-tee-map.jpg",
+     "meanAbsoluteLevels": 2.3,
+     "shareOver5Levels": 0.0568,
+     "meanRgb": [
+      57.1,
+      87.5,
+      49.5
+     ],
+     "admittedMeanRgb": [
+      56.9,
+      87.7,
+      49.7
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-forecourt-east-wing-detailed": {
+   "missing": "admitted"
+  },
+  "bro-hof-site-forecourt-east-wing-map": {
+   "missing": "admitted"
+  },
+  "bro-hof-site-forecourt-north-house-detailed": {
+   "missing": "admitted"
+  },
+  "bro-hof-site-forecourt-north-house-map": {
+   "missing": "admitted"
+  },
+  "bro-hof-site-castle-terrace-map": {
+   "sheetSha256": "d8195e2f43e4c9da62592a7fce5f0174250ec8e91b032babcae6804cde156e17",
+   "admittedSheetSha256": "014ecf54f2333ace7d013cd7c06aca5ae46f8c923f6663f67567ff45316ec932",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-castle-terrace-map.jpg",
+     "meanAbsoluteLevels": 10.32,
+     "shareOver5Levels": 0.4078,
+     "meanRgb": [
+      74.6,
+      100.2,
+      72.4
+     ],
+     "admittedMeanRgb": [
+      74.3,
+      99.4,
+      71.6
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-avenue-gate-map": {
+   "sheetSha256": "9edd0b356b40a91363945387843eeea011ffe8ed9896aec0817ed511a0434c61",
+   "admittedSheetSha256": "ee3ba2878ab0268e0f4c0fdbbf3a659d17e57a4f8a5b25d83b1bfa7277071365",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-avenue-gate-map.jpg",
+     "meanAbsoluteLevels": 7.31,
+     "shareOver5Levels": 0.3708,
+     "meanRgb": [
+      58.6,
+      91.2,
+      51.3
+     ],
+     "admittedMeanRgb": [
+      58.8,
+      91.6,
+      51.4
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-short-a-detailed": {
+   "sheetSha256": "43ec528abd60d314dcd69fb3a55acc7fd30e0de58b78c3596c3f3f5c71945fb6",
+   "admittedSheetSha256": "406b9ce5689c831e7a56fb52e06fd2cea60e6bfdf4ef737c8694ce43f0f0d19c",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "bro-hof-site-practice-green-short-a-detailed.jpg",
+     "meanAbsoluteLevels": 0.78,
+     "shareOver5Levels": 0.0032,
+     "meanRgb": [
+      85.8,
+      139.5,
+      60.2
+     ],
+     "admittedMeanRgb": [
+      85.8,
+      139.5,
+      60.2
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-short-a-map": {
+   "sheetSha256": "a26d142d407a6a0aec6f1242897d744a94080ea3332c45967c7a22b9fb902845",
+   "admittedSheetSha256": "98faa9b129860e6aa4825433bd76a31b63958d81dd83fa2ef59ea571c4ddffe9",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-practice-green-short-a-map.jpg",
+     "meanAbsoluteLevels": 2.15,
+     "shareOver5Levels": 0.0292,
+     "meanRgb": [
+      82.1,
+      125,
+      62.6
+     ],
+     "admittedMeanRgb": [
+      82.3,
+      125.4,
+      62.7
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-short-b-map": {
+   "sheetSha256": "9c147bdc476086851d0790ba028a16b5d6efb6bc006c218c4a2ea9fa5c646e45",
+   "admittedSheetSha256": "587e17279ded6edf8a2c5adf596f593862958a5ede21ae011b3832f3ef31bb48",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-practice-green-short-b-map.jpg",
+     "meanAbsoluteLevels": 1.32,
+     "shareOver5Levels": 0.0255,
+     "meanRgb": [
+      94.1,
+      137.8,
+      71.4
+     ],
+     "admittedMeanRgb": [
+      94.2,
+      138.1,
+      71.5
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-short-c-map": {
+   "sheetSha256": "b5a45a14d59c38bf5ea7405e781a212eb4e33e441ccd6f32acee545937a0dfab",
+   "admittedSheetSha256": "261784a809bd70c61b4f39c0c3f22b9c7ae0c3b1f5432496da6670e33a4a573a",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-practice-green-short-c-map.jpg",
+     "meanAbsoluteLevels": 1.35,
+     "shareOver5Levels": 0.025,
+     "meanRgb": [
+      88.7,
+      131.8,
+      68
+     ],
+     "admittedMeanRgb": [
+      88.9,
+      132.2,
+      68.1
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-short-d-map": {
+   "sheetSha256": "937f7497093df40bc1291fe92fc1d20ae094b9bdc9705a23635ec40b3d8aa38b",
+   "admittedSheetSha256": "d60542e965bc166a2a1f26b2b604d190fc28bb1a752c80221ca0d9a47df2f7c1",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-practice-green-short-d-map.jpg",
+     "meanAbsoluteLevels": 3.36,
+     "shareOver5Levels": 0.0928,
+     "meanRgb": [
+      92.9,
+      132.8,
+      74
+     ],
+     "admittedMeanRgb": [
+      93.2,
+      133.4,
+      74.1
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-castle-first-tee-detailed": {
+   "sheetSha256": "2075b408dc6cfe1f39eb31c855028b216d5e562de3c18eaa415761352f3608fe",
+   "admittedSheetSha256": "d6f55b26d3e17c96c97de03293090dcedf55a2868fa86f744d11006ea855e635",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "bro-hof-site-practice-green-castle-first-tee-detailed.jpg",
+     "meanAbsoluteLevels": 1.68,
+     "shareOver5Levels": 0.0605,
+     "meanRgb": [
+      85.3,
+      106.1,
+      60.1
+     ],
+     "admittedMeanRgb": [
+      85.2,
+      105.9,
+      60
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-practice-green-castle-first-tee-map": {
+   "sheetSha256": "44310a16fc4a5988968fafd62c4dae36dcf300b56612cfdae7ff8ce8f947f904",
+   "admittedSheetSha256": "d2a82ad88a8c612f16eb662e5d87b18c4d089ee81c27f7ea4e082d3ea044d729",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-practice-green-castle-first-tee-map.jpg",
+     "meanAbsoluteLevels": 1.29,
+     "shareOver5Levels": 0.0248,
+     "meanRgb": [
+      63.6,
+      94.1,
+      54.7
+     ],
+     "admittedMeanRgb": [
+      63.7,
+      94.2,
+      54.8
+     ]
+    }
+   ]
+  },
+  "bro-hof-winter-crowns": {
+   "sheetSha256": "46383289a4697131b087fbfdccbe6f90037c73df70f9e758c74733da33a13deb",
+   "admittedSheetSha256": "c7807ff6aaef5012f8a2c3913e309a80d4e872741a51ea45a0dc920cd310c737",
+   "panels": [
+    {
+     "role": "winter-crowns",
+     "file": "bro-hof-winter-crowns.jpg",
+     "meanAbsoluteLevels": 0.72,
+     "shareOver5Levels": 0.0256,
+     "meanRgb": [
+      157.3,
+      164.9,
+      178.2
+     ],
+     "admittedMeanRgb": [
+      157.3,
+      164.9,
+      178.2
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h06": {
+   "sheetSha256": "3d2671815de22b68ef6daa3ecce1f6e51e74bb583407f1d163b76550825b0cfa",
+   "admittedSheetSha256": "e159b4e1ae20a7a01b45c9c73a3b30821805466b4d90e99006b5ee2fc197d526",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-stadium-h06-tee.jpg",
+     "meanAbsoluteLevels": 1.13,
+     "shareOver5Levels": 0.0389,
+     "meanRgb": [
+      108.3,
+      144.9,
+      121.8
+     ],
+     "admittedMeanRgb": [
+      108.3,
+      144.9,
+      121.8
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-stadium-h06-top.jpg",
+     "meanAbsoluteLevels": 1.83,
+     "shareOver5Levels": 0.0598,
+     "meanRgb": [
+      80.3,
+      109.5,
+      59.7
+     ],
+     "admittedMeanRgb": [
+      80.3,
+      109.5,
+      59.7
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-stadium-h06-map.jpg",
+     "meanAbsoluteLevels": 2.65,
+     "shareOver5Levels": 0.0491,
+     "meanRgb": [
+      61.5,
+      98.7,
+      54.2
+     ],
+     "admittedMeanRgb": [
+      61.4,
+      98.5,
+      54.3
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h06-approach.jpg",
+     "meanAbsoluteLevels": 1.13,
+     "shareOver5Levels": 0.0348,
+     "meanRgb": [
+      103.3,
+      133.9,
+      105.1
+     ],
+     "admittedMeanRgb": [
+      103.3,
+      133.9,
+      105.1
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-stadium-h06-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      74.7,
+      87.4,
+      79.2
+     ],
+     "admittedMeanRgb": [
+      74.7,
+      87.4,
+      79.2
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h07-approach": {
+   "sheetSha256": "6bab3308c3ce9cc41a5a35790736eb27e35ace3b54821740c5df1371a35f51b6",
+   "admittedSheetSha256": "f6cf0511747520140d98a39d750220dd99f4b7cf224bcea7a2bcb0895077fd1e",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h07-approach.jpg",
+     "meanAbsoluteLevels": 1.02,
+     "shareOver5Levels": 0.0256,
+     "meanRgb": [
+      95.9,
+      138.1,
+      113.3
+     ],
+     "admittedMeanRgb": [
+      95.9,
+      138.1,
+      113.3
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h18": {
+   "sheetSha256": "0622b44744c992fa29ccfa86546d55c591ad34c2d89a5b3028ae01ea6132b427",
+   "admittedSheetSha256": "f6588a37bc981c6c2b1ce66dc9c7cc44c91bff326190c3c63f4d67ca48e7a16f",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-stadium-h18-tee.jpg",
+     "meanAbsoluteLevels": 1.04,
+     "shareOver5Levels": 0.0299,
+     "meanRgb": [
+      86.1,
+      119.3,
+      111.7
+     ],
+     "admittedMeanRgb": [
+      86.1,
+      119.3,
+      111.7
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-stadium-h18-top.jpg",
+     "meanAbsoluteLevels": 1.71,
+     "shareOver5Levels": 0.0537,
+     "meanRgb": [
+      46,
+      78.5,
+      60.8
+     ],
+     "admittedMeanRgb": [
+      46,
+      78.5,
+      60.8
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-stadium-h18-map.jpg",
+     "meanAbsoluteLevels": 0.54,
+     "shareOver5Levels": 0.0081,
+     "meanRgb": [
+      53.8,
+      90.3,
+      66.3
+     ],
+     "admittedMeanRgb": [
+      53.8,
+      90.2,
+      66.4
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h18-approach.jpg",
+     "meanAbsoluteLevels": 1.09,
+     "shareOver5Levels": 0.0339,
+     "meanRgb": [
+      77.3,
+      113,
+      93.7
+     ],
+     "admittedMeanRgb": [
+      77.4,
+      113,
+      93.7
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-stadium-h18-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      69.5,
+      82.8,
+      76.8
+     ],
+     "admittedMeanRgb": [
+      69.5,
+      82.8,
+      76.8
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h18-approach": {
+   "sheetSha256": "f4c36b3d6a71395e40eb982dbb3cddbad6a47a937d804e4130c85183bb1a408a",
+   "admittedSheetSha256": "eb0ce74a2e23fbc66cf6e2551e36c641f3792d283d51a0079eb92f58055f306a",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h18-approach.jpg",
+     "meanAbsoluteLevels": 1.09,
+     "shareOver5Levels": 0.0339,
+     "meanRgb": [
+      77.3,
+      113,
+      93.7
+     ],
+     "admittedMeanRgb": [
+      77.4,
+      113,
+      93.7
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h02": {
+   "sheetSha256": "22aebb78d9674ae14f3df7c7bfe14778dee9aaa41c761b8fe047e7590101e59b",
+   "admittedSheetSha256": "dd108ebfb78269510c6323587ecc4cda5f55c8152d183266487b2e51a5ab8c5c",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-castle-h02-tee.jpg",
+     "meanAbsoluteLevels": 1.27,
+     "shareOver5Levels": 0.0523,
+     "meanRgb": [
+      93.1,
+      133.8,
+      102.7
+     ],
+     "admittedMeanRgb": [
+      93.1,
+      133.8,
+      102.7
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-castle-h02-top.jpg",
+     "meanAbsoluteLevels": 1.55,
+     "shareOver5Levels": 0.0549,
+     "meanRgb": [
+      79.3,
+      102.8,
+      49.8
+     ],
+     "admittedMeanRgb": [
+      79.3,
+      102.8,
+      49.8
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-castle-h02-map.jpg",
+     "meanAbsoluteLevels": 0.06,
+     "shareOver5Levels": 0.0013,
+     "meanRgb": [
+      64.2,
+      99.8,
+      48.4
+     ],
+     "admittedMeanRgb": [
+      64.2,
+      99.8,
+      48.4
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h02-approach.jpg",
+     "meanAbsoluteLevels": 1.29,
+     "shareOver5Levels": 0.0506,
+     "meanRgb": [
+      90.2,
+      129.4,
+      80.7
+     ],
+     "admittedMeanRgb": [
+      90.2,
+      129.4,
+      80.7
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-castle-h02-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      77.9,
+      91.7,
+      82
+     ],
+     "admittedMeanRgb": [
+      77.9,
+      91.7,
+      82
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h04-approach": {
+   "sheetSha256": "4388adc3290643aee6a47c56febd785e8fa5269231bb3230fc5b54e0610728d1",
+   "admittedSheetSha256": "63f599f27f7f0f42ca99f739e8cb87c688ab2ce90bb12c0c9c6ac3cbdbc8b3fc",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h04-approach.jpg",
+     "meanAbsoluteLevels": 0.4,
+     "shareOver5Levels": 0.0021,
+     "meanRgb": [
+      109.7,
+      139.1,
+      101.2
+     ],
+     "admittedMeanRgb": [
+      109.7,
+      139.1,
+      101.2
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h06": {
+   "sheetSha256": "854ad3e0818a62c08c018a3baf0e37e05bb65b8d368ffd30e7868ccb03272bbc",
+   "admittedSheetSha256": "883a92a2f270c8e31d311586c44adb316f75c6ace3efa285f96bf72bd93b8292",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-castle-h06-tee.jpg",
+     "meanAbsoluteLevels": 1.3,
+     "shareOver5Levels": 0.0516,
+     "meanRgb": [
+      103.9,
+      140.3,
+      118.3
+     ],
+     "admittedMeanRgb": [
+      103.9,
+      140.3,
+      118.3
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-castle-h06-top.jpg",
+     "meanAbsoluteLevels": 1.66,
+     "shareOver5Levels": 0.0496,
+     "meanRgb": [
+      82.6,
+      108.2,
+      52.5
+     ],
+     "admittedMeanRgb": [
+      82.5,
+      108.2,
+      52.5
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-castle-h06-map.jpg",
+     "meanAbsoluteLevels": 0.5,
+     "shareOver5Levels": 0.0093,
+     "meanRgb": [
+      72.8,
+      101.2,
+      56.1
+     ],
+     "admittedMeanRgb": [
+      72.8,
+      101.2,
+      56.1
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h06-approach.jpg",
+     "meanAbsoluteLevels": 1.97,
+     "shareOver5Levels": 0.0999,
+     "meanRgb": [
+      73.5,
+      106.5,
+      78
+     ],
+     "admittedMeanRgb": [
+      73.4,
+      106.5,
+      78
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-castle-h06-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      77.9,
+      88.6,
+      82
+     ],
+     "admittedMeanRgb": [
+      77.9,
+      88.6,
+      82
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h11": {
+   "sheetSha256": "7270358662bb01de217869719898d59e44ca8e40bdfdefff2e268d5de7a37abe",
+   "admittedSheetSha256": "0b223cd01912bd92623ca9d5634ffc7c501e2b716acf365d6e38c9171240440d",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-castle-h11-tee.jpg",
+     "meanAbsoluteLevels": 1.28,
+     "shareOver5Levels": 0.0458,
+     "meanRgb": [
+      94.5,
+      130.7,
+      97.9
+     ],
+     "admittedMeanRgb": [
+      94.5,
+      130.7,
+      97.9
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-castle-h11-top.jpg",
+     "meanAbsoluteLevels": 1.83,
+     "shareOver5Levels": 0.0739,
+     "meanRgb": [
+      70.3,
+      99.3,
+      44.9
+     ],
+     "admittedMeanRgb": [
+      70.4,
+      99.3,
+      44.9
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-castle-h11-map.jpg",
+     "meanAbsoluteLevels": 0.03,
+     "shareOver5Levels": 0.0004,
+     "meanRgb": [
+      61.6,
+      97.1,
+      47
+     ],
+     "admittedMeanRgb": [
+      61.6,
+      97.1,
+      47
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h11-approach.jpg",
+     "meanAbsoluteLevels": 1.06,
+     "shareOver5Levels": 0.0314,
+     "meanRgb": [
+      88.1,
+      121.3,
+      77.6
+     ],
+     "admittedMeanRgb": [
+      88.1,
+      121.3,
+      77.6
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-castle-h11-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      70.3,
+      84.4,
+      77.3
+     ],
+     "admittedMeanRgb": [
+      70.3,
+      84.4,
+      77.3
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h13-approach": {
+   "sheetSha256": "dd504295947687f4bc88fc93c523aef12efd4ca71927acfdfb61ecdb2dd3c2e9",
+   "admittedSheetSha256": "670b261d6309aaeac1308edcc316f2b6990bf90a8a787580cf6444daf7b5f99a",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h13-approach.jpg",
+     "meanAbsoluteLevels": 1,
+     "shareOver5Levels": 0.0278,
+     "meanRgb": [
+      107.3,
+      132.9,
+      102
+     ],
+     "admittedMeanRgb": [
+      107.3,
+      132.9,
+      102
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h14": {
+   "sheetSha256": "7be37d493d2ae2c488cf7a6cd7d8f5563c0c3624bc6e1377260b7edc52f84e4d",
+   "admittedSheetSha256": "8a87982cdfd46c4a004118707172a3fbc58fc60fac32fdb6d78b2443180883fd",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-castle-h14-tee.jpg",
+     "meanAbsoluteLevels": 1.15,
+     "shareOver5Levels": 0.0261,
+     "meanRgb": [
+      66.4,
+      98.7,
+      66
+     ],
+     "admittedMeanRgb": [
+      66.4,
+      98.7,
+      66
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-castle-h14-top.jpg",
+     "meanAbsoluteLevels": 1.91,
+     "shareOver5Levels": 0.0727,
+     "meanRgb": [
+      70.8,
+      95.9,
+      47.4
+     ],
+     "admittedMeanRgb": [
+      70.8,
+      95.9,
+      47.4
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-castle-h14-map.jpg",
+     "meanAbsoluteLevels": 1.02,
+     "shareOver5Levels": 0.0236,
+     "meanRgb": [
+      70.6,
+      101.5,
+      53.5
+     ],
+     "admittedMeanRgb": [
+      71,
+      101.9,
+      53.7
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h14-approach.jpg",
+     "meanAbsoluteLevels": 1.1,
+     "shareOver5Levels": 0.0355,
+     "meanRgb": [
+      114.3,
+      142.8,
+      115.5
+     ],
+     "admittedMeanRgb": [
+      114.3,
+      142.8,
+      115.5
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-castle-h14-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      82.6,
+      93.8,
+      86.1
+     ],
+     "admittedMeanRgb": [
+      82.6,
+      93.8,
+      86.1
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h14-approach": {
+   "sheetSha256": "74649a71a340e7e1f6b92ba90b2355683dfd56f4664b0979c0593f0035a7f305",
+   "admittedSheetSha256": "421e1c5c5a7a9c8d890feb0fd1541a25c1c3430e351da3d3a3e4acb089fd5c39",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h14-approach.jpg",
+     "meanAbsoluteLevels": 1.1,
+     "shareOver5Levels": 0.0355,
+     "meanRgb": [
+      114.3,
+      142.8,
+      115.5
+     ],
+     "admittedMeanRgb": [
+      114.3,
+      142.8,
+      115.5
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h18": {
+   "sheetSha256": "29499f728631466ad5de09f15f11bdaa080dce9aca8d43753745f4507d8cd166",
+   "admittedSheetSha256": "8af7db90b7777f498a58e5957464aebbf047733394c8cb3c4330c64c6dff8c73",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-castle-h18-tee.jpg",
+     "meanAbsoluteLevels": 1.48,
+     "shareOver5Levels": 0.0533,
+     "meanRgb": [
+      73.5,
+      107.2,
+      92.3
+     ],
+     "admittedMeanRgb": [
+      73.6,
+      107.3,
+      92.3
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-castle-h18-top.jpg",
+     "meanAbsoluteLevels": 1.41,
+     "shareOver5Levels": 0.0333,
+     "meanRgb": [
+      50,
+      82.7,
+      49.7
+     ],
+     "admittedMeanRgb": [
+      50,
+      82.7,
+      49.7
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-castle-h18-map.jpg",
+     "meanAbsoluteLevels": 0.05,
+     "shareOver5Levels": 0.0009,
+     "meanRgb": [
+      57,
+      94,
+      67.1
+     ],
+     "admittedMeanRgb": [
+      57,
+      94,
+      67.1
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h18-approach.jpg",
+     "meanAbsoluteLevels": 1.02,
+     "shareOver5Levels": 0.0274,
+     "meanRgb": [
+      90.4,
+      121.8,
+      106.2
+     ],
+     "admittedMeanRgb": [
+      90.4,
+      121.8,
+      106.2
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-castle-h18-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      75.3,
+      89.5,
+      82.1
+     ],
+     "admittedMeanRgb": [
+      75.3,
+      89.5,
+      82.1
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-putting-course-detailed": {
+   "sheetSha256": "24de141762557e731b9d67ab4c00d67fcd4818aa5289aa01fae14ccfcdaa4bf0",
+   "admittedSheetSha256": "465499d477d916552df56fe1f700f87b08bc7cc9ac191527cc83ee8f072db19c",
+   "panels": [
+    {
+     "role": "detailed",
+     "file": "bro-hof-site-putting-course-detailed.jpg",
+     "meanAbsoluteLevels": 1.72,
+     "shareOver5Levels": 0.0611,
+     "meanRgb": [
+      65.1,
+      97.4,
+      71.3
+     ],
+     "admittedMeanRgb": [
+      65.1,
+      97.4,
+      71.3
+     ]
+    }
+   ]
+  },
+  "bro-hof-site-range-map": {
+   "sheetSha256": "d0c3af3da31eecb87100b78606c7a9b95a6867f47540b660f5647f55ca1aef4d",
+   "admittedSheetSha256": "210f3b9285b3ea1d3ac625a763a989ed5c90c0cf8b6424de4cc1d6030216be33",
+   "panels": [
+    {
+     "role": "map",
+     "file": "bro-hof-site-range-map.jpg",
+     "meanAbsoluteLevels": 4.42,
+     "shareOver5Levels": 0.1736,
+     "meanRgb": [
+      65.4,
+      98.6,
+      80.8
+     ],
+     "admittedMeanRgb": [
+      65.4,
+      98.7,
+      81
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h02-approach": {
+   "sheetSha256": "7617e7017454d7cc822cf5f2cd0bd643e5c57f0296608be83159f480bfbbeffc",
+   "admittedSheetSha256": "f2855d1552f14fea790c618a5d56e8dc86dcc06402b5ede8f5bad53673c770eb",
+   "panels": [
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h02-approach.jpg",
+     "meanAbsoluteLevels": 0.97,
+     "shareOver5Levels": 0.0255,
+     "meanRgb": [
+      102.5,
+      141,
+      111.3
+     ],
+     "admittedMeanRgb": [
+      102.5,
+      141,
+      111.3
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h05": {
+   "sheetSha256": "e56a345760a989000dcf24b6311c57b2174cdb88207aad2c12d0903c92992fc0",
+   "admittedSheetSha256": "56a254cb66037a5c0188bc2363ad0d83a0a20d65e08e73cf06a445744f362154",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-stadium-h05-tee.jpg",
+     "meanAbsoluteLevels": 1.59,
+     "shareOver5Levels": 0.0652,
+     "meanRgb": [
+      87.5,
+      123.6,
+      92.5
+     ],
+     "admittedMeanRgb": [
+      87.5,
+      123.6,
+      92.5
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-stadium-h05-top.jpg",
+     "meanAbsoluteLevels": 2.06,
+     "shareOver5Levels": 0.0697,
+     "meanRgb": [
+      73.8,
+      106.5,
+      59.8
+     ],
+     "admittedMeanRgb": [
+      73.8,
+      106.5,
+      59.8
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-stadium-h05-map.jpg",
+     "meanAbsoluteLevels": 1.66,
+     "shareOver5Levels": 0.0262,
+     "meanRgb": [
+      68.2,
+      105.8,
+      52.6
+     ],
+     "admittedMeanRgb": [
+      68,
+      105.8,
+      52.4
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h05-approach.jpg",
+     "meanAbsoluteLevels": 1.07,
+     "shareOver5Levels": 0.0296,
+     "meanRgb": [
+      103.5,
+      137.7,
+      97.3
+     ],
+     "admittedMeanRgb": [
+      103.5,
+      137.6,
+      97.2
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-stadium-h05-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      72,
+      86.6,
+      77.1
+     ],
+     "admittedMeanRgb": [
+      72,
+      86.6,
+      77.1
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h09": {
+   "sheetSha256": "65c7aea661219f5ee73ac07414812bba59509533246105f59943d40ca5aceec0",
+   "admittedSheetSha256": "a68e6a467928f3c9028a353482537d8d41f59b1c091106d6b13e75ebeb8a59a4",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-stadium-h09-tee.jpg",
+     "meanAbsoluteLevels": 1.75,
+     "shareOver5Levels": 0.0853,
+     "meanRgb": [
+      114.3,
+      145.8,
+      127.7
+     ],
+     "admittedMeanRgb": [
+      114.3,
+      145.8,
+      127.7
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-stadium-h09-top.jpg",
+     "meanAbsoluteLevels": 1.24,
+     "shareOver5Levels": 0.0319,
+     "meanRgb": [
+      55.1,
+      93.6,
+      73.9
+     ],
+     "admittedMeanRgb": [
+      55.1,
+      93.6,
+      73.9
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-stadium-h09-map.jpg",
+     "meanAbsoluteLevels": 4.18,
+     "shareOver5Levels": 0.1083,
+     "meanRgb": [
+      65.4,
+      103.5,
+      70.2
+     ],
+     "admittedMeanRgb": [
+      65.9,
+      103.7,
+      70.6
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h09-approach.jpg",
+     "meanAbsoluteLevels": 0.78,
+     "shareOver5Levels": 0.0124,
+     "meanRgb": [
+      103,
+      130.5,
+      101.9
+     ],
+     "admittedMeanRgb": [
+      103,
+      130.5,
+      101.9
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-stadium-h09-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      81.2,
+      95.2,
+      86
+     ],
+     "admittedMeanRgb": [
+      81.2,
+      95.2,
+      86
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h12": {
+   "sheetSha256": "fdac6aa60ed7bd8b1a507d41406521ae6d71738823f008ed449b63b0271e746b",
+   "admittedSheetSha256": "edafee089801465d16aef40b1663b1a32f5bd98b7b649dd3e3c42edfa49e32d2",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-stadium-h12-tee.jpg",
+     "meanAbsoluteLevels": 1,
+     "shareOver5Levels": 0.0319,
+     "meanRgb": [
+      104.6,
+      144.1,
+      117
+     ],
+     "admittedMeanRgb": [
+      104.5,
+      144.1,
+      117
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-stadium-h12-top.jpg",
+     "meanAbsoluteLevels": 2.71,
+     "shareOver5Levels": 0.1005,
+     "meanRgb": [
+      76.5,
+      107.2,
+      64.9
+     ],
+     "admittedMeanRgb": [
+      76.5,
+      107.2,
+      64.9
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-stadium-h12-map.jpg",
+     "meanAbsoluteLevels": 0.51,
+     "shareOver5Levels": 0.0076,
+     "meanRgb": [
+      70.3,
+      105,
+      53.9
+     ],
+     "admittedMeanRgb": [
+      70.4,
+      105.1,
+      53.9
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h12-approach.jpg",
+     "meanAbsoluteLevels": 1.15,
+     "shareOver5Levels": 0.0348,
+     "meanRgb": [
+      114.7,
+      141.3,
+      107.9
+     ],
+     "admittedMeanRgb": [
+      114.7,
+      141.3,
+      107.9
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-stadium-h12-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      74.7,
+      88.7,
+      78.7
+     ],
+     "admittedMeanRgb": [
+      74.7,
+      88.7,
+      78.7
+     ]
+    }
+   ]
+  },
+  "bro-hof-stadium-h13": {
+   "sheetSha256": "2f09f1a9febb93fa73ed1c56a4358ebc7603d5027ab00011fd7b1fe1be9b5d55",
+   "admittedSheetSha256": "8c1515cd493efff8100e7612e77349d8198476a8675d7647933c39c26e244390",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-stadium-h13-tee.jpg",
+     "meanAbsoluteLevels": 0.8,
+     "shareOver5Levels": 0.0166,
+     "meanRgb": [
+      117.2,
+      150.7,
+      128.1
+     ],
+     "admittedMeanRgb": [
+      117.1,
+      150.7,
+      128.1
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-stadium-h13-top.jpg",
+     "meanAbsoluteLevels": 1.2,
+     "shareOver5Levels": 0.0203,
+     "meanRgb": [
+      76.4,
+      108.4,
+      56.5
+     ],
+     "admittedMeanRgb": [
+      76.4,
+      108.4,
+      56.5
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-stadium-h13-map.jpg",
+     "meanAbsoluteLevels": 2.9,
+     "shareOver5Levels": 0.053,
+     "meanRgb": [
+      67.1,
+      102.1,
+      71.8
+     ],
+     "admittedMeanRgb": [
+      67.2,
+      101.9,
+      71.8
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-stadium-h13-approach.jpg",
+     "meanAbsoluteLevels": 0.78,
+     "shareOver5Levels": 0.0152,
+     "meanRgb": [
+      97.4,
+      134.1,
+      122.6
+     ],
+     "admittedMeanRgb": [
+      97.4,
+      134.1,
+      122.6
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-stadium-h13-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      75.5,
+      89.2,
+      81.1
+     ],
+     "admittedMeanRgb": [
+      75.5,
+      89.2,
+      81.1
+     ]
+    }
+   ]
+  },
+  "bro-hof-castle-h05": {
+   "sheetSha256": "96cc9c5c9ddf669a1d11a5e7ba4d800d71a2d923fe462b036cfd1b5d309d3c25",
+   "admittedSheetSha256": "5f0692815de518a5941c3b5871230536f62e8320138a384d02f5eb9b4d85bbcb",
+   "panels": [
+    {
+     "role": "tee",
+     "file": "bro-hof-castle-h05-tee.jpg",
+     "meanAbsoluteLevels": 0.91,
+     "shareOver5Levels": 0.0228,
+     "meanRgb": [
+      103.8,
+      145.4,
+      121.3
+     ],
+     "admittedMeanRgb": [
+      103.8,
+      145.4,
+      121.3
+     ]
+    },
+    {
+     "role": "top",
+     "file": "bro-hof-castle-h05-top.jpg",
+     "meanAbsoluteLevels": 1.59,
+     "shareOver5Levels": 0.0476,
+     "meanRgb": [
+      74.6,
+      106,
+      55.7
+     ],
+     "admittedMeanRgb": [
+      74.6,
+      106,
+      55.7
+     ]
+    },
+    {
+     "role": "map",
+     "file": "bro-hof-castle-h05-map.jpg",
+     "meanAbsoluteLevels": 2.46,
+     "shareOver5Levels": 0.05,
+     "meanRgb": [
+      64.3,
+      101.1,
+      57.6
+     ],
+     "admittedMeanRgb": [
+      64.4,
+      101.2,
+      57.6
+     ]
+    },
+    {
+     "role": "approach",
+     "file": "bro-hof-castle-h05-approach.jpg",
+     "meanAbsoluteLevels": 1.23,
+     "shareOver5Levels": 0.0518,
+     "meanRgb": [
+      94.1,
+      128.4,
+      89.5
+     ],
+     "admittedMeanRgb": [
+      94.1,
+      128.4,
+      89.5
+     ]
+    },
+    {
+     "role": "photo",
+     "file": "bro-hof-castle-h05-photo.png",
+     "meanAbsoluteLevels": 0,
+     "shareOver5Levels": 0,
+     "meanRgb": [
+      74.4,
+      86.2,
+      78.9
+     ],
+     "admittedMeanRgb": [
+      74.4,
+      86.2,
+      78.9
+     ]
+    }
+   ]
+  }
+ },
+ "plinths": {
+  "sheets": [
+   "bro-hof-site-forecourt-north-house-detailed",
+   "bro-hof-site-forecourt-north-house-map"
+  ],
+  "measured": "The 1 m terrain sampled 0.6 m out from each wall, every metre (floor minus ground, metres): north house west side 1.13-2.11, its south end 0.61-2.18, east end 0.10-1.06; east house east end 1.59-1.79, its long sides 0.02-1.54; east wing 0.09-1.19; west wing 0.09-0.46.",
+  "reading": "The forecourt's houses stand on the plateau's edge with each floor level with its high side; their plinths run down to the ground on the low side, so the north and east houses' whitewashed plinths stand up to 2.1 and 1.8 m there and their foot follows the falling ground. The club's drone photograph of 21 July 2020 shows the east house's pale plinth standing taller at its low end. On the phone map, whose relief is exaggerated, a club building's buried foot follows its own ground (apps/golf/src/map/map-club-buildings.mjs openBuildingFaces), so the plinth stands taller still and its foot curves with the ground.",
+  "readme": {
+   "path": "brohofbuild/facilities/README.md",
+   "sha256": "47377fa1a01f761c97ce1b67807a66f9fed8638df80bed3b293d90f0a4f16e3a"
+  },
+  "mapRule": {
+   "path": "apps/golf/src/map/map-club-buildings.mjs",
+   "sha256": "96bb3063a04ccd9d9152d0c844b4e9a9849ca80c91535fd63b810228c817877b"
+  }
+ },
+ "eastWingPaving": {
+  "sheets": [
+   "bro-hof-site-forecourt-east-wing-detailed",
+   "bro-hof-site-forecourt-east-wing-map"
+  ],
+  "reading": "The June 2025 photo shows the forecourt's asphalt running past the east wing's north-east end, between the house and the putting green, into the paved yard east of the house; the hard ground traced from that photo draws it there. The house stands on the paving's edge, so the path meets its end wall.",
+  "hardGround": {
+   "path": "geo_data/course-v2/bro-hof/hard-ground/traced-hard-ground.json",
+   "sha256": "a5d5511fec26b62b068cd0276714ded0ec4de9e2e3ac653ca0a8a51b17aa825f"
+  }
+ },
+ "stoneBridge": {
+  "sheets": [
+   "bro-hof-stadium-h07-approach",
+   "bro-hof-stadium-h02-approach"
+  ],
+  "reading": "The grey slab across the pond by the Stadium course's 7th green is the stone bridge the June 2025 photo shows there, traced from it as a stone bridge 57 m long and 3.8 m wide (infrastructure.geojson, kind bridge, style stone_bridge, 39 m from the 7th green); it is seen from the 2nd's approach too.",
+  "infrastructure": {
+   "path": "brohofbuild/mapping/infrastructure.geojson",
+   "sha256": "1e8c85d5012b658ad4a6492f14c2a02d35310ba90bdc652ae40c8b9bc8e6461d"
+  }
+ },
+ "holeLengths": {
+  "sheets": [
+   "bro-hof-stadium-h09",
+   "bro-hof-stadium-h12",
+   "bro-hof-stadium-h13"
+  ],
+  "reading": "The phone map's header gives the hole's length from the yellow tee as the club's card has it, along the line of play (9: 502 m, 12: 419 m, 13: 475 m); BAK is the straight line from that tee to the green's back edge, shorter on a hole that bends (13, 'Slingrande par 5' round Mälarviken: 389 m).",
+  "scorecard": {
+   "path": "apps/golf/public/courses/bro-hof-stadium/scorecard-ed2dea4aad3b8af435f0b388e6a8a4248d33b827d07a0071c16a9368a99d6a72.json",
+   "sha256": "ed2dea4aad3b8af435f0b388e6a8a4248d33b827d07a0071c16a9368a99d6a72"
+  }
+ },
+ "puttingCourse": {
+  "sheet": "bro-hof-site-putting-course-detailed",
+  "reading": "The putting course's 18 numbered flags stand on their cups in the campus model (build_campus.py practice_flags, from the club's page); from this camera each flag is a few pixels and its 1.8 cm pole under one, so the holes cannot be made out at this distance.",
+  "campus": {
+   "path": "brohofbuild/facilities/build_campus.py",
+   "sha256": "0c2161e1f6e18c9c6c618b59b808a78c6452649b78747b4c615c44865cf4f00e"
+  }
+ },
+ "castle11": {
+  "sheet": "bro-hof-castle-h11",
+  "reading": "On the phone map the dark notch at the green's right edge is the shadow of the pines beside it, which runs on off the green into the rough. The dark post in the rough right of the green in the detailed approach is not identified."
+ },
+ "stadium5": {
+  "sheet": "bro-hof-stadium-h05",
+  "reading": "The creek crosses the hole 237-246 m out, where the overhead and the phone map panels draw it; from the tee at eye height a channel a few metres wide that far off lies below the line of sight across the fairway, so the tee view cannot show it."
+ }
+}
