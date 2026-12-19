@@ -209,6 +209,7 @@ import { FLAG_DEFAULT_MS, createFlagMotion, stepFlagMotion, flagBandBlend, flagW
 import { FLAG_GRID, FLAG_POLE_PROFILE, createFlagAtlas, createFlagMaterial, createFlagGeometry, anchorFlagHoist, clearFlagPole } from './engine/flag-appearance.mjs';
 import { flagstickFinish, distancePlateFinish, addFootContacts } from './engine/course-hardware-finish.mjs';
 import { createFlagDynamics, stepFlagDynamics } from './engine/flag-dynamics.mjs';
+import { createStandingFlags } from './engine/standing-flags.mjs';
 import { PUTTOM_PREVIEW_CONFIG } from './engine/v2-puttom-preview.mjs';
 import {
   selectV2TerrainSource,
@@ -7929,6 +7930,23 @@ for (const h of HOLES) {
     }
   }
 }
+/* An estate's own flags on their poles round the club (engine/standing-flags.mjs): the pins' baked cloth, made as
+   large as each flag and flown in the same wind; the campus model's still cloth stays for the phone map and is
+   hidden here. They join once the campus is up, before or after the pins. ?estateflags=0 is the before. */
+const standingFlags = [];
+let standingFlagsRoot = null;
+function installStandingFlags() {
+  const root = facilityArchitecture?.report?.status === 'loaded' ? facilityArchitecture.root : null;
+  if (!root || root === standingFlagsRoot || new URLSearchParams(location.search).get('estateflags') === '0') return;
+  standingFlagsRoot = root;
+  try {
+    standingFlags.push(...createStandingFlags(root, { parent: flagGroup, grid: flagGrid, sunDirection: uSun,
+      throughSun: SUNLIT ? uThroughSun.mul(SUNLIT) : uThroughSun, loopSeconds: FLAG_CLOTH ? FLAG_CLOTH.frames / FLAG_CLOTH.fps : 4 }));
+  } catch (error) {
+    console.warn(`Estate flags stay still: ${error.message}`);
+  }
+}
+installStandingFlags();
 /* The weather is a target; each flag eases toward it. Wind is FROM a compass
    bearing, whereas local +x points DOWNWIND: yaw = -90 deg - from. The URL
    harness remains ?vind=270,6[,gust], with deterministic poses under det=1. */
@@ -7976,39 +7994,43 @@ function poseFlagCloths(dt) {
     FLAG_FRUSTUM.setFromProjectionMatrix(FLAG_PROJ, renderer.coordinateSystem, camera.reversedDepth ?? false);
   }
   const wind = lightWind(FLAG_WIND, preset.wind);
-  for (const p of pins) {
-    const s = stepFlagMotion(p.cs, dt, wind, DET);
-    p.g.rotation.y = s.yaw + s.swing;
-    if (s.posed && !DET) {
-      const distance2 = camera.position.distanceToSquared(p.g.position);
-      if (distance2 > far2) continue;
-      if (cull) {
-        FLAG_SPHERE.center.copy(p.g.position); FLAG_SPHERE.center.y += 1.6;
-        FLAG_SPHERE.radius = 4 + 0.03 * Math.sqrt(distance2);
-        if (!FLAG_FRUSTUM.intersectsSphere(FLAG_SPHERE)) continue;
-      }
-      // Spend the constraint solve on nearby fabric. Small, distant flags still
-      // advance at 15/30 Hz while their wind response and orientation run every frame.
-      const interval = distance2 > (LOWQ ? 100 : 150) ** 2 ? 1/15 : distance2 > 60**2 ? 1/30 : 0;
-      if (s.clock - s.lastPoseTime + 1e-6 < interval) continue;
+  for (const p of pins) poseFlagCloth(p, dt, wind, C, cull, far2, 1);
+  /* an estate flag is the pin's cloth `scale` times over: its clock runs `slow` times slower, and it is posed
+     as far and as often as a pin its apparent size would be */
+  for (const p of standingFlags) poseFlagCloth(p, dt / p.slow, wind, C, cull, far2, p.scale);
+}
+function poseFlagCloth(p, dt, wind, C, cull, far2, k) {
+  const s = stepFlagMotion(p.cs, dt, wind, DET);
+  p.g.rotation.y = s.yaw + s.swing;
+  if (s.posed && !DET) {
+    const distance2 = camera.position.distanceToSquared(p.g.position), apparent2 = distance2 / (k * k);
+    if (apparent2 > far2) return;
+    if (cull) {
+      FLAG_SPHERE.center.copy(p.g.position); FLAG_SPHERE.center.y += 1.6 * k;
+      FLAG_SPHERE.radius = (4 + 0.03 * Math.sqrt(apparent2)) * k;
+      if (!FLAG_FRUSTUM.intersectsSphere(FLAG_SPHERE)) return;
     }
-    const geo = p.cloth.geometry;
-    const out = geo.attributes.position.array;
-    if (C) {
-      const b = flagBandBlend(C, s.ms, s.blend);
-      sampleFlagCloth(C, b, s.poseTime, out, false);
-      stepFlagDynamics(flagGrid, p.dynamics, out, s, DET, clearFlagPole);
-    } else {
-      poseDrawnFlag(flagGrid, s, out);
-      turnFlagCloth(flagGrid, s, out);
-      clearFlagPole(flagGrid, out);
-    }
-    anchorFlagHoist(out, p.cloth.position);
-    geo.attributes.position.needsUpdate = true;
-    geo.computeVertexNormals();
-    s.posed = true;
-    s.lastPoseTime = s.clock;
+    // Spend the constraint solve on nearby fabric. Small, distant flags still
+    // advance at 15/30 Hz while their wind response and orientation run every frame.
+    const interval = apparent2 > (LOWQ ? 100 : 150) ** 2 ? 1/15 : apparent2 > 60**2 ? 1/30 : 0;
+    if (s.clock - s.lastPoseTime + 1e-6 < interval) return;
   }
+  const geo = p.cloth.geometry;
+  const out = geo.attributes.position.array;
+  if (C) {
+    const b = flagBandBlend(C, s.ms, s.blend);
+    sampleFlagCloth(C, b, s.poseTime, out, false);
+    stepFlagDynamics(flagGrid, p.dynamics, out, s, DET, clearFlagPole);
+  } else {
+    poseDrawnFlag(flagGrid, s, out);
+    turnFlagCloth(flagGrid, s, out);
+    clearFlagPole(flagGrid, out);
+  }
+  anchorFlagHoist(out, p.cloth.position);
+  geo.attributes.position.needsUpdate = true;
+  geo.computeVertexNormals();
+  s.posed = true;
+  s.lastPoseTime = s.clock;
 }
 /* the furniture's draws: one for every pole, one for every cup, one for every
    marker (the colour rides on the instance; a white material times it is the
@@ -8306,6 +8328,7 @@ if (M.infra.objectPlacement === 'mapped-only') {
   // Authored GLB replacements must be ready before the shared generic batch is
   // emitted. A failed/cancelled load leaves every source building in that batch.
   await installFacilityArchitecture();
+  installStandingFlags();
   const houseKit = houseKitLoading ? await houseKitLoading : null;
   stats.houseKit.status = houseKitLoading ? (houseKit ? 'loaded' : 'fallback') : 'off';
   if (houseKitLoading && !houseKit) console.warn(`House kit uses the batch's houses: ${stats.houseKit.error}`);
@@ -13853,7 +13876,12 @@ window.V3D = {
     pointing: pins.map(p => {
       const e = p.g.localToWorld(new THREE.Vector3(1, 0, 0)), o = p.g.getWorldPosition(new THREE.Vector3());
       return ((Math.atan2(e.x - o.x, -(e.z - o.z)) * 180 / Math.PI) + 360) % 360;
-    }) }),
+    }),
+    /* the estate's own flags (engine/standing-flags.mjs): which, how large, and the same measures */
+    standing: standingFlags.length ? standingFlags.map(p => ({ id: p.id, design: p.design, fly: p.fly, scale: +p.scale.toFixed(3),
+      clock: +p.cs.clock.toFixed(3), standInsHidden: p.standIns.every(s => !s.visible), posed: p.cs.posed,
+      hangMeasuredDeg: FLAG_CLOTH ? +flagClothHang(FLAG_CLOTH, p.cloth.geometry.attributes.position.array).toFixed(2) : null,
+      hoist: (({ x, y, z }) => [+x.toFixed(2), +y.toFixed(2), +z.toFixed(2)])(p.g.position) })) : null }),
   course: () => ({ ...CMETA }),
   /* what the shot harness waits on: no camera tween, the tree tiers' last
      change drawn twice -- under a software renderer the frame that compiles a

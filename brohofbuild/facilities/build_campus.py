@@ -37,6 +37,12 @@ MATERIALS = {
     'flag_white': ((0.72, 0.72, 0.70), 0.85), 'flag_red': ((0.52, 0.03, 0.025), 0.8), 'canvas': ((0.70, 0.69, 0.65), 0.9),
     'turf_strip': ((0.028, 0.07, 0.028), 0.95), 'turf_mat': ((0.05, 0.12, 0.042), 0.9), 'ball': ((0.72, 0.72, 0.69), 0.4),
     'sign_green': ((0.012, 0.045, 0.022), 0.6), 'bag': ((0.022, 0.025, 0.03), 0.6), 'dispenser': ((0.03, 0.09, 0.045), 0.5),
+    # the forecourt's timber houses (19 December): white boarding, black standing-seam iron, grey render and whitewashed stone
+    'board': ((0.68, 0.68, 0.66), 0.86), 'board_trim': ((0.73, 0.73, 0.71), 0.78), 'metal_roof': ((0.024, 0.026, 0.03), 0.62),
+    'seam': ((0.036, 0.038, 0.042), 0.55), 'flashing': ((0.11, 0.115, 0.12), 0.45), 'chimney': ((0.05, 0.052, 0.056), 0.85),
+    'plinth': ((0.27, 0.27, 0.26), 0.92), 'whitewash': ((0.55, 0.55, 0.52), 0.95), 'door_grey': ((0.14, 0.175, 0.19), 0.55),
+    # the Stadium halfway house's garden (19 December): its hedges are white-flowering, lined inside with a dark clipped one
+    'hedge_bloom': ((0.12, 0.16, 0.075), 0.95),
 }
 
 
@@ -133,9 +139,10 @@ class Mesh:
 
     # -- walls with openings --------------------------------------------------------------
 
-    def wall(self, mat, p, q, z0, z1, openings=(), reveal=0.22, surround='trim', door=None):
+    def wall(self, mat, p, q, z0, z1, openings=(), reveal=0.22, surround='trim', door=None, frame='frame'):
         """A wall from p to q (outside on the right of p->q) with openings
-        dict(s=centre along, w, z0, z1, arch='none'|'seg'|'round', cross=bool, kind='window'|'door')."""
+        dict(s=centre along, w, z0, z1, arch='none'|'seg'|'round', cross=bool, kind='window'|'door'); an opening may
+        also name its `fill` (a door's leaf in place of glass), its `frame`, its glazing `rows` and no `mullion`."""
         L = math.hypot(q[0] - p[0], q[1] - p[1])
         d = ((q[0] - p[0]) / L, (q[1] - p[1]) / L)
         n = (d[1], -d[0])
@@ -163,28 +170,33 @@ class Mesh:
                     self.face(mat, at(sb, zb2), at(sa, za), at(sa, zt), at(sb, zt))
                     self.face(mat, at(sa, za), at(sb, zb2), at(sb, zb2, -reveal), at(sa, za, -reveal))
                 outline = [(s0, zb), (s1, zb), *arc]
-                self.face('glass', *[at(s, z, -reveal) for s, z in outline])
+                self.face(o.get('fill', 'glass'), *[at(s, z, -reveal) for s, z in outline])
                 for (sa, za), (sb, zb2) in zip(arc, arc[1:]):  # the archivolt
                     f = 1 + 0.16 / (o['w'] / 2)
                     out = lambda s, z: (o['s'] + (s - o['s']) * f, spring + (z - spring) * (f if o['arch'] == 'round' else 1) + (0 if o['arch'] == 'round' else 0.15))
                     self.face(surround, at(sa, za, 0.07), at(*out(sa, za), 0.07), at(*out(sb, zb2), 0.07), at(sb, zb2, 0.07))
             else:
-                self.face('glass', at(s0, zb, -reveal), at(s1, zb, -reveal), at(s1, zt, -reveal), at(s0, zt, -reveal))
+                self.face(o.get('fill', 'glass'), at(s0, zb, -reveal), at(s1, zb, -reveal), at(s1, zt, -reveal), at(s0, zt, -reveal))
                 self.face(mat, at(s1, zt), at(s0, zt), at(s0, zt, -reveal), at(s1, zt, -reveal))
             for s, sign in ((s0, 1), (s1, -1)):
                 pts = [at(s, zb), at(s, zb, -reveal), at(s, spring, -reveal), at(s, spring)]
                 self.face(mat, *(pts if sign > 0 else pts[::-1]))
             self.face(surround, at(s0, zb), at(s1, zb), at(s1, zb, -reveal), at(s0, zb, -reveal))
 
-            def strip(sa, sb, za, zb2, m='frame', front=-reveal + 0.05):
-                self.face(m, at(sa, za, front), at(sb, za, front), at(sb, zb2, front), at(sa, zb2, front))
+            def strip(sa, sb, za, zb2, m=None, front=-reveal + 0.05):
+                self.face(m or o.get('frame', frame), at(sa, za, front), at(sb, za, front), at(sb, zb2, front), at(sa, zb2, front))
             t = 0.075
             strip(s0, s0 + t, zb, spring)
             strip(s1 - t, s1, zb, spring)
             strip(s0, s1, zb, zb + t)
             strip(s0, s1, spring - t / 2, spring + t / 2)
-            strip(o['s'] - t / 2, o['s'] + t / 2, zb, zt - 0.02)
-            if o.get('cross', True):
+            if o.get('mullion', True):
+                strip(o['s'] - t / 2, o['s'] + t / 2, zb, zt - 0.02)
+            if o.get('rows'):                   # the glazing bars of a many-light casement
+                for i in range(1, o['rows']):
+                    zc = zb + (spring - zb) * i / o['rows']
+                    strip(s0, s1, zc - t / 3, zc + t / 3)
+            elif o.get('cross', True):
                 zc = zb + (spring - zb) * 0.64
                 strip(s0, s1, zc - t / 2, zc + t / 2)
             # architrave: jambs, sill and, over a flat head, a cornice
@@ -539,30 +551,180 @@ def pavilion():
     return m
 
 
+# -- the Stadium's halfway house (19 December 2026) ----------------------------------------------------------------
+# A glass octagon: on every side four glazed doors of two by five lights between white posts, a rail, two fanlights of
+# radiating bars and a white frieze; a black standing-seam roof of 11 degrees with a white downpipe and a stove's flue;
+# a glazed white lantern on a black drum, its own black roof and a wrought-iron weathervane. The club's drone photograph
+# of 21 July 2020 (brohofbuild/cache/club-sources/web-2026-12-19/tsudhajq_..., reference only; the owner sent the
+# same picture) gives the order. The laser (Laserdata Skog 2020-11-06) gives the floor, seen through the glass at 6.55,
+# the roof's plane, 10.67 - 0.20 d with d in from the centre to a side (5 cm rms), and the lantern's top at 11.66; OSM
+# gives the roof's corners, 5.04 m out. Its garden walls were hedges: brown and leafless in the April 2021 orthophoto,
+# in flower in the photograph and in June 2025.
+
+OCT_C = (649263.98, 6598524.66)        # the centre of the laser's roof plane (OSM's ring lies 0.4 m south of it)
+OCT_T = math.radians(16.5)             # the corners' bearing from east, as OSM's ring
+OCT_FLOOR, OCT_PLATE = 6.55, 9.64
+OCT_WALL, OCT_EAVE = 4.45, 5.04        # the walls' and the roof's corner radii: an overhang of 0.55 m
+OCT_COS = math.cos(math.pi / 8)
+oct_roof = lambda d: 10.67 - 0.20 * d  # the roof's top, d metres in from the centre to a side
+
+
+def oct_ring(R, z=None, t=OCT_T):
+    return [(R * math.cos(t + k * math.pi / 4), R * math.sin(t + k * math.pi / 4)) + (() if z is None else (z,)) for k in range(8)]
+
+
+def framed(m, p, q, mat='board_trim'):
+    """Helpers on the wall p->q (outside on its right): `bar` a white member from `back` to `front` metres out, `pane`
+    glass, `strip` a glazing bar standing proud of the glass."""
+    L, n, at = wall_at(p, q)
+    d = (-n[1], n[0])
+    out_, up_ = (n[0], n[1], 0.0), (0.0, 0.0, 1.0)
+
+    def bar(s0, s1, za, zb, back=-0.08, front=0.0, top=True, bottom=True):
+        oface(m, mat, out_, at(s0, za, front), at(s1, za, front), at(s1, zb, front), at(s0, zb, front))
+        oface(m, mat, (-d[0], -d[1], 0.0), at(s0, za, back), at(s0, za, front), at(s0, zb, front), at(s0, zb, back))
+        oface(m, mat, (d[0], d[1], 0.0), at(s1, za, back), at(s1, za, front), at(s1, zb, front), at(s1, zb, back))
+        if top:
+            oface(m, mat, up_, at(s0, zb, back), at(s1, zb, back), at(s1, zb, front), at(s0, zb, front))
+        if bottom:
+            oface(m, mat, (0.0, 0.0, -1.0), at(s0, za, back), at(s1, za, back), at(s1, za, front), at(s0, za, front))
+
+    def pane(outline, out=-0.08):
+        oface(m, 'glass', out_, *[at(s, z, out) for s, z in outline])
+
+    def strip(s0, s1, za, zb, out=-0.05):
+        oface(m, mat, out_, at(s0, za, out), at(s1, za, out), at(s1, zb, out), at(s0, zb, out))
+
+    def rod(a, b, w, out=-0.05):         # a glazing bar from a to b, (s, z) in the wall, w wide
+        L2 = math.hypot(b[0] - a[0], b[1] - a[1])
+        k = (-(b[1] - a[1]) / L2 * w / 2, (b[0] - a[0]) / L2 * w / 2)
+        oface(m, mat, out_, at(a[0] + k[0], a[1] + k[1], out), at(b[0] + k[0], b[1] + k[1], out),
+              at(b[0] - k[0], b[1] - k[1], out), at(a[0] - k[0], a[1] - k[1], out))
+    return L, at, out_, bar, pane, strip, rod
+
+
+def leaf(pane, strip, s0, s1, za, zb, rows=5, cols=2, rim=0.055, t=0.035):
+    """A glazed door or casement: its glass, its rim and its glazing bars, `cols` by `rows` lights."""
+    pane([(s0, za), (s1, za), (s1, zb), (s0, zb)])
+    strip(s0, s0 + rim, za, zb)
+    strip(s1 - rim, s1, za, zb)
+    strip(s0 + rim, s1 - rim, za, za + rim * 1.6)
+    strip(s0 + rim, s1 - rim, zb - rim, zb)
+    for i in range(1, cols):
+        s = s0 + (s1 - s0) * i / cols
+        strip(s - t / 2, s + t / 2, za + rim * 1.6, zb - rim)
+    for i in range(1, rows):
+        z = za + rim * 1.6 + (zb - rim - za - rim * 1.6) * i / rows
+        strip(s0 + rim, s1 - rim, z - t / 2, z + t / 2)
+
+
+def fanlight(m, at, out_, bar, pane, rod, s0, s1, za, zb, mat='board_trim', k=10, spokes=5):
+    """A fanlight between s0 and s1: a half-ellipse of glass from its sill to just under its head, its spandrels white,
+    bars radiating from a half-round hub."""
+    sm, a = (s0 + s1) / 2, (s1 - s0) / 2 - 0.05
+    zc, b = za + 0.035, zb - za - 0.085
+    arc = [(sm + a * math.cos(math.pi * i / k), zc + b * math.sin(math.pi * i / k)) for i in range(k + 1)]
+    pane([(sm - a, zc), (sm + a, zc), *arc[1:-1]])
+    bar(s0, sm - a, za, zb, top=False, bottom=False)
+    bar(sm + a, s1, za, zb, top=False, bottom=False)
+    bar(sm - a, sm + a, za, zc, top=False, bottom=False)
+    for (sa, z_a), (sb, z_b) in zip(arc, arc[1:]):    # the spandrels down to the arc, and the arc's reveal
+        oface(m, mat, out_, at(sa, z_a), at(sb, z_b), at(sb, zb), at(sa, zb))
+        mid = ((sa + sb) / 2, (z_a + z_b) / 2)
+        hint = (out_[1] * (sm - mid[0]) * -1, out_[0] * (sm - mid[0]), zc - mid[1])
+        oface(m, mat, hint, at(sa, z_a), at(sb, z_b), at(sb, z_b, -0.08), at(sa, z_a, -0.08))
+    hub = 0.085
+    oface(m, mat, out_, *[at(sm + hub * math.cos(math.pi * i / 6), zc + hub * math.sin(math.pi * i / 6), -0.05) for i in range(7)])
+    for i in range(1, spokes + 1):
+        f = math.pi * i / (spokes + 1)
+        rod((sm + hub * math.cos(f), zc + hub * math.sin(f)), (sm + a * math.cos(f), zc + b * math.sin(f)), 0.03)
+
+
 def halfway_stadium():
-    """The octagonal halfway house on its terrace (OSM way 1235353673, laser 6.3-11.7 m, orthophoto 2025)."""
-    m = Mesh(649264.7, 6598524.4, 1, 0)
-    z0, eave, top, r = 6.5, 9.3, 11.05, 4.6
-    t = math.radians(17.5)
-    pts = [(r * math.cos(t + k * math.pi / 4), r * math.sin(t + k * math.pi / 4)) for k in range(8)]
+    """The Stadium's halfway house: a glass octagon with fanlights, a seamed black roof and a glazed lantern."""
+    m = Mesh(*OCT_C, 1, 0)
+    z0, z1 = OCT_FLOOR, OCT_PLATE
+    walls = oct_ring(OCT_WALL)
     for k in range(8):
-        p, q = pts[k], pts[(k + 1) % 8]
-        L = math.hypot(q[0] - p[0], q[1] - p[1])
-        door = k in (3, 5, 6)                   # doors onto the paths and the terrace
-        m.wall('plaster', p, q, z0 - 1.6, eave, [dict(s=L / 2, w=1.7, z0=z0 + (0.1 if door else 0.9), z1=z0 + 2.4, arch='none', kind='door' if door else 'window')])
-    m.course('trim', pts, eave - 0.25, eave, 0.2)
-    over = [(1.16 * x, 1.16 * y, eave) for x, y in pts]
-    m.rings('slate', [over, [(0.24 * x, 0.24 * y, top) for x, y in pts]], cap=False)
-    m.rings('slate_edge', [[(x, y, eave - 0.16) for x, y, _ in over], over], cap=False)
-    m.face('slate_edge', *[(x, y, eave - 0.16) for x, y, _ in over][::-1])
-    lant = [(0.22 * x, 0.22 * y) for x, y in pts]
-    m.rings('glass', [[(*p, top - 0.1) for p in lant], [(*p, top + 0.5) for p in lant]], cap=False)
-    m.rings('slate', [[(1.25 * x, 1.25 * y, top + 0.5) for x, y in lant], [(0.05 * x, 0.05 * y, top + 0.95) for x, y in lant]])
-    m.lathe('gold', 0, 0, [(top + 0.9, 0.07), (top + 1.05, 0.12), (top + 1.2, 0.02)], 8)
-    w = lambda e, n: (e - 649264.7, n - 6598524.4)
+        L, at, out_, bar, pane, strip, rod = framed(m, walls[k], walls[(k + 1) % 8])
+        c, gap = 0.15, 0.10
+        wi = L - 2 * c
+        posts = [c + wi * i / 4 for i in range(5)]
+        bar(0, c, z0 - 0.35, z1, top=False, bottom=False)             # the corner posts
+        bar(L - c, L, z0 - 0.35, z1, top=False, bottom=False)
+        bar(c, L - c, z0 - 0.35, z0 + 0.14, bottom=False)              # the sill rail
+        bar(c, L - c, z0 + 2.08, z0 + 2.2)                             # the doors' head rail
+        bar(c, L - c, z0 + 2.76, z1, top=False)                        # the frieze
+        for s in posts[1:4]:
+            bar(s - gap / 2, s + gap / 2, z0 + 0.14, z0 + 2.08, top=False, bottom=False)
+        bar(posts[2] - gap / 2, posts[2] + gap / 2, z0 + 2.2, z0 + 2.76, top=False, bottom=False)
+        for i in range(4):
+            leaf(pane, strip, posts[i] + (0 if i == 0 else gap / 2), posts[i + 1] - (0 if i == 3 else gap / 2), z0 + 0.14, z0 + 2.08)
+        fanlight(m, at, out_, bar, pane, rod, c, posts[2] - gap / 2, z0 + 2.2, z0 + 2.76)
+        fanlight(m, at, out_, bar, pane, rod, posts[2] + gap / 2, L - c, z0 + 2.2, z0 + 2.76)
+    # the roof: eight planes on the laser's fit, from the eaves to the lantern's drum
+    ze, R_in = oct_roof(OCT_EAVE * OCT_COS), 1.25
+    eave, inner = oct_ring(OCT_EAVE, ze), oct_ring(R_in, oct_roof(R_in * OCT_COS))
+    m.rings('metal_roof', [eave, inner], cap=False)
+    for k in range(8):
+        j = (k + 1) % 8
+        plane = (eave[k], plane_normal(eave[k], eave[j], inner[k]))
+        along = ((eave[j][0] - eave[k][0]) / math.dist(eave[j][:2], eave[k][:2]), (eave[j][1] - eave[k][1]) / math.dist(eave[j][:2], eave[k][:2]))
+        seams(m, [[eave[k][:2], eave[j][:2], inner[j][:2], inner[k][:2]]], plane, along, step=0.47, inset=0.1)
+        nk, nj = plane_normal(eave[k - 1], eave[k], inner[k - 1]), plane[1]
+        hip = [(nk[i] + nj[i]) / 2 for i in range(3)]
+        tent(m, 'seam', eave[k], inner[k], hip, 0.045, 0.05)
+    m.rings('flashing', [oct_ring(OCT_EAVE, ze - 0.17), eave], cap=False)                    # the fascia and gutter
+    m.rings('board', [oct_ring(OCT_WALL + 0.01, z1), oct_ring(OCT_EAVE, ze - 0.17)], cap=False)  # the soffit, facing down
+    # the downpipe at the corner toward the west path, and the stove's flue on the north-west side
+    a = OCT_T + 3 * math.pi / 4
+    px, py = (OCT_WALL + 0.16) * math.cos(a), (OCT_WALL + 0.16) * math.sin(a)
+    m.box('board_trim', px - 0.045, px + 0.045, py - 0.045, py + 0.045, z0 - 0.3, ze - 0.17)
+    fa, fr = math.radians(130), 2.7
+    fx, fy = fr * math.cos(fa), fr * math.sin(fa)
+    fz = oct_roof(max(fx * math.cos(OCT_T + math.pi / 8 + k * math.pi / 4) + fy * math.sin(OCT_T + math.pi / 8 + k * math.pi / 4) for k in range(8)))
+    m.lathe('iron', fx, fy, [(fz - 0.12, 0.06), (fz + 0.8, 0.06), (fz + 0.8, 0.085), (fz + 0.9, 0.085)], 8)
+    # the lantern: a black drum, white posts and rails round a casement of three by two lights on each side, its roof
+    lw, lz0, lz1 = 1.14, 10.66, 11.04
+    m.rings('metal_roof', [oct_ring(R_in, 10.3), oct_ring(R_in, lz0)], cap=False)
+    m.rings('flashing', [oct_ring(R_in + 0.03, lz0 - 0.05), oct_ring(R_in + 0.03, lz0), oct_ring(lw, lz0)], cap=False)
+    lan = oct_ring(lw)
+    for k in range(8):
+        L, at, out_, bar, pane, strip, rod = framed(m, lan[k], lan[(k + 1) % 8])
+        bar(0, 0.07, lz0, lz1, top=False, bottom=False)
+        bar(L - 0.07, L, lz0, lz1, top=False, bottom=False)
+        bar(0.07, L - 0.07, lz0, lz0 + 0.06, bottom=False)
+        bar(0.07, L - 0.07, lz1 - 0.07, lz1, top=False)
+        leaf(pane, strip, 0.07, L - 0.07, lz0 + 0.06, lz1 - 0.07, rows=2, cols=3, rim=0.03, t=0.025)
+    m.rings('board_trim', [oct_ring(lw, lz1), oct_ring(1.56, lz1 - 0.04)], cap=False)         # the lantern's soffit
+    m.rings('board_trim', [oct_ring(1.56, lz1 - 0.04), oct_ring(1.56, lz1 + 0.02)], cap=False)
+    m.rings('metal_roof', [oct_ring(1.56, lz1 + 0.02), oct_ring(0.05, 11.655)], cap=True)
+    for p in oct_ring(1.56, lz1 + 0.02):
+        tent(m, 'seam', p, (0.0, 0.0, 11.655), (p[0] * 0.3, p[1] * 0.3, 1.0), 0.03, 0.035)
+    g = OCT_T + math.pi / 8 + 4 * math.pi / 4                                              # the lamp's globe, to the south-west
+    gx, gy = (lw * OCT_COS + 0.13) * math.cos(g), (lw * OCT_COS + 0.13) * math.sin(g)
+    m.lathe('board_trim', gx, gy, [(10.73, 0.01), (10.76, 0.085), (10.85, 0.12), (10.94, 0.085), (10.97, 0.01)], 8)
+    # the weathervane: a ball, a rod, a pair of iron scrolls and a banner
+    m.lathe('iron', 0, 0, [(11.62, 0.02), (11.68, 0.075), (11.76, 0.08), (11.84, 0.02)], 8)
+    m.lathe('iron', 0, 0, [(11.84, 0.022), (12.78, 0.016)], 6)
+    for turn in (0.0, math.pi / 2):
+        cu, su = math.cos(turn), math.sin(turn)
+        for s in (-1, 1):
+            pts = [(s * 0.03, 11.98), (s * 0.19, 12.02), (s * 0.2, 12.14), (s * 0.08, 12.2), (s * 0.03, 12.26)]
+            for (r0, za), (r1, zb) in zip(pts, pts[1:]):
+                q0, q1 = (r0 * cu, r0 * su), (r1 * cu, r1 * su)
+                hint = (-su, cu, 0.0)
+                oface(m, 'iron', hint, (q0[0] - su * 0.008, q0[1] + cu * 0.008, za), (q1[0] - su * 0.008, q1[1] + cu * 0.008, zb),
+                      (q1[0] - su * 0.008, q1[1] + cu * 0.008, zb + 0.025), (q0[0] - su * 0.008, q0[1] + cu * 0.008, za + 0.025))
+                oface(m, 'iron', (su, -cu, 0.0), (q0[0] + su * 0.008, q0[1] - cu * 0.008, za), (q1[0] + su * 0.008, q1[1] - cu * 0.008, zb),
+                      (q1[0] + su * 0.008, q1[1] - cu * 0.008, zb + 0.025), (q0[0] + su * 0.008, q0[1] - cu * 0.008, za + 0.025))
+    m.box('iron', 0.02, 0.44, -0.006, 0.006, 12.48, 12.64)
+    m.box('iron', -0.3, -0.02, -0.006, 0.006, 12.53, 12.59)
+    # the courtyard's paving: one sheet the loader takes out for the ground's own hard standing (bro-hof-ground-plates.mjs)
+    w = lambda e, n: (e - OCT_C[0], n - OCT_C[1])
     deck = [w(*p) for p in ((649257.0, 6598516.9), (649260.9, 6598516.3), (649265.0, 6598515.4), (649269.9, 6598515.3), (649270.3, 6598519.4), (649270.7, 6598522.9),
                             (649270.9, 6598526.6), (649268.1, 6598530.9), (649261.9, 6598531.7), (649258.1, 6598528.4), (649257.8, 6598524.8), (649257.1, 6598520.9))]
-    m.rings('stone', [[(*p, 4.6) for p in deck], [(*p, z0 + 0.06) for p in deck]])
+    m.rings('stone', [[(*p, 4.6) for p in deck], [(*p, 6.56) for p in deck]])
     return m
 
 
@@ -571,13 +733,37 @@ STADIUM_WALLS = [
     [(649250.1, 6598521.7), (649257.1, 6598520.9), (649257.0, 6598516.9), (649260.9, 6598516.3), (649260.3, 6598509.6), (649256.3, 6598512.2), (649252.7, 6598516.3), (649250.1, 6598521.7)],
     [(649269.9, 6598519.4), (649278.4, 6598518.2), (649277.9, 6598515.8), (649274.8, 6598512.2), (649269.7, 6598509.6), (649264.5, 6598509.0), (649265.0, 6598515.4), (649269.9, 6598515.3), (649269.9, 6598519.4)],
 ]
+# each lawn's inner side (along the paths and round the terrace's corner), where the dark hedge lines it
+STADIUM_INNER = [STADIUM_WALLS[1][0:5], [STADIUM_WALLS[2][i] for i in (5, 6, 7, 0, 1)]]
+
+
+def inset_line(line, delta, trim=0.0):
+    """The polyline moved `delta` metres to its right (both lawns are walked clockwise), its ends cut back by `trim`."""
+    out = []
+    for i, p in enumerate(line):
+        dirs = []
+        for a, b in ((line[i - 1], p) if i else (None, None), (p, line[i + 1]) if i + 1 < len(line) else (None, None)):
+            if a is not None:
+                L = math.dist(a, b)
+                dirs.append(((b[0] - a[0]) / L, (b[1] - a[1]) / L))
+        nx, ny = sum(dd[1] for dd in dirs), sum(-dd[0] for dd in dirs)
+        k = delta / max(0.5, (nx * dirs[0][1] - ny * dirs[0][0]))
+        out.append((p[0] + nx * k, p[1] + ny * k))
+    for end, nxt in ((0, 1), (len(out) - 1, len(out) - 2)):
+        a, b = out[end], out[nxt]
+        L = math.dist(a, b)
+        out[end] = (a[0] + (b[0] - a[0]) * trim / L, a[1] + (b[1] - a[1]) * trim / L)
+    return out
 
 
 def halfway_stadium_walls():
-    """The white-capped garden walls and the parapet round the octagon (orthophoto 2025; height from their shadows, about 0.8 m)."""
+    """The garden's clipped hedges: white-flowering ones along the paths, round the terrace and round the two lawns, and a
+    low dark one lining each lawn's inner side (plans from the June 2025 orthophoto; the drone photograph of July 2020)."""
     m = Mesh(649264.7, 6598524.4, 1, 0)
     for k, line in enumerate(STADIUM_WALLS):
-        m.band('plaster', line[:-1] if k else line, 0.38, 0.75, sink=0.6, cap='trim', closed=k > 0)
+        m.band('hedge_bloom', line[:-1] if k else line, 0.8, 0.85, sink=0.4, closed=k > 0)
+    for line in STADIUM_INNER:
+        m.band('hedge', inset_line(line, 0.65, trim=0.6), 0.45, 0.55, sink=0.3)
     return m
 
 
@@ -705,6 +891,411 @@ def gate():
     return m
 
 
+# ------------------------------------------- the forecourt's four houses (19 December 2026, owner request: "the castle
+# looks almost perfect but the buildings around does not look like in real life")
+#
+# Two wings flank the forecourt and two smaller houses stand at its outer corners. All four are timber: white vertical
+# boarding with battens, wide boards at the corners and between the bays, a rendered or whitewashed stone plinth, black
+# standing-seam iron roofs hipped on white eaves, and dark chimneys. The wings carry a pediment with a round window over
+# their court doors, and dormers on their hip ends; the east wing has a box dormer and a wooden stair at its back. The
+# club's photographs (brohofbuild/cache/club-sources/web-2026-12-19, reference only) give the order; the laser
+# (Laserdata Skog 2020-11-06) gives eaves at the overhang, ridges, pediments and chimney tops; OSM gives the plans.
+
+def oface(m, mat, hint, *pts):
+    """A face in local (u, v, z), turned so that its normal leans toward `hint`."""
+    n = [0.0, 0.0, 0.0]
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        n[0] += (a[1] - b[1]) * (a[2] + b[2])
+        n[1] += (a[2] - b[2]) * (a[0] + b[0])
+        n[2] += (a[0] - b[0]) * (a[1] + b[1])
+    m.face(mat, *(pts if sum(n[k] * hint[k] for k in range(3)) >= 0 else pts[::-1]))
+
+
+def wall_at(p, q):
+    L = math.hypot(q[0] - p[0], q[1] - p[1])
+    d = ((q[0] - p[0]) / L, (q[1] - p[1]) / L)
+    n = (d[1], -d[0])
+    return L, n, (lambda s, z, out=0.0: (p[0] + d[0] * s + n[0] * out, p[1] + d[1] * s + n[1] * out, z))
+
+
+def plank(m, mat, p, q, s0, s1, z0, z1, out, ends=True):
+    """A board `out` metres proud of the wall p->q (outside on its right), from s0 to s1 along it and z0 to z1 up."""
+    _, _, at = wall_at(p, q)
+    m.face(mat, at(s0, z0, out), at(s1, z0, out), at(s1, z1, out), at(s0, z1, out))
+    m.face(mat, at(s0, z0), at(s0, z0, out), at(s0, z1, out), at(s0, z1))
+    m.face(mat, at(s1, z0, out), at(s1, z0), at(s1, z1), at(s1, z1, out))
+    if ends:
+        m.face(mat, at(s0, z1, out), at(s1, z1, out), at(s1, z1), at(s0, z1))
+        m.face(mat, at(s0, z0), at(s1, z0), at(s1, z0, out), at(s0, z0, out))
+
+
+def tent(m, mat, a, b, normal, w, h, chunk=2.6):
+    """A ridge of iron along a->b, `w` either side and `h` proud along `normal`: a standing seam or a ridge cap. Long
+    runs are cut into lengths a few millimetres apart, so the phone map's detail cut drops them whole."""
+    L = math.dist(a, b)
+    if L < 0.05:
+        return
+    d = [(b[k] - a[k]) / L for k in range(3)]
+    side = [d[1] * normal[2] - d[2] * normal[1], d[2] * normal[0] - d[0] * normal[2], d[0] * normal[1] - d[1] * normal[0]]
+    sl = math.sqrt(sum(c * c for c in side)) or 1.0
+    side = [c / sl * w for c in side]
+    k = max(1, math.ceil(L / chunk))
+    for i in range(k):
+        t0, t1 = L * i / k + (0.002 if i else 0.0), L * (i + 1) / k - (0.002 if i < k - 1 else 0.0)
+        p0, p1 = [a[j] + d[j] * t0 for j in range(3)], [a[j] + d[j] * t1 for j in range(3)]
+        top0, top1 = [p0[j] + normal[j] * h for j in range(3)], [p1[j] + normal[j] * h for j in range(3)]
+        for sg in (-1, 1):
+            f0, f1 = [p0[j] + sg * side[j] for j in range(3)], [p1[j] + sg * side[j] for j in range(3)]
+            hint = [sg * side[j] + normal[j] * w for j in range(3)]
+            oface(m, mat, hint, tuple(f0), tuple(f1), tuple(top1), tuple(top0))
+
+
+def plane_normal(a, b, c):
+    u, v = [b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]
+    n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+    if n[2] < 0:
+        n = [-c for c in n]
+    s = math.sqrt(sum(c * c for c in n))
+    return [c / s for c in n]
+
+
+def seams(m, polys, plane, along, step=0.58, w=0.022, h=0.034, inset=0.06):
+    """Standing seams on one flat roof face: lines across `along` (a plan unit vector) on a lattice `step` metres
+    apart, clipped to each convex plan polygon of `polys` (the face, or its pieces round a dormer or a pediment)."""
+    p0, n = plane
+    zf = lambda u, v: p0[2] - (n[0] * (u - p0[0]) + n[1] * (v - p0[1])) / n[2]
+    perp = (-along[1], along[0])
+    for poly in polys:
+        ts = [p[0] * along[0] + p[1] * along[1] for p in poly]
+        t = (math.floor(min(ts) / step) + 0.5) * step
+        while t < max(ts) - 0.03:
+            if t > min(ts) + 0.03:
+                hits = []
+                for i in range(len(poly)):
+                    a, b, ta, tb = poly[i], poly[(i + 1) % len(poly)], ts[i], ts[(i + 1) % len(poly)]
+                    if ta != tb and (ta - t) * (tb - t) <= 0:
+                        f = (t - ta) / (tb - ta)
+                        hits.append((a[0] + (b[0] - a[0]) * f) * perp[0] + (a[1] + (b[1] - a[1]) * f) * perp[1])
+                if len(hits) >= 2 and max(hits) - min(hits) > 2 * inset + 0.1:
+                    c0, c1 = min(hits) + inset, max(hits) - inset
+                    pt = lambda c: (t * along[0] + c * perp[0], t * along[1] + c * perp[1], zf(t * along[0] + c * perp[0], t * along[1] + c * perp[1]))
+                    tent(m, 'seam', pt(c0), pt(c1), n, w, h)
+            t += step
+
+
+class Roof:
+    """A hipped roof of one pitch on the rectangle u in [-U, U], v in [-V, V], its eaves `over` out at `eave` (the
+    laser's level at the overhang) and its ridge at `ridge`; the hips run at 45 degrees in plan."""
+
+    def __init__(self, U, V, eave, ridge, over):
+        self.U, self.V, self.over, self.eave, self.ridge = U, V, over, eave, ridge
+        self.slope = (ridge - eave) / (V + over)
+        self.wall_top = eave + over * self.slope
+
+    def z(self, u, v):
+        d = min(self.U - abs(u), self.V - abs(v))
+        return min(self.ridge, self.wall_top + self.slope * d)
+
+
+def dormer(m, roof, at, facing, w, top, kind='hip', front='board', cheek='metal_roof', windows=(), over=0.14):
+    """A dormer on `roof` at plan point `at` (its front's middle), facing the plan unit vector `facing`: walls to
+    `top`, and a hipped, gabled or shed roof. Its body runs back into the main roof until the roof covers it, so
+    nothing is cut out of the main roof's faces. windows: (across, width, sill, head) in metres."""
+    f = facing
+    r = (f[1], -f[0])
+    P = lambda x, y, z=None: (at[0] + x * r[0] + y * f[0], at[1] + x * r[1] + y * f[1]) + (() if z is None else (z,))
+    base = roof.z(*at) - 0.12
+    peak = top + (0.42 if kind == 'gable' else 0.3 if kind == 'hip' else 0.0)
+    depth = 0.5
+    while depth < 8 and (roof.z(*P(0, -depth)) < peak + 0.25 or min(roof.z(*P(x, -depth)) for x in (-w / 2 - over, w / 2 + over)) < top + 0.1):
+        depth += 0.25
+    ops = [dict(s=w / 2 - x, w=ww, z0=z0, z1=z1, rows=2, frame='board_trim') for x, ww, z0, z1 in windows]
+    m.wall(front, P(w / 2, 0), P(-w / 2, 0), base, top, ops, reveal=0.08, surround='board_trim', frame='board_trim')
+    m.wall(cheek, P(-w / 2, 0), P(-w / 2, -depth), base, top)
+    m.wall(cheek, P(w / 2, -depth), P(w / 2, 0), base, top)
+    plank(m, 'board_trim', P(w / 2 + 0.06, 0), P(-w / 2 - 0.06, 0), 0, w + 0.12, top - 0.16, top, 0.05)
+    o = over
+    a, b = P(-w / 2 - o, o, top), P(w / 2 + o, o, top)
+    c, d = P(w / 2 + o, -depth, top), P(-w / 2 - o, -depth, top)
+    if kind == 'shed':                          # nearly flat, draining to the front
+        lift = 0.06 * (depth + o)
+        c, d = (*c[:2], top + lift), (*d[:2], top + lift)
+        oface(m, 'metal_roof', (0, 0, 1), a, b, c, d)
+        oface(m, 'board_trim', (*f, 0), a, b, (*b[:2], top - 0.18), (*a[:2], top - 0.18))
+        return
+    if kind == 'gable':
+        r0, r1 = P(0, o, peak), P(0, -depth, peak)
+        oface(m, 'metal_roof', (*r, 1), b, c, r1, r0)
+        oface(m, 'metal_roof', (-r[0], -r[1], 1), d, a, r0, r1)
+        oface(m, front, (*f, 0), P(w / 2, 0, top), P(-w / 2, 0, top), P(0, 0, peak - 0.06))
+        for e in (a, b):                        # barge boards up the front gable
+            oface(m, 'board_trim', (*f, 0), e, r0, (*r0[:2], r0[2] - 0.16), (*e[:2], e[2] - 0.16))
+        return
+    r0, r1 = P(0, o - (w / 2 + o), peak), P(0, -depth, peak)
+    oface(m, 'metal_roof', (*r, 1), b, c, r1, r0)
+    oface(m, 'metal_roof', (-r[0], -r[1], 1), d, a, r0, r1)
+    oface(m, 'metal_roof', (*f, 1), a, b, r0)
+    for (e0, e1), out in (((a, b), f), ((b, c), r), ((d, a), (-r[0], -r[1]))):
+        oface(m, 'board_trim', (*out, 0), e0, e1, (*e1[:2], e1[2] - 0.14), (*e0[:2], e0[2] - 0.14))
+
+
+def chimney(m, u, v, top, wu=0.78, wv=0.58, base=None, flue=False):
+    """A stack from deep in the roof (so the map's detail cut keeps it) to `top`, its iron cap a little wider."""
+    base = top - 3.6 if base is None else base
+    m.box('chimney', u - wu / 2, u + wu / 2, v - wv / 2, v + wv / 2, base, top - 0.12)
+    m.box('flashing', u - wu / 2 - 0.05, u + wu / 2 + 0.05, v - wv / 2 - 0.05, v + wv / 2 + 0.05, top - 0.12, top, bottom=True)
+    if flue:
+        m.lathe('flashing', u, v, [(top, 0.09), (top + 0.45, 0.08)], 8)
+        m.lathe('flashing', u, v, [(top + 0.45, 0.16), (top + 0.52, 0.17), (top + 0.6, 0.03)], 8)
+
+
+SIDES = {                                       # a side's wall from p to q, and where a point along it lies
+    '-v': (lambda U, V: ((-U, -V), (U, -V)), lambda U, V, x: x + U),
+    '+u': (lambda U, V: ((U, -V), (U, V)), lambda U, V, x: x + V),
+    '+v': (lambda U, V: ((U, V), (-U, V)), lambda U, V, x: U - x),
+    '-u': (lambda U, V: ((-U, V), (-U, -V)), lambda U, V, x: V - x),
+}
+
+
+def window(x, floor, w=1.0, sill=0.78, head=2.0, rows=2):
+    return dict(x=x, w=w, z0=floor + sill, z1=floor + head, rows=rows, frame='board_trim')
+
+
+def panel_door(x, floor, w=1.4, head=2.12, fill='door_grey'):
+    return dict(x=x, w=w, z0=floor + 0.02, z1=floor + head, rows=2, kind='door', fill=fill, frame=fill)
+
+
+def glazed_door(x, floor, w=0.92, head=2.08):
+    """A white door with its upper half glazed in four lights."""
+    return [dict(x=x, w=w, z0=floor + 0.02, z1=floor + 1.02, kind='door', fill='board_trim', frame='board_trim', mullion=False, cross=False),
+            dict(x=x, w=w, z0=floor + 1.02, z1=floor + head, kind='door', rows=2, frame='board_trim')]
+
+
+def timber_house(spec):
+    """One of the forecourt's houses from its spec (see FORECOURT_HOUSES)."""
+    S = spec
+    m = Mesh(*S['at'], *S['u'])
+    U, V, floor, over = S['U'], S['V'], S['floor'], S['over']
+    roof = Roof(U, V, S['eave'], S['ridge'], over)
+    zt, ze = roof.wall_top, S['eave']
+    soffit = ze - 0.2
+    to_map = lambda u, v: (S['at'][0] + u * S['u'][0] - v * S['u'][1], S['at'][1] + u * S['u'][1] + v * S['u'][0])
+    lows = [ground(*to_map(u, v)) for u in (-U, -U / 2, 0, U / 2, U) for v in (-V, 0, V)]
+    base = min(lows) - 0.35
+    outline = [(-U, -V), (U, -V), (U, V), (-U, V)]
+    ped = S.get('pediment')
+    battens, pilasters = S.get('battens', 0.42), S.get('pilasters', {})
+    for side, (ends, along) in SIDES.items():
+        p, q = ends(U, V)
+        L, n, at = wall_at(p, q)
+        ops = []
+        for o in S['openings'].get(side, []):
+            for one in (o if isinstance(o, list) else [o]):
+                ops.append(dict(one, s=along(U, V, one['x'])))
+        m.wall('board', p, q, base, zt, [{k: v for k, v in o.items() if k != 'x'} for o in ops], reveal=0.12,
+               surround='board_trim', frame='board_trim')
+        # wide boards at the corners and between the bays, and the battens on the boarding between them
+        boards = [(0.0, 0.27), (L - 0.27, L)] + [(along(U, V, x) - 0.14, along(U, V, x) + 0.14) for x in pilasters.get(side, [])]
+        top = soffit - 0.2 if S.get('frieze') else soffit
+        for s0, s1 in boards:
+            plank(m, 'board_trim', p, q, s0, s1, floor + 0.06, top, 0.04, ends=False)
+        if S.get('frieze'):
+            plank(m, 'board_trim', p, q, 0.0, L, soffit - 0.2, soffit, 0.035)
+        s = 0.27 + battens / 2
+        while s < L - 0.3:
+            if not any(a - 0.04 < s < b + 0.04 for a, b in boards):
+                spans = [(floor + 0.08, top)]
+                for o in ops:
+                    if abs(s - o['s']) < o['w'] / 2 + 0.24:
+                        spans = [(a, min(b, o['z0'] - (0.0 if o.get('kind') == 'door' else 0.22))) for a, b in spans] + \
+                                [(max(a, o['z1'] + 0.24), b) for a, b in spans]
+                for a, b in spans:
+                    if b - a > 0.12:
+                        plank(m, 'board', p, q, s - 0.026, s + 0.026, a, b, 0.02, ends=False)
+            s += battens
+    m.course(S.get('plinth', 'plinth'), outline, base, floor - 0.02, 0.05)
+    m.course('board_trim', outline, floor - 0.02, floor + 0.06, 0.08)
+
+    # the roof: four faces, a pediment's two over the court door, white fascia and soffit, iron gutters, standing seams
+    o = over
+    a, b, c, e = (-U - o, -V - o, ze), (U + o, -V - o, ze), (U + o, V + o, ze), (-U - o, V + o, ze)
+    r0, r1 = (-U + V, 0.0, S['ridge']), (U - V, 0.0, S['ridge'])
+    faces = {'-v': [a, b, r1, r0], '+u': [b, c, r1], '+v': [c, e, r0, r1], '-u': [e, a, r0]}
+    for side, pts in faces.items():
+        oface(m, 'metal_roof', (0, 0, 1), *pts)
+    along = {'-v': (1, 0), '+v': (1, 0), '+u': (0, 1), '-u': (0, 1)}
+    for side, pts in faces.items():
+        plane = (pts[0], plane_normal(*pts[:3]))
+        polys = [[p[:2] for p in pts]]
+        if side == '-v' and ped:
+            bw = ped['half']                       # the pediment's half-width at the eave line
+            vm = -V - o + (ped['apex'] - ze) / roof.slope
+            polys = [[a[:2], (-bw, -V - o), (-bw, 0.0), r0[:2]], [(bw, -V - o), b[:2], r1[:2], (bw, 0.0)],
+                     [(-bw, -V - o), (0.0, vm), (0.0, 0.0), (-bw, 0.0)], [(0.0, vm), (bw, -V - o), (bw, 0.0), (0.0, 0.0)]]
+        seams(m, polys, plane, along[side])
+    for p_, q_ in ((r0, r1), (a, r0), (b, r1), (c, r1), (e, r0)):     # ridge and hip caps
+        tent(m, 'flashing', p_, q_, (0, 0, 1), 0.07, 0.05)
+    ring = [a[:2], b[:2], c[:2], e[:2]]
+    for (u0, v0), (u1, v1) in zip(ring, ring[1:] + ring[:1]):           # fascia
+        oface(m, 'board_trim', ((u0 + u1) / 2, (v0 + v1) / 2, 0), (u0, v0, ze + 0.02), (u1, v1, ze + 0.02), (u1, v1, soffit), (u0, v0, soffit))
+    for k in range(4):                                                  # soffit, under the overhang
+        (u0, v0), (u1, v1) = ring[k], ring[(k + 1) % 4]
+        (w0, x0), (w1, x1) = outline[k], outline[(k + 1) % 4]
+        oface(m, 'board_trim', (0, 0, -1), (u0, v0, soffit), (u1, v1, soffit), (w1, x1, soffit), (w0, x0, soffit))
+    gut = [(-U - o - 0.01, -V - o - 0.01), (U + o + 0.01, -V - o - 0.01), (U + o + 0.01, V + o + 0.01), (-U - o - 0.01, V + o + 0.01)]
+    m.course('flashing', gut, soffit + 0.02, soffit + 0.15, 0.12)
+    for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):                 # downpipes at the corners of the long sides
+        pu, pv = su * (U - 0.42), sv * (V + 0.08)
+        m.box('flashing', pu - 0.045, pu + 0.045, pv - 0.045, pv + 0.045, base + 0.2, soffit - 0.02)
+        m.box('flashing', pu - 0.045, pu + 0.045, min(pv, sv * (V + o + 0.07)), max(pv, sv * (V + o + 0.07)), soffit - 0.1, soffit + 0.02, bottom=True)
+
+    if ped:
+        bw, apex = ped['half'], ped['apex']
+        sc = (apex - ze) / bw
+        vf, vt = -V - o, -V - o + 0.12
+        vm = vf + (apex - ze) / roof.slope
+        A, B, C, A2 = (-bw, vf, ze), (0.0, vf, apex), (0.0, vm, apex), (bw, vf, ze)
+        oface(m, 'metal_roof', (-1, 0, 1), A, B, C)
+        oface(m, 'metal_roof', (1, 0, 1), A2, C, B)
+        for P0 in ((A, B, C), (A2, C, B)):
+            seams(m, [[p[:2] for p in P0]], (P0[0], plane_normal(*P0)), (0, 1))
+        tent(m, 'flashing', B, C, (0, 0, 1), 0.07, 0.05)
+        for V0 in (A, A2):
+            tent(m, 'flashing', V0, C, (0, 0, 1), 0.08, 0.02)
+        rake = lambda u: apex - abs(u) * sc
+        k = 8
+        for sg in (-1, 1):                                              # raking fascia and its soffit
+            for i in range(k):
+                u0, u1 = sg * bw * i / k, sg * bw * (i + 1) / k
+                oface(m, 'board_trim', (0, -1, 0), (u0, vf - 0.03, rake(u0) + 0.02), (u1, vf - 0.03, rake(u1) + 0.02), (u1, vf - 0.03, rake(u1) - 0.24), (u0, vf - 0.03, rake(u0) - 0.24))
+                oface(m, 'board_trim', (0, 0, -1), (u0, vf - 0.03, rake(u0) - 0.24), (u1, vf - 0.03, rake(u1) - 0.24), (u1, vt, rake(u1) - 0.24), (u0, vt, rake(u0) - 0.24))
+        half_t = bw - 0.24 / sc
+        oface(m, 'board', (0, -1, 0), (-half_t, vt, ze), (half_t, vt, ze), (0.0, vt, apex - 0.24))
+        zc, rr = ze + (apex - 0.24 - ze) * 0.42, 0.36
+        ringp = lambda r_, z_, y_: [(r_ * math.cos(2 * math.pi * i / 16), y_, z_ + r_ * math.sin(2 * math.pi * i / 16)) for i in range(16)]
+        oface(m, 'board_trim', (0, -1, 0), *ringp(rr + 0.1, zc, vt - 0.02))
+        oface(m, 'glass', (0, -1, 0), *ringp(rr, zc, vt - 0.03))
+        for du, dz in ((0.03, rr), (rr, 0.03)):
+            m.box('board_trim', -du, du, vt - 0.06, vt - 0.03, zc - dz, zc + dz)
+        m.course('board_trim', [(-half_t, vt - 0.06), (half_t, vt - 0.06), (half_t, vt), (-half_t, vt)], ze, ze + 0.12, 0.04)
+
+    for cu, cv, top in S.get('chimneys', []):
+        chimney(m, cu, cv, top, flue=S.get('flue', False))
+    for dm in S.get('dormers', []):
+        dormer(m, roof, **dm)
+    for lu in S.get('lamps', []):                                        # wall lanterns by the court door
+        m.box('iron', lu - 0.11, lu + 0.11, -V - 0.3, -V - 0.08, floor + 1.75, floor + 2.12, bottom=True)
+        m.box('iron', lu - 0.03, lu + 0.03, -V - 0.08, -V, floor + 1.95, floor + 2.0)
+    for st in S.get('steps', []):
+        steps(m, S, base, **st)
+    if S.get('stair'):
+        back_stair(m, S, **S['stair'])
+    return m
+
+
+def steps(m, S, base, side, x, w=1.5, mat='stone'):
+    """Stone steps straight out from a door on side -v or +v down to the ground."""
+    U, V, floor = S['U'], S['V'], S['floor']
+    sv = -1 if side == '-v' else 1
+    to_map = lambda u, v: (S['at'][0] + u * S['u'][0] - v * S['u'][1], S['at'][1] + u * S['u'][1] + v * S['u'][0])
+    low = ground(*to_map(x, sv * (V + 1.5)))
+    k = max(1, round((floor - low) / 0.18))
+    rise = (floor - low) / k
+    for i in range(k):                          # from the top step, each a tread further out and a riser lower
+        out = 0.34 * (i + 1)
+        top = floor - 0.02 - rise * i
+        v0, v1 = sorted((sv * V, sv * (V + out)))
+        m.box(mat, x - w / 2, x + w / 2, v0, v1, base, top)
+
+
+def back_stair(m, S, x, run, landing=1.25, width=1.05):
+    """The east wing's white wooden stair: a landing at its back door and a flight down along the wall, closed by solid
+    boarded cheeks (the club's summer photograph)."""
+    V, floor = S['V'], S['floor']
+    to_map = lambda u, v: (S['at'][0] + u * S['u'][0] - v * S['u'][1], S['at'][1] + u * S['u'][1] + v * S['u'][0])
+    low = ground(*to_map(x + run * 2.0, V + 0.6))
+    k = max(2, round((floor - low) / 0.19))
+    rise, tread = (floor - low) / k, 0.28
+    l0, l1 = x - landing / 2, x + landing / 2
+    m.box('board_trim', l0, l1, V, V + width, low - 0.2, floor - 0.02)
+    sg = 1 if run > 0 else -1
+    start = l1 if sg > 0 else l0
+    for i in range(1, k):
+        u0, u1 = sorted((start + sg * tread * (i - 1), start + sg * tread * i))
+        m.box('board_trim', u0, u1, V, V + width, low - 0.2, floor - 0.02 - rise * i)
+    end = start + sg * tread * (k - 1)
+    o0, o1 = V + width, V + width + 0.08
+    cheek = [(l0 if sg > 0 else l1, floor + 0.9), (start, floor + 0.9), (end, low + 0.9)]
+    for (ua, za), (ub, zb) in zip(cheek, cheek[1:]):
+        for vv, hint in ((o1, (0, 1, 0)), (o0, (0, -1, 0))):
+            oface(m, 'board_trim', hint, (ua, vv, low - 0.2), (ub, vv, low - 0.2), (ub, vv, zb), (ua, vv, za))
+        oface(m, 'board_trim', (0, 0, 1), (ua, o0, za), (ub, o0, zb), (ub, o1, zb), (ua, o1, za))
+    far = l0 if sg > 0 else l1                   # the landing's closed end
+    m.box('board_trim', far - 0.04, far + 0.04, V, V + width + 0.08, low - 0.2, floor + 0.9)
+
+
+# The houses' frames: u along the long side, v across it with -v the court side (the wings) or the door side (the
+# corner houses). Eaves are the laser's level at the overhang, 0.45 m out; ridges and chimney tops are the laser's
+# highest returns there; floors stand a step above the court. Openings on a side are along u (sides -v, +v) or v
+# (sides -u, +u). Where no photograph shows a side, its order repeats the one seen (README.md lists which).
+WING_COURT = lambda floor: [window(-6.45, floor), window(-3.15, floor), panel_door(0.0, floor), window(3.15, floor), window(6.45, floor)]
+FORECOURT_HOUSES = {
+    'forecourt-west-wing': dict(
+        source='w370846847', at=(648620.27, 6598205.74), u=(0.4258, 0.9048), U=8.185, V=4.275, floor=13.95,
+        eave=16.5, ridge=19.5, over=0.45, frieze=True, plinth='plinth',
+        pediment=dict(half=3.4, apex=18.5),
+        openings={'-v': WING_COURT(13.95),
+                  '+v': [window(x, 13.95) for x in (-6.45, -3.15, 0.0, 3.15, 6.45)],
+                  '+u': [window(0.0, 13.95)], '-u': [window(0.0, 13.95)]},
+        pilasters={'-v': [-4.8, -1.55, 1.55, 4.8], '+v': [-4.8, -1.55, 1.55, 4.8]},
+        chimneys=[(-2.3, 0.25, 20.45), (2.3, 0.25, 20.45)],
+        dormers=[dict(at=(7.55, 0.0), facing=(1, 0), w=1.25, top=18.25, windows=[(0.0, 0.62, 17.35, 18.0)]),
+                 dict(at=(-7.55, 0.0), facing=(-1, 0), w=1.25, top=18.25, windows=[(0.0, 0.62, 17.35, 18.0)])],
+        lamps=[-1.05, 1.05]),
+    'forecourt-east-wing': dict(
+        source='w370846866', at=(648677.41, 6598180.08), u=(-0.4192, -0.9079), U=8.14, V=4.22, floor=13.8,
+        eave=16.55, ridge=19.6, over=0.45, frieze=True, plinth='plinth',
+        pediment=dict(half=3.4, apex=18.5),
+        openings={'-v': WING_COURT(13.8),
+                  '+v': [window(6.47, 13.8), window(3.65, 13.8), window(0.84, 13.8), panel_door(-2.76, 13.8, w=1.0, fill='board_trim'),
+                         window(-6.06, 13.8)],
+                  '+u': [window(0.0, 13.8)], '-u': [window(0.4, 13.8)]},
+        pilasters={'-v': [-4.8, -1.55, 1.55, 4.8], '+v': [5.06, 2.25, -0.96, -4.41]},
+        chimneys=[(-2.4, -0.3, 21.0), (2.2, -0.3, 21.0)],
+        dormers=[dict(at=(7.5, 0.0), facing=(1, 0), w=1.25, top=18.3, windows=[(0.0, 0.62, 17.4, 18.05)]),
+                 dict(at=(-7.5, 0.0), facing=(-1, 0), w=1.25, top=18.3, windows=[(0.0, 0.62, 17.4, 18.05)]),
+                 dict(at=(1.0, 3.92), facing=(0, 1), w=3.4, top=19.0, kind='shed', front='slate_edge', cheek='slate_edge',
+                      windows=[(-0.85, 0.95, 17.75, 18.75), (0.85, 0.95, 17.75, 18.75)]),
+                 dict(at=(-4.7, 3.45), facing=(0, 1), w=1.1, top=18.15, kind='gable', windows=[(0.0, 0.55, 17.5, 18.0)])],
+        lamps=[-1.05, 1.05],
+        stair=dict(x=-2.76, run=1.0)),
+    'forecourt-north-house': dict(
+        source='w377215765', at=(648640.71, 6598252.53), u=(-0.4221, -0.9065), U=7.07, V=4.58, floor=12.95,
+        eave=15.45, ridge=19.2, over=0.45, plinth='whitewash', battens=0.36, flue=True,
+        openings={'-v': [window(-5.0, 12.95, w=1.05, sill=0.75, head=2.05, rows=3), window(-1.84, 12.95, w=1.05, sill=0.75, head=2.05, rows=3),
+                         glazed_door(5.3, 12.95)],
+                  '+v': [window(x, 12.95, w=1.05, sill=0.75, head=2.05, rows=3) for x in (-4.5, -1.5, 1.5, 4.5)],
+                  '+u': [window(x, 12.95, w=1.05, sill=0.75, head=2.05, rows=3) for x in (-2.0, 2.0)],
+                  '-u': [window(0.0, 12.95, w=1.05, sill=0.75, head=2.05, rows=3)]},
+        chimneys=[(0.4, -0.3, 20.3)],
+        dormers=[dict(at=(-6.55, 0.0), facing=(-1, 0), w=1.2, top=16.85, windows=[(0.0, 0.62, 16.0, 16.65)])],
+        steps=[dict(side='-v', x=5.3, w=1.4)]),
+    'forecourt-east-house': dict(
+        source='w370846850', at=(648699.6, 6598226.24), u=(0.4343, 0.9008), U=6.985, V=4.665, floor=12.9,
+        eave=15.45, ridge=19.2, over=0.45, plinth='whitewash', battens=0.36, flue=True,
+        openings={'-v': [window(-4.85, 12.9, w=1.05, sill=0.75, head=2.05, rows=3), glazed_door(-2.35, 12.9),
+                         window(-1.35, 12.9, w=0.85, sill=0.75, head=2.05, rows=3), window(0.9, 12.9, w=1.05, sill=0.75, head=2.05, rows=3),
+                         window(4.3, 12.9, w=1.05, sill=0.75, head=2.05, rows=3)],
+                  '+v': [window(3.5, 12.9, w=1.05, sill=0.75, head=2.05, rows=3), glazed_door(-1.5, 12.9),
+                         window(-4.5, 12.9, w=1.05, sill=0.75, head=2.05, rows=3)],
+                  '+u': [window(0.0, 12.9, w=1.05, sill=0.75, head=2.05, rows=3)],
+                  '-u': [window(x, 12.9, w=1.05, sill=0.75, head=2.05, rows=3) for x in (-2.0, 2.0)]},
+        chimneys=[(0.0, -0.3, 20.5)],
+        dormers=[dict(at=(6.47, 0.0), facing=(1, 0), w=1.2, top=16.85, windows=[(0.0, 0.62, 16.0, 16.65)])],
+        steps=[dict(side='-v', x=-2.35, w=1.5), dict(side='+v', x=-1.5, w=1.3)]),
+}
+
+
 # ------------------------------------------- the grounds' furniture (27 November, owner request:
 # "the range needs all the assets and props", "flags and things around the clubhouse")
 
@@ -813,6 +1404,16 @@ def flagpole(k):
     length = height / 4                         # the Swedish rule of thumb: a flag a quarter of its pole
     flag_cloth(p, g + height - 0.12, length, length * 10 / 16, swedish if flag == 'sweden' else plain('flag_white'), phase=1.7 * k)
     return p
+
+
+def flag_marker(k):
+    """Where Detaljerad 3D flies the pole's flag as cloth in the wind (engine/standing-flags.mjs, 19 December, owner:
+    "the flags around the bro hof castle are like static rectangles"): the top of its hoist in the app's frame (east,
+    up, south), how far it flies, and which flag it is. The still cloth above stays in the model, marked as the
+    stand-in: the phone map draws it, and Detaljerad 3D hides it under the moving one."""
+    _, _, (e, n), height, flag = FLAGPOLES[k]
+    return dict(hoist=[round(e - ORIGIN[0], 3), round(ground(e, n) + height - 0.12, 3), round(ORIGIN[1] - n, 3)],
+                fly=round(height / 4, 3), design=flag)
 
 
 # The terrace's six square parasols, white on the 2025 photo, square to the castle; the tables under them are not seen.
@@ -1064,9 +1665,15 @@ _circle = lambda c, r, n=24: [(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + 
 MAP_OPTIONS = {
     'castle': dict(mapSourceMesh=True, mapDetailLeast=2.5),
     **{site: dict(mapSourceMesh=True) for site in (
-        'castle-terrace', 'pavilion', 'halfway-stadium', 'halfway-stadium-walls', 'halfway-castle', 'halfway-castle-garden',
+        'castle-terrace', 'pavilion', 'halfway-stadium-walls', 'halfway-castle', 'halfway-castle-garden',
         'courtyard', 'avenue-gate', *[f'flagpole-{letter}' for letter in 'abcdefgh'], 'terrace-parasols')},
     **{site: dict(mapSourceMesh=True, mapPieces=1) for site in ('practice-green-flags', 'range-targets')},
+    # The forecourt's houses leave out their boards, battens, seams, frames, gutters and stairs (each piece under 3.4 m);
+    # their walls with the glass, roofs, pediments, dormers and chimneys stand.
+    **{house: dict(mapSourceMesh=True, mapDetailLeast=3.4) for house in FORECOURT_HOUSES},
+    # the glass octagon keeps its frames with their glass, its roof, downpipe and lantern (2.3 m across); its glazing
+    # bars, seams, hips, flue, globe and vane are each under 2.2 m
+    'halfway-stadium': dict(mapSourceMesh=True, mapDetailLeast=2.2),
 }
 
 FACILITIES = [
@@ -1078,7 +1685,9 @@ FACILITIES = [
          evidence=dict(plan='orthophoto 2025-06-14', height='its shadow; built after the laser')),
     dict(id='halfway-stadium', node='BroHof-HalfwayStadium', build=halfway_stadium, sources=['w1235353673'], anchor=(649263.0, 6598518.0),
          footprint=[(649257.0, 6598516.9), (649265.0, 6598515.4), (649269.9, 6598515.3), (649270.7, 6598522.9), (649270.9, 6598526.6), (649268.1, 6598530.9), (649261.9, 6598531.7), (649258.1, 6598528.4), (649257.8, 6598524.8)],
-         evidence=dict(levels='Laserdata Skog: ground 6.3, roof 11.7', plan='OSM octagon and orthophoto 2025-06-14', walls='estimated')),
+         evidence=dict(levels='Laserdata Skog 2020-11-06: floor 6.55 (through the glass), roof plane 10.67 - 0.20 d (5 cm rms), lantern 11.66',
+                       plan='OSM octagon (roof corners 5.04 m) and orthophoto 2025-06-14',
+                       facades='club drone photograph 2020-07-21 (reference only): glazed doors, fanlights, lantern; the sides it does not show repeat them')),
     dict(id='halfway-stadium-walls', node='BroHof-HalfwayStadiumWalls', build=halfway_stadium_walls, sources=[], anchor=(649250.0, 6598522.0), plants=True,
          evidence=dict(plan='orthophoto 2025-06-14', height='their shadows')),
     dict(id='halfway-castle', node='BroHof-HalfwayCastle', build=halfway_castle, sources=['ortho-halfway-house-castle'], anchor=(649248.2, 6599258.6),
@@ -1090,12 +1699,20 @@ FACILITIES = [
     dict(id='avenue-gate', node='BroHof-Gate', build=gate, sources=[], anchor=(648741.95, 6598396.25), plants=True,
          evidence=dict(plan='orthophoto 2025-06-14', order='Wikimedia Commons Bro Hof Slott Entre.jpg (CC BY-SA 4.0, reference only)')),
     *[dict(id=f'flagpole-{letter}', node=f'BroHof-Flagpole-{letter.upper()}', build=(lambda k=k: flagpole(k)), sources=[], anchor=at,
-           footprint=_circle(at, POLE_CLEARING, 12),
+           footprint=_circle(at, POLE_CLEARING, 12), flag=flag_marker(k),
            evidence=dict(position=f'Laserdata Skog 2020-11-06: {record}, which the tree pipeline took for a conifer', height=f'{height} m, the same record',
                          photo='orthophoto 2025-06-14: a pole shadow with a flag at its end, on open lawn',
                          flag='the club aerial photograph (Wikimedia Commons, reference only): a Swedish flag by the path, white on the rest; prints not drawn',
                          clears=f'{record}: no tree is drawn within {POLE_CLEARING} m of the pole'))
       for k, (letter, record, at, height, flag) in enumerate(FLAGPOLES)],
+    *[dict(id=house, node='BroHof-' + ''.join(word.capitalize() for word in house.split('-')), build=(lambda h=h: timber_house(h)),
+           sources=[h['source']], anchor=h['at'],
+           footprint=[(h['at'][0] + u * h['u'][0] - v * h['u'][1], h['at'][1] + u * h['u'][1] + v * h['u'][0])
+                      for u, v in ((-h['U'], -h['V']), (h['U'], -h['V']), (h['U'], h['V']), (-h['U'], h['V']))],
+           evidence=dict(plan=f"OpenStreetMap way {h['source'][1:]}", levels=f"Laserdata Skog 2020-11-06: eaves {h['eave']} at the overhang, ridge {h['ridge']}"
+                         + (f", pediment {h['pediment']['apex']}" if h.get('pediment') else '') + f", chimneys {', '.join(str(c[2]) for c in h['chimneys'])}",
+                         facades='the club\'s photographs and the owner\'s autumn photograph (reference only); sides no photograph shows repeat the order seen (README.md)'))
+      for house, h in FORECOURT_HOUSES.items()],
     dict(id='terrace-parasols', node='BroHof-TerraceParasols', build=parasols, sources=[], anchor=(648632.0, 6598151.5), plants=True,
          evidence=dict(position='orthophoto 2025-06-14', size='orthophoto', height='estimated', tables='estimated')),
     dict(id='practice-green-flags', node='BroHof-PracticeGreenFlags', build=practice_flags, sources=[], anchor=(648620.0, 6598118.0), plants=True,
@@ -1135,6 +1752,11 @@ def main():
         obj = mesh.build(spec['node'], col)
         obj['facilityId'] = spec['id']
         obj['sourceBuildingIds'] = spec['sources']
+        if spec.get('flag'):
+            obj['flagHoist'], obj['flagFly'], obj['flagDesign'] = spec['flag']['hoist'], spec['flag']['fly'], spec['flag']['design']
+            for child in obj.children:
+                if child.name.rsplit('-', 1)[-1].startswith('flag_'):
+                    child['flagStandIn'] = True
         pts = [v for verts, _ in mesh.parts.values() for v in verts]
         lo = [min(p[k] for p in pts) for k in range(3)]
         hi = [max(p[k] for p in pts) for k in range(3)]

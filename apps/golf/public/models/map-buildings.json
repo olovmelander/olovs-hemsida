@@ -22,18 +22,18 @@
    ]
   },
   "bro-hof": {
-   "file": "models/map-buildings/bro-hof-450734ac91efbc46.json",
-   "sha256": "450734ac91efbc4661961a3ab17abd2318688e857f3b347acf1fc36ff11a71c7",
-   "bytes": 657407,
-   "buildings": 67,
+   "file": "models/map-buildings/bro-hof-52c8ae9226e2fb5c.json",
+   "sha256": "52c8ae9226e2fb5ce649423039c46934d4fb8dabae1528b5c52bf38b855a7e26",
+   "bytes": 797073,
+   "buildings": 71,
    "sources": [
     {
      "path": "apps/golf/public/models/bro-hof/facilities-v1.json",
-     "sha256": "e683eaf045628f9e176cfa21714027fe29a9a5439f10a9f6565b77ec05029571"
+     "sha256": "941a8a9dfa7cae4982e1a20aaa084b0377e1f59007f47ce3a1967b2cafb5864a"
     },
     {
-     "path": "apps/golf/public/models/bro-hof/facilities-785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177.glb",
-     "sha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177"
+     "path": "apps/golf/public/models/bro-hof/facilities-881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327.glb",
+     "sha256": "881b70cd8e8c1d7c6d366d943e7cc46c9e3734b0bbb78f1a7ae401eeb451e327"
     },
     {
      "path": "tools/ground-plates.json",

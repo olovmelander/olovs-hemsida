@@ -160,7 +160,10 @@ describe('a light\'s own wind', () => {
   });
   it('is what the air and the flags answer in main.js, while the Kikaren reads the weather itself', () => {
     const main = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
-    expect(main).toMatch(/const wind = lightWind\(FLAG_WIND, preset\.wind\);\n  for \(const p of pins\) \{\n    const s = stepFlagMotion\(p\.cs, dt, wind, DET\);/);
+    /* the pins and the estate's standing flags are posed by one function, in the same wind */
+    expect(main).toMatch(/const wind = lightWind\(FLAG_WIND, preset\.wind\);\n  for \(const p of pins\) poseFlagCloth\(p, dt, wind, /);
+    expect(main).toMatch(/for \(const p of standingFlags\) poseFlagCloth\(p, dt \/ p\.slow, wind, /);
+    expect(main).toMatch(/function poseFlagCloth\(p, dt, wind, [^)]*\) \{\n  const s = stepFlagMotion\(p\.cs, dt, wind, DET\);/);
     expect(main).toMatch(/windAlong\(bTo\(p\), wx\.windFromDeg, wx\.windMs\)/);
   });
 });
