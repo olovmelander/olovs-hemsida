@@ -1961,6 +1961,209 @@
       "source": "brohofbuild/mapping/layer-decisions.json",
       "next": "Retrace the four short-game target greens from the June 2025 photo with the shared tracer, look at them (ring-review.mjs) and compile the packs.",
       "observation": "Both renderers: no photo is supplied on this sheet, so it cannot be judged whether the green's pointed corners match the real green."
+    },
+    {
+      "sheet": "bro-hof-site-pavilion-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/hold-review.json",
+      "next": "A tree round that records tree-bro-hof-016741 and tree-bro-hof-012188 absent, as the June 2025 photo shows path and grass there, with the owner's acceptance re-recorded for its generation.",
+      "observation": "Single panel: a birch crown stands on the pavilion platform/path directly in front of the columns and hides much of the pavilion front."
+    },
+    {
+      "sheet": "bro-hof-site-pavilion-map",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/hold-review.json",
+      "next": "A tree round that records tree-bro-hof-016741 and tree-bro-hof-012188 absent, as the June 2025 photo shows path and grass there, with the owner's acceptance re-recorded for its generation.",
+      "observation": "Single panel: the same birch trunk stands at the edge of the pavilion platform, in front of the columns."
+    },
+    {
+      "sheet": "bro-hof-site-halfway-castle-garden-detailed",
+      "kind": "needs-data",
+      "source": "packages/course-workflow/site-camera.mjs",
+      "next": "Frame a small practice green's or a garden's site picture from a side clear of measured crowns and of its own house, then draw the pictures again.",
+      "observation": "Single panel: the camera has clipped into the building roof; a large dark slab fills the lower-left two-thirds of the frame and the garden is not visible."
+    },
+    {
+      "sheet": "bro-hof-site-forecourt-east-house-detailed",
+      "kind": "needs-data",
+      "source": "packages/course-workflow/site-camera.mjs",
+      "next": "Frame a small practice green's or a garden's site picture from a side clear of measured crowns and of its own house, then draw the pictures again.",
+      "observation": "Single panel: the camera sits inside a tree crown; foliage fills the frame and the house is not visible at all."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-first-tee-detailed",
+      "kind": "needs-data",
+      "source": "packages/course-workflow/site-camera.mjs",
+      "next": "Frame a small practice green's or a garden's site picture from a side clear of measured crowns and of its own house, then draw the pictures again.",
+      "observation": "Single panel: the camera sits inside a conifer crown; branches fill the frame and the practice green is not visible."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-first-tee-map",
+      "kind": "needs-data",
+      "source": "apps/golf/src/map/map-trees.mjs",
+      "next": "Turn the map's tree impostors toward a steep eye so a tall crown seen from high above does not streak; a shared map change.",
+      "observation": "Single panel: tall poplar crowns cover the practice green; their trunks run far down below the crowns to separate ground points, so crowns and trunks look detached."
+    },
+    {
+      "sheet": "bro-hof-site-castle-terrace-map",
+      "kind": "needs-data",
+      "source": "apps/golf/src/map/map-trees.mjs",
+      "next": "Turn the map's tree impostors toward a steep eye so a tall crown seen from high above does not streak; a shared map change.",
+      "observation": "Single panel: a tall poplar grows up through the terrace/conservatory at the east end of the castle; this tree is not present in the detailed terrace view."
+    },
+    {
+      "sheet": "bro-hof-site-avenue-gate-map",
+      "kind": "needs-data",
+      "source": "brohofbuild/facilities/build_campus.py",
+      "next": "Measure the birch's trunk against the avenue gate's curved wall in the laser; withhold it by name if it stands inside the wall.",
+      "observation": "Single panel: a birch trunk stands inside the curved wall to the left of the gate's central piers."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-short-a-detailed",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/layer-decisions.json",
+      "next": "Retrace the four short-game target greens from the June 2025 photo with the shared tracer, look at them (ring-review.mjs) and compile the packs.",
+      "observation": "Single panel: the short-game green has straight edges and sharp corners (trapezoid) rather than a rounded green outline."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-short-a-map",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/layer-decisions.json",
+      "next": "Retrace the four short-game target greens from the June 2025 photo with the shared tracer, look at them (ring-review.mjs) and compile the packs.",
+      "observation": "Single panel: the green is drawn as an angular polygon with straight sides and corners."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-short-b-map",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/layer-decisions.json",
+      "next": "Retrace the four short-game target greens from the June 2025 photo with the shared tracer, look at them (ring-review.mjs) and compile the packs.",
+      "observation": "Single panel: the green is drawn as an angular polygon, while the detailed view of the same green is a smooth oval."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-short-c-map",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/layer-decisions.json",
+      "next": "Retrace the four short-game target greens from the June 2025 photo with the shared tracer, look at them (ring-review.mjs) and compile the packs.",
+      "observation": "Single panel: the green is drawn as an angular polygon, while the detailed view of the same green is a smooth oval."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-short-d-map",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/layer-decisions.json",
+      "next": "Retrace the four short-game target greens from the June 2025 photo with the shared tracer, look at them (ring-review.mjs) and compile the packs.",
+      "observation": "Single panel: the green is drawn as an angular polygon, while the detailed view of the same green is a smooth oval."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-castle-first-tee-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/bro-hof/hard-ground/hard-ground-decisions.json",
+      "next": "Read the car park by the Castle's first tee on the June 2025 photo: trace any planted strips under its tree rows as notHard decisions, or record the crowns over the asphalt, then run the hard-ground step again.",
+      "observation": "Single panel: trees stand directly on the asphalt of the parking lot."
+    },
+    {
+      "sheet": "bro-hof-site-practice-green-castle-first-tee-map",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/bro-hof/hard-ground/hard-ground-decisions.json",
+      "next": "Read the car park by the Castle's first tee on the June 2025 photo: trace any planted strips under its tree rows as notHard decisions, or record the crowns over the asphalt, then run the hard-ground step again.",
+      "observation": "Single panel: trees stand directly on the asphalt of the parking lot."
+    },
+    {
+      "sheet": "bro-hof-winter-crowns",
+      "kind": "needs-data",
+      "source": "apps/golf/src/engine/snow.mjs",
+      "next": "Snow the frozen lakes as the land is, with an edge of ice at their shores, and keep a causeway's low ground out of the ice; a shared winter change reviewed on Tjusta.",
+      "observation": "Single panel: white, fragmented snow shards trail off the lower left of the edged area, and a dark kerb-like border runs around it; the tree crowns themselves are only in the far distance."
+    },
+    {
+      "sheet": "bro-hof-stadium-h06",
+      "kind": "needs-data",
+      "source": "apps/golf/src/map/map-shores.mjs",
+      "next": "Measure the phone map's water reach in front of Stadium 6's tee against the traced pond and creek, and bound it by the traced outline as the detailed course's reach is; a shared map change reviewed on Tjusta.",
+      "observation": "Phone map panel (also native map): the water in front of the tee at 21-40 m is a wide body of water, whereas the photo and the overhead view show only a narrow creek and two small ponds there."
+    },
+    {
+      "sheet": "bro-hof-stadium-h18",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/infrastructure.geojson",
+      "next": "Measure the traced stone edges and walls at Stadium 11, 15, 16, 17 and 18 against the June 2025 photo and the laser, set each line at the water's edge, and draw them on the phone map.",
+      "observation": "Approach panel: a grey retaining-wall strip stands on the grass above the waterline to the right of the green, separated from the water by a brown bank, and ends abruptly."
+    },
+    {
+      "sheet": "bro-hof-stadium-h18-approach",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/infrastructure.geojson",
+      "next": "Measure the traced stone edges and walls at Stadium 11, 15, 16, 17 and 18 against the June 2025 photo and the laser, set each line at the water's edge, and draw them on the phone map.",
+      "observation": "Single panel: a grey retaining-wall strip stands on the grass above the waterline right of the green, separated from the water by a brown bank, and ends abruptly at both ends."
+    },
+    {
+      "sheet": "bro-hof-castle-h02",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/bro-hof/rock/rock-decisions.json",
+      "next": "A second leaf-on summer photo, or a spring photo taken after the construction, so Bro Hof's rock trace can be read and blind-reviewed (rock-trace.mjs).",
+      "observation": "Photo panel: a rocky outcrop sits on the tee-to-green line near the centre of the photo; it does not appear in the tee view, the overhead view or the phone map."
+    },
+    {
+      "sheet": "bro-hof-castle-h04-approach",
+      "kind": "needs-data",
+      "source": "brohofcastlebuild/mapping/playing-surfaces.geojson",
+      "next": "Measure the waste areas' saw-toothed edges (Castle 4, 13, 14, 15 and 16) against their traced rings and the terrain under them, and smooth the drawn edge.",
+      "observation": "Single panel: the edges of the waste bunker are ragged and torn-looking (minor)."
+    },
+    {
+      "sheet": "bro-hof-castle-h06",
+      "kind": "needs-data",
+      "source": "course-workflows/bro-hof/trees.json",
+      "next": "The next tree round checks the crowns standing over castle-bunker-06-1 against the June 2025 photo, where the bunker lies in the open.",
+      "observation": "Phone map panel (also native map): the greenside bunker on the left of the green, visible in the approach panel and the photo, is not shown."
+    },
+    {
+      "sheet": "bro-hof-castle-h11",
+      "kind": "needs-data",
+      "source": "course-workflows/bro-hof/trees.json",
+      "next": "Identify the dark post right of Castle 11's green in the detailed course (a tree record, a mapped object or a stand-in) against the June 2025 photo, and correct its source.",
+      "observation": "Phone map panel (native map): a small dark rectangular notch cuts into the right edge of the green. Approach panel: a dark post stands in the rough right of the green."
+    },
+    {
+      "sheet": "bro-hof-castle-h13-approach",
+      "kind": "needs-data",
+      "source": "brohofcastlebuild/mapping/playing-surfaces.geojson",
+      "next": "Measure the waste areas' saw-toothed edges (Castle 4, 13, 14, 15 and 16) against their traced rings and the terrain under them, and smooth the drawn edge.",
+      "observation": "Single panel: the edges of the waste bunker are ragged and torn-looking (minor)."
+    },
+    {
+      "sheet": "bro-hof-castle-h14",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/infrastructure.geojson",
+      "next": "Trace the paths and tracks the June 2025 photo shows and OpenStreetMap lacks (south of Stadium 17's tees, down to Castle 7's green, Castle 9's gravel track, along Castle 14's first waste bunker) into the ways, and take OpenStreetMap's w1225887814 off Stadium 17's tee box.",
+      "observation": "Tee panel: a large tree trunk stands on or right next to the tee, to the right of the right tee marker, and blocks about a third of the view down the hole."
+    },
+    {
+      "sheet": "bro-hof-castle-h14-approach",
+      "kind": "needs-data",
+      "source": "brohofcastlebuild/mapping/playing-surfaces.geojson",
+      "next": "Measure the waste areas' saw-toothed edges (Castle 4, 13, 14, 15 and 16) against their traced rings and the terrain under them, and smooth the drawn edge.",
+      "observation": "Single panel: the edges of the waste bunker are ragged and torn-looking (minor)."
+    },
+    {
+      "sheet": "bro-hof-castle-h18",
+      "kind": "needs-data",
+      "source": "apps/golf/src/main.js",
+      "next": "Measure the aim line's draped height against the drawn ground past Castle 18's path and drape it on the drawn ground; a shared change reviewed on Tjusta.",
+      "observation": "Tee panel (native tee): the translucent aim-line strip is not laid on the ground; past the path it rises as a vertical translucent column standing in the air in the middle of the view."
+    },
+    {
+      "sheet": "bro-hof-site-range-map",
+      "kind": "needs-data",
+      "source": "brohofbuild/mapping/layer-decisions.json",
+      "next": "Draw the range's two target fairways and target rings as one mown class in both modes, in the photo's lighter tone.",
+      "observation": "Single panel: dark curved bands cross the range; they are not present in the detailed range view, so I cannot tell whether they are intended (target rings/shading) or a fault."
+    },
+    {
+      "sheet": "bro-hof-castle-h05",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/bro-hof/acquisition/blind-look-2026-12-17-second.json",
+      "next": "Identify the two orange patches west of Castle 5's lake from the drawn surfaces and the scatter there, and correct their source.",
+      "observation": "Tee panel: the creek at 33-34 m and the lake on the left cannot be seen from the tee. Overhead panel: orange-brown blotches on the grass west of the lake may be a texture fault or intended rough; I cannot tell."
     }
   ]
 }
