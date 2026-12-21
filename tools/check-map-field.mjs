@@ -15,6 +15,7 @@ import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
 import { pointAlongLine } from '../apps/golf/src/engine/caddie.js';
 import { polyLen, ringSD } from '../apps/golf/src/engine/geom.js';
+import { FRESH_FIX_MS } from '../apps/golf/src/map/map-field.mjs';
 import { GPU, browserArgs, browserExecutable } from './browser-args.mjs';
 import { beginCourseCheck } from './course-field-evidence.mjs';
 
@@ -822,17 +823,31 @@ await page.click('[data-clubs-back]');
 expect(await page.isVisible('[data-menu-sheet]'), 'the picker goes back to Meny');
 await page.click('[data-menu-sheet] [data-close]');
 expect(!(await page.isVisible('[data-menu-sheet]')), 'and Meny closes');
-// The previous fix may expire ten seconds into the tour. Its one status repaint is real.
-// Deliver the same stationary position so this interval measures the cost of the light alone.
-await page.evaluate(() => V3DMap.refix());
-await settled(page);
-await page.waitForFunction(() => {
-  const { busy, framePending } = V3DMap.stats();
-  return !busy && !framePending && !V3DMap.state.flight && !V3DMap.state.opening;
-}, null, { timeout: 5000, polling: 'raf' });
-const stillDrawing = await page.evaluate(() => V3DMap.stats().frames);
-await page.waitForTimeout(1500);
-const lightFrames = (await page.evaluate(() => V3DMap.stats().frames)) - stillDrawing;
+// A GPS fix expiring repaints the status once. A slow renderer can use up the entire
+// lifetime of a new fix just settling. Let that repaint happen before either measurement.
+async function idleFrames(view) {
+  await page.evaluate(ms => V3DMap.skipTime(ms), FRESH_FIX_MS);
+  try {
+    await settled(page);
+    await page.waitForFunction(() => {
+      const { busy, framePending } = V3DMap.stats();
+      return !busy && !framePending && !V3DMap.state.flight && !V3DMap.state.opening
+        && V3DMap.state.guidance?.status !== 'loading';
+    }, null, { timeout: GPU ? 5000 : 30000, polling: 'raf' });
+  } catch (cause) {
+    const state = await page.evaluate(() => {
+      const { busy, framePending, frames } = V3DMap.stats();
+      const { flight, opening, guidance } = V3DMap.state;
+      return { busy, framePending, frames, flight: !!flight, opening: !!opening, guidance: guidance?.status };
+    }).catch(() => null);
+    console.log(`FAIL ${SLUG} ${view} did not settle: ${JSON.stringify(state)}`);
+    throw cause;
+  }
+  const before = await page.evaluate(() => V3DMap.stats().frames);
+  await page.waitForTimeout(1500);
+  return (await page.evaluate(() => V3DMap.stats().frames)) - before;
+}
+const lightFrames = await idleFrames('light');
 expect(lightFrames === 0, `a light costs nothing while nothing moves (${lightFrames} frames in 1.5 s)`);
 
 /* ---- on its side, the widest view of a hole: the map has to come to rest ---- */
@@ -840,20 +855,8 @@ await page.setViewportSize({ width: 800, height: 360 });
 await page.evaluate(() => { V3DMap.goHole(3); });
 await settled(page);
 await page.waitForTimeout(600);
-/* As above, the fix's expiry repaints the status once. A software renderer takes most of its ten seconds to fly
-   to the hole and settle, and the repaint then fell inside this interval (Tjusta on GitHub, 13 December 2026:
-   one frame). The same stationary position is delivered again, so the interval measures the view alone. */
-await note(page, 'on its side, before the fix');
-await page.evaluate(() => V3DMap.refix());
-await settled(page);
-await page.waitForFunction(() => {
-  const { busy, framePending } = V3DMap.stats();
-  return !busy && !framePending && !V3DMap.state.flight && !V3DMap.state.opening;
-}, null, { timeout: 5000, polling: 'raf' });
-await note(page, 'on its side, after the fix');
-const sideways = (await page.evaluate(() => V3DMap.stats().frames));
-await page.waitForTimeout(1500);
-const sidewaysFrames = (await page.evaluate(() => V3DMap.stats().frames)) - sideways;
+await note(page, 'on its side');
+const sidewaysFrames = await idleFrames('landscape');
 expect(sidewaysFrames === 0, `on its side the map comes to rest, with every tile it wants (${sidewaysFrames} frames in 1.5 s)`);
 await page.setViewportSize({ width: 412, height: 915 });
 await settled(page);

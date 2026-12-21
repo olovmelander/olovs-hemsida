@@ -31,13 +31,13 @@ jobs:
     # its changed courses on the live site three times in two days (14-15 December 2026), after the release.
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: pnpm
@@ -94,7 +94,7 @@ jobs:
 
       - name: Keep the passed journeys for the merge
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: release-journeys-${{ steps.change.outputs.tree }}-${{ steps.change.outputs.base }}
           path: ${{ runner.temp }}/field-courses.json
@@ -156,7 +156,7 @@ jobs:
 
       - name: Keep deployed field evidence
         if: always() && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: deployed-course-checks
           path: output/course-checks/
