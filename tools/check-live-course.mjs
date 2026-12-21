@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
-import { browserArgs, browserExecutable } from './browser-args.mjs';
+import { GPU, browserArgs, browserExecutable } from './browser-args.mjs';
 import { beginCourseCheck } from './course-field-evidence.mjs';
 import { fileURLToPath } from 'node:url';
 
@@ -45,6 +45,21 @@ const listen = page => {
   return errors;
 };
 
+// As in check-map-field's detailedBoot, allow a cold software renderer seven minutes
+// in total, but only if it reaches terrain loading within the original startup limit.
+async function waitForCourse(page) {
+  const deadline = Date.now() + (GPU ? 180000 : 420000);
+  if (!GPU) {
+    await page.waitForFunction(() => parseFloat(document.querySelector('#bar i')?.style.width) >= 16
+      || document.querySelector('#boot.done, #bootRecovery:not([hidden])') || globalThis.V3DMap,
+    null, { timeout: 180000 });
+  }
+  await page.waitForFunction(() => document.querySelector('#boot.done, #bootRecovery:not([hidden])')
+    || globalThis.V3DMap, null, { timeout: Math.max(1, deadline - Date.now()) });
+  if (!await page.evaluate(() => Boolean(window.V3D && !window.V3DMap && document.querySelector('#boot.done'))))
+    throw new Error('detailed view opened recovery or the phone map');
+}
+
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
 try {
   for (const slug of [...own, ...(control ? [control] : [])]) {
@@ -53,13 +68,21 @@ try {
       let state = null, problem = null;
       try {
         await page.goto(`${BASE}/?bana=${slug}&hal=1&vy=fritt&ljus=dag&q=${QUALITY}&qualitylock=1&ren=1&skylt=0`);
-        await page.waitForSelector('#boot.done', { timeout: 180000 });
+        await waitForCourse(page);
         await page.waitForFunction(() => window.V3D.settled() && (window.V3D.v2Terrain().adapter?.stream?.loadingTiles ?? 0) === 0, null, { timeout: 120000, polling: 200 });
         state = await page.evaluate(slug => ({ backend: window.V3D.stats.backend, trees: window.V3D.stats.trees,
           facilities: window.V3D.stats.facilities?.status ?? null,
           hasCourse: performance.getEntriesByType('resource').some(entry => new URL(entry.name).pathname.endsWith(`/courses/${slug}/pack.bin`)) }), slug);
         if (SHOTS) { await page.waitForTimeout(1500); await page.locator('body > canvas').screenshot({ path: path.join(SHOTS, `${slug}-3d.png`) }); }
-      } catch (error) { problem = String(error).split('\n')[0].slice(0, 160); }
+      } catch (error) {
+        const detail = await page.evaluate(() => ({
+          phase: document.querySelector('#bmsg')?.textContent?.slice(0, 160),
+          progress: document.querySelector('#bar i')?.style.width,
+          backend: window.V3D?.stats?.backend,
+          loadingTiles: window.V3D?.v2Terrain?.()?.adapter?.stream?.loadingTiles,
+        })).catch(() => null);
+        problem = `${String(error).split('\n')[0].slice(0, 160)} after ${Math.round((Date.now() - started) / 1000)} s, ${JSON.stringify(detail)}`;
+      }
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
       report(!problem, `${slug} detailed course starts${problem ? `: ${problem}` : ` (${state.backend}, ${seconds} s)`}`);
       if (state) {

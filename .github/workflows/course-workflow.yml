@@ -15,11 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: pnpm
@@ -27,7 +27,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Test setup, stages, candidate identity and release rejection
         run: node --test packages/course-workflow/workflow.node-test.mjs packages/course-workflow/production.node-test.mjs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Test source overlay integrity and pixel registration
@@ -48,7 +48,7 @@ jobs:
           node packages/course-workflow/cli.mjs check-new --base-ref "$BASE_SHA"
       - name: Save the current catalogue audit
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: course-production-audit
           path: output/course-production/
