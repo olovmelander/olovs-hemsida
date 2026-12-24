@@ -34,6 +34,7 @@ def cells(b, sx, sy):
         while x < b[2]: yield (x, y, min(b[2], x + sx), min(b[3], y + sy)); x += sx
         y += sy
 places = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'places.json'))); allp = {}
+if 'core' in sys.argv: places.pop('kommun')
 with ThreadPoolExecutor(4) as ex:
     for n, b in places.items():
         o = {}
