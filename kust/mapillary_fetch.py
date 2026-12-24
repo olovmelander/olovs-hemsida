@@ -19,26 +19,52 @@ def get(u, auth):
         if r.status_code == 200: return r
         if r.status_code in (401, 403): return None
         time.sleep(2 * 2 ** t)
-def one(it):
-    iid, ps = it; r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,width,height,is_pano,compass_angle,computed_compass_angle,computed_altitude,altitude,computed_rotation,thumb_2048_url,thumb_original_url', True)
-    if r is None: return []
-    m = r.json(); pano = bool(m.get('is_pano')); r = get(m.get('thumb_original_url') if pano else m.get('thumb_2048_url'), False)
+def rot(r):
+    return cv2.Rodrigues(np.array(r, float))[0]
+def meta(iid):
+    r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,width,height,is_pano,computed_rotation,thumb_2048_url,thumb_original_url', True); return iid, r.json() if r is not None else None
+def project(m, p, W, H):
+    """the building's outline, foot and eaves, in photo pixels; None when it is behind the camera"""
+    R = rot(m['computed_rotation']); q = np.array([[x, -z, u] for u in (-2.1, max(2.4, p['h']) - 2.1) for x, z in p['r']]) @ R.T
+    if m.get('is_pano'):
+        lon = np.arctan2(q[:, 0], q[:, 2]); c = np.angle(np.exp(1j * (lon - lon[0]))) + lon[0]; return np.stack([(c / (2 * math.pi) + .5) * W, (.5 - np.arctan2(-q[:, 1], np.hypot(q[:, 0], q[:, 2])) / math.pi) * H], 1)
+    if q[:, 2].min() < .8: q = q.copy(); q[:, 2] = np.maximum(q[:, 2], .8)
+    f, k1, k2 = (list(m.get('camera_parameters') or [.8, 0, 0]) + [0, 0, 0])[:3]; x, y = q[:, 0] / q[:, 2], q[:, 1] / q[:, 2]; r2 = np.minimum(x * x + y * y, 1.2); d = 1 + k1 * r2 + k2 * r2 * r2; F = f * max(W, H); return np.stack([W / 2 + F * x * d, H / 2 + F * y * d], 1)
+def frame(m, p):
+    if not m or not m.get('computed_rotation') or not m.get('width'): return 0
+    if m.get('is_pano'): return .9
+    W, H = m['width'], m['height']; q = project(m, p, W, H); x0, y0 = q.min(0); x1, y1 = q.max(0); ix = max(0, min(W, x1) - max(0, x0)) / max(1, x1 - x0); iy = max(0, min(H, y1) - max(0, y0)) / max(1, y1 - y0); return ix * iy
+def cut(iid, ps, m):
+    r = get(m.get('thumb_original_url') if m.get('is_pano') else m.get('thumb_2048_url'), False)
     if r is None: return []
     im = cv2.imdecode(np.frombuffer(r.content, np.uint8), cv2.IMREAD_COLOR)
     if im is None: return []
-    H, W = im.shape[:2]; res = []; f = (m.get('camera_parameters') or [.8])[0] if not pano else 0; f = f if .3 < f < 2.5 else .8
+    H, W = im.shape[:2]; res = []
     for i, p in ps:
-        rel = math.radians((p['b'] - p['a'] + 540) % 360 - 180); half = math.radians(p['w']) / 2 + math.radians(4); d = max(3., p['d']); up = math.atan2(p['h'] + 1.5, d) + .05; dn = -math.atan2(3.4, d) - .05
-        if pano:
-            fov = min(1.9, max(.5, 2 * half + .1)); n = 640; fx = n / 2 / math.tan(fov / 2); hh = int(min(760, max(300, n * .9))); u, v = np.meshgrid(np.arange(n) - n / 2, np.arange(hh) - hh * .62); lon = np.arctan2(u, fx) + rel; lat = np.arctan2(-v, np.hypot(u, fx))
-            c = cv2.remap(im, ((lon / (2 * math.pi) + .5) % 1 * W).astype(np.float32), ((.5 - lat / math.pi) * H).astype(np.float32), cv2.INTER_AREA if W > 6000 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); box = None
+        if m.get('is_pano'):
+            R = rot(m['computed_rotation']); c0 = np.array([[x, -z, p['h'] * .45 - 2.1] for x, z in p['r']]); mid = math.radians(p['b']); fw = np.array([math.sin(mid), math.cos(mid), 0.]); rt = np.array([math.cos(mid), -math.sin(mid), 0.]); up = np.array([0, 0, 1.]); n = 640; fov = min(1.95, max(.45, math.radians(p['w']) * 1.25 + .1)); fx = n / 2 / math.tan(fov / 2); d = max(3., p['d']); hh = int(min(700, max(260, fx * (p['h'] + 5) / d * 1.05))); cy = hh * .97 - fx * 2.6 / d
+            u, v = np.meshgrid(np.arange(n) - n / 2, np.arange(hh) - cy); D = (fw[None, None] * fx + rt[None, None] * u[..., None] - up[None, None] * v[..., None]) @ R.T; lon = np.arctan2(D[..., 0], D[..., 2]); lat = np.arctan2(-D[..., 1], np.hypot(D[..., 0], D[..., 2]))
+            c = cv2.remap(im, ((lon / (2 * math.pi) + .5) % 1 * W).astype(np.float32), ((.5 - lat / math.pi) * H).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+            w = np.array([[x, -z, a] for a in (-2.1, p['h'] - 2.1) for x, z in p['r']]); g = np.maximum(w @ fw, .5); q = np.stack([n / 2 + fx * (w @ rt) / g, cy - fx * w[:, 2] / g], 1)
         else:
-            F = f * max(W, H); x = lambda t: W / 2 + F * math.tan(max(-1.2, min(1.2, t))); y = lambda t: H / 2 - F * math.tan(t); x0, x1 = x(rel - half), x(rel + half); y0, y1 = y(up), y(dn); mx, my = (x1 - x0) * .18 + 20, (y1 - y0) * .18 + 20; x0, x1, y0, y1 = [int(v) for v in (max(0, x0 - mx), min(W, x1 + mx), max(0, y0 - my), min(H, y1 + my))]
-            if x1 - x0 < 60 or y1 - y0 < 50: continue
-            c = im[y0:y1, x0:x1]; s = 640 / max(c.shape[:2])
-            if s < 1: c = cv2.resize(c, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
-        ok, b = cv2.imencode('.jpg', c, [1, 84]); res.append((i, b.tobytes(), dict(k=p['k'], id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=p['d'], pano=pano, size=[W, H], f=round(f, 3))))
+            q = project(m, p, W, H); x0, y0 = q.min(0); x1, y1 = q.max(0); mx, my = (x1 - x0) * .12 + 25, (y1 - y0) * .10 + 25; x0, x1, y0, y1 = [int(t) for t in (max(0, x0 - mx), min(W, x1 + mx), max(0, y0 - my), min(H, y1 + my))]
+            if x1 - x0 < 60 or y1 - y0 < 45: continue
+            c = im[y0:y1, x0:x1]; s = min(1, 640 / max(c.shape[:2])); c = cv2.resize(c, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) if s < 1 else c; q = (q - (x0, y0)) * s
+        ok, b = cv2.imencode('.jpg', c, [1, 84]); res.append((i, b.tobytes(), dict(k=p['k'], id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=p['d'], pano=bool(m.get('is_pano')), q=np.round(np.clip(q, -2000, 3000)).astype(int).tolist())))
     return res
+with ThreadPoolExecutor(8) as ex: M = dict(ex.map(meta, list(by)))
+B = {}
+for i, p in enumerate(P): B.setdefault(p['k'], []).append((p['s'] * frame(M.get(p['id']), p) ** 2, i, p))
+keep = {}
+for k, l in B.items():
+    l.sort(key=lambda t: -t[0]); got = []
+    for s, i, p in l:
+        if s < .012 or len(got) >= 3: break
+        if any(abs((p['b'] - o['b'] + 540) % 360 - 180) < 12 and abs(p['d'] - o['d']) < 9 for o in got): continue
+        got.append(p); keep.setdefault(p['id'], []).append((i, p))
+print('photos kept', len(keep), 'of', len(M), 'buildings', len({p['k'] for v in keep.values() for _, p in v}), flush=True)
+def one(it): return cut(it[0], it[1], M[it[0]])
+by = keep
 with zipfile.ZipFile('mapillary-crops.zip', 'w', zipfile.ZIP_STORED) as z, ThreadPoolExecutor(6) as ex:
     n = 0
     for q in ex.map(one, by.items()):
