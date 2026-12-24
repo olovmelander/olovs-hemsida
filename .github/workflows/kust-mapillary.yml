@@ -9,7 +9,11 @@ permissions:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,10 +25,12 @@ jobs:
       - name: Ask Mapillary
         env:
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 4
         run: python kust/$(sed -n 1p kust/RUN-mapillary)
       - uses: actions/upload-artifact@v4
         with:
-          name: mapillary
+          name: mapillary-${{ matrix.shard }}
           path: mapillary-*
           if-no-files-found: error
           retention-days: 1
