@@ -6,10 +6,10 @@ as one shape and moved until they fall on what Mapillary marks as "building" and
 import os, sys, json, math, time, zipfile, collections, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(here, 'mapillary_colour.py')).read().split('flips = ')[0].replace("'colour.json'", "'align.json'").replace("os.environ['TURNED'] = '1'; ", ''))
-B = {int(k): v for k, v in D['b'].items()}; LIM = 76 * 60
+B = {int(k): v[:3] for k, v in D['b'].items()}; TOP = {int(k): v[3] for k, v in D['b'].items()}; LIM = 76 * 60
 def shapes(k, cx, cz, z0, m, W, H, R):
     """walls that face the camera and the roof above them, in the picture"""
-    F = faces(k, cx, cz, z0, m, W, H, R, 0); g, e, r, t = B[k]; r = np.array(r, float); roof = None
+    F = faces(k, cx, cz, z0, m, W, H, R, 0); g, e, r = B[k]; t = TOP[k]; r = np.array(r, float); roof = None
     if t > e + .4 and F:
         c = r.mean(0); u = r - c; w, v = np.linalg.eigh(u.T @ u); ax = v[:, 1]; h = np.abs(u @ ax).max() * .92; P3 = np.vstack([np.c_[r, np.full(len(r), g + e - z0)], [[*(c + ax * h), g + t - z0], [*(c - ax * h), g + t - z0]]]); q, ok = proj(m, cx, cz, P3, W, H, R)
         if ok and np.ptp(q[:, 0]) < W * .6: roof = cv2.convexHull(q.astype(np.float32))[:, 0]
