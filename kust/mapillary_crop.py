@@ -21,6 +21,7 @@ def one(p):
     if r is None: return 'meta', []
     m = r.json()
     if not m.get('computed_rotation'): return 'rotation', []
+    if D.get('turned') and (m.get('is_pano') or (cv2.Rodrigues(np.array(m['computed_rotation'], float))[0] @ np.array([0, 0, 1.]))[1] <= .3): return 'camera upright', []
     t = get(m['thumb_original_url'] if m.get('is_pano') else m['thumb_2048_url'], False); im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
     if im is None: return 'picture', []
     IH, IW = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; up = R @ np.array([0, 0, 1.])
