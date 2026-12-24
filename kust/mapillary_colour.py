@@ -7,7 +7,7 @@ import os, json, time, math, base64, zipfile, threading, collections, numpy as n
 from concurrent.futures import ThreadPoolExecutor
 TOK = (os.environ.get('MAPILLARY_TOKEN') or '').strip()
 if not TOK: raise SystemExit('the secret MAPILLARY_TOKEN is missing')
-cv2.setNumThreads(1); here = os.path.dirname(os.path.abspath(__file__)); D = json.load(open(os.path.join(here, 'colour.json'))); B = {int(k): v for k, v in D['b'].items()}; T0 = time.time(); LIM = 74 * 60
+os.environ['TURNED'] = '1'; cv2.setNumThreads(1); here = os.path.dirname(os.path.abspath(__file__)); D = json.load(open(os.path.join(here, 'colour.json'))); B = {int(k): v for k, v in D['b'].items()}; T0 = time.time(); LIM = 74 * 60
 loc = threading.local()
 def ses():
     if not hasattr(loc, 's'): loc.s = requests.Session()
@@ -86,16 +86,23 @@ def one(p):
     if r is None: return 'meta', []
     m = r.json()
     if not m.get('computed_rotation'): return 'rotation', []
+    if os.environ.get('TURNED') and (m.get('is_pano') or (cv2.Rodrigues(np.array(m['computed_rotation'], float))[0] @ np.array([0, 0, 1.]))[1] <= .3): return 'camera upright', []
     d = get(f'https://graph.mapillary.com/{iid}/detections?fields=value,geometry', True); ds = d.json().get('data', []) if d is not None else []
     if not ds: return 'nomask', []
     t = get(m['thumb_2048_url'] if m.get('is_pano') else m['thumb_1024_url'], False)
     im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
     if im is None: return 'picture', []
-    H, W = im.shape[:2]; sky = paint(ds, W, H, ('nature--sky',), False); flip = bool(sky.any() and np.nonzero(sky)[0].mean() > H * .55); flips[flip] += 1
-    if flip: sky = sky[::-1]
-    bld = paint(ds, W, H, ('construction--structure--building',), flip); road = paint(ds, W, H, ('construction--flat--road',), flip)
+    H, W = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; turned = not m.get('is_pano') and (R @ np.array([0, 0, 1.]))[1] > .3
+    sky, bld, road = [paint(ds, W, H, n, False) for n in (('nature--sky',), ('construction--structure--building',), ('construction--flat--road',))]; L_ = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+    if turned: # the pose belongs to a camera held upside down while the picture has been turned: find how the marks lie, then turn everything back
+        best = max(((L_[s > 0].mean() - L_[s == 0].mean() - (60 if np.nonzero(s)[0].mean() > H / 2 else 0) if s.any() and not s.all() else -999, q) for q in (None, 0, 1, -1) for s in [sky if q is None else cv2.flip(sky, q)]), key=lambda t: t[0])
+        if best[0] < 5: return 'marks do not fit', []
+        if best[1] is not None: sky, bld, road = [cv2.flip(t, best[1]) for t in (sky, bld, road)]
+        flips[str(best[1])] += 1; im, sky, bld, road = [cv2.rotate(t, cv2.ROTATE_180) for t in (im, sky, bld, road)]
+    elif os.environ.get('TURNED'): return 'camera upright', []
+    elif sky.any() and np.nonzero(sky)[0].mean() > H * .55: sky, bld, road = [t[::-1] for t in (sky, bld, road)]
     if not bld.any(): return 'nobuilding', []
-    R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; z0 = gz + 2.1; idx = np.zeros((H, W), np.int32); order = []
+    z0 = gz + 2.1; idx = np.zeros((H, W), np.int32); order = []
     for k in set(nb) | set(ks): r_ = np.array(B[k][2]); order.append((-np.hypot(r_[:, 0] - x, r_[:, 1] - z).min(), k))
     order.sort(); num = {}
     for j, (_, k) in enumerate(order):
@@ -111,7 +118,7 @@ def one(p):
         if n < 60 or n < .25 * t.sum(): continue
         px = lab[v]; px = px if len(px) < 6000 else px[np.random.default_rng(1).choice(len(px), 6000, replace=False)]
         dist = float(np.hypot(np.array(B[k][2])[:, 0] - x, np.array(B[k][2])[:, 1] - z).min()); row = dict(k=k, id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=round(dist, 1), n=n, s=round(n / max(1, int(t.sum())), 2), c=clusters(px), sky=rs, road=rr)
-        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); mx, my = int(w * .25) + 6, int(h * .35) + 6; a, b, c, e2 = max(0, x0 - mx), min(W, x1 + mx), max(0, y0 - my), min(H, y1 + my); crop = im[c:e2, a:b]; ct = cv2.findContours(v[c:e2, a:b].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]; f = min(1, 200 / max(crop.shape[:2])); crop = cv2.resize(crop, None, fx=f, fy=f, interpolation=cv2.INTER_AREA) if f < 1 else crop.copy(); cv2.polylines(crop, [np.round(u * f).astype(np.int32) for u in ct], True, (255, 0, 255), 1); out.append((row, cv2.imencode('.jpg', crop, [1, 78])[1].tobytes()))
+        x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); mx, my = int(w * .25) + 6, int(h * .35) + 6; a, b, c, e2 = max(0, x0 - mx), min(W, x1 + mx), max(0, y0 - my), min(H, y1 + my); crop = im[c:e2, a:b]; ct = cv2.findContours(v[c:e2, a:b].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]; f = min(1, 200 / max(crop.shape[:2])); crop = cv2.resize(crop, None, fx=f, fy=f, interpolation=cv2.INTER_AREA) if f < 1 else crop.copy(); cv2.polylines(crop, [np.round(u * f).astype(np.int32) for u in ct], True, (255, 0, 255), 1); crop = cv2.rotate(crop, cv2.ROTATE_180) if turned else crop; out.append((row, cv2.imencode('.jpg', crop, [1, 78])[1].tobytes()))
     return 'ok', out
 why = collections.Counter(); rows = collections.defaultdict(list); done = 0
 import sys; N = int(sys.argv[1]) if len(sys.argv) > 1 else 0; P = D['p'][::max(1, len(D['p']) // N)] if N else D['p']
