@@ -108,10 +108,20 @@ def inpoly(p, x, y):
         if y0 != y1: c ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
     return c
 
+def align(G, x, y, h, last, multi, far):
+    """how far the outline lies beside the thing standing there: (score here, best score, dx, dy)"""
+    n = len(x); i = np.arange(n) if n <= 1600 else np.random.default_rng(1).choice(n, 1600, replace=False); x, y = x[i], y[i]; up = ((h > 1.2) & last)[i] * np.where(multi[i], .35, 1.); U = [((x - g[0]) * g[2] + (y - g[1]) * g[3], (y - g[1]) * g[2] - (x - g[0]) * g[3], g) for g in G]
+    def score(D):
+        i1 = np.zeros((len(D), len(x)), bool); o1 = i1.copy(); o0 = i1.copy()
+        for u, v, g in U:
+            a, e = g[4:]; du = np.abs(u[None] - (D[:, :1] * g[2] + D[:, 1:] * g[3])); dv = np.abs(v[None] - (D[:, 1:] * g[2] - D[:, :1] * g[3])); i1 |= (du < a) & (dv < e); o0 |= (du < a + .4) & (dv < e + .4); o1 |= (du < a + 2.2) & (dv < e + 2.2)
+        o1 &= ~o0; return (i1 @ up) / (i1.sum(1) + 1.5) - (o1 @ up) / (o1.sum(1) + 1.5) - .012 * np.hypot(D[:, 0], D[:, 1])
+    r = np.arange(-far, far + 1.); D = np.stack(np.meshgrid(r, r), -1).reshape(-1, 2); s = score(D); s0 = score(np.zeros((1, 2)))[0]; b = D[s.argmax()]; r = np.arange(-.75, .76, .25); D = b + np.stack(np.meshgrid(r, r), -1).reshape(-1, 2); s = score(D); return s0, s.max(), *D[s.argmax()]
+
 class Out:
     def __init__(s): s.b = []; s.r = []; s.g = []; s.gv = []
 
-def measure(k, G, P, src, out):
+def measure(k, G, P, src, out, moved=None):
     """one building: G = list of rectangles (cx,cy,ux,uy,a,e) or polygon points; P = points within 15 m. False when the file has too few"""
     x, y, z, c, last, multi = P; poly = isinstance(G, np.ndarray)
     if poly: p = np.vstack([G, G[:1]]); ins = inpoly(G, x, y); d = np.full(len(x), 1e9)
@@ -128,7 +138,7 @@ def measure(k, G, P, src, out):
             cor += [(rx + i * a * ux - j * e * uy, ry + i * a * uy + j * e * ux) for i in (-1, 1) for j in (-1, 1)]
         cx, cy = G[0][:2]
     good = (c != 7) & (c != 18); gd = good & ((c == 2) | (c == 9)) & ~ins
-    if core.sum() < max(4, .12 * area): return False
+    if core.sum() < max(4, .12 * area) and not moved: return False
     for lim in (4, 8, 15):
         q = gd & (d < lim) & (d > .4)
         if q.sum() >= 10: break
@@ -138,7 +148,9 @@ def measure(k, G, P, src, out):
     g0 = np.median(gz) + s[0]; cor = np.array(cor); gc = g0 + (cor[:, 0] - cx) * s[1] + (cor[:, 1] - cy) * s[2]
     qi = core & good; h = z[qi].astype(float) - g0; ab = h > 1.3; roof = qi & last & (c != 2) & (z - g0 > .8); hr = z[roof].astype(float) - g0
     pc = np.percentile(hr, (10, 50, 90, 98)) if len(hr) else (np.nan,) * 4
-    out.b.append((k, len(h), ab.mean(), multi[qi][ab].mean() if ab.any() else 1, g0, gc.min(), gc.max(), *pc, src))
+    al = moved or (align(G, x[good], y[good], z[good] - g0 - (x[good] - cx) * s[1] - (y[good] - cy) * s[2], last[good], multi[good], 8 if area < 400 else 5) if not poly else (0, 0, 0, 0))
+    out.b.append((k, len(h), ab.mean() if len(h) else 0, multi[qi][ab].mean() if ab.any() else 1, g0, gc.min(), gc.max(), *pc, src, (h > .8).mean() if len(h) else 0, *al, moved is not None))
+    if not moved and al[1] > al[0] + .1 and np.hypot(*al[2:]) > .7: measure(k, [(q[0] + al[2], q[1] + al[3], *q[2:]) for q in G], P, src, out, al)
     if len(hr) < 5: return True
     if not poly:
         for j, (rx, ry, ux, uy, a, e) in enumerate(G):
@@ -148,8 +160,8 @@ def measure(k, G, P, src, out):
             i = np.flatnonzero(m)
             if len(i) < 8: continue
             if len(i) > 700: i = np.random.default_rng(k).choice(i, 700, replace=False)
-            out.r.append((k, j, len(i), *fit(u[i], v[i], z[i].astype(float) - g0, a, e).ravel()))
-    if area > 260: # large buildings: a coarse height map (3 m) so parts of different height can be told apart
+            out.r.append((k, j + 10 * (moved is not None), len(i), *fit(u[i], v[i], z[i].astype(float) - g0, a, e).ravel()))
+    if area > 260 and not moved: # large buildings: a coarse height map (3 m) so parts of different height can be told apart
         x0, y0 = np.floor(cor.min(0) / 3) * 3; nx, ny = np.ceil((cor.max(0) - (x0, y0)) / 3).astype(int); i = np.flatnonzero(qi & last); ix = ((y[i] - y0) // 3 * nx + (x[i] - x0) // 3).astype(int); o = np.argsort(ix); ix = ix[o]; hz = (z[i][o] - g0); V = np.full(nx * ny, 255, np.uint8)
         ed = np.flatnonzero(np.r_[True, ix[1:] != ix[:-1], True]) if len(ix) else [0]
         for s0, s1 in zip(ed[:-1], ed[1:]): V[ix[s0]] = np.clip(np.round(np.median(hz[s0:s1]) * 4), 0, 254)
