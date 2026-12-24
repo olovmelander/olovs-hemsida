@@ -30,8 +30,11 @@ def one(p):
     H, W = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; turned = not pano and (R @ np.array([0, 0, 1.]))[1] > .3; w = 512 if not pano else 1024; h = round(H * w / W); s = w / W
     sky, bld, road, car = [paint(ds, w, h, n, False) for n in (('nature--sky',), ('construction--structure--building',), ('construction--flat--road', 'nature--water', 'nature--terrain'), ('object--vehicle--car', 'object--vehicle--truck', 'object--vehicle--bus', 'object--vehicle--caravan', 'object--vehicle--trailer', 'object--vehicle--ego-vehicle', 'void--ego-vehicle', 'void--car-mount'))]
     if turned:
-        L_ = cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (w, h)); best = max(((L_[q > 0].mean() - L_[q == 0].mean() - (60 if np.nonzero(q)[0].mean() > h / 2 else 0) if q.any() and not q.all() else -999, f) for f in (None, 0, 1, -1) for q in [sky if f is None else cv2.flip(sky, f)]), key=lambda t: t[0])
-        if best[0] < 5: return 'marks do not fit', []
+        G_ = cv2.GaussianBlur(cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (w, h), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 1); G_ = np.minimum(np.abs(cv2.Sobel(G_, cv2.CV_32F, 1, 0)) + np.abs(cv2.Sobel(G_, cv2.CV_32F, 0, 1)), 60); sc_ = []
+        for f in (None, 0, 1, -1): # the sky is smooth and at the top
+            q = sky if f is None else cv2.flip(sky, f); sc_.append((G_[q == 0].mean() - G_[q > 0].mean() - (1000 if np.nonzero(q)[0].mean() > h / 2 else 0) if q.any() and not q.all() else -999, -1 if f is None else -2, f))
+        best = max(sc_, key=lambda t: t[:2]); best = (best[0], best[2])
+        if best[0] < 1.5: return 'marks do not fit', []
         if best[1] is not None: sky, bld, road, car = [cv2.flip(t, best[1]) for t in (sky, bld, road, car)]
         im, sky, bld, road, car = [cv2.rotate(t, cv2.ROTATE_180) for t in (im, sky, bld, road, car)]
     elif sky.any() and np.nonzero(sky)[0].mean() > h * .55: sky, bld, road, car = [t[::-1].copy() for t in (sky, bld, road, car)]
