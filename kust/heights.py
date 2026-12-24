@@ -161,8 +161,8 @@ def measure(k, G, P, src, out, moved=None):
             if len(i) < 8: continue
             if len(i) > 700: i = np.random.default_rng(k).choice(i, 700, replace=False)
             out.r.append((k, j + 10 * (moved is not None), len(i), *fit(u[i], v[i], z[i].astype(float) - g0, a, e).ravel()))
-    if area > 260 and not moved: # large buildings: a coarse height map (3 m) so parts of different height can be told apart
-        x0, y0 = np.floor(cor.min(0) / 3) * 3; nx, ny = np.ceil((cor.max(0) - (x0, y0)) / 3).astype(int); i = np.flatnonzero(qi & last); ix = ((y[i] - y0) // 3 * nx + (x[i] - x0) // 3).astype(int); o = np.argsort(ix); ix = ix[o]; hz = (z[i][o] - g0); V = np.full(nx * ny, 255, np.uint8)
+    if area > 260 and not moved: # large buildings: a coarse height map (2 m) so parts of different height can be told apart
+        x0, y0 = np.floor(cor.min(0) / 2) * 2; nx, ny = np.ceil((cor.max(0) - (x0, y0)) / 2).astype(int); i = np.flatnonzero(qi & last); ix = ((y[i] - y0) // 2 * nx + (x[i] - x0) // 2).astype(int); o = np.argsort(ix); ix = ix[o]; hz = (z[i][o] - g0); V = np.full(nx * ny, 255, np.uint8)
         ed = np.flatnonzero(np.r_[True, ix[1:] != ix[:-1], True]) if len(ix) else [0]
         for s0, s1 in zip(ed[:-1], ed[1:]): V[ix[s0]] = np.clip(np.round(np.median(hz[s0:s1]) * 4), 0, 254)
         out.g.append((k, x0, y0, nx, ny)); out.gv.append(V)
@@ -207,6 +207,7 @@ def main():
     T = sorted(by, key=lambda t: (-sum(F[i][3] for _, i in tiles.get(t, [])[:1]), t))[sh::of]
     if area == 'test': T = [t for t in sorted(by) if t in {(682500, 7022500), (685000, 7020000), (685000, 7022500), (677500, 7015000)}][sh::of]
     miss = 0
+    def save(): np.savez_compressed(f'heights-{sh}.npz', b=np.array(out.b, np.float32).reshape(len(out.b), -1), r=np.array(out.r, np.float32).reshape(len(out.r), -1), g=np.array(out.g, np.float64), gv=np.concatenate(out.gv) if out.gv else np.zeros(0, np.uint8))
     for a, t in enumerate(T):
         todo = by[t]; n0 = len(todo); pts = 0
         for _, i in sorted(tiles.get(t, []), reverse=True):
@@ -214,6 +215,7 @@ def main():
             try: todo, m = run_file(F[i][0], i, todo, GEO, C, out); pts += m
             except (RuntimeError, AssertionError) as e: print('skipped a file:', e, flush=True)
         miss += len(todo); print(f'{a+1}/{len(T)} {t[0]} {t[1]} buildings {n0} left {len(todo)} points {pts/1e6:.1f}M read {net["bytes"]/1e9:.2f} GB in {time.time()-t0:.0f}s', flush=True)
-    np.savez_compressed(f'heights-{sh}.npz', b=np.array(out.b, np.float32).reshape(len(out.b), -1), r=np.array(out.r, np.float32).reshape(len(out.r), -1), g=np.array(out.g, np.float64), gv=np.concatenate(out.gv) if out.gv else np.zeros(0, np.uint8))
+        if a % 40 == 39: save()
+    save()
     print('measured', len(out.b), 'not covered', miss, net)
 if __name__ == '__main__': main()
