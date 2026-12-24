@@ -23,7 +23,7 @@ def whole(im, m, SH, num, idx, s, iou, mv, x, z):
     return 'ok', [(dict(id=m['id'], by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), pano=bool(m.get('is_pano')), fit=round(iou, 2), W=W, H=H, turned=bool(TURN.get('v')), url=m['thumb_original_url'], url2=m['thumb_2048_url'], v=out), b'')]
 TURN = {}
 import threading; TL = threading.local()
-_one = src[src.index('def one(p):'):src.index('def plain(')].replace("turned = not pano and", "turned = TL.t = not pano and").replace("if bld.sum() < 150: return 'no building', []", "TL.b = bld\n    if bld.sum() < 60: return 'no building', []"); exec(_one)
+_one = src[src.index('def one(p):'):src.index('def plain(')].replace("turned = not pano and", "turned = TL.t = not pano and").replace("if bld.sum() < 150: return 'no building', []", "TL.b = bld\n    if bld.sum() < 30: return 'no building', []").replace("if not ds: return 'no marks', []", "if not ds: TL.b = None").replace('pano = bool(', 'pano = bool(', 1).replace("    if turned:\n", "    if not ds:\n        if turned: im = cv2.rotate(im, cv2.ROTATE_180)\n        TL.b = None; return plain(im, m, p, gz, w, h, R, s, '')\n    if turned:\n", 1); exec(_one)
 _w = whole
 def whole(im, m, SH, num, idx, s, iou, mv, x, z):
     h, w = idx.shape; b = getattr(TL, 'b', None); _w.b = None; q, o = _w(im, m, SH, num, idx, s, iou, mv, x, z); r = o[0][0]; r['turned'] = bool(getattr(TL, 't', False)); r['fitted'] = iou > 0
@@ -63,7 +63,7 @@ if __name__ == '__main__':
             for s, i, v in l:
                 if n and s < l[0][0] * .35 or n > 1: break
                 pick[i].append(v); v['s'] = round(s, 2); n += 1
-        print('photos', dict(why.most_common(20)), 'buildings', len(V), 'photos to cut from', len(pick), round(time.time() - T0), 's', flush=True)
+        print('photos', len(D['p']), dict(why.most_common(20)), 'buildings', len(V), 'photos to cut from', len(pick), round(time.time() - T0), 's', flush=True)
         P = [(R[i], vs) for i, vs in pick.items()]; T = {}
         with zipfile.ZipFile('mapillary-far.zip', 'w', zipfile.ZIP_STORED) as Z:
             for res in ex.map(cuts, [P[i:i + 10] for i in range(0, len(P), 10)]):

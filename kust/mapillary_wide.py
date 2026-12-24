@@ -55,7 +55,8 @@ def one(p):
 def plain(im, m, p, gz, w, h, R, s, why):
     iid, x, z, gz, ks, nb = p; K = sorted(set(nb) | set(ks), key=lambda k: -min(math.hypot(a - x, b - z) for a, b in B[k][2])); idx = np.zeros((h, w), np.int32); num = {}; SH = {}
     for j, k in enumerate(K): SH[k] = shapes(k, x, z, gz + 2.1, m, w, h, R); num[k] = j + 1; fill(idx, *SH[k], j + 1)
-    print(iid, why, flush=True); return 'unfitted', whole(im, m, SH, num, idx, s, 0, [0, 0, 0, 0], x, z)[1]
+    if why: print(iid, why, flush=True)
+    return 'unfitted', whole(im, m, SH, num, idx, s, 0, [0, 0, 0, 0], x, z)[1]
 def whole(im, m, SH, num, idx, s, iou, mv, x, z):
     H, W = im.shape[:2]; o = {}; f = min(1, (2600 if m.get('is_pano') else 1500) / W)
     for k, (F, ro) in SH.items():
