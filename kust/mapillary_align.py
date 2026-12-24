@@ -6,7 +6,7 @@ as one shape and moved until they fall on what Mapillary marks as "building" and
 import os, sys, json, math, time, zipfile, collections, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__)); exec(open(os.path.join(here, 'mapillary_colour.py')).read().split('flips = ')[0].replace("'colour.json'", "'align.json'").replace("os.environ['TURNED'] = '1'; ", ''))
-B = {int(k): v[:3] for k, v in D['b'].items()}; TOP = {int(k): v[3] for k, v in D['b'].items()}; LIM = 76 * 60
+B = {int(k): v[:3] for k, v in D['b'].items()}; TOP = {int(k): v[3] for k, v in D['b'].items()}; LIM = 76 * 60; BIG = bool(D.get('big')); OW, OH = (620, 520) if BIG else (300, 220)
 def shapes(k, cx, cz, z0, m, W, H, R):
     """walls that face the camera and the roof above them, in the picture"""
     F = faces(k, cx, cz, z0, m, W, H, R, 0); g, e, r = B[k]; t = TOP[k]; r = np.array(r, float); roof = None
@@ -19,13 +19,13 @@ def fill(t, F, roof, v):
 def one(p):
     iid, x, z, gz, ks, nb = p
     if time.time() - T0 > LIM: return 'late', []
-    r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,is_pano,computed_rotation,thumb_1024_url,thumb_2048_url', True)
+    r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,is_pano,computed_rotation,thumb_2048_url,thumb_original_url', True)
     if r is None: return 'meta', []
     m = r.json()
     if not m.get('computed_rotation'): return 'rotation', []
     d = get(f'https://graph.mapillary.com/{iid}/detections?fields=value,geometry', True); ds = d.json().get('data', []) if d is not None else []
     if not ds: return 'no marks', []
-    pano = bool(m.get('is_pano')); t = get(m['thumb_2048_url'], False); im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
+    pano = bool(m.get('is_pano')); t = get(m['thumb_original_url'] if pano and BIG else m['thumb_2048_url'], False); im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
     if im is None: return 'picture', []
     H, W = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; turned = not pano and (R @ np.array([0, 0, 1.]))[1] > .3; w = 512 if not pano else 1024; h = round(H * w / W); s = w / W
     sky, bld, road, car = [paint(ds, w, h, n, False) for n in (('nature--sky',), ('construction--structure--building',), ('construction--flat--road', 'nature--water', 'nature--terrain'), ('object--vehicle--car', 'object--vehicle--truck', 'object--vehicle--bus', 'object--vehicle--caravan', 'object--vehicle--trailer', 'object--vehicle--ego-vehicle', 'void--ego-vehicle', 'void--car-mount'))]
@@ -58,9 +58,9 @@ def one(p):
         if n < 45 or n < .22 * full: continue
         px = lab[cv2.erode(v.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0]; px = px if len(px) > 30 else lab[v]; pts = np.vstack(F) / s; x0, y0 = pts.min(0); x1, y1 = pts.max(0)
         if ro is not None: y0 = min(y0, (ro / s)[:, 1].min())
-        mx, my = max((x1 - x0) * .16, 8), max((y1 - y0) * .16, 8); a, b, c, e = [int(np.clip(q, 0, l)) for q, l in ((x0 - mx, W), (x1 + mx, W), (y0 - my, H), (y1 + my, H))]
+        mx, my = max((x1 - x0) * (.10 if BIG else .16), 8), max((y1 - y0) * (.20 if BIG else .16), 8); a, b, c, e = [int(np.clip(q, 0, l)) for q, l in ((x0 - mx, W), (x1 + mx, W), (y0 - my, H), (y1 + my, H))]
         if b - a < 24 or e - c < 16: continue
-        cr = im[c:e, a:b]; f = min(1.6, 300 / (b - a), 220 / (e - c)); cr = cv2.resize(cr, None, fx=f, fy=f, interpolation=cv2.INTER_AREA if f < 1 else cv2.INTER_CUBIC)
+        cr = im[c:e, a:b]; f = min(1.6, OW / (b - a), OH / (e - c)); cr = cv2.resize(cr, None, fx=f, fy=f, interpolation=cv2.INTER_AREA if f < 1 else cv2.INTER_CUBIC)
         dist = min(math.hypot(q[0] - cx, q[1] - cz) for q in B[k][2]); row = dict(k=k, id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=round(dist, 1), n=n, s=round(n / full, 2), fit=round(iou, 2), mv=[dz, lat, dx, dy], w=int(x1 - x0), c=clusters(px), sky=rs, road=rr, box=[[int((q[0] / s - a) * f), int((q[1] / s - c) * f)] for q in cv2.convexHull(np.vstack(F).astype(np.float32))[:, 0]]); out.append((row, cv2.imencode('.jpg', cr, [1, 80])[1].tobytes()))
     return 'ok' if out else 'hidden', out
 def safe(p):
@@ -75,13 +75,13 @@ if __name__ == '__main__':
         for res in ex.map(chunk, C_):
             for q, o in res:
                 why[q] += 1; done += 1
-                for r, j in o: rows[r['k']].append((r['s'] * (.4 + r['fit']) * min(1, r['w'] / 160) * (1 if (time.gmtime(r['t'] / 1000).tm_mon in range(4, 11)) else .7), r, j))
+                for r, j in o: rows[r['k']].append((r['s'] * (.4 + r['fit']) * min(1, r['w'] / (420 if BIG else 160)) * (1 if (time.gmtime(r['t'] / 1000).tm_mon in range(4, 11)) else .7), r, j))
             if done % 2000 == 0: print('photos done', done, 'buildings', len(rows), round(time.time() - T0), 's', flush=True)
     print('photos', dict(why.most_common(20)), 'buildings', len(rows), 'rows', sum(map(len, rows.values())))
     with zipfile.ZipFile('mapillary-align.zip', 'w', zipfile.ZIP_STORED) as Z:
         T = {}
         for k, l in rows.items():
             l.sort(key=lambda t: -t[0]); T[k] = [r for _, r, _ in l[:6]]
-            for j, (_, r, b) in enumerate(l[:2]): Z.writestr(f'{k}_{j}.jpg', b)
+            for j, (_, r, b) in enumerate(l[:3 if BIG else 2]): Z.writestr(f'{k}_{j}.jpg', b)
         Z.writestr('align.json', json.dumps(T))
     print('fetched table', os.path.getsize('mapillary-align.zip') // 2 ** 20, 'MB', round(time.time() - T0), 's')
