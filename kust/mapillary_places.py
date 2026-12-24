@@ -70,7 +70,7 @@ def chunk(ps):
 def score(r):
     return {k: math.sqrt(q['n']) for k, q in r['o'].items() if q['n'] > 90}
 if __name__ == '__main__':
-    why = collections.Counter(); R = collections.defaultdict(list); wh = {p[0]: p[6] for p in D['p']}; seen = set(D['seen'])
+    why = collections.Counter(); R = collections.defaultdict(list); wh = {p[0]: p[6] for p in D['p']}; tg = {p[0]: set(p[7]) for p in D['p'] if len(p) > 7}; seen = set(D['seen'])
     with ProcessPoolExecutor(4) as ex:
         for res in ex.map(chunk, [D['p'][i:i + 20] for i in range(0, len(D['p']), 20)]):
             for q, o in res:
@@ -79,7 +79,7 @@ if __name__ == '__main__':
     T = {}
     with zipfile.ZipFile('mapillary-places.zip', 'w', zipfile.ZIP_STORED) as Z:
         for n, l in R.items():
-            best = collections.defaultdict(float); left = list(range(len(l))); sc = [score(r) for r, _ in l]; got = 0
+            best = collections.defaultdict(float); left = list(range(len(l))); sc = [{k: v for k, v in score(r).items() if r['id'] not in tg or int(k) in tg[r['id']]} for r, _ in l]; got = 0
             while left and got < D['cap'][n]:
                 g, i = max((sum(max(0, v - best[k]) * (.35 if int(k) in seen else 1) for k, v in sc[i].items()) * (.5 + min(.5, l[i][0]['fit'])), i) for i in left)
                 if g < 6: break
