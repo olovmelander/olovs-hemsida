@@ -17,11 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: 'python -m pip install --only-binary=:all: requests==2.34.2 numpy==2.5.3'
+      - run: 'python -m pip install --only-binary=:all: requests==2.34.2 numpy opencv-python-headless'
       - name: Ask Mapillary
         env:
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
-        run: python kust/mapillary.py $(cat kust/RUN-mapillary | head -1)
+        run: python kust/$(sed -n 1p kust/RUN-mapillary)
       - uses: actions/upload-artifact@v4
         with:
           name: mapillary
