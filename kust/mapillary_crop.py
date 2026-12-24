@@ -23,7 +23,9 @@ def one(p):
     if not m.get('computed_rotation'): return 'rotation', []
     t = get(m['thumb_original_url'] if m.get('is_pano') else m['thumb_2048_url'], False); im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
     if im is None: return 'picture', []
-    IH, IW = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; out = []; z0 = gz + 2.1
+    IH, IW = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; up = R @ np.array([0, 0, 1.])
+    if not m.get('is_pano') and up[1] > .3: im = cv2.rotate(im, cv2.ROTATE_180)   # the pose belongs to a camera held upside down, the picture has already been turned
+    out = []; z0 = gz + 2.1
     for k in ks:
         g, e, ring = B[k]; q = np.array(ring, float); n = len(q); lo = np.c_[q[:, 0] - x, -(q[:, 1] - z), np.full(n, g - z0)]; hi = lo + (0, 0, e); c = np.r_[lo, hi]; d = np.hypot(c[:, 0], c[:, 1]); b = math.atan2(lo[:, 0].mean(), lo[:, 1].mean()); an = np.angle(np.exp(1j * (np.arctan2(c[:, 0], c[:, 1]) - b))); mid = b + (an.min() + an.max()) / 2; half = max(.10, (an.max() - an.min()) / 2); el = np.arctan2(c[:, 2], d); em = (el.min() + el.max()) / 2; hv = max(.05, (el.max() - el.min()) / 2)
         fov = min(1.9, max(2 * half * 1.5, 2 * hv * 2.1 * 4 / 3, .22)); W, H = 480, 360; f = W / 2 / math.tan(fov / 2); fw = np.array([math.sin(mid) * math.cos(em), math.cos(mid) * math.cos(em), math.sin(em)]); rt = np.array([math.cos(mid), -math.sin(mid), 0.]); dn = -np.cross(rt, fw); V = np.stack([rt, dn, fw])
