@@ -1,0 +1,31 @@
+name: Kust official buildings
+# Fetches the outlines and types of buildings in Örnsköldsviks kommun for the game KUST 891. Runs only on this branch.
+on:
+  push:
+    branches: [kust-heights]
+    paths: ['kust/RUN-buildings']
+permissions:
+  contents: read
+jobs:
+  buildings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: 'python -m pip install --only-binary=:all: numpy==2.5.3 requests==2.34.2 shapely==2.1.2'
+      - name: Fetch (only outlines and types leave this step)
+        env:
+          LANTMATERIET_USERNAME: ${{ secrets.LANTMATERIET_USERNAME }}
+          LANTMATERIET_PASSWORD: ${{ secrets.LANTMATERIET_PASSWORD }}
+        run: python kust/buildings.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official
+          path: heights-official.npz
+          if-no-files-found: error
+          retention-days: 1
