@@ -24,10 +24,10 @@ def one(p):
     m = r.json()
     if not m.get('computed_rotation'): return 'rotation', []
     d = get(f'https://graph.mapillary.com/{iid}/detections?fields=value,geometry', True); ds = d.json().get('data', []) if d is not None else []
-    if not ds: return 'no marks', []
     pano = bool(m.get('is_pano')); t = get(m['thumb_original_url'] if pano and BIG else m['thumb_2048_url'], False); im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
     if im is None: return 'picture', []
     H, W = im.shape[:2]; R = cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]; turned = not pano and (R @ np.array([0, 0, 1.]))[1] > .3; w = 512 if not pano else 1024; h = round(H * w / W); s = w / W
+    if not ds: return plain(im, m, p, gz, w, h, R, s, '')
     sky, bld, road, car = [paint(ds, w, h, n, False) for n in (('nature--sky',), ('construction--structure--building',), ('construction--flat--road', 'nature--water', 'nature--terrain'), ('object--vehicle--car', 'object--vehicle--truck', 'object--vehicle--bus', 'object--vehicle--caravan', 'object--vehicle--trailer', 'object--vehicle--ego-vehicle', 'void--ego-vehicle', 'void--car-mount'))]
     if turned:
         G_ = cv2.GaussianBlur(cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (w, h), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 1); G_ = np.minimum(np.abs(cv2.Sobel(G_, cv2.CV_32F, 1, 0)) + np.abs(cv2.Sobel(G_, cv2.CV_32F, 0, 1)), 60); sc_ = []
@@ -38,7 +38,7 @@ def one(p):
         if best[1] is not None: sky, bld, road, car = [cv2.flip(t, best[1]) for t in (sky, bld, road, car)]
         im, sky, bld, road, car = [cv2.rotate(t, cv2.ROTATE_180) for t in (im, sky, bld, road, car)]
     elif sky.any() and np.nonzero(sky)[0].mean() > h * .55: sky, bld, road, car = [t[::-1].copy() for t in (sky, bld, road, car)]
-    if bld.sum() < 150: return 'no building', []
+    if bld.sum() < 150: return plain(im, m, p, gz, w, h, R, s, '')
     cost = (bld * 1.7 - ((sky > 0) | ((road > 0) & (bld == 0))).astype(np.float32) * .75).astype(np.float32); K = sorted(set(nb) | set(ks), key=lambda k: -min(math.hypot(a - x, b - z) for a, b in B[k][2])); best = (-1e9,); fwd = R @ np.array([0, 0, 1.]) if False else None
     yaw = math.atan2(R[2][0], R[2][1]) if not pano else 0.; rx, rz = math.cos(yaw), math.sin(yaw); ps = 8; pad = 48; C = cv2.copyMakeBorder(cost, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0) if not pano else np.pad(np.pad(cost, ((0, 0), (pad, pad)), mode='wrap'), ((pad, pad), (0, 0)))
     def score(x_, z_, gz_, dz, lat):
@@ -61,16 +61,16 @@ def one(p):
     for q in PL:
         r1 = max((r_ for r_ in (score(q[0], q[1], q[2], dz, 0) for dz in (0, -1.8)) if r_), key=lambda r_: r_[6], default=None)
         if r1: R1.append((r1[6] - q[3], q))
-    if not R1: return 'no fit', []
+    if not R1: return plain(im, m, p, gz, w, h, R, s, '')
     base0 = next((r_[0] for r_ in R1 if r_[1] is PL[0]), 0); R1.sort(key=lambda t: -t[0]); fin = (-1e9,)
     for _, q in R1[:3]:
         for dz in (0, -1.3, 1.3, -2.8, 2.8, -4.5):
             for lat in ((0, -3.5, 3.5) if not pano else (0,)):
                 r1 = score(q[0], q[1], q[2], dz, lat)
                 if r1 and r1[6] - q[3] - .004 * abs(dz) - .003 * abs(lat) - .0006 * math.hypot(r1[3], r1[4]) > fin[0]: fin = (r1[6] - q[3] - .004 * abs(dz) - .003 * abs(lat) - .0006 * math.hypot(r1[3], r1[4]), q, r1)
-    if len(fin) < 3: return 'no fit', []
+    if len(fin) < 3: return plain(im, m, p, gz, w, h, R, s, '')
     x, z, gz, _ = fin[1]; best = fin[2][:6]
-    if best[0] <= 0: return 'no fit', []
+    if best[0] <= 0: return plain(im, m, p, gz, w, h, R, s, '')
     _, dz, lat, dx, dy, _ = best; cx, cz = x + rx * lat, z + rz * lat; z0 = gz + 2.1 + dz; idx = np.zeros((h, w), np.int32); num = {}; SH = {}
     for j, k in enumerate(K): SH[k] = shapes(k, cx, cz, z0, m, w, h, R); num[k] = j + 1; F, ro = SH[k]; o = np.array([dx, dy]); SH[k] = ([q + o for q in F], ro + o if ro is not None else None); fill(idx, *SH[k], j + 1)
     allp = (idx > 0); iou = float(((bld > 0) & allp).sum() / max(1, ((bld > 0) | (allp & ((sky > 0) | (road > 0)))).sum())); return whole(im, m, SH, num, idx, s, iou, [dz, lat, dx, dy], x, z, dict(was=round(base0, 3), place=[round(p[1], 1), round(p[2], 1)], rot=[round(float(v), 5) for v in m['computed_rotation']], cp=m.get('camera_parameters'), gz=gz, mask=cv2.imencode('.png', (sky > 0).astype(np.uint8) + 2 * ((bld > 0) & (sky == 0)) + 4 * ((road > 0) & (bld == 0) & (sky == 0)))[1].tobytes().hex()))
@@ -78,7 +78,7 @@ def plain(im, m, p, gz, w, h, R, s, why):
     iid, x, z, gz, ks, nb = p[:6]; K = sorted(set(nb) | set(ks), key=lambda k: -min(math.hypot(a - x, b - z) for a, b in B[k][2])); idx = np.zeros((h, w), np.int32); num = {}; SH = {}
     for j, k in enumerate(K): SH[k] = shapes(k, x, z, gz + 2.1, m, w, h, R); num[k] = j + 1; fill(idx, *SH[k], j + 1)
     if why: print(iid, why, flush=True)
-    return 'unfitted', whole(im, m, SH, num, idx, s, 0, [0, 0, 0, 0], x, z)[1]
+    return 'unfitted', whole(im, m, SH, num, idx, s, 0, [0, 0, 0, 0], x, z, dict(was=0, place=[round(x, 1), round(z, 1)], rot=[round(float(v), 5) for v in m['computed_rotation']], cp=m.get('camera_parameters'), gz=gz))[1]
 def whole(im, m, SH, num, idx, s, iou, mv, x, z, ex={}):
     H, W = im.shape[:2]; o = {}; f = min(1, (2600 if m.get('is_pano') else 1500) / W)
     for k, (F, ro) in SH.items():
