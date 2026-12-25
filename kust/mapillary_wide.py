@@ -92,6 +92,7 @@ def chunk(ps):
     with ThreadPoolExecutor(8) as ex: return list(ex.map(safe, ps))
 if __name__ == '__main__':
     import re; why = collections.Counter(); T = {}
+    N, S = int(os.environ.get('SHARDS', 1)), int(os.environ.get('SHARD', 0)); D['p'] = D['p'][S::N]
     with ProcessPoolExecutor(4) as ex, zipfile.ZipFile('mapillary-wide.zip', 'w', zipfile.ZIP_STORED) as Z:
         for res in ex.map(chunk, [D['p'][i:i + 20] for i in range(0, len(D['p']), 20)]):
             for q, o in res:
