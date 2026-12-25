@@ -19,10 +19,11 @@ def fill(t, F, roof, v):
 def one(p):
     iid, x, z, gz, ks, nb = p[:6]
     if time.time() - T0 > LIM: return 'late', []
-    r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,is_pano,computed_rotation,thumb_2048_url,thumb_original_url', True)
+    r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,is_pano,computed_rotation,computed_compass_angle,compass_angle,thumb_2048_url,thumb_original_url', True)
     if r is None: return 'meta', []
     m = r.json()
-    if not m.get('computed_rotation'): return 'rotation', []
+    if not m.get('computed_rotation'): # level camera, turned as the compass says
+        a = math.radians(m.get('computed_compass_angle') or m.get('compass_angle') or 0); m['computed_rotation'] = [float(v) for v in cv2.Rodrigues(np.array([[math.cos(a), -math.sin(a), 0], [0, 0, -1.], [math.sin(a), math.cos(a), 0]]))[0].ravel()]
     d = get(f'https://graph.mapillary.com/{iid}/detections?fields=value,geometry', True); ds = d.json().get('data', []) if d is not None else []
     pano = bool(m.get('is_pano')); t = get(m['thumb_original_url'] if pano and BIG else m['thumb_2048_url'], False); im = cv2.imdecode(np.frombuffer(t.content, np.uint8), cv2.IMREAD_COLOR) if t is not None else None
     if im is None: return 'picture', []
