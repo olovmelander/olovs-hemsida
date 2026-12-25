@@ -17,7 +17,7 @@ def shapes(k, cx, cz, z0, m, W, H, R):
 def fill(t, F, roof, v):
     for q in ([roof] if roof is not None else []) + F: cv2.fillConvexPoly(t, np.clip(np.round(q), -4000, 9000).astype(np.int32), v)
 def one(p):
-    iid, x, z, gz, ks, nb = p
+    iid, x, z, gz, ks, nb = p[:6]
     if time.time() - T0 > LIM: return 'late', []
     r = get(f'https://graph.mapillary.com/{iid}?fields=id,captured_at,creator,camera_type,camera_parameters,is_pano,computed_rotation,thumb_2048_url,thumb_original_url', True)
     if r is None: return 'meta', []
@@ -41,27 +41,49 @@ def one(p):
     if bld.sum() < 150: return 'no building', []
     cost = (bld * 1.7 - ((sky > 0) | ((road > 0) & (bld == 0))).astype(np.float32) * .75).astype(np.float32); K = sorted(set(nb) | set(ks), key=lambda k: -min(math.hypot(a - x, b - z) for a, b in B[k][2])); best = (-1e9,); fwd = R @ np.array([0, 0, 1.]) if False else None
     yaw = math.atan2(R[2][0], R[2][1]) if not pano else 0.; rx, rz = math.cos(yaw), math.sin(yaw); ps = 8; pad = 48; C = cv2.copyMakeBorder(cost, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0) if not pano else np.pad(np.pad(cost, ((0, 0), (pad, pad)), mode='wrap'), ((pad, pad), (0, 0)))
-    for dz in (0, -1.3, 1.3, -2.8, 2.8, -4.5):
-        for lat in ((0, -3.5, 3.5) if not pano else (0,)):
-            t = np.zeros((h, w), np.uint8); cx, cz = x + rx * lat, z + rz * lat
-            for k in K: F, ro = shapes(k, cx, cz, gz + 2.1 + dz, m, w, h, R); fill(t, F, ro, 1)
-            if t.sum() < 80: continue
-            sc = cv2.matchTemplate(C, t.astype(np.float32), cv2.TM_CCORR); yy, xx = np.mgrid[:sc.shape[0], :sc.shape[1]]; dx, dy = xx - pad, yy - pad; n = t.sum(); g = sc - n * .12 * ((dx / (.035 * w)) ** 2 + (dy / (.03 * w)) ** 2) - n * (.05 * abs(dz) + .04 * abs(lat) / 3.5); j = np.unravel_index(np.argmax(g), g.shape)
-            if g[j] > best[0]: best = (float(g[j]), dz, lat, int(j[1]) - pad, int(j[0]) - pad, int(n))
+    def score(x_, z_, gz_, dz, lat):
+        t = np.zeros((h, w), np.uint8); cx, cz = x_ + rx * lat, z_ + rz * lat
+        for k in K: F, ro = shapes(k, cx, cz, gz_ + 2.1 + dz, m, w, h, R); fill(t, F, ro, 1)
+        if t.sum() < 80: return None
+        sc = cv2.matchTemplate(C, t.astype(np.float32), cv2.TM_CCORR); yy, xx = np.mgrid[:sc.shape[0], :sc.shape[1]]; dx, dy = xx - pad, yy - pad; n = t.sum(); g = sc - n * .12 * ((dx / (.035 * w)) ** 2 + (dy / (.03 * w)) ** 2) - n * (.05 * abs(dz) + .04 * abs(lat) / 3.5); j = np.unravel_index(np.argmax(g), g.shape)
+        # how much of the marked buildings the outlines explain, both ways
+        M = np.float32([[1, 0, j[1] - pad], [0, 1, j[0] - pad]]); t2 = cv2.warpAffine(t, M, (w, h)) > 0; iou = float(((bld > 0) & t2).sum() / max(1, ((bld > 0) | (t2 & ((sky > 0) | (road > 0)))).sum()))
+        return float(g[j]), dz, lat, int(j[1]) - pad, int(j[0]) - pad, int(n), iou
+    # where along the street was the photo taken: both stored places and a few metres before and after them
+    yw = math.atan2(R[2][0], R[2][1]); fx, fz = math.sin(yw), -math.cos(yw); PL = []
+    if len(p) > 6 and not pano:
+        q = m.get('computed_rotation'); f3 = R.T @ np.array([0, 0, 1.]); hh = math.hypot(f3[0], f3[1]) or 1; fx, fz = f3[0] / hh, -f3[1] / hh
+        for (bx, bz, bg), pen in (((x, z, gz), 0), ((p[6], p[7], p[8]), 0)):
+            for al in (0, -7, 7, -14, 14, -21, 21, 28): PL.append((bx + fx * al, bz + fz * al, bg, .0011 * abs(al)))
+    elif len(p) > 6: PL = [(x, z, gz, 0), (p[6], p[7], p[8], 0)]
+    else: PL = [(x, z, gz, 0)]
+    R1 = []
+    for q in PL:
+        r1 = max((r_ for r_ in (score(q[0], q[1], q[2], dz, 0) for dz in (0, -1.8)) if r_), key=lambda r_: r_[6], default=None)
+        if r1: R1.append((r1[6] - q[3], q))
+    if not R1: return 'no fit', []
+    base0 = next((r_[0] for r_ in R1 if r_[1] is PL[0]), 0); R1.sort(key=lambda t: -t[0]); fin = (-1e9,)
+    for _, q in R1[:3]:
+        for dz in (0, -1.3, 1.3, -2.8, 2.8, -4.5):
+            for lat in ((0, -3.5, 3.5) if not pano else (0,)):
+                r1 = score(q[0], q[1], q[2], dz, lat)
+                if r1 and r1[6] - q[3] - .004 * abs(dz) - .003 * abs(lat) - .0006 * math.hypot(r1[3], r1[4]) > fin[0]: fin = (r1[6] - q[3] - .004 * abs(dz) - .003 * abs(lat) - .0006 * math.hypot(r1[3], r1[4]), q, r1)
+    if len(fin) < 3: return 'no fit', []
+    x, z, gz, _ = fin[1]; best = fin[2][:6]
     if best[0] <= 0: return 'no fit', []
     _, dz, lat, dx, dy, _ = best; cx, cz = x + rx * lat, z + rz * lat; z0 = gz + 2.1 + dz; idx = np.zeros((h, w), np.int32); num = {}; SH = {}
     for j, k in enumerate(K): SH[k] = shapes(k, cx, cz, z0, m, w, h, R); num[k] = j + 1; F, ro = SH[k]; o = np.array([dx, dy]); SH[k] = ([q + o for q in F], ro + o if ro is not None else None); fill(idx, *SH[k], j + 1)
-    allp = (idx > 0); iou = float(((bld > 0) & allp).sum() / max(1, ((bld > 0) | (allp & ((sky > 0) | (road > 0)))).sum())); return whole(im, m, SH, num, idx, s, iou, [dz, lat, dx, dy], x, z)
+    allp = (idx > 0); iou = float(((bld > 0) & allp).sum() / max(1, ((bld > 0) | (allp & ((sky > 0) | (road > 0)))).sum())); return whole(im, m, SH, num, idx, s, iou, [dz, lat, dx, dy], x, z, dict(was=round(base0, 3), place=[round(p[1], 1), round(p[2], 1)], rot=[round(float(v), 5) for v in m['computed_rotation']], cp=m.get('camera_parameters'), gz=gz, mask=cv2.imencode('.png', (sky > 0).astype(np.uint8) + 2 * ((bld > 0) & (sky == 0)) + 4 * ((road > 0) & (bld == 0) & (sky == 0)))[1].tobytes().hex()))
 def plain(im, m, p, gz, w, h, R, s, why):
-    iid, x, z, gz, ks, nb = p; K = sorted(set(nb) | set(ks), key=lambda k: -min(math.hypot(a - x, b - z) for a, b in B[k][2])); idx = np.zeros((h, w), np.int32); num = {}; SH = {}
+    iid, x, z, gz, ks, nb = p[:6]; K = sorted(set(nb) | set(ks), key=lambda k: -min(math.hypot(a - x, b - z) for a, b in B[k][2])); idx = np.zeros((h, w), np.int32); num = {}; SH = {}
     for j, k in enumerate(K): SH[k] = shapes(k, x, z, gz + 2.1, m, w, h, R); num[k] = j + 1; fill(idx, *SH[k], j + 1)
     if why: print(iid, why, flush=True)
     return 'unfitted', whole(im, m, SH, num, idx, s, 0, [0, 0, 0, 0], x, z)[1]
-def whole(im, m, SH, num, idx, s, iou, mv, x, z):
+def whole(im, m, SH, num, idx, s, iou, mv, x, z, ex={}):
     H, W = im.shape[:2]; o = {}; f = min(1, (2600 if m.get('is_pano') else 1500) / W)
     for k, (F, ro) in SH.items():
         if F and int((idx == num[k]).sum()) > 60: o[k] = dict(f=[[[int(u) for u in q] for q in q_ / s * f] for q_ in F], r=[[int(u) for u in q] for q in ro / s * f] if ro is not None else None, n=int((idx == num[k]).sum()))
-    return 'ok', [(dict(id=m['id'], by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), pano=bool(m.get('is_pano')), x=x, z=z, fit=round(iou, 2), mv=mv, o=o), cv2.imencode('.jpg', cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_AREA), [1, 86])[1].tobytes())]
+    return 'ok', [(dict(id=m['id'], by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), pano=bool(m.get('is_pano')), x=x, z=z, fit=round(iou, 2), mv=mv, o=o, **ex), cv2.imencode('.jpg', cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_AREA), [1, 86])[1].tobytes())]
 def safe(p):
     try: return one(p)
     except Exception as e: return type(e).__name__ + ' ' + str(e)[:90], []
@@ -74,6 +96,8 @@ if __name__ == '__main__':
         for res in ex.map(chunk, [D['p'][i:i + 20] for i in range(0, len(D['p']), 20)]):
             for q, o in res:
                 why[q] += 1
-                for r, j in o: Z.writestr(f'w{r["id"]}.jpg', j); T[r['id']] = r
+                for r, j in o:
+                    T[r['id']] = r
+                    if not D.get('refit'): Z.writestr(f'w{r["id"]}.jpg', j)
         Z.writestr('wide.json', json.dumps(T))
     print('photos', dict(why.most_common(30)), 'fetched table', os.path.getsize('mapillary-wide.zip') // 2 ** 20, 'MB', round(time.time() - T0), 's')
