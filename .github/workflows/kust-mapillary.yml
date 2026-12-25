@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
         env:
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: 1
+          SHARDS: 4
         run: python kust/$(sed -n 1p kust/RUN-mapillary)
       - uses: actions/upload-artifact@v4
         with:

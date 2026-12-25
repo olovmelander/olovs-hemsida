@@ -7,7 +7,7 @@ import os, sys, json, math, time, zipfile, collections, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(here, 'mapillary_wide.py')).read().split("if __name__ == '__main__':")[0].split('from concurrent.futures', 1)[1].split('\n', 1)[1].replace("'wide.json'", "'far.json'").replace('here = os.path.dirname(os.path.abspath(__file__)); ', '')
 exec(src); LIM = 62 * 60; N, S = int(os.environ.get('SHARDS', 1)), int(os.environ.get('SHARD', 0)); D['p'].sort(key=lambda p: p[1]); D['p'] = D['p'][len(D['p']) * S // N:len(D['p']) * (S + 1) // N]; WANT = {p[0]: set(p[4]) for p in D['p']}; ALL = set().union(*WANT.values()) if WANT else set()
-def whole(im, m, SH, num, idx, s, iou, mv, x, z):
+def whole(im, m, SH, num, idx, s, iou, mv, x, z, ex={}):
     """no pictures yet: how large and how clear every wanted building is in this photo"""
     H, W = im.shape[:2]; h, w = idx.shape; out = []; hsv = cv2.cvtColor(cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2HSV); green = (hsv[..., 0] > 32) & (hsv[..., 0] < 85) & (hsv[..., 1] > 70); b_ = getattr(whole, 'b', None)
     for k, (F, ro) in SH.items():
@@ -25,8 +25,8 @@ TURN = {}
 import threading; TL = threading.local()
 _one = src[src.index('def one(p):'):src.index('def plain(')].replace("turned = not pano and", "turned = TL.t = not pano and").replace("if bld.sum() < 150: return 'no building', []", "TL.b = bld\n    if bld.sum() < 30: return 'no building', []").replace("if not ds: return 'no marks', []", "if not ds: TL.b = None").replace('pano = bool(', 'pano = bool(', 1).replace("    if turned:\n", "    if not ds:\n        if turned: im = cv2.rotate(im, cv2.ROTATE_180)\n        TL.b = None; return plain(im, m, p, gz, w, h, R, s, '')\n    if turned:\n", 1); exec(_one)
 _w = whole
-def whole(im, m, SH, num, idx, s, iou, mv, x, z):
-    h, w = idx.shape; b = getattr(TL, 'b', None); _w.b = None; q, o = _w(im, m, SH, num, idx, s, iou, mv, x, z); r = o[0][0]; r['turned'] = bool(getattr(TL, 't', False)); r['fitted'] = iou > 0
+def whole(im, m, SH, num, idx, s, iou, mv, x, z, ex={}):
+    h, w = idx.shape; b = getattr(TL, 'b', None); _w.b = None; q, o = _w(im, m, SH, num, idx, s, iou, mv, x, z); r = o[0][0]; r['at'] = [round(float(x), 1), round(float(z), 1), ex.get('was', 0), ex.get('rot'), ex.get('cp'), ex.get('gz'), mv]; r['turned'] = bool(getattr(TL, 't', False)); r['fitted'] = iou > 0
     if b is not None and b.shape == idx.shape:
         for v in r['v']: a = idx == num[v['k']]; v['mk'] = round(float(b[a].mean()), 2)
     TL.b = None; return q, o
@@ -68,6 +68,6 @@ if __name__ == '__main__':
         with zipfile.ZipFile('mapillary-far.zip', 'w', zipfile.ZIP_STORED) as Z:
             for res in ex.map(cuts, [P[i:i + 10] for i in range(0, len(P), 10)]):
                 for i, k, j, F in res:
-                    r = R[i]; v = next(v for v in r['v'] if v['k'] == k); T[f'{k}_{i}'] = dict(k=k, id=i, by=r['by'], t=r['t'], pano=r['pano'], fit=r['fit'], s=v.get('s'), px=v['px'], mk=v['mk'], gr=v['gr'], lum=v['lum'], f=F); Z.writestr(f'{k}_{i}.jpg', j)
+                    r = R[i]; v = next(v for v in r['v'] if v['k'] == k); T[f'{k}_{i}'] = dict(k=k, id=i, by=r['by'], t=r['t'], pano=r['pano'], fit=r['fit'], s=v.get('s'), px=v['px'], mk=v['mk'], gr=v['gr'], lum=v['lum'], f=F, at=r['at']); Z.writestr(f'{k}_{i}.jpg', j)
             Z.writestr('far.json', json.dumps(T))
     print('cut-outs', len(T), os.path.getsize('mapillary-far.zip') // 2 ** 20, 'MB', round(time.time() - T0), 's')
