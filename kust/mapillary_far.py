@@ -43,7 +43,7 @@ def cut(a):
     for v in vs:
         q = np.array(v['q']) * f; x0, y0 = q.min(0); x1, y1 = q.max(0); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; hw = max((x1 - x0) * .72, (y1 - y0) * .95, 60 * f); hh = hw * .74; hw, hh = min(hw, W / 2), min(hh, H / 2); cx, cy = min(max(cx, hw), W - hw), min(max(cy, hh), H - hh); X, Y = int(cx - hw), int(cy - hh); c = im[max(0, Y):int(cy + hh), max(0, X):int(cx + hw)]
         if c.size < 900: continue
-        g = min(1.5, 420 / c.shape[1]); out.append((r['id'], v['k'], cv2.imencode('.jpg', cv2.resize(c, None, fx=g, fy=g, interpolation=cv2.INTER_AREA if g < 1 else cv2.INTER_CUBIC), [1, 88])[1].tobytes(), [[[round((p[0] * f - X) * g), round((p[1] * f - Y) * g)] for p in F] for F in v['f']]))
+        g = min(1.5, 640 / c.shape[1]); out.append((r['id'], v['k'], cv2.imencode('.jpg', cv2.resize(c, None, fx=g, fy=g, interpolation=cv2.INTER_AREA if g < 1 else cv2.INTER_CUBIC), [1, 88])[1].tobytes(), [[[round((p[0] * f - X) * g), round((p[1] * f - Y) * g)] for p in F] for F in v['f']]))
     return out
 def cuts(l):
     cv2.setNumThreads(1)
@@ -56,7 +56,7 @@ if __name__ == '__main__':
                 why[q] += 1
                 for r, _ in o:
                     R[r['id']] = r
-                    for v in r['v']: V[v['k']].append((min(v['px'], 420) ** .6 * v['ins'] * (.15 + v['mk']) * (1.1 - v['gr']) * (.6 + min(.6, r['fit'])) * (1 if v['lum'] > 70 else .3 if v['lum'] > 45 else .08), r['id'], v))
+                    for v in r['v']: V[v['k']].append((min(v['px'], 640) ** .6 * v['ins'] * (.15 + v['mk']) * (1.1 - v['gr']) * (.6 + min(.6, r['fit'])) * (1 if v['lum'] > 70 else .3 if v['lum'] > 45 else .08), r['id'], v))
         pick = collections.defaultdict(list)
         for k, l in V.items():
             l.sort(key=lambda t: -t[0]); n = 0; by = set()
