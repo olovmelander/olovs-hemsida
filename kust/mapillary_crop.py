@@ -45,6 +45,7 @@ def one(p):
             if nx * (x - q[i][0]) + nz * (z - q[i][1]) > 0 and min(dz[[i, j, i + n, j + n]]) > .5: cv2.polylines(cr, [np.round(np.clip(a2[[i, j, j + n, i + n]], -2000, 2000)).astype(np.int32)], True, (0, 255, 255), 1, cv2.LINE_AA)
         out.append((k, dict(id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=round(float(d.min()), 1)), cv2.imencode('.jpg', cr, [1, 84])[1].tobytes()))
     return 'ok', out
+N_, S_ = int(os.environ.get('SHARDS', 1)), int(os.environ.get('SHARD', 0)); D['p'] = D['p'][S_::N_]   # every part of the job takes its own photos
 why = collections.Counter(); I = collections.defaultdict(list); t0 = time.time()
 def safe(p):
     try: return one(p)
@@ -52,6 +53,6 @@ def safe(p):
 with ThreadPoolExecutor(12) as ex, zipfile.ZipFile('mapillary-crop.zip', 'w', zipfile.ZIP_STORED) as Z:
     for s, o in ex.map(safe, D['p']):
         why[s] += 1
-        for k, r, b in o: Z.writestr(f'{k}_{len(I[k])}.jpg', b); I[k].append(r)
+        for k, r, b in o: Z.writestr(f"{k}_{r['id']}.jpg", b); I[k].append(r)
     Z.writestr('index.json', json.dumps(I))
 print('photos', dict(why), 'fetched buildings', len(I), os.path.getsize('mapillary-crop.zip') // 2 ** 20, 'MB', round(time.time() - t0), 's')
