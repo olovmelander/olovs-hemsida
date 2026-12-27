@@ -29,7 +29,7 @@ def one(p):
     out = []; z0 = gz + 2.1
     for k in ks:
         g, e, ring = B[k]; q = np.array(ring, float); n = len(q); lo = np.c_[q[:, 0] - x, -(q[:, 1] - z), np.full(n, g - z0)]; hi = lo + (0, 0, e); c = np.r_[lo, hi]; d = np.hypot(c[:, 0], c[:, 1]); b = math.atan2(lo[:, 0].mean(), lo[:, 1].mean()); an = np.angle(np.exp(1j * (np.arctan2(c[:, 0], c[:, 1]) - b))); mid = b + (an.min() + an.max()) / 2; half = max(.10, (an.max() - an.min()) / 2); el = np.arctan2(c[:, 2], d); em = (el.min() + el.max()) / 2; hv = max(.05, (el.max() - el.min()) / 2)
-        fov = min(1.9, max(2 * half * 1.5, 2 * hv * 2.1 * 4 / 3, .22)); W, H = 480, 360; f = W / 2 / math.tan(fov / 2); fw = np.array([math.sin(mid) * math.cos(em), math.cos(mid) * math.cos(em), math.sin(em)]); rt = np.array([math.cos(mid), -math.sin(mid), 0.]); dn = -np.cross(rt, fw); V = np.stack([rt, dn, fw])
+        fov = min(1.9, max(2 * half * 1.5, 2 * hv * 2.1 * 4 / 3, .22)); W, H = D.get('wh') or (480, 360); f = W / 2 / math.tan(fov / 2); fw = np.array([math.sin(mid) * math.cos(em), math.cos(mid) * math.cos(em), math.sin(em)]); rt = np.array([math.cos(mid), -math.sin(mid), 0.]); dn = -np.cross(rt, fw); V = np.stack([rt, dn, fw])
         u, v = np.meshgrid(np.arange(W) - W / 2, np.arange(H) - H / 2); Q = (fw[None, None] * f + rt[None, None] * u[..., None] + dn[None, None] * v[..., None]) @ R.T
         if m.get('is_pano'): mx = (np.arctan2(Q[..., 0], Q[..., 2]) / (2 * math.pi) + .5) % 1 * IW; my = (.5 - np.arctan2(-Q[..., 1], np.hypot(Q[..., 0], Q[..., 2])) / math.pi) * IH
         else:
@@ -43,7 +43,7 @@ def one(p):
         for i in range(n):
             j = (i + 1) % n; nx, nz = (q[j][1] - q[i][1]) * s, -(q[j][0] - q[i][0]) * s
             if nx * (x - q[i][0]) + nz * (z - q[i][1]) > 0 and min(dz[[i, j, i + n, j + n]]) > .5: cv2.polylines(cr, [np.round(np.clip(a2[[i, j, j + n, i + n]], -2000, 2000)).astype(np.int32)], True, (0, 255, 255), 1, cv2.LINE_AA)
-        out.append((k, dict(id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=round(float(d.min()), 1)), cv2.imencode('.jpg', cr, [1, 86])[1].tobytes()))
+        out.append((k, dict(id=iid, by=(m.get('creator') or {}).get('username'), t=m.get('captured_at'), d=round(float(d.min()), 1)), cv2.imencode('.jpg', cr, [1, 84])[1].tobytes()))
     return 'ok', out
 why = collections.Counter(); I = collections.defaultdict(list); t0 = time.time()
 def safe(p):
