@@ -1,0 +1,43 @@
+name: Kust forest
+# Measures the forest (tree cover, crown heights, tree tops) in Lantmäteriet's laser data for the game KUST 891.
+# Runs only on this branch. The branch shares no history with main and never deploys anything. Only finished numbers leave the job.
+on:
+  push:
+    branches: [kust-heights]
+    paths: ['kust/RUN-forest']
+permissions:
+  contents: read
+concurrency:
+  group: kust-forest
+  cancel-in-progress: true
+jobs:
+  forest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: 'python -m pip install --only-binary=:all: numpy==2.5.3 requests==2.34.2 laspy==2.6.1 lazrs==0.9.0 opencv-python-headless'
+      - name: Measure (only grids of numbers leave this step)
+        env:
+          LANTMATERIET_USERNAME: ${{ secrets.LANTMATERIET_USERNAME }}
+          LANTMATERIET_PASSWORD: ${{ secrets.LANTMATERIET_PASSWORD }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 16
+          MINUTES: 320
+        run: python kust/forest.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forest-${{ matrix.shard }}
+          path: heights-forest*.npz
+          if-no-files-found: warn
+          retention-days: 3
