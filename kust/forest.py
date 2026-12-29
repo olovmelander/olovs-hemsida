@@ -19,12 +19,12 @@ N = 2500
 def read_all(f):
     """every point of one file: x, y, z, class, echo number, echoes of the pulse, strength"""
     import lazrs
-    nodes = sorted(f.nodes, key=lambda q: q[4]); runs = f.runs(nodes, gap=1 << 20, big=24 << 20)
+    nodes = sorted(f.nodes, key=lambda q: q[4]); runs = f.runs(nodes, gap=1 << 20, big=6 << 20)
     def one(run):
         a, b, qs = run; raw = H.rng(f.url, a, b - a); buf = b''.join(raw[q[4]-a:q[4]-a+q[5]] for q in qs); n = sum(q[6] for q in qs); out = np.zeros(n * f.rl, np.uint8)
         lazrs.decompress_points_with_chunk_table(buf, f.vlr, out, [(q[6], q[5]) for q in qs]); o = out.reshape(n, f.rl); g = lambda i, t, w: np.ascontiguousarray(o[:, i:i+w]).view(t)[:, 0]
         return (g(0, '<i4', 4) * f.scale[0] + f.off[0], g(4, '<i4', 4) * f.scale[1] + f.off[1], (g(8, '<i4', 4) * f.scale[2] + f.off[2]).astype(np.float32), o[:, 16].copy(), (o[:, 14] & 15).copy(), (o[:, 14] >> 4).copy(), g(12, '<u2', 2).copy())
-    with ThreadPoolExecutor(3) as ex: P = list(ex.map(one, runs))
+    with ThreadPoolExecutor(2) as ex: P = list(ex.map(one, runs))
     return [np.concatenate(a) for a in zip(*P)]
 
 def fill(G):
