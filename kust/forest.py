@@ -15,6 +15,7 @@ import os, json, time, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 import heights as H
 N = 2500
+NEAR = False   # a run for the trees near buildings: figures for every tree top within 60 m of a house
 
 def read_all(f):
     """every point of one file: x, y, z, class, echo number, echoes of the pulse, strength, flight line"""
@@ -32,9 +33,12 @@ def read_square(urls, x0, y0):
     Returns the points and a 50 x 50 picture of the cells that have any point at all"""
     have = np.zeros((50, 50), bool); out = None
     for fl, u in enumerate(urls):
-        try: P = read_all(H.Copc(u)); P[7] = P[7] + fl * 65536   # the same line number in another flight is another line
-        except (RuntimeError, AssertionError, ValueError) as e:
-            print('one flight skipped:', type(e).__name__, str(e)[:60], flush=True); continue
+        P = None
+        for go in range(3):   # a reading that fails is tried again
+            try: P = read_all(H.Copc(u)); P[7] = P[7] + fl * 65536; break   # the same line number in another flight is another line
+            except (RuntimeError, AssertionError, ValueError) as e:
+                print('one flight failed' if go < 2 else 'one flight skipped:', type(e).__name__, str(e)[:60], flush=True); P = None; time.sleep(8)
+        if P is None: continue
         x, y = P[0], P[1]; k = (x >= x0) & (x < x0 + N) & (y >= y0) & (y < y0 + N); P = [a[k] for a in P]; ci = ((P[0] - x0) // 50).astype(np.int32); cj = ((P[1] - y0) // 50).astype(np.int32); new = ~have[cj, ci]
         if out is not None: P = [a[new] for a in P]; ci, cj = ci[new], cj[new]
         cnt = np.bincount(cj * 50 + ci, minlength=2500).reshape(50, 50); have |= cnt > 3
@@ -98,7 +102,10 @@ def process(x, y, z, c, rn, nr, it, ps, x0, y0, bld):
     # figures per tree, after crownReturnMetrics in the owner's tree tools: how the pulses meet the crown (how many stop high up, how many reach the ground,
     # how strong the echo is) and how full the crown is. For every lone tree, and for a sample of trees in closed stands to compare with.
     st = np.nonzero((cvt > .75) & (F[jj, ii] >= 7))[0]; st = np.random.default_rng(int(x0 * 7 + y0) % (2 ** 31)).permutation(st)[:1500]
-    ta = np.r_[a, ii[st]].astype(np.int64); tb = np.r_[b, jj[st]].astype(np.int64); th = F[tb, ta].astype(np.float32); core = np.clip(np.round(1 + .07 * th), 2, 3).astype(np.int64); tr = np.r_[R.astype(np.int64), core[len(a):]]; nt = len(ta)
+    nb = np.zeros(0, np.int64)
+    if NEAR:   # every tree top within 60 m of a house that does not stand alone (the lone ones are in the list already)
+        nearb = cv2.dilate(bld, np.ones((121, 121), np.uint8)); nb = np.nonzero((nearb[jj, ii] > 0) & ~alone & (F[jj, ii] >= 3))[0]; nb = np.random.default_rng(5).permutation(nb)[:60000]; st = st[:300]
+    ta = np.r_[a, ii[st], ii[nb]].astype(np.int64); tb = np.r_[b, jj[st], jj[nb]].astype(np.int64); th = F[tb, ta].astype(np.float32); core = np.clip(np.round(1 + .07 * th), 2, 3).astype(np.int64); tr = np.r_[R.astype(np.int64), core[len(a):]]; nt = len(ta)
     u16 = lambda v_: np.clip(np.round(v_), 0, 65535).astype(np.uint16); okp = (bld.ravel()[p1] == 0) & (c != 17) & (h < 48) & (h > -1)
     def figs(rad):
         L = np.zeros((N, N), np.int32)
@@ -110,9 +117,9 @@ def process(x, y, z, c, rn, nr, it, ps, x0, y0, bld):
         d_ = np.maximum(nfc, 1); mi = Bc(fc_, itf[inb]) / d_; mrm = Bc(fc_, refm[inb]) / d_; mr25 = Bc(fc_, ref25[inb]) / d_; nca = np.maximum(Bc(can), 1); mrel = Bc(can, rel) / nca; srel = np.sqrt(np.maximum(Bc(can, rel * rel) / nca - mrel * mrel, 0))
         return np.c_[u16(th * 4), u16(rad), u16(cover[tb, ta] * 100), u16(nfi), u16(nfc), u16(nfu), u16(nft), u16(nal), u16(ngr), u16(nsi), u16(mi), u16(mrm), u16(mr25), u16(mrel * 1000), u16(srel * 1000), u16(cs / np.maximum(cn, 1) / np.maximum(th, 1) * 1000), u16(hi_ / np.maximum(cn, 1) * 1000)]
     # tf: over the whole crown (lone trees: out to where the crown ends); tc: over the middle of the crown only (2-3 m), the same measure for lone trees and stand trees
-    tf = figs(tr); tc = figs(np.minimum(tr, core))
+    tc = figs(np.minimum(tr, core)); tf = tc if NEAR else figs(tr)
     tx = np.c_[x0 + ta, y0 + tb].astype(np.int32)
-    return dict(cov4=cov4, top4=top4, solo=solo, tx=tx, tf=tf, tc=tc, ns=np.int64(len(a)), npts=np.int64(len(x)), ntops=np.int64(len(ii)), **f12)
+    return dict(cov4=cov4, top4=top4, solo=solo, tx=tx, tf=tf, tc=tc, ns=np.int64(len(a)), nb=np.int64(len(nb)), npts=np.int64(len(x)), ntops=np.int64(len(ii)), **f12)
 
 def roofs(GEO, ix, x0, y0):
     b = np.zeros((N, N), np.uint8)
@@ -140,12 +147,13 @@ def main():
     for k, (a, b, c, d) in enumerate(C):
         for i in range(int((a - 2) // 500), int((c + 2) // 500) + 1):
             for j in range(int((b - 2) // 500), int((d + 2) // 500) + 1): ix.setdefault((i, j), []).append(k)
-    keys = sorted(tiles)
+    global NEAR; NEAR = bool(W.get('near')); keys = sorted(tiles)
     if W.get('test'): x0, y0, x1, y1 = W['test']; keys = [k for k in keys if x0 <= k[0] < x1 and y0 <= k[1] < y1]
     done = set(tuple(k) for k in W.get('done', [])); keys = [k for k in keys if k not in done and (len(tiles[k]) > 1 or not W.get('only_multi'))][sh::of]; out = {}; n = 0
     for a, t in enumerate(keys):
         if time.time() - t0 > LIM: print('out of time, stopping at', a, 'of', len(keys), flush=True); break
         urls = [F[i][0] for y, i in sorted(tiles[t], reverse=True)]
+        if NEAR and not roofs(GEO, ix, t[0], t[1]).any(): continue
         try:
             P, have = read_square(urls, t[0], t[1])
             if P is None: continue
@@ -154,7 +162,7 @@ def main():
         except (RuntimeError, AssertionError, ValueError, MemoryError) as e: print('skipped a file:', type(e).__name__, str(e)[:80], flush=True); continue
         if o is None: continue
         for k, v in o.items():
-            if not W.get('trees_only') or k in ('solo', 'tx', 'tf', 'tc', 'ns', 'inorm', 'nf', 'have'): out[f'{t[0]}_{t[1]}_{k}'] = v
+            if not W.get('trees_only') or k in (('tx', 'tc', 'ns', 'nb') if NEAR else ('solo', 'tx', 'tf', 'tc', 'ns', 'inorm', 'nf', 'have')): out[f'{t[0]}_{t[1]}_{k}'] = v
         n += 1; print(f'{a+1}/{len(keys)} {t} points {int(o["npts"])/1e6:.1f} M tops {int(o["ntops"])} alone {len(o["solo"])} cover {o["cov4"].mean()/16:.2f} read {H.net["bytes"]/1e9:.2f} GB in {time.time()-t0:.0f}s', flush=True)
         if n % 12 == 0: np.savez_compressed(f'heights-forest{sh}.npz', **out)
     np.savez_compressed(f'heights-forest{sh}.npz', **out); print('squares', n, H.net)
