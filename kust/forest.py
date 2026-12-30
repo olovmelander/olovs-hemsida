@@ -27,6 +27,21 @@ def read_all(f):
     with ThreadPoolExecutor(2) as ex: P = list(ex.map(one, runs))
     return [np.concatenate(a) for a in zip(*P)]
 
+def read_square(urls, x0, y0):
+    """the points of one square from all its flights: the newest flight wins, an older one fills only the 50 m cells that the newer ones left empty.
+    Returns the points and a 50 x 50 picture of the cells that have any point at all"""
+    have = np.zeros((50, 50), bool); out = None
+    for u in urls:
+        try: P = read_all(H.Copc(u))
+        except (RuntimeError, AssertionError, ValueError) as e:
+            print('one flight skipped:', type(e).__name__, str(e)[:60], flush=True); continue
+        x, y = P[0], P[1]; k = (x >= x0) & (x < x0 + N) & (y >= y0) & (y < y0 + N); P = [a[k] for a in P]; ci = ((P[0] - x0) // 50).astype(np.int32); cj = ((P[1] - y0) // 50).astype(np.int32); new = ~have[cj, ci]
+        if out is not None: P = [a[new] for a in P]; ci, cj = ci[new], cj[new]
+        cnt = np.bincount(cj * 50 + ci, minlength=2500).reshape(50, 50); have |= cnt > 3
+        out = P if out is None else [np.concatenate(a) for a in zip(out, P)]
+        if have.mean() > .995: break
+    return out, have
+
 def fill(G):
     m = np.isfinite(G); v = np.where(m, G, 0).astype(np.float32); out = G.copy()
     for s in (1.5, 4, 10, 30, 90):
@@ -103,12 +118,15 @@ def main():
             for j in range(int((b - 2) // 500), int((d + 2) // 500) + 1): ix.setdefault((i, j), []).append(k)
     keys = sorted(tiles)
     if W.get('test'): x0, y0, x1, y1 = W['test']; keys = [k for k in keys if x0 <= k[0] < x1 and y0 <= k[1] < y1]
-    done = set(tuple(k) for k in W.get('done', [])); keys = [k for k in keys if k not in done][sh::of]; out = {}; n = 0
+    done = set(tuple(k) for k in W.get('done', [])); keys = [k for k in keys if k not in done and (len(tiles[k]) > 1 or not W.get('only_multi'))][sh::of]; out = {}; n = 0
     for a, t in enumerate(keys):
         if time.time() - t0 > LIM: print('out of time, stopping at', a, 'of', len(keys), flush=True); break
-        url = F[max(tiles[t])[1]][0]
+        urls = [F[i][0] for y, i in sorted(tiles[t], reverse=True)]
         try:
-            f = H.Copc(url); P = read_all(f); o = process(*P, t[0], t[1], roofs(GEO, ix, t[0], t[1])); del P
+            P, have = read_square(urls, t[0], t[1])
+            if P is None: continue
+            o = process(*P, t[0], t[1], roofs(GEO, ix, t[0], t[1])); del P
+            if o is not None: o['have'] = have.astype(np.uint8)
         except (RuntimeError, AssertionError, ValueError, MemoryError) as e: print('skipped a file:', type(e).__name__, str(e)[:80], flush=True); continue
         if o is None: continue
         for k, v in o.items(): out[f'{t[0]}_{t[1]}_{k}'] = v
