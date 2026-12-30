@@ -95,7 +95,7 @@ def main():
     if os.environ.get('SELFTEST'): return selftest()
     sh, of = int(os.environ.get('SHARD', 0)), int(os.environ.get('SHARDS', 1)); u, p = os.environ.get('LANTMATERIET_USERNAME'), os.environ.get('LANTMATERIET_PASSWORD')
     if not u or not p: raise SystemExit('the Lantmäteriet login is missing')
-    H.AUTH = (u, p); GEO, C = H.load(H.HERE + '/outlines.npz'); F = json.load(open(H.HERE + '/files.json')) + (json.load(open(H.HERE + '/forest_files.json')) if os.path.exists(H.HERE + '/forest_files.json') else []);  # forest_files.json: the squares without any building W = json.load(open(H.HERE + '/forest.json')); t0 = time.time(); LIM = float(os.environ.get('MINUTES', 320)) * 60; tiles = {}
+    H.AUTH = (u, p); GEO, C = H.load(H.HERE + '/outlines.npz'); F = json.load(open(H.HERE + '/files.json')) + (json.load(open(H.HERE + '/forest_files.json')) if os.path.exists(H.HERE + '/forest_files.json') else []); W = json.load(open(H.HERE + '/forest.json')); t0 = time.time(); LIM = float(os.environ.get('MINUTES', 320)) * 60; tiles = {}
     for i, (url, x0, y0, size, year) in enumerate(F): tiles.setdefault((x0, y0), []).append((year, i))
     ix = {}
     for k, (a, b, c, d) in enumerate(C):
