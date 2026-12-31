@@ -1,5 +1,5 @@
 name: Kust official buildings
-# Fetches the outlines and types of buildings in Örnsköldsviks kommun for the game KUST 891. Runs only on this branch.
+# Fetches the outlines and types of buildings in the municipalities of kust/buildings.json for the game KUST 891. Runs only on this branch.
 on:
   push:
     branches: [kust-heights]
@@ -9,7 +9,7 @@ permissions:
 jobs:
   buildings:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +26,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: official
-          path: heights-official.npz
+          path: heights-official-*.npz
           if-no-files-found: error
           retention-days: 1
