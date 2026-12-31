@@ -14,7 +14,7 @@ def get(u, auth):
 def one(q):
     i, p = q; r = get(f'https://graph.mapillary.com/{p["id"]}?fields=id,captured_at,creator,camera_type,camera_parameters,width,height,is_pano,computed_rotation,thumb_2048_url,thumb_original_url', True)
     if r is None: return i, None, None
-    m = r.json(); pano = m.get('is_pano'); g = get(m['thumb_original_url'] if pano else m['thumb_2048_url'], False)
+    m = r.json(); pano = m.get('is_pano'); g = get(m['thumb_original_url'] if pano or p.get('o') else m['thumb_2048_url'], False)
     if g is None: return i, None, None
     im = cv2.imdecode(np.frombuffer(g.content, np.uint8), cv2.IMREAD_COLOR)
     if im is None: return i, None, None
