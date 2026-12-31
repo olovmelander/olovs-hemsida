@@ -1,5 +1,5 @@
 name: Kust wall colours
-# Measures colours next to walls in Lantmäteriet's orthophotos for the game KUST 891; only numbers leave the job. Runs only on this branch.
+# Measures colours of roofs and next to walls in Lantmäteriet's orthophotos for the game KUST 891; only numbers leave the job. Runs only on this branch.
 on:
   push:
     branches: [kust-heights]
@@ -28,10 +28,10 @@ jobs:
           LANTMATERIET_PASSWORD: ${{ secrets.LANTMATERIET_PASSWORD }}
           SHARD: ${{ matrix.shard }}
           SHARDS: 6
-        run: python kust/ortho.py
+        run: python "kust/$(tail -1 kust/RUN-ortho)"
       - uses: actions/upload-artifact@v4
         with:
           name: ortho-${{ matrix.shard }}
-          path: heights-ortho-*.npz
+          path: heights-*.npz
           if-no-files-found: error
           retention-days: 2
