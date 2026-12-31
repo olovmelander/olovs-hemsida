@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +31,7 @@ jobs:
           LANTMATERIET_USERNAME: ${{ secrets.LANTMATERIET_USERNAME }}
           LANTMATERIET_PASSWORD: ${{ secrets.LANTMATERIET_PASSWORD }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: 4
+          SHARDS: 18
         run: |
           AREA="$(sed -n 1p kust/RUN)" python "kust/$(sed -n 3p kust/RUN)"
       - uses: actions/upload-artifact@v4
