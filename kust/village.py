@@ -8,6 +8,9 @@ import os, json, numpy as np, heights as H
 S = 100; BOX = json.load(open(H.HERE + '/village.json'))   # name: [east, north, east, north] in SWEREF 99 TM
 def load(_):
     GEO = []; C = []
+    if 'sq' in BOX:   # a list of squares: [east / 100, north / 100]
+        for i, j in BOX['sq']: x, y = i * S, j * S; GEO.append(np.array([(x, y), (x + S, y), (x + S, y + S), (x, y + S)], float)); C.append((x, y, x + S, y + S))
+        return GEO, np.array(C, float)
     for n, (e0, n0, e1, n1) in BOX.items():
         for x in range(int(e0 // S) * S, int(e1), S):
             for y in range(int(n0 // S) * S, int(n1), S): GEO.append(np.array([(x, y), (x + S, y), (x + S, y + S), (x, y + S)], float)); C.append((x, y, x + S, y + S))
