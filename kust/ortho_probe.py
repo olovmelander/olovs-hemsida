@@ -1,12 +1,11 @@
-"""Test: does the picture service answer? Prints only status codes and sizes."""
-import os, json, time, base64, urllib.request, urllib.error
-u, p = os.environ['LANTMATERIET_USERNAME'], os.environ['LANTMATERIET_PASSWORD']; H = os.path.dirname(os.path.abspath(__file__)); I = json.load(open(f'{H}/ortho.json')); L = [] if os.environ.get('SHARD', '0') != '0' else [v[0] for v in list(I.values())[:3]] + (['https://dl1.lantmateriet.se/bild/data/orto/orto-yhm/2026_u2/o2026_u2-700_64_7575.tif'] if os.environ.get('SHARD', '0') == '0' else [])
+"""Test: does the picture service answer for the photos of 2024? Prints only status codes and sizes."""
+import os, time, base64, urllib.request, urllib.error
+u, p = os.environ['LANTMATERIET_USERNAME'], os.environ['LANTMATERIET_PASSWORD']; L = [] if os.environ.get('SHARD', '0') != '0' else ["https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2024_V2/o70750_7625_25_mr24.tif", "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2024_V2/o70550_7225_25_mr24.tif", "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2024_U2/o69800_6400_25_mr24.tif", "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2024_V2/o70650_7425_25_mr24.tif", "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2024_V2/o70975_7700_25_mr24.tif"]
 for h in L:
-    for auth in (None, (u, p)):
-        q = urllib.request.Request(h, headers={'Range': 'bytes=0-1023', **({'Authorization': 'Basic ' + base64.b64encode(f'{u}:{p}'.encode()).decode()} if auth else {})})
-        try:
-            with urllib.request.urlopen(q, timeout=40) as r: print('login' if auth else 'without login', r.status, len(r.read()), r.headers.get('Content-Type'), flush=True)
-        except urllib.error.HTTPError as e: print('login' if auth else 'without login', 'refused', e.code, e.headers.get('Retry-After'), e.headers.get('Content-Type'), e.read()[:160], flush=True)
-        except Exception as e: print(type(e).__name__, flush=True)
-        time.sleep(1)
+    q = urllib.request.Request(h, headers={'Range': 'bytes=0-1023', 'Authorization': 'Basic ' + base64.b64encode(f'{u}:{p}'.encode()).decode()})
+    try:
+        with urllib.request.urlopen(q, timeout=40) as r: print('ANSWER', r.status, len(r.read()), r.headers.get('Content-Type'), h.rsplit('/', 2)[1:], flush=True)
+    except urllib.error.HTTPError as e: print('REFUSED', e.code, h.rsplit('/', 2)[1:], flush=True)
+    except Exception as e: print(type(e).__name__, flush=True)
+    time.sleep(1)
 open(f'heights-probe-{os.environ.get("SHARD", 0)}.npz', 'wb').write(b'ok')
